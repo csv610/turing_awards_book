@@ -1,0 +1,203 @@
+\chapter{2016: Tim Berners-Lee}
+\index{Berners-Lee, Tim}
+\label{chap:2016_berners_lee}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For inventing the World Wide Web, the first web browser, and the fundamental protocols and algorithms allowing the Web to scale.
+\end{quote}
+
+\section{The Problem}
+
+By 1989, the internet connected thousands of computers across universities, research labs, and military installations. But the information on those computers was disconnected. A physicist at CERN had a paper on one server. A colleague at MIT had related data on another. A third researcher at the Max Planck Institute had the software to analyze the data on a third. To share information, you had to know the exact server address, use the correct protocol (FTP, Gopher, or WAIS), download files manually, and piece together related documents by hand.
+
+The specific challenge Tim Berners-Lee confronted was: \textbf{How do you create a universal, linked information space where any document on any computer can reference any other document with a single click?} The answer had to work across different operating systems, different networks, and different institutions. It had to be simple enough for a single person to implement, yet powerful enough to scale to millions of users.
+
+Berners-Lee's answer was the World Wide Web: three interlocking technologies---URLs, HTTP, and HTML---that turned the internet from a network of computers into a network of knowledge. The 2016 Turing Award recognized this contribution, which transformed how humanity creates, shares, and accesses information.
+
+\section{Before}
+
+Before the web, sharing information online required navigating a fragmented landscape of incompatible protocols:
+
+\textbf{FTP (File Transfer Protocol).} To share a file, you uploaded it to an FTP server and told people the exact address: \texttt{ftp://somehost.edu/pub/papers/physics.pdf}. They needed an FTP client to download it. If the file referenced another file, you had to provide a separate address for that too. There was no way to embed a link inside a document.
+
+\textbf{Gopher.} Gopher organized information into hierarchical menus---a directory structure you navigated by selecting numbered items. It was more user-friendly than FTP but still did not support inline links. You could not write a sentence like ``See the paper by Smith (1988)'' and make ``Smith (1988)'' clickable.
+
+\textbf{WAIS (Wide Area Information Server).} WAIS provided full-text search across distributed databases. It was powerful but complex to use, and results were returned as lists of documents with relevance scores---no inline references, no visual formatting.
+
+\textbf{Email and Usenet.} Email was person-to-person. Usenet was topic-organized but text-only, with no linking between posts. Neither supported the concept of a document that references other documents.
+
+The common limitation across all these systems: \textbf{there was no universal way to create a clickable reference from one document to another}. Every system had its own addressing scheme, its own transfer protocol, and its own document format. Information existed in silos, connected only by the human who knew how to navigate between them.
+
+\section{The Breakthrough: Three Technologies, One Vision}
+
+Berners-Lee's insight was that a universal linked information space required exactly three things: a universal naming scheme, a universal transfer protocol, and a universal document format. No more, no less.
+
+\paragraph{URLs: The Universal Naming Scheme.}
+
+A Uniform Resource Locator (URL) is a string that uniquely identifies any resource on the internet:
+\begin{verbatim}
+https://www.example.com/papers/physics.html
+\end{verbatim}
+The URL encodes three things: the protocol (\texttt{https}), the server (\texttt{www.example.com}), and the path on that server (\texttt{/papers/physics.html}). Before URLs, every protocol had its own addressing scheme. FTP used host paths. Gopher used menu selectors. WAIS used database names. URLs unified them: any resource, on any server, accessible via any protocol, identified by a single string.
+
+The key design decision was that URLs are \textbf{opaque to the user but machine-parseable}. A human sees a clickable link. A computer sees a protocol, a server, and a path. The user never needs to understand the URL's structure; the software handles the details.
+
+\paragraph{HTTP: The Universal Transfer Protocol.}
+
+HTTP (Hypertext Transfer Protocol) is a request-response protocol:
+\begin{itemize}
+    \item The client sends a request: \texttt{GET /papers/physics.html HTTP/1.1}
+    \item The server responds: \texttt{HTTP/1.1 200 OK} followed by the document body.
+\end{itemize}
+
+HTTP's design embodies three principles that made it scale:
+
+\textbf{Statelessness.} Each request is independent. The server does not remember previous requests. This eliminated the need for complex session management and made the protocol trivially scalable: any server can handle any request, and requests can be load-balanced across thousands of machines.
+
+\textbf{Universality.} HTTP works for any resource type. A single GET request can retrieve an HTML document, an image, a PDF, a video stream, or a JSON API response. The \texttt{Content-Type} header tells the client what it received.
+
+\textbf{Extensibility.} HTTP headers allow any metadata to be attached to requests and responses. This extensibility has allowed HTTP to evolve from a simple document transfer protocol to the foundation for authentication (cookies, OAuth), caching (If-Modified-Since), content negotiation (Accept headers), and security (TLS).
+
+\paragraph{HTML: The Universal Document Format.}
+
+HTML (Hypertext Markup Language) is a document format that combines structure (headings, paragraphs, lists, tables) with hyperlinks. A link in HTML:
+\begin{verbatim}
+<a href="https://othersite.com/paper.html">See this related paper</a>
+\end{verbatim}
+This single tag is the atom of the web. It turns the entire internet into a navigable information space. A reader in Tokyo can click a link in a document hosted in Boston and instantly retrieve a document hosted in Nairobi.
+
+HTML's design was deliberately simple: plain text with angle-bracket tags. Anyone could learn to write HTML in minutes. This simplicity was not a limitation but a strategy: by keeping the barrier to entry low, Berners-Lee ensured that anyone could create a web page, and the web could grow organically.
+
+\section{How It Works}
+
+\paragraph{The Request-Response Cycle.}
+
+When you click a link in a web browser, the following happens:
+
+\begin{enumerate}
+    \item The browser parses the URL to extract the protocol, server, and path.
+    \item The browser establishes a TCP connection to the server (port 80 for HTTP, port 443 for HTTPS).
+    \item The browser sends an HTTP GET request for the path.
+    \item The server looks up the path in its file system (or queries a database, or runs a program) and returns the document.
+    \item The browser parses the HTML, renders the text, and downloads any embedded resources (images, CSS, JavaScript) by issuing additional HTTP requests for each.
+    \item Each embedded resource triggers its own request-response cycle, following the same URL resolution process.
+\end{enumerate}
+
+This recursive structure---HTML documents contain references to other resources, which are themselves retrieved via HTTP---is what makes the web self-similar at every scale. A single web page is a tree of requests. The web itself is a graph of linked trees.
+
+\paragraph{The First Browser and Server.}
+
+Berners-Lee wrote the first web browser (called WorldWideWeb) on a NeXT computer at CERN in 1990. It was both a browser and an editor: users could not only read pages but create and link them. This ``read-write'' vision was ahead of its time; it took 15 years for wikis and social media to realize it.
+
+The first web server ran on the same NeXT machine. It served the first web page: ``The WorldWideWeb project.'' The server was simple---about 500 lines of C---but it was enough to demonstrate the concept. Within a year, other servers appeared at CERN and beyond, and the web began to grow.
+
+\paragraph{The Decision Not to Patent.}
+
+The most consequential decision Berners-Lee made was to keep the web open. He convinced CERN to release the code and specifications into the public domain, free for anyone to implement. This was not inevitable---many digital protocols before the web were proprietary. Had he patented HTTP or HTML, the web might have fragmented into incompatible implementations, controlled by whichever company won the ``browser wars'' of the 1990s.
+
+The open standard created a positive feedback loop: anyone could build a web browser, anyone could build a web server, and anyone could create a web page. This permissionless innovation is the primary reason the web grew from one server at CERN to billions of pages in a decade.
+
+\section{Tools and Systems}
+
+Berners-Lee's ideas produced the tools that defined the web era:
+
+\textbf{The WorldWideWeb Browser (1990).} The first web browser, written on a NeXT machine. It was both browser and editor---a read-write tool that embodied Berners-Lee's original vision of a collaborative information space. It was renamed ``Nexus'' to avoid confusion with the World Wide Web project itself.
+
+\textbf{Line Mode Browser (1991).} A text-only browser that ran on any terminal. It made the web accessible to users without graphical workstations, dramatically expanding the potential audience. The Line Mode Browser was the first web browser to run on a Unix system.
+
+\textbf{CERN httpd (1991).} The first web server. It listened on port 80, received HTTP requests, and served files from the file system. Its simplicity made it easy to set up a web server, and hundreds of servers appeared within the first year.
+
+\textbf{HTML.} The document format that made the web possible. HTML evolved through many versions (HTML 2.0, 3.2, 4.01, XHTML, HTML5) but always retained the core concept of text with hyperlinks. HTML5 (2014) added native support for audio, video, canvas drawing, and semantic elements---extending Berners-Lee's original vision while remaining backward compatible.
+
+\textbf{The W3C (World Wide Web Consortium).} Founded by Berners-Lee in 1994, the W3C is the standards body that develops web protocols. It ensures that the web remains interoperable across browsers, operating systems, and devices. The W3C's work on CSS, XML, SOAP, and other standards extends the web's architecture beyond simple document linking.
+
+\section{Impact Today}
+
+The web Berners-Lee invented has transformed every aspect of human life:
+
+\textbf{Global Communication.} Over five billion people use the web. It is the primary interface for news, commerce, education, entertainment, and social interaction. The web browser is the most important software application on any device.
+
+\textbf{The API Economy.} Modern web applications communicate through HTTP APIs (REST, GraphQL). The web's request-response architecture scales to billions of concurrent users. Cloud computing (AWS, Azure, GCP) is built on HTTP infrastructure. Every smartphone app communicates with servers via HTTP.
+
+\textbf{E-Commerce and the Digital Economy.} The web created entirely new industries: online shopping, streaming media, social networking, the gig economy. The web's open architecture enabled anyone to start a business with minimal infrastructure---a laptop and an internet connection.
+
+\textbf{Knowledge Access.} Wikipedia, Khan Academy, and open-access journals have democratized education. The web's linking model---any document can reference any other---is the foundation for all online knowledge systems.
+
+\textbf{Decentralization Threats.} The web's original vision was decentralized, but modern platforms (Google, Facebook, Amazon, Apple) control most user experience. Berners-Lee's ``Solid'' project aims to restore user control by giving individuals their own ``pod'' of data that they can share selectively with any application.
+
+\textbf{Modern Web Technologies.} HTTP/2 (multiplexed requests), HTTP/3 (QUIC-based, reducing latency), WebAssembly (near-native browser computation), and Service Workers (offline-capable web apps) all extend Berners-Lee's original architecture. The web's design has proven remarkably adaptable to demands he could not have anticipated.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1997_engelbart]{1997\_engelbart}} --- Engelbart's hypertext pioneered the Web's linking model
+    \item \textbf{\hyperref[chap:2004_cerf_kahn]{2004\_cerf\_kahn}} --- TCP/IP provides the transport layer for the Web
+\end{itemize}
+\section{Turing Award Lecture: ``The World Wide Web: A Personal View of the First 25 Years''}
+
+Berners-Lee described the invention of the World Wide Web at CERN, explaining how hypertext, URLs, and HTTP combined to create a universal information space. He reflected on the design principles—universality, decentralization, and openness—that made the Web successful. He discussed the unexpected social transformations the Web enabled and warned about threats to its openness from centralized platforms and government surveillance. He called for a renewed commitment to the Web's original democratic vision.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Link Graph.} Open any web page and extract all hyperlinks. Build a small graph: nodes are pages, edges are links. What is the in-degree of each page? Which pages have the most incoming links? (This is the basis of Google's PageRank algorithm.)
+
+    \item \textbf{The HTTP Inspection.} Open your browser's developer tools, go to the Network tab, and reload a page. Examine the HTTP request headers (User-Agent, Accept, Cookie) and the response headers (Content-Type, Cache-Control, Set-Cookie). How do these headers enable features like caching, authentication, and content negotiation?
+
+    \item \textbf{Build a Static Site.} Write three HTML pages with links between them. Host them using Python's built-in HTTP server (\texttt{python -m http.server}). Navigate between them in a browser. How does the URL change as you click links? What happens when you press ``Back''?
+
+    \item \textbf{The Open Standards Experiment.} Compare the web to a proprietary system (e.g., an app store). What happens when a proprietary platform shuts down? What happens when a web standard is abandoned? Why does openness matter for longevity?
+\item \textbf{Research Project:} Build a simple static website generator that converts Markdown to HTML with links, images, and a table of contents. Deploy it on GitHub Pages.
+
+\item \textbf{Open-Source Contribution:} Contribute to an open-source web project like Mozilla Firefox, Wikipedia, or the Solid project (Berners-Lee's decentralized web initiative).
+
+\end{enumerate}
+
+\subsection{Try This: Build a Mini Web Server}
+Write a Python HTTP server using \texttt{http.server} that serves HTML pages with hyperlinks between them. Create 3 pages that link to each other. Use your browser to navigate between them. Now add a form that accepts user input and displays it on a results page. This is Berners-Lee's web in its most basic form.
+
+\paragraph{What Berners-Lee Got Wrong.}
+
+\textbf{The web was too open for its own good.} Berners-Lee's vision of an open, permissionless web was idealistic---and exploited. The web became a platform for misinformation, surveillance, and manipulation precisely because it lacked the access controls and identity verification that Berners-Lee deliberately excluded. The ``permissionless innovation'' that made the web powerful also made it dangerous.
+
+\textbf{URLs and links decayed.} Berners-Lee's web assumed that URLs would be stable---that a document at a given address would remain there indefinitely. In practice, links rot constantly. Studies show that 30-40\% of links become inactive within a few years. The ``permanent'' web turned out to be fragile.
+
+\textbf{HTML was too limited for applications.} Berners-Lee designed HTML for documents, not applications. The web's evolution into an application platform required JavaScript (created in 10 days), CSS, and countless workarounds (AJAX, WebGL, WebAssembly). The original design was not prepared for what it became.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{berners_lee_1989}
+T. Berners-Lee, ``Information Management: A Proposal,'' CERN, 1989. Available at \url{https://www.w3.org/History/1989/proposal.html}.
+
+\bibitem{berners_lee_turing}
+T. Berners-Lee, ``The World Wide Web: A Personal View of the First 25 Years,'' ACM Turing Award Lecture, 2016. Available at \url{https://amturing.acm.org/bydate/2016.cfm}.
+
+\bibitem{berners_lee_weaving}
+T. Berners-Lee with M. Fischetti, \textit{Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web}. Harper Business, 2000.
+
+\bibitem{fielding_arch}
+R. T. Fielding, ``Architectural Styles and the Design of Network-based Software Architectures,'' Doctoral dissertation, University of California, Irvine, 2000.
+
+\bibitem{webber_modern}
+J. Webber, S. Parastatidis, and R. Robinson, \textit{REST in Practice: Hypermedia and Systems Architecture}. O'Reilly, 2010.
+\end{thebibliography}
+
+\index{World Wide Web}
+\index{HTML}
+\index{HTTP}
+\index{URI}
+\index{hypertext}
+
+\section{Open Questions}
+
+The web's architecture, designed in 1989 for a few hundred physicists, now serves five billion people. Several challenges threaten its continued health:
+
+\textbf{Decentralization.} The web was designed as a peer-to-peer information space, but it has become dominated by a few large platforms. Restoring user agency requires new protocols for identity, data storage, and authentication that do not depend on centralized authorities. Solid, IPFS, and ActivityPub are early attempts.
+
+\textbf{Privacy.} HTTP was designed without encryption. HTTPS (HTTP over TLS) has become the default, but tracking via cookies, fingerprinting, and analytics remains pervasive. Privacy-preserving protocols that allow useful services without surveillance are an active research area.
+
+\textbf{The Semantic Web.} Berners-Lee's vision of a ``Semantic Web''---where data is structured and machine-readable---has progressed slowly. Technologies like JSON-LD and Schema.org provide structured data, but the dream of a web where computers can reason about the relationships between documents remains unrealized.
+
+\textbf{Web Accessibility.} The web is not equally accessible to all people. Assistive technologies, accessibility standards (WCAG), and inclusive design remain ongoing challenges. A web that works for everyone requires deliberate effort from creators and standard-setters.

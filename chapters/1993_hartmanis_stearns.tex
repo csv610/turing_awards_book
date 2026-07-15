@@ -1,0 +1,161 @@
+\chapter{1993: Juris Hartmanis \& Richard Stearns}
+\index{Stearns, Richard}
+\index{Hartmanis, Juris}
+\label{chap:1993_hartmanis_stearns}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} With Juris Hartmanis, in recognition of their seminal paper which established the foundations for the field of computational complexity theory.
+\end{quote}
+
+\section{The Problem}
+
+It seems obvious: if you give a computer more time or more memory, it can solve harder problems. But Juris Hartmanis and Richard Stearns turned this intuition into a rigorous mathematical framework. They asked: \textbf{How much more problem-solving power do you get for each additional unit of time or memory?}
+
+Their core intuition was that \textbf{computational resources create a hierarchy}. A computer with $T$ time can solve a strictly larger set of problems than a computer with $\sqrt{T}$ time. There is no "plateau" where extra resources stop helping---more resources always expand the frontier of solvability.
+
+For the undergraduate student, the intuition is this: \textbf{The "hardness" of a problem is a measurable quantity}. Hartmanis and Stearns gave us the vocabulary to say not just "this problem is hard," but "this problem requires at least this much time and this much memory to solve."
+
+\section{Before}
+
+Before Hartmanis and Stearns, the primary distinction in computability theory was between "solvable" and "unsolvable" problems. Alan Turing had shown that some problems (like the Halting Problem) are impossible to solve, regardless of resources.
+
+But the vast majority of practical problems are solvable. The question was: \textit{how efficiently}?
+
+The naive approach was ad-hoc. A programmer would implement an algorithm, measure how long it took for various inputs, and declare it "fast" or "slow." There was no theory to predict whether a better algorithm existed or to compare the inherent difficulty of two different problems.
+
+The naive intuition was that solvability was binary. Hartmanis and Stearns showed that within the universe of solvable problems, there is an infinite hierarchy of difficulty, and we can place problems precisely within that hierarchy.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Before Hartmanis and Stearns, computability theory drew a single binary line between problems that were solvable and those that were not, with no vocabulary for degrees of difficulty. Hartmanis and Stearns noticed that problems could be classified not just by solvability but by the specific amounts of time and space required, forming an infinite hierarchy where more resources always unlock strictly harder problems. This observation---that computational resources create a fine-grained taxonomy of hardness---founded the field of complexity theory and gave us the framework to reason about P, NP, and beyond.
+
+Hartmanis and Stearns introduced the idea of \textbf{complexity classes} defined by resource bounds.
+
+A complexity class is a set of problems that can be solved within a given resource constraint. For example:
+\begin{itemize}
+    \item \textbf{TIME($f(n)$):} Problems solvable by a deterministic Turing machine in at most $f(n)$ steps, where $n$ is the input size.
+    \item \textbf{SPACE($f(n)$):} Problems solvable using at most $f(n)$ memory cells.
+\end{itemize}
+
+Their key result---the \textbf{Time Hierarchy Theorem}---states that for "reasonable" functions $f$, TIME($f(n)$) is a strict subset of TIME($f(2n+1)^3$). In simple terms: \textbf{more time lets you solve strictly more problems}. If you have twice as much time (give or take a polynomial), you can do things that are impossible with the original time budget.
+
+The Space Hierarchy Theorem makes the same claim for memory.
+
+\section{How It Works}
+
+\subsection{Diagonalization --- A Worked Example}
+
+Hartmanis and Stearns proved their hierarchy theorems using a technique called \textbf{diagonalization}, adapted from Turing and G\"odel.
+
+To understand diagonalization, consider a concrete goal: we want to prove that TIME($n^2$) is strictly smaller than TIME($n^3$). That is, there exists a problem solvable in $n^3$ time that cannot be solved in $n^2$ time.
+
+The construction works as follows:
+\begin{enumerate}
+    \item Enumerate all possible Turing machines $M_1, M_2, M_3, \dots$ that run in $n^2$ time or less. (We can do this because Turing machines are countable and we can simulate them with a time bound.)
+    \item Define a new problem $P$: on input $x$ (which we interpret as a binary encoding of an integer $i$), run the $i$-th machine $M_i$ on input $x$ for $|x|^2$ steps. If $M_i$ halts and outputs $0$, then $P$ outputs $1$. Otherwise, $P$ outputs $0$.
+    \item By construction, $P$ disagrees with every machine $M_i$ on at least one input (specifically, the input encoding $i$ itself). No $n^2$-time machine can solve $P$.
+    \item However, $P$ can be solved in $n^3$ time: we simply simulate $M_i$ for $n^2$ steps (which takes at most $n^3$ steps in the simulation), observe the output, and flip it.
+\end{enumerate}
+
+The key insight: the diagonalizing machine does something no $n^2$-time machine can do---it simulates an arbitrary $n^2$-time machine and then does the opposite. The extra time budget ($n^3$ vs. $n^2$) buys exactly this simulation capability.
+
+If you prefer an analogy, imagine a race where each runner (machine) claims to be the fastest for a particular distance. Diagonalization builds a new runner that watches each claimed champion and simply runs the opposite strategy, proving that none of the claimed champions is truly universal. The new runner is slower overall but wins against each specific challenger.
+
+\subsection{The General Theorem}
+
+The full Time Hierarchy Theorem is more general: for any "time-constructible" function $f$ (a function that a Turing machine can compute within $\mathcal{O}(f(n))$ steps), TIME($f(n)$) is a strict subset of TIME($f(2n+1)^3$). The $2n+1$ factor accounts for the overhead of encoding the input for simulation, and the cube accounts for the cost of simulating one Turing machine on another.
+
+The theorem applies recursively: TIME($n$) $\subsetneq$ TIME($n^2$) $\subsetneq$ TIME($n^3$) $\subsetneq \dots$ forming an infinite hierarchy of difficulty.
+
+\subsection{The Gap Theorems}
+
+An intriguing corollary of their work is the "Gap Theorem": there exist functions $f$ such that TIME($f(n)$) = TIME($2^{f(n)}$). In other words, there are "gaps" where doubling (or even exponentially increasing) the time budget does not allow you to solve any new problems. These gaps are pathological---they involve bizarre, non-constructible functions---but they show that the relationship between resources and problem-solving power is more subtle than a simple ladder.
+
+\subsection{The Blum Speedup Theorem}
+
+Related work by Manuel Blum showed that some problems have no "fastest" algorithm. For any algorithm solving such a problem, there is another algorithm that is asymptotically faster. The speedups can continue indefinitely---there is no optimal solution, only an infinite sequence of increasingly efficient ones.
+
+
+\section{Tools and Systems}
+Hartmanis and Stearns' theoretical tools defined complexity:
+
+\textbf{Time and Space Complexity Classes.} Formalizing DTIME, NTIME, DSPACE, NSPACE.
+
+\textbf{The Space Hierarchy Theorem.} More space allows strictly more problems to be solved.
+
+\textbf{The Tape Compression Theorem.} Any computation using $s(n)$ space can be simulated using $O(s(n))$ space.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1985_karp]{1985\_karp}} --- Karp's NP-completeness results connect to Hartmanis and Stearns's complexity classes
+    \item \textbf{\hyperref[chap:2023_widgerson]{2023\_widgerson}} --- Wigderson's complexity theory extends their foundational work
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The Complexity Zoo}
+
+The work of Hartmanis and Stearns spawned the "Complexity Zoo," a vast taxonomy of complexity classes: P, NP, PSPACE, EXP, BPP, PH, IP, and hundreds more. Each class represents a different resource constraint (time, space, randomness, interaction, parallelism) and a different notion of "efficient" computation.
+
+\subsection{Cryptography and Assumptions}
+
+Modern cryptography relies on the existence of one-way functions---functions that are easy to compute but hard to invert. The hierarchy theorems tell us that such functions exist \textit{somewhere} in the complexity hierarchy, but they do not tell us which specific functions have this property. The search for practical one-way functions is essentially a search for problems that reside in the "hard" parts of the hierarchy.
+
+\subsection{Algorithm Design Guidance}
+
+The hierarchy theorems give algorithm designers a target: if you know a problem is in TIME($n^2$), you know there exists an algorithm that solves it in quadratic time. Your job is to find it. If the best known algorithm is $\mathcal{O}(n^5)$, the hierarchy theorem does not guarantee a better one exists---but it tells you that in principle, the problem \textit{could} be easier.
+
+
+\paragraph{What Hartmanis and Stearns Got Wrong.}
+
+\textbf{Complexity theory classified problems but didn't solve them.} The hierarchy theorems proved that some problems are strictly harder than others, but this classification did not help practitioners solve the hard problems it identified. Knowing that a problem is in TIME($n^3$) tells you nothing about the best algorithm for it. The gap between knowing a problem is hard and knowing how to handle it remained wide.
+
+\textbf{Diagonalization hit a wall.} The diagonalization technique that Hartmanis and Stearns used to prove the hierarchy theorems has proven insufficient for resolving P vs NP. The barrier results show that no known technique based on diagonalization can separate complexity classes, meaning the most celebrated result in complexity theory cannot be extended to the field's most important question. This limitation was not anticipated when the hierarchy theorems were proved.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{hartmanis1965} Hartmanis, J. \& Stearns, R.E. (1965). ``On the Computational Complexity of Algorithms.'' \textit{Transactions of the American Mathematical Society}, 117, pp. 285--306.
+\bibitem{hartmanis1993} Hartmanis, J. (1993). ``On Computational Complexity and the Nature of Computer Science.'' \textit{Communications of the ACM}, 37(11), pp. 37--43.
+\bibitem{garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
+\bibitem{arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
+\bibitem{sipser2012} Sipser, M. (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
+\bibitem{hennie1965} Hennie, F.C. \& Stearns, R.E. (1966). ``Two-Tape Simulation of Multitape Turing Machines.'' \textit{Journal of the ACM}, 13(4), pp. 533--546.
+\bibitem{papadimitriou1994} Papadimitriou, C.H. (1994). \textit{Computational Complexity}. Addison-Wesley.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``On Computational Complexity and the Nature of Computer Science''}
+
+Hartmanis argued that computational complexity theory has fundamentally changed our understanding of computer science, revealing that not all problems are equally hard to solve. He traced the development of complexity theory from its origins in the 1960s. He discussed how complexity classifications provide deep structural insights into the nature of computation. He argued that complexity theory deserves recognition as one of the great intellectual achievements of the field.
+\section{Exercises}
+
+To develop the "Hartmanis-Stearns Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Resource Gradient:} Consider three problems: (A) sorting a list, (B) finding the shortest path in a graph, (C) factoring a 1024-bit number. Place them on a spectrum from "needs few resources" to "needs many resources." What specific resource bounds would you assign to each?
+    \item \textbf{The Diagonalization Thought Experiment:} Imagine you have a list of all possible sorting algorithms. You want to design a list that no algorithm on your list can sort correctly. How would you construct such a list? This is the essence of diagonalization. Now extend the idea: what if the list is infinite? Does your construction still work?
+    \item \textbf{The Simulation Cost Exercise:} In the diagonalization proof, why do we need $n^3$ time to simulate an $n^2$-time machine? List the specific overheads: encoding the machine description, simulating each step, tracking the step counter. How much of the $n^3$ is necessary, and how much is an artifact of the Turing machine model?
+    \item \textbf{The Space vs. Time Tradeoff:} Some problems can be solved quickly using lots of memory, or slowly using very little memory. Think of a problem where you can trade space for time. How would you characterize this tradeoff formally? Can you find a problem that requires both large time and large space?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Hartmanis and Stearns proved something profound: computational difficulty is not a vague feeling but a mathematically precise property. Their hierarchy theorems establish that the universe of computable problems has an infinite, finely-stratified structure.
+
+This has a philosophical implication: there will always be problems that are just beyond our reach. As hardware improves, we can solve problems at higher levels of the hierarchy. But the hierarchy is infinite---there will always be problems that require more time or memory than we have available. The frontier of computation advances, but it never disappears.
+
+Their work also teaches a meta-lesson about mathematical proof. The diagonalization technique they used is general and powerful: it is the same technique Turing used for the Halting Problem, G\"odel used for the Incompleteness Theorem, and complexity theorists still use today to separate complexity classes. Learning diagonalization is learning how to prove that something is impossible, which is the deepest skill in theoretical computer science.
+
+The hierarchy theorems are bedrock: they have never been overturned, and they remain the fundamental tool for reasoning about the power of computational resources. \textbf{The P versus NP question, the central open problem of computer science, is a direct descendant} --- it asks whether two of the hierarchy's rungs (polynomial time and nondeterministic polynomial time) are actually the same. Modern developments like the \textit{Complexity Zoo} (hundreds of classes), circuit complexity, and the theory of hardness of approximation all build on the framework Hartmanis and Stearns established. For an undergraduate, their work supplies the key intuition that computational difficulty is not a feeling but a mathematical quantity, and that the boundary between ``easy'' and ``hard'' is the most consequential frontier in computer science.
+
+
+\subsection{Try This: Complexity Classes Exploration}
+Implement two algorithms for the same problem: (1) a brute-force sorting algorithm ($\mathcal{O}(N!)$---try all permutations), and (2) mergesort ($\mathcal{O}(N \log N)$). Time both on small inputs ($N = 3, 5, 7, 9$). Extrapolate: at what $N$ does the brute-force algorithm exceed the age of the universe? This illustrates why complexity classes matter.
+
+\index{computational complexity}
+\index{complexity class}
+\index{space complexity}
+
+\section{Open Questions}
+
+The hierarchy theorems tell us that difficulty is stratified, but they do not tell us where \textit{specific} problems like factoring or graph isomorphism sit --- that is the domain of the P \textit{versus} NP question, still open after 50 years. The current frontier is \textbf{meta-complexity}: can we prove that a given problem is hard to \textit{approximate}, or that a given Boolean circuit is hard to \textit{learn}? For an undergraduate, a concrete challenge is to reproduce the Time Hierarchy Theorem in a modern setting --- for example, proving that branching programs of width $k$ are strictly weaker than branching programs of width $k+1$ --- and thereby internalize the diagonalization technique that underpins all of complexity theory.

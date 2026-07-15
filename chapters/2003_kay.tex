@@ -1,0 +1,151 @@
+\chapter{2003: Alan Kay}
+\index{Kay, Alan}
+\label{chap:2003_kay}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For pioneering many of the ideas at the root of contemporary object-oriented programming languages, leading the team that developed Smalltalk, and for fundamental contributions to personal computing.
+\end{quote}
+
+\section{The Problem}
+
+In the 1960s and 1970s, computers were understood as "productivity tools"---they calculated numbers, processed payroll, and managed data. Alan Kay had a radically different vision: he saw the computer as a \textbf{medium}, like paper or paint, but dynamic and interactive.
+
+His core intuition was that \textbf{a computer is a "metamedium" that can simulate any other medium}. It can be a book, a canvas, a musical instrument, a laboratory, or a stage. Its true purpose is not to automate tasks but to amplify human creativity and learning.
+
+For the undergraduate student, the intuition is this: \textbf{Programming is not just a technical skill; it is a new form of literacy}. Kay taught us that the ability to write code is as fundamental as the ability to read and write, because it gives us the power to create and shape our own digital environment.
+
+\section{Before}
+
+Before Kay's vision of personal computing, the dominant model was the timesharing terminal.
+
+In the late 1960s, if you wanted to use a computer, you sat at a "dumb terminal"---a keyboard and a text-only display connected to a mainframe. You typed commands, and the mainframe sent back lines of text. It was utilitarian and rigid.
+
+The naive assumption was that computers were for "serious" work: computation, data processing, and perhaps simple text editing. The idea that a child could use a computer to learn, explore, and create was considered absurd. Computers cost hundreds of thousands of dollars and required air-conditioned rooms. They were not toys.
+
+Kay proposed the exact opposite: what if the most important use of computers was precisely for children? What if every child could have a personal computer---not a scaled-down version of an adult's machine, but a device designed from the ground up for learning and creativity?
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1960s and 70s, computers were understood as calculation machines for serious, productive work — data processing, scientific computing, payroll. Kay, steeped in the biology of learning and the philosophy of Marshall McLuhan, noticed that the computer was not a tool at all but a medium, like paper or paint, and one that could simulate any other medium. He observed that children learn most powerfully through exploration and creation, not instruction, and that a computer designed as a "metamedium" could let them draw, compose music, simulate physics, and tell stories — all in a single, live, malleable environment. This gave birth to the Dynabook vision and to Smalltalk, a language where everything is an object sending messages to other objects.
+
+Kay's "Aha!" moment was the concept of the \textbf{Dynabook}: a portable, interactive personal computer for children, about the size of a notebook, with a flat screen and a stylus. The Dynabook was never built (the technology did not exist in 1970), but it served as the guiding vision for everything Kay did.
+
+To realize the Dynabook's software, Kay created \textbf{Smalltalk}, a language and environment that embodied his philosophy:
+
+\begin{itemize}
+    \item \textbf{Objects and Messages:} In Smalltalk, \textit{everything} is an object---numbers, strings, windows, the compiler itself. Objects communicate by sending messages. There are no "functions" outside of objects; even the control structures (if, while) are implemented as messages.
+    \item \textbf{The Image:} Smalltalk does not run as a separate process on an operating system. The Smalltalk environment \textit{is} the operating system. The entire state of the system---code, objects, windows, programs---is saved in a "image" file that can be frozen and resumed.
+    \item \textbf{Live Programming:} In Smalltalk, you can modify a class while the program is running. You can inspect any object, send it messages, and see the results immediately. There is no "edit-compile-run" cycle; you are always interacting with the live system.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{The Syntax}
+
+Smalltalk's syntax is famously minimal. There are only six reserved words: \texttt{self}, \texttt{super}, \texttt{nil}, \texttt{true}, \texttt{false}, and \texttt{thisContext}. Everything else---loops, conditionals, even class definitions---is expressed through message passing:
+\begin{verbatim}
+result := (self isEven) 
+    ifTrue: [self / 2] 
+    ifFalse: [3 * self + 1]
+\end{verbatim}
+
+\subsection{The Model-View-Controller (MVC) Pattern}
+
+Kay's team at Xerox PARC introduced MVC, one of the most influential software architecture patterns. The idea is to separate:
+\begin{itemize}
+    \item \textbf{Model:} The data and business logic.
+    \item \textbf{View:} The visual representation of the data.
+    \item \textbf{Controller:} The handling of user input.
+\end{itemize}
+
+This separation allows the same data to be displayed in multiple ways (a table, a chart, a form) without duplicating code. MVC is the foundation of modern web frameworks like Ruby on Rails, Django, and Angular.
+
+\subsection{The Overlapping Window System}
+
+Kay's team also created the first overlapping window system. Before Smalltalk, windows were "tiled"---they could not overlap. Kay realized that overlapping windows mimic the way we work with physical papers on a desk: we stack them, move them, and bring the important one to the top.
+
+
+\section{Tools and Systems}
+Kay's tools launched personal computing:
+
+\textbf{Smalltalk (1972).} The first object-oriented language and environment with MVC architecture.
+
+\textbf{The Dynabook (1968).} A vision of portable personal computing for children.
+
+\textbf{Squeak and Etoys.} Open-source Smalltalk for education with visual programming.
+\section{Impact Today}
+
+\subsection{Ruby and Python}
+
+Smalltalk's philosophy of "everything is an object" and its clean, readable syntax directly influenced Ruby (which has a similar message-passing model) and Python (which emphasizes readability and interactive exploration). When you write \texttt{3.times \{ puts "Hello" \}} in Ruby, you are using a Smalltalk-inspired approach: sending a message to a number.
+
+\subsection{The Browser as a Dynabook}
+
+The modern web browser, combined with HTML, CSS, and JavaScript, is arguably the closest realization of Kay's Dynabook. It is a portable, interactive environment where users can create, share, and explore content. The browser is the universal client, the "virtual computer" that runs on any device.
+
+\subsection{Children's Programming Environments}
+
+Scratch, the MIT educational programming language, is a direct descendant of Kay's work on children and computing. It uses visual blocks instead of text, but the philosophy is the same: give children a creative medium and watch them learn through exploration.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2001_dahl_nygaard]{2001\_dahl\_nygaard}} --- Simula's classes inspired Smalltalk's object-oriented design
+\end{itemize}
+\section{Turing Award Lecture: ``The Early History of Smalltalk''}
+
+Kay described the development of Smalltalk at Xerox PARC, tracing its roots in his personal vision of personal computing as a medium for creative expression and learning. He argued that computing's greatest potential lies in education and human empowerment rather than data processing. He described how object-oriented programming emerged from insights about biological and cognitive systems. He reflected on the gap between the computing world he envisioned and what actually materialized.
+\section{Exercises}
+
+To develop the "Kay Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The "Everything is an Object" Exercise:} In Smalltalk (or Ruby), consider what it means that \texttt{3 + 4} is actually sending the message \texttt{+} with argument \texttt{4} to the object \texttt{3}. How does this differ from the function-call model in C or Python? What are the implications for extensibility?
+    \item \textbf{The Live Programming Experience:} Try a Smalltalk environment (like Pharo or Squeak). Modify a class while the system is running. Add a method to the Integer class and immediately call it. How does this change your relationship with the code?
+    \item \textbf{The Dynabook Design:} Design a computing device for a 10-year-old. What hardware would it have? What software? How would the user learn to use it? Compare your design to the iPad. What did Apple get right? What did they miss from Kay's vision?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Alan Kay is known for his aphorism: "The best way to predict the future is to invent it." He spent his career doing exactly that---inventing a future of personal, creative, empowering computing that was decades ahead of its time.
+
+He has also said that "Most software today is like an Egyptian pyramid with millions of bricks piled on top of each other, with no structural integrity." He was frustrated that the industry adopted the superficial aspects of his work (the GUI, the mouse) while missing the deeper ideas (object orientation as message passing, live programming, the computer as a medium for learning).
+
+Kay's legacy is not just the technologies he created, but the standard he set for thinking about computing: not as a tool for efficiency, but as a medium for human potential.
+
+Kay's vision of the computer as a creative medium has been brilliantly vindicated by the success of smartphones, tablets, and creative applications used by billions. His specific technical contributions---especially Smalltalk's pure object-oriented model---were commercially superseded by less radical languages (Java, C++), but the core ideas of live programming and dynamic environments live on in modern systems like JavaScript's REPL and Jupyter notebooks. The Dynabook remains an aspirational target rather than a fully realized product. For an undergraduate student, Kay's work is a reminder that \textbf{the most influential ideas are often the ones too far ahead of their time to be immediately practical}.
+
+
+\paragraph{What Kay Got Wrong.}
+
+\textbf{Smalltalk did not become the universal language.} Kay envisioned Smalltalk as the language everyone would use---for programming, for education, for personal expression. Instead, C and its descendants (C++, Java, Python) dominated. Smalltalk remained a research language, admired by thousands but used by almost no one outside of research labs. The ``user-friendly'' language was not user-friendly enough.
+
+\textbf{Dynabook was never built.} Kay's vision of a personal, portable computer for children (the Dynabook, proposed in 1972) was conceptually prescient---it anticipated the iPad by 40 years---but it was never implemented as a product. The hardware of the 1970s could not support it, and by the time the hardware was ready (2010s), the iPad had a different design philosophy than Kay imagined.
+
+\textbf{OOP became something Kay dislikes.} Kay has publicly criticized how ``object-oriented programming'' evolved in languages like Java and C++. In those languages, objects are bundles of data and methods; in Smalltalk, objects are independent entities communicating via messages. Kay has said: ``I'm sorry that I long ago coined the term 'objects' for this topic, because it gets many people to focus on the lesser idea.'' The mainstream adopted a diluted version of his vision.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{kay1996} Kay, A.C. (1996). ``The Early History of Smalltalk.'' \textit{ACM SIGPLAN Notices}, 31(2), pp. 69--95.
+\bibitem{kay2003} Kay, A.C. (2003). ``The Early History of Smalltalk.'' \textit{Communications of the ACM}, 37(4), pp. 85--94.
+\bibitem{kay1976} Kay, A.C. \& Goldberg, A. (1976). ``Personal Dynamic Media.'' \textit{Computer}, 10(3), pp. 31--41.
+\bibitem{kay1977} Kay, A.C. (1977). ``Microelectronics and the Personal Computer.'' \textit{Scientific American}, 237(3), pp. 230--244.
+\bibitem{papert1980} Papert, S. (1980). \textit{Mindstorms: Children, Computers, and Powerful Ideas}. Basic Books.
+\bibitem{ingalls1997} Ingalls, D.H.H. et al. (1997). ``The Squeak Virtual Machine.'' \textit{Proceedings of the 30th ACM SIGPLAN-SIGACT Symposium on PLDI}, pp. 249--256.
+\bibitem{smith2002} Smith, D.G. (2002). \textit{Smalltalk by Example: With an Introduction to Object-Oriented Programming}. McGraw-Hill.
+\end{thebibliography}
+
+\subsection{Try This: Message-Passing Objects}
+Implement a minimal object-oriented system in Python using message passing (not method calls). Objects are dictionaries with a \texttt{receive(message)} method that pattern-matches on message types. Create a \texttt{Counter} object that responds to \texttt{('increment',)} and \texttt{('get',)} messages. This is closer to Kay's original Smalltalk vision than modern OOP.
+
+\index{Smalltalk}
+\index{object-oriented programming}
+\index{Dynabook}
+\index{Squeak}
+
+\section{Open Questions}
+
+Kay's vision of the computer as a creative medium for everyone---the ``Dynabook''---remains incompletely realized, even though every modern tablet approximates its hardware. The deep open problem is \textit{software}: how do we design programming environments that are as accessible to children as paint or clay, while still being truly powerful? The research frontier includes live programming (systems where you can edit running code and see effects instantly), direct-manipulation programming (no syntax, just gestures and examples), and AI-assisted programming where the system infers intent from natural language or demonstration. A related open question is why Smalltalk's ``everything is an object, everything is live'' model never achieved broad adoption---was it a performance problem, a cultural problem, or a genuine flaw in the design? An undergraduate researcher could explore this by building a tiny live-coding environment (e.g., a simple turtle-graphics system in JavaScript where edits take effect immediately) and running a small usability study to see which features help or confuse novice programmers. This bridges Kay's dream with the empirical methods of modern HCI.

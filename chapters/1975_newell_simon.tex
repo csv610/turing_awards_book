@@ -1,0 +1,172 @@
+\chapter{1975: Allen Newell \& Herbert Simon}
+\index{Simon, Herbert}
+\index{Newell, Allen}
+\label{chap:1975_newell_simon}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} In joint scientific efforts extending over twenty years, initially in collaboration with J. C. Shaw at the RAND Corporation, and subsequently with numerous faculty and student colleagues at Carnegie-Mellon University, Newell and co-recipient Herbert A. Simon made basic contributions to artificial intelligence, the psychology of human cognition, and list processing.
+\end{quote}
+
+\section{The Problem}
+When we think of "solving a problem," we often imagine a linear path: Step 1 $\to$ Step 2 $\to$ Step 3 $\to$ Solution. We think of intelligence as the ability to launder the "correct" steps in the correct order.
+
+Allen Newell and Herbert A. Simon proposed a fundamentally different intuition. They realized that solving a problem is not about following a path, but about \textbf{searching through a "Problem Space"}.
+
+Imagine a Rubik's Cube. The "Problem Space" is the set of all possible configurations of the cube. The "Solution" is the configuration where all faces are a single color. Intelligence, in this view, is the ability to navigate from the current state to the goal state by making a series of moves.
+
+For the undergraduate student, the intuition here is the shift from \textit{Prescriptive Steps} to \textit{State-Space Search}. Newell and Simon taught us that any cognitive task—from playing chess to proving a math theorem—can be modeled as a search for a path through a graph of possibilities.
+
+\section{Before}
+Before Newell and Simon, "problem solving" in computers was largely a matter of hard-coding every possible scenario.
+
+The naive approach looked like this:
+\begin{itemize}
+    \item \textbf{The Case-Study Method:} If you wanted a computer to solve a puzzle, you wrote a laudanum of "If-Then" rules for every specific board position. "If the piece is at A and the goal is at B, move to C."
+    \item \textbf{The Brute-Force Exhaustion:} To find a solution, the computer would try every possible combination of moves until it happened upon the correct one. This worked for tiny problems (like a $3 \times 3$ puzzle) but failed instantly for anything larger.
+    \item \textbf{The Lack of Generalization:} A program that solved one puzzle could not solve another puzzle of the same type unless it was explicitly reprogrammed.
+\end{itemize}
+
+The "naive" intuition was that the "intelligence" lived in the \textit{rules}. Newell and Simon realized that the "intelligence" lives in the \textit{search strategy}.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the early days of AI, researchers tried to build intelligent programs by encoding explicit, domain-specific rules---a chess program would have rules for every opening, a puzzle solver would have rules for every board configuration---and they assumed that intelligence meant having the \emph{right} rules. Newell and Simon noticed something that changed the direction of the field: human problem solvers do not work by exhaustive enumeration or by consulting a vast internal encyclopedia of cases. Instead, when faced with a difficult problem, people \emph{compare} where they are to where they want to be, identify the largest remaining difference, and reach for whatever ``operator'' they know that reduces that difference---often creating new sub-goals in the process. They observed that this ``means-ends'' strategy allowed humans to solve problems with enormous search spaces by ignoring the vast majority of possibilities and focusing only on the most promising moves. This observation was the key to the breakthrough because it replaced brute-force exhaustion with \emph{heuristic search}---a framework in which intelligence is not a fixed rulebook but a flexible strategy for navigating an exponentially large space of possibilities, an idea that became the foundation of A* search, game-playing AI, and modern automated planning.
+
+The "Aha!" moment for Newell and Simon was the realization that humans do not search the entire problem space. Instead, we use \textbf{Heuristics}—mental shortcuts that allow us to ignore 99\% of the possibilities and focus only on the "promising" ones.
+
+They formalized this as \textbf{Means-Ends Analysis (MEA)}. The logic of MEA is as follows:
+\begin{enumerate}
+    \item \textbf{Identify the Gap:} Compare the \textit{Current State} (where I am) to the \textit{Goal State} (where I want to be).
+    \item \textbf{Find the Difference:} Identify the biggest difference between the two.
+    \item \textbf{Select an Operator:} Find an action (a "means") that is known to reduce that specific difference.
+    \item \textbf{Create a Sub-Goal:} If the action cannot be performed yet, create a new sub-goal to make it possible.
+\end{enumerate}
+
+Example: "I want to go to the airport (Goal), but I am at home (Current)."
+\begin{itemize}
+    \item \textit{Difference:} Distance.
+    \item \textit{Operator:} Take a taxi.
+    \item \textit{Sub-Goal:} "Call a taxi" (because I can't take a taxi until one arrives).
+\end{itemize}
+
+This was a massive conceptual leap because it replaced "brute force" with "guided search." It allowed computers to solve complex problems by breaking them into a hierarchy of smaller, manageable goals.
+
+\section{How It Works}
+
+Newell and Simon's most famous technical achievement was the \textbf{General Problem Solver (GPS)}, the first program designed to be "problem-agnostic."
+
+\subsection{The Structure of GPS}
+GPS did not have a laudanum of rules for a specific game. Instead, it had a laudanum of "operators" (actions that could change a state) and a laudanum of "goals."
+
+Technically, GPS implemented a \textit{Recursive Search}. It would try to satisfy the main goal; if it hit a wall, it would push that goal onto a stack, create a sub-goal to resolve the wall, and then pop back to the main goal once the sub-goal was complete. This is the direct ancestor of the "Recursive Function" as a problem-solving tool.
+
+\subsection{The Role of List Processing}
+To implement this dynamic search, Newell and Simon needed a way to store and manipulate lists of goals and states that could change in size. This drove their collaboration with John McCarthy and the development of \textit{List Processing} techniques.
+
+They realized that a "State" is essentially a list of symbols. Moving through the problem space means modifying these lists. This technical realization linked the laudanum of "Cognitive Psychology" (how humans think) with the laudanum of "Data Structures" (how computers store info).
+
+\subsection{The Complexity of Search}
+Newell and Simon were among the first to analyze the "branching factor" of a search tree. If every state has 10 possible moves, a search 10 levels deep has $10^{10}$ possibilities. Their work on heuristics was a direct response to this "combinatorial explosion." They proved that a good heuristic doesn't just make a program "faster"—it makes a problem \textit{computable}.
+
+
+\section{Tools and Systems}
+Newell and Simon's tools launched AI and cognitive science:
+
+\textbf{Logic Theorist (1956).} The first AI program, proving 38 theorems from Principia Mathematica.
+
+\textbf{General Problem Solver (1957).} A program that solved problems using means-ends analysis, separating the problem-solving mechanism from domain knowledge.
+
+\textbf{The Physical Symbol System Hypothesis (1976).} The theoretical claim defining the research agenda for symbolic AI.
+\section{Impact Today}
+Every time you use Google Maps or play a video game with "smart" NPCs, you are using the descendants of Newell and la Simon's search intuition.
+
+\subsection{The A* Algorithm}
+The industry standard for pathfinding is the \textbf{A* Algorithm}. A* is a direct evolution of the "Heuristic Search." It uses a cost function: $f(n) = g(n) + h(n)$, where $g$ is the cost to get to the current node and $h$ is a "heuristic estimate" of the distance to the goal. This is exactly the "Means-Ends" intuition: "I know where I am, and I have a good guess of how far the goal is."
+
+\subsection{Monte Carlo Tree Search (MCTS)}
+Modern AI, like AlphaGo, uses MCTS. Instead of a laudanum of rules, MCTS "simulates" thousands of random games to see which paths lead to victory. This is the ultimate "Problem Space Search"—the AI is literally mapping the graph of a game and using the results of these simulations as a "heuristic" to guide its moves.
+
+\subsection{Hierarchical Task Networks (HTN)}
+In complex game AI (like in \textit{The Sims} or \textit{Horizon Zero Dawn}), NPCs use "Hierarchical Task Networks." They don't just "walk to the door"; they have a high-level goal ("Get out of the building"), which they break into sub-goals ("Find door," "Open door," "Walk through"). This is a direct implementation of the "Means-Ends Analysis" pioneered by Newell and Simon.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1969_minsky]{1969\_minsky}} --- Minsky's AI work complements the Physical Symbol System Hypothesis
+    \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Hinton's connectionism challenges the symbol-based view of intelligence
+\end{itemize}
+
+\paragraph{What Newell and Simon Got Wrong.}
+
+\textbf{The Physical Symbol System Hypothesis was too narrow.} Newell and Simon's central claim---that physical symbol systems have the necessary and sufficient means for general intelligent action---implicitly excluded non-symbolic approaches to intelligence. Modern deep learning demonstrates that neural networks can exhibit remarkable intelligent behavior (pattern recognition, language understanding, game playing) without any explicit symbol manipulation, directly challenging the hypothesis's sufficiency claim.
+
+\textbf{Heuristic search wasn't the whole story.} While search is indeed fundamental, Newell and Simon's General Problem Solver was too slow and brittle for real-world problems. The hypothesis led AI research down a path of hand-crafted rules and symbolic representations that dominated for decades but failed to scale. The success of statistical and neural methods suggests that intelligence requires more than search---it requires learning from data in ways the symbol manipulation framework did not anticipate.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{newell1976}
+Newell, A., \& Simon, H.\ A.\ (1976). Computer science as empirical inquiry: Symbols and search. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{newell1956}
+Newell, A., Shaw, J.\ C., \& Simon, H.\ A.\ (1956). The Logic Theory Machine---a complex information processing system. \textit{IRE Transactions on Information Theory}, 2(3), 61--79.
+
+\bibitem{newell1972}
+Newell, A., \& Simon, H.\ A.\ (1972). \textit{Human Problem Solving}. Prentice-Hall.
+
+\bibitem{newell1963}
+Newell, A., \& Simon, H.\ A.\ (1963). GPS, a program that simulates human thought. In \textit{Computers and Thought}, McGraw-Hill, 279--293.
+
+\bibitem{russell2021}
+Russell, S., \& Norvig, P.\ (2021). \textit{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
+
+\bibitem{nilsson2010}
+Nilsson, N.\ J.\ (2010). \textit{The Quest for Artificial Intelligence}. Cambridge University Press.
+
+\bibitem{laird1987}
+Laird, J.\ E., Newell, A., \& Rosenbloom, P.\ S.\ (1987). SOAR: An architecture for general intelligence. \textit{Artificial Intelligence}, 33(1), 1--64.
+
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Computer Science as Empirical Inquiry: Symbols and Search''}
+
+Newell and Simon argued that computer science is fundamentally an empirical discipline, studying the phenomena surrounding computers. They presented the Physical Symbol System Hypothesis: that physical symbol systems have the necessary and sufficient means for general intelligent action. They described heuristic search as the fundamental mechanism by which intelligence operates, with problem-solving consisting of generating and modifying symbol structures until solutions emerge. They drew on decades of AI research to demonstrate that these concepts provide a foundation for understanding intelligence.
+\section{Exercises}
+
+To develop the "Newell-Simon Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The "Tower of Hanoi" Space:} Imagine the 3-disk Tower of Hanoi puzzle. Draw the "Problem Space." Each node is a configuration of disks. Draw the edges between nodes that can be reached by a single legal move. Now, try to find the shortest path to the goal. Notice how the "space" grows exponentially as you add more disks.
+    \item \textbf{The "Heuristic" Design:} You are designing an AI to solve a Sudoku puzzle. A "brute force" AI would try every number in every box. Design a "Heuristic" that would help the AI narrow down its search. (Hint: Look for boxes that only have one possible candidate). How does this heuristic "prune" the search tree?
+    \item \textbf{The "Means-Ends" Breakdown:} Think of a complex goal you have in real life (e.g., "Get a Degree in CS"). Break it down using the Means-Ends Analysis:
+    \begin{itemize}
+        \item \textit{Current State $\to$ Goal State}
+        \item \textit{Biggest Difference $\to$ Operator $\to$ Sub-Goal}
+    \end{itemize}
+    Continue until your sub-goals are simple, a-priori actions (e.g., "Open laptop," "Read page 1").
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+Newell and Simon were not just trying to build "smart machines"; they were trying to understand the \textit{human mind}. They viewed the computer as a "cognitive laboratory."
+
+By building the General Problem Solver, they were testing a hypothesis: "Is human thinking just a form of heuristic search?" Their work bridged the gap between computer science and psychology, suggesting that the laws governing the "Search Space" of a machine are the same laws governing the "Thought Space" of a human.
+
+Their legacy is the reminder that the most interesting thing about AI is not that it can "act" like a human, but that by building it, we can finally understand how we ourselves think.
+
+Newell and Simon's hypothesis that problem solving is search through a state space remains a cornerstone of AI, though their specific GPS program was too rigid for real-world complexity. The heuristic search paradigm they pioneered directly led to A*, Monte Carlo Tree Search (used in AlphaGo), and modern game-playing AI. Their work linking cognitive psychology with computer science has been largely superseded by connectionist models (neural networks), but the "problem space as graph" intuition remains essential in robotics (motion planning) and operations research (supply chain optimization). For an undergraduate, their key insight---that intelligence is not a fixed rulebook but a guided search through possibilities---demystifies how AI can outperform humans at chess, Go, and strategy games.
+
+
+\subsection{Try This: Build a Production System}
+Implement a simple production system in Python. Define a set of rules (e.g., \texttt{IF weather=sunny AND temperature>30 THEN activity=beach}), a working memory (a dictionary of facts), and a conflict resolution strategy (pick the most specific rule). Run it on a few scenarios and verify that it reaches the correct conclusions.
+
+\index{Physical Symbol System}
+\index{cognitive science}
+\index{problem solving}
+
+\section{Open Questions}
+
+The heuristic search paradigm Newell and Simon pioneered has been largely overtaken by deep reinforcement learning, which learns heuristics from experience rather than requiring hand-crafted ones. The open question is how to combine the sample-efficiency of structured search with the representational power of neural networks---an active frontier in areas like AlphaZero and LLM-based planning. An undergraduate could implement A* search for a sliding-tile puzzle, then replace the heuristic function with a small neural network trained to estimate distance-to-goal.

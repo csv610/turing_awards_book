@@ -1,0 +1,180 @@
+\chapter{2014: Michael Stonebraker}
+\index{Stonebraker, Michael}
+\label{chap:2014_stonebraker}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For fundamental contributions to the concepts and practices underlying modern database systems.
+\end{quote}
+
+\section{The Problem}
+
+For decades, the database industry operated on the assumption that a single database system should handle every workload---small transactions, large analytical queries, text search, time-series data. Michael Stonebraker observed that this assumption was wrong. His core intuition was that \textbf{different workloads require fundamentally different storage engines and query execution strategies}.
+
+A bank transaction and a scientific analysis query are not just "different sizes" of the same problem. They have different access patterns, different concurrency requirements, and different data layouts. Trying to serve both with a single "universal" database inevitably compromises both.
+
+For the undergraduate student, the intuition is this: \textbf{The best data system is the one designed for your specific workload}. Stonebraker taught us that there is no perfect database---only databases that are well-suited to particular use cases.
+
+\section{Before}
+
+In the 1980s and 1990s, the dominant database systems were "row-oriented" relational databases like Oracle, DB2, and early PostgreSQL. These were designed for transaction processing (OLTP): high-volume, low-latency operations on individual records.
+
+The problems emerged when these same databases were used for analytical workloads:
+\begin{itemize}
+    \item \textbf{Full-table scans:} To compute "average salary by department," the database must read every row of the employee table. But in a row-oriented store, reading a single column means reading the entire row---all columns are packed together on disk. This wastes I/O bandwidth.
+    \item \textbf{Cache pollution:} Analytical queries touch millions of rows but only a few columns. The cache fills up with irrelevant column data.
+    \item \textbf{Indexing overhead:} Transactional databases maintain indexes for fast lookups. Analytical queries rarely use these indexes, but they still pay the cost of maintaining them.
+\end{itemize}
+
+The naive intuition was that "a database is a database," and a good relational system should handle any query. Stonebraker showed that this belief was costing organizations significant performance and money.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+For decades, all relational databases stored data row-by-row on disk, and the industry assumed this layout was suitable for every workload. Stonebraker noticed that analytical queries — which scan millions of rows but touch only a few columns — suffered enormously from the row-oriented layout because every column, even unused ones, was read from disk. He saw that by storing data column-by-column, a database could read only the columns needed for a query, dramatically reducing I/O and enabling better compression, and that this simple change to the storage layout was the key to making relational databases viable for analytics.
+
+Stonebraker's key insight was that analytical databases should store data by \textbf{column} rather than by \textbf{row}.
+
+In a row-oriented database, data on disk looks like:
+\begin{verbatim}
+Row 1: [Alice, 101, 75000, Engineering]
+Row 2: [Bob, 102, 82000, Sales]
+Row 3: [Carol, 103, 68000, Engineering]
+\end{verbatim}
+
+To compute the average salary, you must read all three rows, including the name, department, and ID columns you do not need.
+
+In a column-oriented database:
+\begin{verbatim}
+Column "name": [Alice, Bob, Carol]
+Column "salary": [75000, 82000, 68000]
+Column "dept": [Engineering, Sales, Engineering]
+\end{verbatim}
+
+To compute the average salary, you only read the salary column. This provides several advantages:
+\begin{itemize}
+    \item \textbf{Reduced I/O:} You only read the data you need.
+    \item \textbf{Better compression:} Column values tend to repeat (many "Engineering" entries), enabling run-length encoding and dictionary compression.
+    \item \textbf{SIMD-friendly:} Dense columnar arrays can be scanned with vectorized CPU instructions.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{PostgreSQL}
+
+Stonebraker's most famous creation is PostgreSQL. Born from the Ingres project, Postgres was designed to be extensible. It introduced:
+\begin{itemize}
+    \item \textbf{User-defined types and operators:} Developers could add new data types (like geometric shapes or network addresses) and define how they behave in queries.
+    \item \textbf{Rules and triggers:} Database-level logic that automated common tasks like maintaining summary tables.
+    \item \textbf{ACID transactions and MVCC:} Multiversion concurrency control allowed readers to never block writers.
+\end{itemize}
+
+Postgres became the most advanced open-source database, and it remains one of the most popular databases in the world.
+
+\subsection{C-Store and Vertica}
+
+Stonebraker led the C-Store project at MIT, demonstrating that column-oriented storage could dramatically improve analytical query performance. C-Store introduced the concept of a "hybrid" system: optimized for reads (column store for queries) with an overlay for writes (a write-optimized store that is periodically merged).
+
+C-Store was commercialized as Vertica, which became one of the leading column-store databases. Vertica demonstrated that Stonebraker's ideas were not just academic---they could power real-world analytics at massive scale.
+
+\subsection{The "NoSQL" Critique}
+
+Stonebraker was an outspoken critic of NoSQL databases that sacrificed ACID guarantees. He argued that most systems claiming they "did not need transactions" actually did---they just had not encountered the failure modes yet. He developed the "Stonebraker's Rules" for database design: keep it simple, use the right storage model, and never trust marketing hype.
+
+
+\section{Tools and Systems}
+Stonebraker's tools built modern databases:
+
+\textbf{Ingres (1973).} The first relational database management system.
+
+\textbf{PostgreSQL.} The successor adding object-relational features and ACID transactions.
+
+\textbf{Stream Processing (Aurora, Borealis).} Systems for real-time continuous queries.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1981_codd]{1981\_codd}} --- Codd's relational model is the foundation for Ingres and Postgres
+    \item \textbf{\hyperref[chap:1998_gray]{1998\_gray}} --- Gray's transaction processing extends Codd's model as implemented by Stonebraker
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The End of the One-Size-Fits-All Era}
+
+Stonebraker's vision has been realized. The modern database landscape is highly specialized:
+\begin{itemize}
+    \item \textbf{PostgreSQL/MySQL:} General-purpose OLTP.
+    \item \textbf{ClickHouse/Redshift/BigQuery:} Columnar OLAP (analytics).
+    \item \textbf{TimescaleDB:} Time-series data.
+    \item \textbf{MongoDB:} Document-oriented (NoSQL with ACID).
+    \item \textbf{DuckDB:} Embedded analytical queries.
+\end{itemize}
+
+\subsection{The Rise of the Data Lakehouse}
+
+The modern "lakehouse" architecture (Databricks, Apache Iceberg) combines the flexibility of a data lake with the reliability of a database. These systems use columnar formats (Parquet) with ACID transactions, embodying Stonebraker's principle of choosing the right storage model for the workload.
+
+\subsection{The Open-Source Legacy}
+
+Stonebraker was an early champion of open-source database software. PostgreSQL's open-source license and community-driven development model proved that open-source databases could match---and exceed---commercial offerings. This paved the way for the open-source database ecosystem that powers most of the internet.
+
+
+\section{Turing Award Lecture: ``Fifty Years of Data Management and Beyond''}
+
+Stonebraker surveyed the evolution of database management from early file systems through relational databases to modern distributed data systems. He argued that the relational model's success came from its principled foundation, but that new workloads require fundamentally different approaches. He described innovations in parallel databases, stream processing, and key-value stores. He predicted that specialized data systems would increasingly replace one-size-fits-all databases.
+\section{Exercises}
+
+To develop the "Stonebraker Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Row vs. Column Experiment:} Create a table with 10 columns and 1,000,000 rows. Time a query that computes the average of one column. Compare the performance of a row-oriented database (like SQLite) with a column-oriented one (like DuckDB or ClickHouse).
+    \item \textbf{The "Is ACID Necessary?" Debate:} Find a real-world example where a system that does not use ACID transactions led to data corruption or inconsistency. Analyze whether ACID would have prevented the problem, or whether a weaker guarantee was acceptable.
+    \item \textbf{The Database Selection Exercise:} Given the following workloads, recommend a database: (a) a social media app needing fast user authentication, (b) a data science team analyzing years of sales data, (c) a sensor network storing temperature readings every second.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Michael Stonebraker is a builder. He does not just write papers; he builds systems that prove his theories in practice. Ingres, Postgres, C-Store, Vertica, SciDB---he has been building databases for five decades.
+
+His career is a rebuttal to the idea that academic research should stay in the ivory tower. Stonebraker showed that the most impactful research is the kind that ships. His systems have been used by millions of developers, powering everything from university course catalogs to global financial systems. He is the embodiment of engineering-driven computer science: build it, measure it, and the theory will follow.
+
+Stonebraker's thesis that "one size does not fit all" has been thoroughly vindicated---column-oriented storage is now standard for analytical workloads in systems like ClickHouse, Redshift, and BigQuery. Modern developments include the \textbf{lakehouse architecture} (Databricks, Apache Iceberg), which combines data lake flexibility with ACID transactions, and \textbf{HTAP} (Hybrid Transactional/Analytical Processing) systems that blur the boundary Stonebraker originally emphasized. For an undergraduate, Stonebraker's work teaches that storage layout decisions---row vs.\ column, indexing strategy, compression---have enormous performance consequences, and that the best database is the one designed for your specific workload. This architectural thinking is essential for anyone building data-intensive applications.
+
+
+\paragraph{What Stonebraker Got Wrong.}
+
+\textbf{Ingres and Postgres did not win the market.} Stonebraker co-created Ingres (which became PostgreSQL) and later founded several database companies (Illustra, StreamBase, VoltDB). But the commercial database market is dominated by Oracle, MySQL, and SQL Server---none of which are Stonebraker's products. PostgreSQL is beloved by developers but has a small market share compared to Oracle. Technical excellence does not guarantee commercial success.
+
+\textbf{The relational model is not universal.} Stonebraker has been a vocal critic of NoSQL databases, but the reality is that many workloads---time-series data, graph data, document stores---do not fit the relational model well. Stonebraker's insistence that ``one size does not fit all'' is correct in principle but has led to a proliferation of specialized databases that create new silos and integration challenges.
+
+\textbf{``One Size Does Not Fit All'' was used to justify everything.} Stonebraker's 2005 paper argued that specialized databases outperform general-purpose ones for specific workloads. This was correct but was misinterpreted as an argument against general-purpose databases. The result has been a proliferation of niche databases (Neo4j for graphs, InfluxDB for time-series, DynamoDB for key-value) that each solve one problem well but create an ecosystem of incompatible data stores.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{stonebraker_2005}
+M. Stonebraker et al., ``One Size Fits All: An Idea Whose Time Has Come and Gone,'' \textit{Proceedings of the 21st International Conference on Data Engineering}, pp. 2--11, 2005.
+
+\bibitem{stonebraker_turing}
+M. Stonebraker, ``Fifty Years of Data Management and Beyond,'' ACM Turing Award Lecture, 2014. Available at \url{https://amturing.acm.org/bydate/2014.cfm}.
+
+\bibitem{codd_1970}
+E. F. Codd, ``A Relational Model of Data for Large Shared Data Banks,'' \textit{Communications of the ACM}, vol. 13, no. 6, pp. 377--387, 1970.
+
+\bibitem{abadi_2009}
+D. J. Abadi et al., ``The Design and Implementation of Modern Column-Oriented Database Systems,'' \textit{Foundations and Trends in Databases}, vol. 5, no. 3, pp. 197--280, 2013.
+
+\bibitem{ramakrishnan_database}
+R. Ramakrishnan and J. Gehrke, \textit{Database Management Systems}, 3rd ed. McGraw-Hill, 2003.
+\end{thebibliography}
+
+\subsection{Try This: Ingres-style Query Execution}
+Implement a simple query executor that translates a SQL-like query (e.g., \texttt{SELECT name FROM employees WHERE salary > 50000}) into a sequence of relational algebra operations: scan, filter, project. Measure the performance difference between: (1) scanning the full table and filtering, (2) using a pre-built index. This is the kind of optimization Stonebraker's Ingres pioneered.
+
+\index{Ingres}
+\index{Postgres}
+\index{PostgreSQL}
+\index{database}
+
+\section{Open Questions}
+
+A major open problem is designing database systems that seamlessly handle both \textbf{transactions and analytics} (HTAP) without the performance compromises Stonebraker identified. The current research frontier includes \textbf{serverless databases} that auto-scale to zero, and \textbf{AI-powered query optimization} that learns from previous queries to improve execution plans. An undergraduate could contribute by benchmarking different storage engines---row-store vs.\ column-store vs.\ hybrid---on realistic workloads and analyzing where each approach excels.

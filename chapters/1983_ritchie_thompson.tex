@@ -1,0 +1,209 @@
+\chapter{1983: Dennis Ritchie \& Ken Thompson}
+\index{Thompson, Ken}
+\index{Ritchie, Dennis}
+\label{chap:1983_ritchie_thompson}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} With Ken Thompson, for their development of generic operating systems theory and specifically for the implementation of the UNIX operating system.
+\end{quote}
+
+\section{The Problem}
+
+In the 1970s, every new computer required its own operating system written from scratch in assembly language. If you bought an IBM mainframe, you got IBM's operating system---written in IBM assembly, tied to IBM's instruction set, usable only on IBM hardware. If you bought a DEC minicomputer, you started over. The process of writing a new operating system took years, required specialized hardware expertise, and produced software that was obsolete the moment the hardware changed.
+
+The specific challenge Dennis Ritchie and Ken Thompson confronted was: \textbf{Can you write an operating system in a language that compiles to any machine?} If the OS is written in a high-level language rather than assembly, you can move it to a new computer by simply recompiling it. The installed base of software---compilers, editors, utilities---comes along for free.
+
+Their answer was UNIX, written in the C programming language. C was high-level enough to express complex logic concisely, yet low-level enough to manipulate memory, manage interrupts, and control hardware directly. UNIX and C were developed together at Bell Labs in the early 1970s, each enabling the other. The 1983 Turing Award recognized this contribution, which launched the era of portable operating systems and made UNIX the foundation of modern computing.
+
+\section{Before}
+
+Before UNIX, operating systems were monolithic, hardware-specific, and non-portable.
+
+\textbf{Assembly language.} Every operating system was written entirely in the assembly language of its target machine. A single system call---read a byte from a disk, schedule a process, allocate memory---required dozens of machine-specific instructions. Moving the OS to a new machine meant rewriting every instruction by hand.
+
+\textbf{No portability.} When a hardware vendor released a new CPU with a different instruction set, all software had to be rewritten. The installed base of applications from the previous generation was lost. Software had no durability.
+
+\textbf{Monolithic design.} Operating systems of the era were enormous, undifferentiated masses of code. Multics, the most ambitious OS project of the 1960s, contained hundreds of thousands of lines of assembly. No single person could understand the whole system. Bugs in one subsystem could crash unrelated parts of the system with no obvious connection.
+
+\textbf{No tools for building tools.} The compiler, assembler, linker, and editor were all written in assembly and tied to the same machine. You could not use a compiler from one machine to build software on another. Every machine was an island.
+
+\section{The Breakthrough: C and UNIX}
+
+Ritchie and Thompson's breakthrough was two intertwined innovations: a language and an operating system, each designed to make the other possible.
+
+\paragraph{The C Programming Language.}
+
+Dennis Ritchie created C from its predecessor B (itself descended from BCPL) by adding the features needed to write an operating system:
+
+\textbf{Types and structures.} C introduced \texttt{int}, \texttt{char}, \texttt{float}, \texttt{double}, and the ability to group variables into structures. This allowed programmers to model complex data---file descriptors, process control blocks, directory entries---as structured records rather than raw byte arrays.
+
+\textbf{Pointers and address arithmetic.} C allowed programmers to take the address of any variable, dereference it, and perform arithmetic on pointers. This is what made C suitable for systems programming: you can access memory at arbitrary addresses, manipulate hardware registers, and implement data structures like linked lists and hash tables directly in memory.
+
+\textbf{The compilation model.} C compiled to efficient machine code with no runtime overhead. There was no garbage collector, no virtual machine, no runtime type checking. A C program was almost as fast as hand-written assembly, but infinitely more portable: the same source code compiled on a PDP-11, a VAX, a Motorola 68000, or an Intel x86.
+
+\textbf{The key design insight.} C occupied the ``sweet spot'' between high-level expressiveness and low-level control. In assembly, every memory access is an explicit load or store: \texttt{MOV R1, \#0x4000; STR R1, [R2]}. In C, the same operation is \texttt{*pointer = value}. The C code compiles to the same assembly, but it can be recompiled for any CPU architecture.
+
+\paragraph{The UNIX Operating System.}
+
+Ken Thompson led the design of UNIX as a reaction to the bloated, monolithic operating systems of the era. The guiding principles were radical:
+
+\textbf{Everything is a file.} Devices, pipes, sockets, and regular files all present the same interface: \texttt{open}, \texttt{close}, \texttt{read}, \texttt{write}. A programmer reads from a terminal, a network socket, a disk file, or a tape drive using the same system calls. This unified model dramatically simplified the system: there is one way to read data, regardless of where it comes from.
+
+\textbf{Small, composable tools.} Instead of a single program that does everything, UNIX provides many small tools (\texttt{ls}, \texttt{grep}, \texttt{sort}, \texttt{cat}, \texttt{awk}) that can be chained together with pipes. Each tool does one thing well. Complex operations are built by composing simple tools.
+
+\textbf{The pipe.} Thompson invented the pipe operator (\texttt{|}) to connect the output of one program to the input of another:
+\begin{verbatim}
+ls -l | grep "\.txt" | sort -k5 -n
+\end{verbatim}
+This pipeline lists files, filters for \texttt{.txt} files, and sorts by size. Three programs, each simple, composed to perform a complex operation. The pipe was the mechanism that made composition possible.
+
+\textbf{The shell.} The shell is a program that reads commands from the user and executes them. It is itself a UNIX program, not a built-in part of the kernel. This meant that anyone could write a new shell with different features (history, tab completion, scripting) without modifying the operating system.
+
+\section{How It Works}
+
+\paragraph{The Process Model.}
+
+UNIX introduced a clean model of processes: each program runs in a protected address space with its own stack, heap, and file descriptors. The \texttt{fork()} system call creates a child process as a perfect copy of the parent, and \texttt{exec()} replaces the current process with a new program.
+
+The shell command \texttt{ls -l} works as follows:
+\begin{enumerate}
+    \item The shell calls \texttt{fork()}, creating a child process as a copy of itself.
+    \item The child calls \texttt{exec("/bin/ls")}, which replaces its memory with the \texttt{ls} program.
+    \item The parent (the shell) calls \texttt{wait()} to pause until \texttt{ls} finishes.
+\end{enumerate}
+
+This separation of creation from execution was a UNIX innovation. It made it trivial to build shells, daemons, and concurrent servers. The fork/exec model is so fundamental that it is replicated in every modern operating system---Linux, macOS, Windows (via \texttt{CreateProcess}).
+
+\paragraph{The File System.}
+
+The UNIX file system was a hierarchical tree rooted at \texttt{/}. Files were identified by inodes---metadata structures storing permissions, timestamps, and pointers to data blocks. The inode structure:
+\begin{itemize}
+    \item 12 direct pointers to data blocks (for small files).
+    \item One single indirect pointer (for files up to $\sim 16$ MB).
+    \item One double indirect pointer (for files up to $\sim 4$ GB).
+    \item One triple indirect pointer (for very large files).
+\end{itemize}
+
+This design allowed the file system to handle both small files efficiently (via direct pointers) and very large files (via indirect pointers) without wasting space. The inode structure has survived largely unchanged for 50 years and is the basis of Linux's ext4, Apple's APFS, and many other modern file systems.
+
+\paragraph{The Kernel Interface.}
+
+UNIX's kernel exposed a minimal set of system calls: about 50 in the early versions. They were organized around a few core abstractions:
+\begin{itemize}
+    \item Processes: \texttt{fork}, \texttt{exec}, \texttt{exit}, \texttt{wait}, \texttt{getpid}.
+    \item Files: \texttt{open}, \texttt{close}, \texttt{read}, \texttt{write}, \texttt{lseek}, \texttt{stat}.
+    \item Inter-process communication: \texttt{pipe}, \texttt{dup2}, \texttt{socket}.
+    \item Memory: \texttt{sbrk} (later \texttt{mmap}).
+\end{itemize}
+
+This minimalism meant that the kernel was simple enough to be understood by a single person. Thompson famously wrote the original UNIX kernel in a single afternoon. The same 50 system calls were sufficient to build everything from text editors to web servers.
+
+\section{Tools and Systems}
+
+Ritchie and Thompson's work produced the tools that built modern computing:
+
+\textbf{The C Language.} C is the lingua franca of systems programming. The Linux kernel is written in C. Python's interpreter is written in C. C++, Rust, Go, and Java all borrow C's syntax and many of its concepts. C compilers exist for virtually every CPU architecture ever manufactured. The language has been a standard (ANSI C, ISO C) since 1989.
+
+\textbf{The UNIX Shell.} The shell is both a command interpreter and a programming language. Shell scripts automate system administration tasks. The Bourne Shell (1979), C Shell (1980), Korn Shell (1983), and Bash (1989) are all descendants of Thompson's original shell. The shell remains the primary interface for interacting with UNIX systems.
+
+\textbf{The UNIX Utilities.} \texttt{grep}, \texttt{sed}, \texttt{awk}, \texttt{sort}, \texttt{find}, \texttt{make}---these tools, written by Thompson and his colleagues, are still used daily by developers and system administrators worldwide. The \texttt{make} build system, invented by Stuart Feldman in 1976, compiles only the files that have changed, a simple optimization that scales to projects with millions of lines of code.
+
+\textbf{The C Standard Library.} The standard library (\texttt{stdio.h}, \texttt{stdlib.h}, \texttt{string.h}) provides portable functions for I/O, memory allocation, and string manipulation. Every C program links against this library, ensuring consistent behavior across platforms.
+
+\textbf{Version Control.} Thompson wrote the first version control system (\texttt{SCCS}, 1972) to track changes to the UNIX source code. This was the ancestor of modern systems like Git, Mercurial, and Subversion.
+
+\section{Impact Today}
+
+UNIX and C are the foundation of modern computing:
+
+\textbf{Linux.} Linux is a reimplementation of the UNIX design. It runs on everything from smartphones (Android) to supercomputers (100\% of the TOP500) to cloud servers (AWS, Google Cloud, Azure). Linux adopted the UNIX process model, file system hierarchy, pipe mechanism, and C programming language.
+
+\textbf{macOS and iOS.} Apple's macOS is built on Darwin, a BSD UNIX derivative. iOS shares the same kernel (XNU, a hybrid of Mach and BSD). Every Mac and iPhone is running a system whose kernel, shell, and core utilities trace their lineage directly to Bell Labs.
+
+\textbf{Cloud Infrastructure.} Docker containers use UNIX namespaces and cgroups to isolate processes. Kubernetes orchestrates containers across clusters. The entire cloud computing stack---from the hypervisor to the container runtime to the application---runs on UNIX-derived systems.
+
+\textbf{Embedded Systems.} Most embedded systems (routers, IoT devices, automotive controllers) run a UNIX-like OS. C is the dominant language for firmware and device drivers. The portability of C and UNIX means that embedded software can be developed on a laptop and deployed on a custom hardware platform.
+
+\textbf{Security and Sandboxing.} UNIX's permission model (owner, group, others) is the foundation for modern access control. Extensions like SELinux, AppArmor, and seccomp add fine-grained policies. gVisor and Firecracker microVMs extend the process model to isolate untrusted code in cloud environments.
+
+\textbf{The C Language Legacy.} C remains the systems language of choice. Operating systems, compilers, databases, and network stacks are written in C. Languages like C++ and Rust extend C's performance model while adding features (abstraction, memory safety). The ABI (Application Binary Interface) of C is the universal interface between software components.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1984_wirth]{1984\_wirth}} --- Wirth's Pascal was influenced by UNIX's clean design philosophy
+    \item \textbf{\hyperref[chap:2004_cerf_kahn]{2004\_cerf\_kahn}} --- TCP/IP runs on UNIX systems built by Ritchie and Thompson
+\end{itemize}
+\section{Turing Award Lecture: ``Reflections on Software Research'' / ``Reflections on Trusting Trust''}
+
+Ritchie reflected on the environment at Bell Labs that enabled the creation of UNIX, asking whether such circumstances could be reproduced. He described how a small, dedicated team with freedom to innovate produced a system that influenced a generation of programmers. Thompson presented a profound thought experiment about software trust, demonstrating that a compiler can be modified to insert backdoors into programs it compiles, including future versions of itself. He showed that no amount of source code inspection can guarantee a program is free of Trojan horses if the compiler itself is compromised, arguing that ultimately one must trust the people who wrote the software.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Pipe Composition.} On a terminal, write a pipeline that finds the 10 most frequent words in a text file using only \texttt{cat}, \texttt{tr}, \texttt{sort}, \texttt{uniq}, and \texttt{head}. For example: \texttt{cat file.txt | tr -s ' ' '$\backslash$n' | sort | uniq -c | sort -rn | head -10}. This teaches the power of composition over monolithic programs.
+
+    \item \textbf{The ``Everything is a File'' Experiment.} Run \texttt{cat /dev/urandom | head -c 100 | xxd | head}. What do you see? Now run \texttt{cat /dev/null > test.txt}. What happened? These are not real files---they are kernel interfaces that behave like files. How does this uniform interface simplify your mental model?
+
+    \item \textbf{The Fork Challenge.} Write a small C program that calls \texttt{fork()} and prints ``Hello from parent'' or ``Hello from child'' depending on the return value. What happens to variables modified after \texttt{fork()}---do both processes see the change? Why?
+
+    \item \textbf{The Shell Simulation.} Write a Python program that reads commands from the user, calls \texttt{os.fork()} and \texttt{os.execvp()} to execute them, and waits for completion. What happens when the user types \texttt{cd}? Why does \texttt{cd} need to be a built-in command rather than an external program?
+
+    \item \textbf{The Inode Structure.} An inode contains 12 direct pointers, one single indirect, one double indirect, and one triple indirect pointer. With 4 KB blocks and 4-byte pointers: how large a file can the direct pointers address? The single indirect? The double indirect? The triple indirect? What is the total maximum file size?
+\end{enumerate}
+
+\paragraph{What Ritchie and Thompson Got Wrong.}
+
+\textbf{UNIX security was an afterthought.} The original UNIX had no password system, no file permissions, and no access control. Anyone with an account could read any file. The \texttt{/etc/passwd} file was world-readable by design. Security was added later, piecemeal, and the early UNIX culture of ``trust everyone'' created vulnerabilities that persist today (setuid bugs, privilege escalation, buffer overflows in C).
+
+\textbf{C's unsafe memory model.} The C language, designed by Ritchie for the PDP-11, has no bounds checking, no garbage collection, and no type safety. Buffer overflows, dangling pointers, and use-after-free bugs have been the source of critical vulnerabilities for forty years. The mantra ``C gives you enough rope to hang yourself'' is a confession that the language trades safety for control. Modern languages (Rust, Go, Swift) have shown that memory safety can be achieved without sacrificing performance.
+
+\textbf{UNIX's monoculture problem.} UNIX became so dominant that its design decisions---hierarchical file systems, text streams, process model---became the default for all operating systems, including those (like Windows) where different models might have been better. The success of UNIX stifled exploration of alternative OS designs.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{ritchie1974}
+Ritchie, D.\ M., \& Thompson, K.\ (1974). The UNIX time-sharing system. \textit{Communications of the ACM}, 17(7), 365--375.
+
+\bibitem{ritchie1983}
+Ritchie, D.\ M.\ (1983). Reflections on software research. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{thompson1983}
+Thompson, K.\ (1983). Reflections on trusting trust. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{kernighan1978}
+Kernighan, B.\ W., \& Ritchie, D.\ M.\ (1978). \textit{The C Programming Language}. Prentice-Hall.
+
+\bibitem{kernighan1988}
+Kernighan, B.\ W., \& Ritchie, D.\ M.\ (1988). \textit{The C Programming Language} (2nd ed.). Prentice-Hall.
+
+\bibitem{lamport1994}
+Love, R.\ (2010). \textit{Linux Kernel Development} (2nd ed.). Addison-Wesley.
+
+\bibitem{raymond2003}
+Raymond, E.\ S.\ (2003). \textit{The Art of Unix Programming}. Addison-Wesley.
+
+\end{thebibliography}
+
+\subsection{Try This: UNIX Tools in Python}
+Reimplement three UNIX utilities in Python: \texttt{grep} (search for a pattern in files), \texttt{sort} (sort lines), and \texttt{wc} (count words/lines/characters). Now chain them: \texttt{python my\_grep.py "error" log.txt | python my\_sort.py | python my\_wc.py}. Does your pipeline work like a UNIX pipe? What does this teach you about Thompson's design philosophy?
+
+\index{UNIX}
+\index{C language}
+\index{operating system}
+\index{pipe}
+
+\section{Open Questions}
+
+UNIX's design, perfected in 1973, faces new challenges in the era of cloud computing, security threats, and heterogeneous hardware:
+
+\textbf{Security.} The UNIX permission model was designed for trusted users on a timesharing system. Modern systems run untrusted code from the internet. Sandboxing, capability-based security, and microkernel designs aim to restrict what processes can do, but retrofitting security onto UNIX's permissive architecture remains an ongoing challenge.
+
+\textbf{The Process Model.} The fork/exec model copies the entire address space, which is wasteful for modern processes with large heaps. Linux's \texttt{clone()} and Windows's \texttt{CreateProcess()} provide more efficient alternatives, but the fundamental abstraction remains.
+
+\textbf{Memory Safety.} C's pointer arithmetic allows programs to access arbitrary memory, enabling both powerful systems programming and devastating security vulnerabilities (buffer overflows, use-after-free). Rust's ownership model provides memory safety without garbage collection, representing an evolution of C's systems programming philosophy.
+
+\textbf{Heterogeneous Hardware.} Modern systems contain CPUs, GPUs, TPUs, and specialized accelerators. The UNIX model assumes a single CPU with a unified address space. Programming heterogeneous hardware requires new abstractions that go beyond the process model.

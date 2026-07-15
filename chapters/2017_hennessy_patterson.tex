@@ -1,0 +1,163 @@
+\chapter{2017: John Hennessy \& David Patterson}
+\index{Patterson, David}
+\index{Hennessy, John}
+\label{chap:2017_hennessy_patterson}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For pioneering a systematic, quantitative approach to the design and evaluation of computer architectures with enduring impact on the microprocessor industry.
+\end{quote}
+
+\section{The Problem}
+
+For the first decades of computing, computer architecture was driven by intuition and tradition. Designers added instructions because they seemed useful, increased clock speeds because faster was better, and built memory systems based on what was available. John Hennessy and David Patterson asked: \textbf{What if we designed processors based on measured data rather than intuition?}
+
+Their core intuition was that \textbf{quantitative analysis should drive architectural decisions}. Before building a new feature, measure whether it actually improves real programs. Before optimizing a component, measure whether it is actually a bottleneck. Bring the scientific method to the design of computers.
+
+For the undergraduate student, the intuition is this: \textbf{Optimization without measurement is guesswork}. Hennessy and Patterson taught us that the only reliable way to make a computer faster is to measure where the time is actually going, and target those bottlenecks.
+
+\section{Before}
+
+In the 1970s and early 1980s, the prevailing trend in processor design was CISC (Complex Instruction Set Computer). The philosophy was: make instructions that do more work, so programs are shorter.
+
+The VAX-11/780, a popular CISC machine, had over 300 different instructions, including some as complex as:
+\begin{verbatim}
+POLY    Polynomial evaluation
+CALLS   Call subroutine with argument list
+CRC     Cyclic redundancy check
+\end{verbatim}
+
+The naive intuition was that complex instructions reduce the "semantic gap" between high-level languages and machine code. If a single instruction executes a complex operation, the program is smaller and---presumably---faster.
+
+But Hennessy and Patterson showed that this intuition was wrong. Complex instructions were hard to pipeline, hard to decode, and often slower than sequences of simple instructions. The complexity of the hardware limited the clock speed and made optimization by the compiler difficult.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1970s and 1980s, the prevailing wisdom was that more complex instructions made processors more powerful --- the VAX had over 300 instructions, including polynomial evaluation and CRC computation. Hennessy and Patterson noticed that the emperor had no clothes: when they measured which instructions real programs actually used, the vast majority of complex instructions were rarely invoked, and the cycles they consumed were far more expensive than equivalent sequences of simple operations. They observed that a streamlined processor with a small, uniform instruction set could run faster (because simpler decode logic allowed higher clock speeds), use less silicon, and give compilers more freedom to optimize. This measurement-driven realization --- that less is more in processor design --- overturned decades of architectural orthodoxy and launched the RISC revolution that now powers nearly every mobile device and laptop.
+
+Hennessy and Patterson championed the RISC (Reduced Instruction Set Computer) approach. The core ideas:
+
+\begin{itemize}
+    \item \textbf{Simple, uniform instructions:} Most instructions execute in a single clock cycle.
+    \item \textbf{Load-store architecture:} Only LOAD and STORE instructions access memory; all ALU operations operate on registers.
+    \item \textbf{Large register file:} 32 or more general-purpose registers reduce the need to access memory.
+    \item \textbf{Hardwired control:} Simple instructions can be decoded with hardwired logic rather than microcode, saving chip area and increasing speed.
+    \item \textbf{Compiler-centric:} The compiler is responsible for optimizing instruction scheduling and register allocation.
+\end{itemize}
+
+The quantitative evidence was compelling. Patterson's research on the RISC-I and RISC-II processors at Berkeley showed that a simple, streamlined design could outperform complex CISC processors on real workloads. Hennessy's MIPS processor at Stanford demonstrated similar results commercially.
+
+\section{How It Works}
+
+\subsection{The "Memory Wall"}
+
+Hennessy and Patterson identified a fundamental problem in computer architecture: the gap between CPU speed and memory speed was growing exponentially. While CPU performance improved by about 60\% per year, memory latency improved by only 7\% per year. This became known as the "memory wall."
+
+Their response was the systematic design of the \textbf{memory hierarchy}:
+\begin{itemize}
+    \item \textbf{L1 cache:} Small (32-64 KB), very fast (1-2 cycles). Located on the same chip as the CPU core.
+    \item \textbf{L2 cache:} Larger (256-512 KB), slightly slower (5-10 cycles).
+    \item \textbf{L3 cache:} Shared between cores, larger (several MB), slower (20-50 cycles).
+    \item \textbf{Main memory (DRAM):} Large (GB), slow (100+ cycles).
+    \item \textbf{Disk/SSD:} Massive, extremely slow (millions of cycles).
+\end{itemize}
+
+The quantitative approach showed that most programs exhibit "locality of reference": they access a small subset of memory most of the time. A well-designed cache hierarchy exploits this locality.
+
+\subsection{Amdahl's Law and Quantitative Thinking}
+
+Hennessy and Patterson popularized the use of Amdahl's Law in architecture: the speedup from an improvement is limited by the fraction of time the improvement is used. If you make an optimization that speeds up 50\% of the program by a factor of 10, the overall speedup is only about 1.8x. This quantitative framework prevents architects from wasting effort on optimizations that do not matter.
+
+\subsection{Benchmarking and Standardization}
+
+They also championed standardized benchmarks (like SPEC) for comparing processor performance. Before benchmarks, each vendor used their own "benchmarks" that favored their own architecture. SPEC provided an independent, third-party evaluation, forcing honest competition based on real performance.
+
+
+\section{Tools and Systems}
+Hennessy and Patterson's tools built modern processors:
+
+\textbf{RISC Architecture (1980).} Simplified instruction sets enabling pipelining, dominant in ARM and RISC-V.
+
+\textbf{MIPS.} A RISC architecture for teaching and embedded systems.
+
+\textbf{The Patterson-Hennessy Textbook.} The standard for computer architecture education.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1983_ritchie_thompson]{1983\_ritchie\_thompson}} --- UNIX's performance on different architectures motivated the RISC revolution
+    \item \textbf{\hyperref[chap:1974_knuth]{1974\_knuth}} --- Knuth's algorithm analysis informs the performance tradeoffs Hennessy and Patterson studied
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The Shift to Multi-Core}
+
+Hennessy and Patterson predicted the end of Dennard scaling (the ability to increase clock speed without increasing power density). When this happened in the mid-2000s, the industry pivoted to multi-core processors. The RISC philosophy---efficient, simple cores---proved ideal for multi-chip designs.
+
+\subsection{ARM and Mobile Computing}
+
+ARM processors, which dominate the mobile market, are RISC designs in the Hennessy-Patterson tradition. Their energy efficiency comes from the simple, streamlined design that RISC championed. Apple's M-series chips, which have brought RISC performance to laptops and desktops, are the ultimate validation of their vision.
+
+\subsection{The "Golden Age" of Domain-Specific Architectures}
+
+Hennessy and Patterson recently observed that the general-purpose RISC era is giving way to a new "golden age" of domain-specific architectures: processors designed for specific workloads (GPUs for graphics, TPUs for machine learning, DPUs for networking). This is consistent with their quantitative philosophy: when generic CPUs hit power and performance limits, architects should build specialized hardware where the bottleneck really is.
+
+
+\paragraph{What Hennessy and Patterson Got Wrong.}
+
+\textbf{RISC sacrificed backward compatibility.} The RISC philosophy demanded a clean break from the complex instruction sets of CISC processors like x86, but backward compatibility turned out to be one of x86's greatest strengths. Intel and AMD achieved RISC-like performance through micro-op translation while maintaining compatibility with decades of software. RISC's theoretical superiority in the 1980s did not translate into market dominance---the x86 ecosystem's software lock-in proved more powerful than architectural elegance.
+
+\textbf{The quantitative approach was too benchmark-driven.} Hennessy and Patterson's insistence on quantitative measurement, while scientifically sound, led to an architecture community obsessed with SPEC benchmarks that did not always represent real workloads. The resulting designs optimized for benchmark performance rather than energy efficiency, programmability, or total cost of ownership---problems that only became apparent when the industry shifted to mobile and data-center computing.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{hennessy_patterson}
+J. L. Hennessy and D. A. Patterson, \textit{Computer Architecture: A Quantitative Approach}, 6th ed. Morgan Kaufmann, 2017.
+
+\bibitem{hennessy_turing}
+J. Hennessy and D. Patterson, ``A New Golden Age for Computer Architecture,'' ACM Turing Award Lecture, 2017. Available at \url{https://amturing.acm.org/bydate/2017.cfm}.
+
+\bibitem{patterson_risc}
+D. A. Patterson and D. Ditzel, ``The Case for the RISC,'' \textit{ACM SIGARCH Computer Architecture News}, vol. 8, no. 6, pp. 25--33, 1980.
+
+\bibitem{smith_cache}
+J. E. Smith, ``Sequential Machine Specification for the Optimization of Hardware Microprogramming,'' Doctoral dissertation, 1976.
+
+\bibitem{patterson_riscv}
+A. Waterman et al., ``The RISC-V Instruction Set Architecture,'' \textit{Proceedings of the First Workshop on Computer Architecture Research with RISC-V}, 2017.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``A New Golden Age for Computer Architecture''}
+
+Hennessy and Patterson argued that the end of Dennard scaling and the rise of domain-specific architectures mark a fundamental shift in computer design. They described how the processor industry is moving from general-purpose designs toward specialized accelerators for machine learning, graphics, and other workloads. They reviewed the RISC versus CISC debate and argued that RISC principles remain relevant. They envisioned a renaissance in computer architecture driven by new constraints and opportunities.
+\section{Exercises}
+
+To develop the "Hennessy-Patterson Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Amdahl's Law Calculation:} A program spends 70\% of its time in function A and 30\% in function B. You can speed up function A by a factor of 5. What is the overall speedup? Now, can you achieve a larger speedup by optimizing function B instead?
+    \item \textbf{The Cache Locality Experiment:} Write a program that iterates over a large 2D array in row-major order, then in column-major order. Measure the time difference. Explain the result in terms of cache lines and spatial locality.
+    \item \textbf{The RISC vs. CISC Evaluation:} Pick a complex instruction from x86 (like REP MOVSB for string copy) and a RISC alternative (a loop of simple load/store instructions). Under what conditions is the complex instruction faster? Under what conditions is it slower?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Hennessy and Patterson's textbook, \textit{Computer Architecture: A Quantitative Approach}, is one of the most influential computer science books ever written. It has educated generations of architects, who went on to design the processors in our phones, laptops, and data centers.
+
+Their legacy is not just a particular architecture (RISC) but a way of thinking: architecture should be an empirical science, not an art. Every decision should be supported by measurement. Every claim should be testable. This scientific approach turned computer architecture from a craft into an engineering discipline, and it is the reason our computers have improved so predictably for so long.
+
+The RISC philosophy championed by Hennessy and Patterson has been thoroughly validated---ARM processors, which dominate mobile computing, and Apple's M-series chips are direct descendants of the RISC principles they established. Modern developments include the shift to \textbf{domain-specific architectures} (GPUs, TPUs, DPUs) that Hennessy and Patterson themselves identified as a new "golden age," and the continued use of \textbf{quantitative benchmarking} (SPEC, PARSEC) to drive architectural innovation. For an undergraduate, their work teaches that the scientific method applies directly to engineering: without measurement, optimization is guesswork. This lesson extends far beyond computer architecture to any performance-critical system.
+
+
+\subsection{Try This: RISC vs CISC Benchmarking}
+Implement two versions of a simple loop in Python: one that mimics CISC (complex operations, few instructions) and one that mimics RISC (simple operations, more instructions). For example, CISC: \texttt{for i in range(N): result += data[i] * weights[i]}. RISC: break it into separate load, multiply, and add steps. Time both. Which is faster and why? This illustrates the RISC/CISC tradeoff.
+
+\index{RISC}
+\index{pipeline}
+\index{computer architecture}
+\index{Amdahl's Law}
+
+\section{Open Questions}
+
+A central open question is how to sustain performance growth after the end of Dennard scaling and Moore's Law. The current research frontier includes \textbf{domain-specific architectures} (DPUs, TPUs, AI accelerators) and \textbf{3D chip stacking} that integrates logic and memory to overcome the memory wall. An undergraduate could contribute by using a simulator like gem5 to evaluate a proposed architectural optimization, measuring its impact on real benchmark programs.

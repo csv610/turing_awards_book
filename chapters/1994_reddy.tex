@@ -1,0 +1,132 @@
+\chapter{1994: Raj Reddy}
+\index{Reddy, Raj}
+\label{chap:1994_reddy}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For pioneering the design and construction of large scale artificial intelligence systems, demonstrating the practical importance and potential commercial impact of artificial intelligence technology.
+\end{quote}
+
+\section{The Problem}
+
+Speech is not a sequence of isolated words. It is a continuous stream of sound, shaped by accent, emotion, background noise, and the physical properties of the vocal tract. Raj Reddy's core intuition was that \textbf{recognizing speech requires integrating knowledge at multiple levels simultaneously}: the acoustics of sound, the phonetics of language, the syntax of grammar, and the semantics of meaning.
+
+For the undergraduate student, the intuition is this: \textbf{Understanding human language is a constraint satisfaction problem}. Reddy showed that a speech recognition system does not decode sound into words in one step; it maintains multiple hypotheses at each level and uses higher-level knowledge (grammar, context) to disambiguate lower-level signals.
+
+\section{Before}
+
+Before Reddy's work, speech recognition systems could only handle isolated words with long pauses between them. A typical system would:
+\begin{itemize}
+    \item Compute a spectrogram of the audio signal.
+    \item Compare the spectrogram to stored templates of each word.
+    \item Output the best-matching word.
+\end{itemize}
+
+This approach failed completely on continuous speech. Without pauses, the boundaries between words are ambiguous. Coarticulation (the way adjacent sounds blend together) means that the same word sounds different depending on its neighbors. The template-matching approach could not scale: the number of templates needed to cover all possible pronunciations, contexts, and speaker variations is astronomically large.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Early speech recognition systems tried to match acoustic patterns against stored word templates in a single, isolated step, treating each level of the problem independently. Reddy noticed that understanding speech requires integrating evidence simultaneously across multiple levels---acoustic, phonetic, lexical, and semantic---with higher-level context resolving ambiguities in the signal below. This observation, embodied in the Hearsay blackboard architecture, revealed that speech understanding is fundamentally a collaborative, multi-level inference problem where no single layer holds the answer alone.
+
+Reddy's breakthrough was the \textbf{Hearsay} architecture, a ``blackboard'' system where multiple independent knowledge sources collaborate to understand speech.
+
+The blackboard is a shared data structure containing hypotheses at multiple levels:
+\begin{itemize}
+    \item \textbf{Parameter level:} Raw acoustic features (spectral coefficients, pitch, energy).
+    \item \textbf{Segment level:} Hypothesized phonemes (the basic units of sound).
+    \item \textbf{Syllable level:} Combinations of phonemes into syllables.
+    \item \textbf{Word level:} Sequences of syllables forming words.
+    \item \textbf{Phrase level:} Sequences of words forming grammatical phrases.
+    \item \textbf{Semantic level:} The meaning of the utterance in context.
+\end{itemize}
+
+Each knowledge source (acoustic model, phonetic rules, lexicon, grammar, semantic model) runs independently and posts hypotheses to the blackboard at its appropriate level. When hypotheses from different levels are consistent, they reinforce each other. When they conflict, the system explores alternatives.
+
+\section{How It Works}
+
+The blackboard model works as follows:
+
+\begin{enumerate}
+    \item \textbf{Initialization:} Acoustic analysis posts initial phoneme hypotheses based on the audio signal.
+    \item \textbf{Hypothesis generation:} The lexicon posts word hypotheses that are consistent with the phoneme sequences. The grammar posts phrase hypotheses that are consistent with the word sequences.
+    \item \textbf{Competing hypotheses:} At each level, multiple competing hypotheses exist. For example, the audio segment ``\textit{rek-}'' may be the word ``wreck'' or the start of ``recognize.''
+    \item \textbf{Verification:} Higher-level hypotheses (semantic context) disambiguate lower levels. If the conversation is about ships, ``wreck'' is preferred. If it is about awards, ``recognize'' is preferred.
+    \item \textbf{Resolution:} The most consistent set of hypotheses across all levels is selected as the recognized utterance.
+\end{enumerate}
+
+This architecture was revolutionary because it allowed incremental processing: the system could begin recognizing speech before the speaker finished a sentence, updating its interpretation as new acoustic evidence arrived.
+
+
+\section{Tools and Systems}
+Reddy's tools pioneered speech recognition:
+
+\textbf{HEARSAY I (1971).} The first speech understanding system for continuous speech.
+
+\textbf{HEARSAY II (1976).} An improved system with six levels of knowledge sources.
+
+\textbf{The Blackboard Architecture.} A design pattern influencing modern multimodal AI systems.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Hinton's deep learning approach to AI contrasts with REDDY's knowledge-based methods
+    \item \textbf{\hyperref[chap:2024_barto_sutton]{2024\_barto\_sutton}} --- Reinforcement learning offers a data-driven alternative to REDDY's expert systems
+\end{itemize}
+
+\section{Impact Today}
+
+Reddy's blackboard architecture influenced every modern speech recognition system. Today's systems use deep neural networks (rather than hand-crafted knowledge sources) but the principle is the same: acoustic models, language models, and pronunciation models are combined to disambiguate the speech signal.
+
+The layered approach is evident in modern systems:
+\begin{itemize}
+    \item \textbf{Acoustic model:} A deep neural network (typically a CNN or Transformer) maps audio features to phoneme probabilities.
+    \item \textbf{Pronunciation model:} A lexicon maps phoneme sequences to word candidates.
+    \item \textbf{Language model:} A Transformer-based model (like GPT) predicts the most likely word sequences given the context.
+\end{itemize}
+
+Beyond speech, the blackboard architecture inspired modern AI systems that combine multiple knowledge sources: vision-language models, multimodal AI, and retrieval-augmented generation (RAG) all use the idea of fusing information from different specialized models.
+
+\paragraph{What Reddy Got Wrong.}
+
+\textbf{Hearsay's blackboard was too domain-specific.} The blackboard architecture worked well for speech recognition in controlled environments, but the explicit knowledge sources and hand-crafted acoustic models could not generalize to noisy, real-world conditions. End-to-end neural speech recognition eventually surpassed Hearsay by learning directly from raw audio, bypassing the careful decomposition into acoustic, lexical, and semantic levels that Reddy championed.
+
+\textbf{General intelligence remained elusive.} Reddy's work demonstrated impressive results in speech understanding within limited domains, but the gap between domain-specific speech recognition and general language understanding proved far wider than anticipated. The vision of computers understanding human language in all its complexity---idioms, metaphor, ambiguity---remained out of reach for decades, only beginning to be addressed by large language models.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{reddy1973} Reddy, D.R. et al. (1973). ``The Hearsay Speech Understanding System: Integrating Knowledge to Resolve Uncertainty.'' \textit{ACM Computing Surveys}, 5(2), pp. 61--105.
+\bibitem{reddy1994} Reddy, D.R. (1994). ``To Dream the Possible Dream.'' \textit{Communications of the ACM}, 37(5), pp. 117--124.
+\bibitem{lowerre1976} Lowerre, B. (1976). \textit{The Harpy Speech Recognition System}. PhD Dissertation, Carnegie Mellon University.
+\bibitem{jurafsky2023} Jurafsky, D. \& Martin, J.H. (2023). \textit{Speech and Language Processing} (3rd ed. draft). Prentice Hall.
+\bibitem{jelinek1998} Jelinek, F. (1998). \textit{Statistical Methods for Speech Recognition}. MIT Press.
+\bibitem{baker1975} Baker, J.K. (1975). ``The DRAGON System---An Overview.'' \textit{Proceedings of the IEEE ICASSP}, pp. 249--252.
+\bibitem{lee2021} Lee, A. et al. (2021). ``Whisper: A General-Purpose Speech Recognition Model.'' \textit{OpenAI Technical Report}.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``To Dream the Possible Dream''}
+
+Reddy described his vision for language understanding technology and the pursuit of enabling computers to understand human speech and language. He traced the development of speech recognition and natural language processing at Carnegie Mellon. He argued that language technology could transform human-computer interaction and bridge communication barriers. He called for ambitious research agendas that push beyond incremental improvements.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Ambiguity Exercise:} Say the phrase ``I scream, you scream, we all scream for ice cream'' aloud. Where are the ambiguous word boundaries? How does context disambiguate them?
+    \item \textbf{The Blackboard Simulation:} Given the audio segments for ``recognize speech'' and ``wreck a nice beach,'' simulate the blackboard: what word hypotheses arise from each segmentation? How does semantic context (e.g., the conversation topic) resolve the ambiguity?
+    \item \textbf{The Constraint Propagation:} Write down three levels of knowledge (acoustic, lexical, semantic) for a simple command like ``set a timer for five minutes.'' Show how each level constrains the others.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Reddy has been a leading voice on using AI for social good, particularly in education and healthcare for underserved communities. His work on speech recognition was motivated in part by the belief that computers should be able to interact with humans in natural, intuitive ways---not requiring typing or programming. He argued that speech is the most natural human interface and that making computers understand speech would democratize access to computing.
+
+Reddy's Hearsay architecture prefigured modern multimodal and ensemble AI systems. The idea that multiple knowledge sources collaborate on a shared representation is now standard in AI architectures that combine vision, language, and speech. Modern developments include \textbf{end-to-end speech recognition} (where a single neural network maps audio directly to text, bypassing the explicit blackboard levels) and \textbf{foundation models} for speech (like Whisper) that handle hundreds of languages. For an undergraduate, Reddy's work demonstrates that effective AI often requires integrating diverse knowledge sources, not just building a single monolithic model.
+
+
+\subsection{Try This: Natural Language Understanding}
+Implement a simple natural language understanding system. Parse sentences like ``John gave Mary a book'' into a semantic representation: \texttt{GIVE(Agent:John, Recipient:Mary, Object:Book)}. Use pattern matching on POS-tagged input. Extend to handle passive voice (``A book was given to Mary by John''). Discuss why understanding is harder than parsing.
+
+\index{natural language processing}
+\index{speech recognition}
+\index{Shakey}
+
+\section{Open Questions}
+
+Robust speech recognition in noisy environments, with diverse accents, and for languages with limited training data remains challenging. The blackboard model's explicit knowledge representation has been largely replaced by end-to-end neural models, but these lack the interpretability and modularity of Reddy's approach. Open problems include building speech systems that generalize to new domains without retraining, integrating speech recognition with deeper language understanding (not just transcription), and developing inclusive systems that work equally well for all speakers regardless of accent, dialect, or speech impairment.

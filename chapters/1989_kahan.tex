@@ -1,0 +1,171 @@
+\chapter{1989: William Kahan}
+\index{Kahan, William}
+\label{chap:1989_kahan}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For his fundamental contributions to numerical analysis. One of the foremost experts on floating-point computations. Kahan has dedicated himself to ``making the world safe for numerical computations!''
+\end{quote}
+
+\section{The Problem}
+
+Most programmers assume that when they write \texttt{0.1 + 0.2}, the computer will produce \texttt{0.3}. After all, that is what basic arithmetic demands. But William Kahan understood a painful truth: \textbf{Computers do not do real arithmetic; they do floating-point arithmetic, and floating-point arithmetic is subtly, dangerously different}.
+
+Computers represent numbers using a finite number of bits. This means they cannot represent most real numbers exactly. They round them. And the rounding errors, when they accumulate, can cause a space rocket to miss its target, a bridge to collapse, or a bank to lose millions.
+
+For the undergraduate student, the intuition is this: \textbf{When you are working with real numbers on a computer, every single operation is approximate}. Kahan taught us that numerical computation is not about avoiding errors---that is impossible---but about controlling them so they do not matter.
+
+\section{Before}
+
+Before Kahan systematized floating-point arithmetic, every computer manufacturer implemented their own, incompatible standard.
+
+Consider a simple calculation in 1970s Fortran:
+\begin{verbatim}
+X = 1.0E10
+Y = 1.0
+Z = X + Y - X
+\end{verbatim}
+
+On a well-designed machine, \texttt{Z} should be \texttt{1.0}. But depending on the hardware:
+\begin{itemize}
+    \item On an IBM System/370, \texttt{Z} would be \texttt{0.0}, because the intermediate addition \texttt{X + Y} lost the \texttt{Y} due to insufficient precision.
+    \item On a CDC 6600, the same calculation might silently overflow or produce a different wrong answer.
+    \item On a DEC VAX, the answer might be correct---but the next calculation, with slightly different numbers, might not be.
+\end{itemize}
+
+The naive intuition was that "the computer is always right." If the answer was wrong, the programmer must have made a mistake. Kahan showed that the fault was often in the hardware's arithmetic, not the programmer's logic.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Programmers in the 1970s assumed that floating-point arithmetic was a solved problem---numbers were numbers, and the hardware handled the details transparently. Kahan noticed that each manufacturer made different ad-hoc choices about rounding, overflow, and precision, causing the same program to produce silently wrong results on different machines, and that this inconsistency was a hidden source of numerical disasters in everything from banking to rocketry. This observation---that the absence of a universal arithmetic contract was corrupting computation at its foundation---drove him to champion IEEE 754, the standard that governs every floating-point operation today.
+
+Kahan's "Aha!" moment was the realization that \textbf{floating-point arithmetic needs a universal contract}. Every manufacturer was making ad-hoc decisions about rounding, precision, and exception handling. The result was that programs written for one machine would produce different results on another---and sometimes crash on one but not the other.
+
+Kahan led the effort to create the \textbf{IEEE 754} standard for floating-point arithmetic. The standard specifies:
+\begin{itemize}
+    \item \textbf{The Format:} Exactly how many bits are used for the sign, exponent, and mantissa in single-precision (32-bit) and double-precision (64-bit) numbers.
+    \item \textbf{Rounding Rules:} By default, all operations round to the nearest representable value, with ties going to the even digit.
+    \item \textbf{Special Values:} Infinity ($\infty$), Negative Infinity ($-\infty$), and NaN (Not a Number) are explicitly representable, so operations like $0/0$ produce a predictable result instead of crashing.
+    \item \textbf{Denormalized Numbers:} A gradual underflow mechanism that allows numbers closer to zero than the smallest normal number, at reduced precision.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{The Representation}
+
+A double-precision (64-bit) number has three parts:
+\begin{itemize}
+    \item \textbf{1 bit for the sign:} 0 for positive, 1 for negative.
+    \item \textbf{11 bits for the exponent:} Biased by 1023, so we can represent exponents from $2^{-1022}$ to $2^{1023}$.
+    \item \textbf{52 bits for the mantissa (significand):} The fractional part, with an implied leading 1.
+\end{itemize}
+
+The value is: $(-1)^{\text{sign}} \times 1.\text{mantissa} \times 2^{\text{exponent} - 1023}$
+
+\subsection{Kahan's Summation Algorithm}
+
+One of Kahan's most practical contributions is the compensated summation algorithm, which dramatically reduces the error when adding a sequence of numbers:
+\begin{verbatim}
+function kahan_sum(values):
+    sum = 0.0
+    c = 0.0          // compensation term
+    for v in values:
+        y = v - c    // subtract compensation from next value
+        t = sum + y  // add to sum
+        c = (t - sum) - y  // compute the loss
+        sum = t
+    return sum
+\end{verbatim}
+
+The intuition is that we keep track of the "lost bits" in the compensation term $c$ and add them back in the next iteration. For a naive sum of $N$ numbers, the error grows as $\mathcal{O}(N \epsilon)$. With Kahan summation, the error is $\mathcal{O}(\epsilon)$---independent of $N$.
+
+\subsection{Catastrophic Cancellation}
+
+Kahan also raised awareness of "catastrophic cancellation": when subtracting two nearly equal numbers, the leading digits cancel and the result has only a few bits of accuracy. For example:
+\begin{verbatim}
+1.234567890123456
+1.234567890123455
+------------------------
+0.000000000000001  // only 1 digit accurate!
+\end{verbatim}
+Kahan taught that avoiding this kind of subtraction is the programmer's responsibility, even with perfect hardware.
+
+
+\section{Tools and Systems}
+Kahan's tools ensure numerical accuracy:
+
+\textbf{IEEE 754 (1985).} The standard for floating-point arithmetic, defining how computers represent real numbers.
+
+\textbf{The Kahan Summation Algorithm.} A method for accurately summing floating-point numbers by compensating for rounding errors.
+
+\textbf{Figaro and PARLANE.} Software tools demonstrating the importance of rigorous numerical standards.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1982_cook]{1982\_cook}} --- Cook's complexity theory underlies the computational cost of floating-point
+    \item \textbf{\hyperref[chap:1974_knuth]{1974\_knuth}} --- Knuth's numerical analysis addresses the same precision issues Kahan formalized
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{Every CPU Speaks IEEE 754}
+
+Intel, AMD, ARM, and Apple Silicon all implement IEEE 754. Every time you write \texttt{double x = 0.1;} in C, Java, Python, or JavaScript, you are using Kahan's standard. It is one of the most ubiquitous---and invisible---standards in computing.
+
+\subsection{Machine Learning and Numerical Stability}
+
+Modern deep learning relies on floating-point arithmetic at scale. Training a model with billions of parameters requires careful numerical management. The transition from 32-bit to 16-bit floating-point (bfloat16, FP16) for training is a direct extension of Kahan's work---creating new formats with the right balance of range and precision for specific applications.
+
+\subsection{The Space Industry}
+
+Kahan's work was famously influential at NASA. The 1996 Ariane 5 rocket explosion was caused by a floating-point overflow (a 64-bit number converted to a 16-bit integer and overflowed). Better understanding of floating-point behavior---exactly what Kahan championed---might have prevented the disaster.
+
+
+\paragraph{What Kahan Got Wrong.}
+
+\textbf{IEEE 754 added hardware complexity.} Kahan's standard introduced exceptional values (NaN, infinity), denormalized numbers, rounding modes, and exception handling that significantly increased floating-point hardware complexity. Some engineers argue that simpler formats---without denormals or with default NaN handling---would have been sufficient for the vast majority of applications, and that the added complexity has been a source of subtle bugs and implementation inconsistencies across vendors.
+
+\textbf{The standard's universality masked important tradeoffs.} By enshrining a single format as universal, IEEE 754 discouraged exploration of application-specific alternatives. Machine learning's recent shift to bfloat16, FP8, and other non-IEEE formats reveals that one-size-fits-all precision is suboptimal for many workloads. Kahan's insistence on maximum generality came at the cost of simplicity and adaptability.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{ieee1985} IEEE (1985). ``IEEE Standard 754 for Binary Floating-Point Arithmetic.'' \textit{IEEE Std 754-1985}, IEEE.
+\bibitem{kahan1996} Kahan, W. (1996). ``IEEE Standard 754 for Binary Floating-Point Arithmetic.'' \textit{Communications of the ACM}, 39(1), pp. 11--18.
+\bibitem{goldberg1991} Goldberg, D. (1991). ``What Every Computer Scientist Should Know About Floating-Point Arithmetic.'' \textit{Computing Surveys}, 23(1), pp. 5--48.
+\bibitem{higham2002} Higham, N.J. (2002). \textit{Accuracy and Stability of Numerical Algorithms} (2nd ed.). SIAM.
+\bibitem{muller2018} Muller, J.-M. et al. (2018). \textit{Handbook of Floating-Point Arithmetic} (2nd ed.). Birkh\"{a}user.
+\bibitem{demmel2008} Demmel, J. \& Hida, Y. (2003). ``Accurate and Efficient Floating Point Summation.'' \textit{SIAM Journal on Scientific Computing}, 25(5), pp. 1779--1803.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``IEEE Standard 754 for Binary Floating-Point Arithmetic''}
+
+Kahan described the development of the IEEE 754 floating-point standard and its importance for numerical computation. He explained how careful design of arithmetic formats and rounding rules prevents subtle errors that had plagued earlier systems. He demonstrated that a well-designed standard can serve both efficiency and portability. He warned against implementations that deviate from the standard and argued for its universal adoption.
+\section{Exercises}
+
+To develop the "Kahan Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Summation Experiment:} Write a loop that adds \texttt{1.0} to a sum one million times. Then write a loop that adds \texttt{0.000001} one million times. Why is the first result exact and the second one potentially wrong? (Hint: think about how the exponent changes as the sum grows.)
+    \item \textbf{The Catastrophic Cancellation Hunt:} Write a function to compute $\sqrt{x+1} - \sqrt{x}$ for large $x$ (say, $x = 10^{15}$). The naive computation suffers from catastrophic cancellation. Rewrite it to compute $\frac{1}{\sqrt{x+1} + \sqrt{x}}$ instead. Compare the results.
+    \item \textbf{The NaN Trace:} Write a program that produces a NaN (e.g., \texttt{0.0 / 0.0}). Determine what happens when you use that NaN in further computations. Does your language propagate NaN silently? Raise an exception? This is governed by the IEEE 754 exception handling model.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+William Kahan spent his career fighting for precision in an inherently imprecise medium. He understood that floating-point errors are not academic curiosities---they cause real-world failures: rockets that explode, bridges that vibrate themselves apart, medical devices that deliver the wrong dose.
+
+He famously argued that computer scientists have a moral obligation to understand the numerical behavior of their programs. When you write software that controls a physical system, ignorance is not an excuse. His legacy is the IEEE 754 standard, but his deeper contribution is the attitude that computational mathematics demands care, rigor, and humility.
+
+IEEE 754 is one of the most successful standards in computing history---it has never been superseded, and every CPU from x86 to ARM to RISC-V implements it faithfully. Modern developments such as \textbf{bfloat16} and \textbf{FP8} formats for deep learning training, \textbf{arbitrary-precision libraries} (MPFR, GNU MP), and \textbf{verified numerical algorithms} (used in aerospace and autonomous vehicles) extend Kahan's principles to new domains. For an undergraduate, Kahan's work matters because floating-point errors are not an abstract curiosity---they can crash rockets, misdiagnose patients, and bankrupt trading firms---and understanding them is a mark of professional maturity.
+
+
+\subsection{Try This: Floating-Point Pitfalls}
+Write a Python program that demonstrates three classic floating-point errors: (1) \texttt{0.1 + 0.2 != 0.3}, (2) catastrophic cancellation when computing \texttt{math.sqrt(x+1) - math.sqrt(x)} for large $x$, (3) accumulation error in \texttt{sum([0.1] * 10) != 1.0}. For each, explain the cause and implement a Kahan-style correction. How much does the correction help?
+
+\index{floating-point}
+\index{IEEE 754}
+\index{numerical analysis}
+
+\section{Open Questions}
+
+A pressing open question is how to design floating-point formats that are both energy-efficient and numerically robust for the sub-8-bit regimes needed at the edge of large language model inference. The frontier includes \textbf{posit arithmetic} and \textbf{universal number (Unum)} formats that offer variable-precision alternatives to IEEE 754, \textbf{stochastic rounding} techniques that turn rounding error into a zero-mean process, and \textbf{formal methods for numerical stability} that can prove bounds on error accumulation in deep neural networks. An undergraduate could write a test harness that compares IEEE 754 half-precision (FP16), bfloat16, and 8-bit posits on a standard numerical linear algebra task---such as solving a $100 \times 100$ linear system---and report which format minimizes worst-case relative error for a fixed energy budget.

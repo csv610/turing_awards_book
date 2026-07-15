@@ -1,0 +1,167 @@
+\chapter{2020: Alfred Aho \& Jeffrey Ullman}
+\index{Ullman, Jeffrey}
+\index{Aho, Alfred}
+\label{chap:2020_aho_ullman}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For fundamental algorithms and theory underlying programming language implementation and for synthesizing these results and those of others in their highly influential books, which educated generations of computer scientists.
+\end{quote}
+
+\section{The Problem}
+
+Many computer scientists fall into two camps: the theorists who prove theorems about abstract machines, and the practitioners who build compilers and databases. Alfred Aho and Jeffrey Ullman rejected this divide. Their core intuition was that \textbf{the deepest theory produces the most practical tools}.
+
+The theory of formal languages and automata is not an ivory-tower exercise. It tells you exactly how to build a parser. The theory of relational algebra is not abstract mathematics; it tells you exactly how to optimize a SQL query. For Aho and Ullman, understanding the theory \textit{is} the practical skill.
+
+For the undergraduate student, the intuition is this: \textbf{The theory you learn in your "hard" CS courses is power}. Aho and Ullman taught us that the mathematical foundations of computing---automata, formal languages, graph algorithms, data structures---are not obstacles to be endured on the way to "real" programming. They are the tools that make real programming possible.
+
+\section{Before}
+
+Before Aho and Ullman systematized the teaching of compiler construction, learning to build a compiler was an oral tradition.
+
+In the 1960s, if you wanted to build a compiler:
+\begin{itemize}
+    \item You read the source code of an existing compiler and tried to understand how it worked.
+    \item You apprenticed under someone who had built one before.
+    \item You learned by trial and error, with no theoretical framework to guide you.
+\end{itemize}
+
+The process was slow, error-prone, and the results were often fragile. Every compiler was a unique artifact, built with bespoke techniques that could not be easily applied to the next project.
+
+The naive intuition was that compiler construction was a "black art"---something you learned through experience, not from a book. Aho and Ullman showed that the process could be analyzed, systematized, and taught.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1960s and 1970s, building a compiler was an oral tradition passed from master to apprentice — each new compiler was a bespoke artifact, and the process was viewed as a black art that could not be systematized. Aho and Ullman noticed that the theory of formal languages and automata, which had been developed largely as pure mathematics, mapped directly onto the stages of compilation: regular expressions described tokens, context-free grammars described syntax, and attribute grammars described semantics. They observed that compiler construction was not a mysterious craft but an engineering discipline that could be decomposed into well-defined phases, each with its own formal theory and algorithms. This recognition that the apparently chaotic process of translation from human-readable code to machine instructions could be tamed by mathematical structure formed the foundation of the Dragon Book, which transformed compiler design from folklore into science.
+
+Aho and Ullman's textbook, \textit{Compilers: Principles, Techniques, and Tools} (universally known as the "Dragon Book" for its cover illustration), transformed compiler education.
+
+The book's key insight was to present compiler construction as a series of well-defined phases, each with its own theory and techniques:
+\begin{enumerate}
+    \item \textbf{Lexical analysis:} Converting raw text into tokens using finite automata.
+    \item \textbf{Syntax analysis:} Building a parse tree using context-free grammars and parsing algorithms (LL, LR, LALR).
+    \item \textbf{Semantic analysis:} Type checking and symbol table management using attribute grammars.
+    \item \textbf{Intermediate code generation:} Translating the parse tree to a machine-independent representation.
+    \item \textbf{Optimization:} Transforming the intermediate code to improve performance (constant folding, dead code elimination, loop optimization).
+    \item \textbf{Code generation:} Mapping the optimized intermediate code to the target machine's instruction set.
+    \item \textbf{Register allocation:} Deciding which variables live in registers at which times.
+\end{enumerate}
+
+Each phase is presented with its theoretical foundations and practical implementation techniques.
+
+\section{How It Works}
+
+\subsection{Automata Theory and Formal Languages}
+
+Aho and Ullman made fundamental contributions to the theory of automata and formal languages:
+\begin{itemize}
+    \item \textbf{Deterministic vs. nondeterministic automata:} Proving the equivalence of deterministic and nondeterministic finite automata, and developing the subset construction algorithm for converting one to the other.
+    \item \textbf{Context-free grammars:} Developing techniques for parsing, including the Cocke-Younger-Kasami (CYK) algorithm and the theory of LR parsing.
+    \item \textbf{Pattern matching:} Developing efficient algorithms for string matching, including the Aho-Corasick algorithm for finding all occurrences of a set of patterns in a text.
+\end{itemize}
+
+\subsection{The Aho-Corasick Algorithm}
+
+The Aho-Corasick algorithm is a classic example of the Aho-Ullman fusion of theory and practice. Given a set of patterns (keywords), it builds a finite automaton that can find all occurrences of any pattern in a text in linear time. The automaton is constructed by:
+\begin{enumerate}
+    \item Building a trie of the patterns.
+    \item Adding "failure links" that point to the longest proper suffix of the current prefix that is also a prefix of some pattern.
+    \item Traversing the text through the automaton, following the failure links when no match is found.
+\end{enumerate}
+
+This algorithm is used in intrusion detection systems (Snort), virus scanners, and text editors.
+
+\subsection{Database Theory}
+
+Ullman also made foundational contributions to database theory, particularly in the areas of query optimization and data integration. His work showed how to transform a declarative SQL query into an efficient execution plan using algebraic equivalences---a direct application of the "theory is practice" philosophy.
+
+
+\section{Tools and Systems}
+Aho and Ullman's tools are used by every programmer:
+
+\textbf{The Dragon Book (1986).} The standard textbook on compiler construction.
+
+\textbf{The Aho-Corasick Algorithm.} Finding all occurrences of multiple patterns simultaneously.
+
+\textbf{Theory of Computation.} Standard references on formal languages and complexity.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1974_knuth]{1974\_knuth}} --- Knuth's compiler theory is the foundation Aho and Ullman extended
+    \item \textbf{\hyperref[chap:1977_backus]{1977\_backus}} --- Backus's BNF grammar formalism is used in Aho and Ullman's parser theory
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The Standard Curriculum}
+
+Aho and Ullman's work defined the standard computer science curriculum. Their textbooks---not just the Dragon Book, but also books on automata theory, data structures, and database systems---have been used by millions of students worldwide.
+
+\subsection{Lex and Yacc}
+
+The tools \texttt{lex} (a lexical analyzer generator) and \texttt{yacc} (a parser generator) are based on the theory Aho and Ullman systematized. These tools allow a compiler writer to specify the grammar of a language and automatically generate the parser code. Every modern language parser is built with these tools or their descendants.
+
+\subsection{Modern Compiler Infrastructure}
+
+LLVM and GCC, the dominant compiler frameworks, follow the phase structure the Dragon Book established. When you compile a C++ program, it passes through lexical analysis, syntax analysis, optimization, and code generation---exactly as Aho and Ullman described.
+
+
+\paragraph{What Aho and Ullman Got Wrong.}
+
+\textbf{The Dragon Book was too theory-heavy.} Aho and Ullman's ``Dragon Book'' systematized compiler theory with formal grammars, automata, and parsing algorithms, but its heavy theoretical orientation meant that many practical compiler techniques---peephole optimization, instruction scheduling, register allocation---were underemphasized. Students who learned the Dragon Book often struggled to build real compilers that performed well on actual hardware.
+
+\textbf{Practical compiler construction needed more engineering.} The Dragon Book's focus on correctness (parsing the right language) overshadowed the harder engineering challenges of performance (generating fast code), portability (targeting diverse architectures), and usability (providing good error messages). Real-world compilers like GCC and LLVM succeeded by prioritizing these practical concerns over theoretical elegance.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{aho_dragon}
+A. V. Aho, M. S. Lam, R. Sethi, and J. D. Ullman, \textit{Compilers: Principles, Techniques, and Tools}, 2nd ed. Pearson, 2006.
+
+\bibitem{aho_turing}
+A. Aho and J. Ullman, ``The Theory of Parsing, Translation, and Compiling,'' ACM Turing Award Lecture, 2020. Available at \url{https://amturing.acm.org/bydate/2020.cfm}.
+
+\bibitem{aho_automata}
+A. V. Aho and J. D. Ullman, \textit{The Theory of Parsing, Translation, and Compiling}, Vols. 1--2. Prentice-Hall, 1972.
+
+\bibitem{aho_corasick}
+A. V. Aho and M. J. Corasick, ``Efficient String Matching: An Aid to Bibliographic Search,'' \textit{Communications of the ACM}, vol. 18, no. 6, pp. 333--340, 1975.
+
+\bibitem{llvm_ref}
+C. Lattner and V. Adve, ``LLVM: A Compilation Framework for Lifelong Program Analysis \& Transformation,'' \textit{Proceedings of the 2004 International Symposium on Code Generation and Optimization}, 2004.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``The Theory of Parsing, Translation, and Compiling''}
+
+Aho and Ullman reflected on their foundational contributions to parsing theory, formal languages, and compiler construction. They described how they systematized the theory of syntactic analysis and made it accessible to practitioners. They argued that the theory of computation provides essential foundations for understanding compilers and programming languages. They traced the influence of their work through decades of compiler technology development.
+\section{Exercises}
+
+To develop the "Aho-Ullman Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Aho-Corasick Simulation:} Build a trie for the patterns {"he", "she", "his", "hers"} and add failure links. Simulate the algorithm on the text "ushers". What patterns are found, and at what positions?
+    \item \textbf{The Parser Construction:} Write a BNF grammar for a simple arithmetic expression language (addition, multiplication, parentheses). Use a parser generator (like ANTLR or Bison) to create a parser from your grammar. Analyze a few expressions to see the parse trees.
+    \item \textbf{The Compiler Phase Identification:} Take a simple C program and compile it with \texttt{gcc -S} to see assembly output. Then compile with \texttt{gcc -S -O3}. Identify which phases of the compiler contributed to the differences between the two assembly outputs.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Alfred Aho and Jeffrey Ullman performed a great service to computer science: they crystallized its knowledge. Before them, the techniques of compiler construction, automata theory, and database systems were scattered across research papers, technical reports, and the minds of experts. After them, they were organized, systematized, and accessible to any student willing to study.
+
+This act of crystallization is one of the most important contributions a scientist can make. It transforms a field from a craft---learned through apprenticeship---into a science---learned through systematic study. Aho and Ullman built the textbooks that built the computer science profession.
+
+The compiler techniques systematized by Aho and Ullman---finite automata for lexical analysis, context-free grammars for parsing, and the phase structure of compilation---have held up completely and remain the standard approach taught worldwide. Modern developments include \textbf{LLVM}, which replaced the monolithic compiler with a modular, retargetable infrastructure, and \textbf{just-in-time compilation} used in Java and JavaScript engines for adaptive optimization. For an undergraduate, Aho and Ullman's greatest lesson is that theory and practice are deeply intertwined: the automata theory you learn in class directly translates into the tools (lex, yacc, ANTLR) used to build real compilers. This fusion of mathematical rigor with practical engineering is the hallmark of their monumental contribution.
+
+
+\subsection{Try This: Type Inference}
+Implement Hindley-Milner type inference in Python for a simple expression language. Given expressions like \texttt{\\x: x + 1} and \texttt{\\f: \\x: f(x)}, infer their types. Use unification to resolve type variables. Test on polymorphic expressions like \texttt{\\f: \\x: f(f(x))}. This is the type inference algorithm Aho and Ullman formalized.
+
+\index{compiler}
+\index{Dragon Book}
+\index{type inference}
+\index{automata theory}
+
+\section{Open Questions}
+
+A longstanding open challenge is \textbf{fully automatic parallelization}: can compilers automatically transform sequential programs into efficient parallel code, or must programmers explicitly express parallelism? The research frontier includes \textbf{just-in-time compilation} for dynamic languages like JavaScript and Python, and \textbf{machine learning for compiler optimization}---learning heuristics for register allocation and instruction scheduling from data. An undergraduate could explore by modifying the LLVM compiler infrastructure to add a simple optimization pass and measuring its impact on benchmark programs.

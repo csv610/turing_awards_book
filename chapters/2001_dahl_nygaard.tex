@@ -1,0 +1,178 @@
+\chapter{2001: Ole-Johan Dahl \& Kristen Nygaard}
+\index{Nygaard, Kristen}
+\index{Dahl, Ole-Johan}
+\label{chap:2001_dahl_nygaard}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} With Kristen Nygaard, for ideas fundamental to the emergence of object oriented programming, through their design of the programming languages Simula I and Simula 67.
+\end{quote}
+
+\section{The Problem}
+
+In the 1960s, programming was organized around actions: first do this, then do that, then do the other thing. This "procedural" model works well for simple, linear tasks, but it breaks down when programs become large and complex. Ole-Johan Dahl and Kristen Nygaard had a different vision: \textbf{what if programs were organized around the entities they model?}
+
+Their core intuition was that \textbf{the structure of a program should mirror the structure of the problem domain}. If you are simulating a factory, your program should have "Machine" objects, "Worker" objects, and "Product" objects, each with their own behaviors and relationships. The program becomes a model of the world, not a script of actions.
+
+For the undergraduate student, the intuition is this: \textbf{Organize your code around the things in your problem, not the steps in your process}. Dahl and Nygaard taught us that this alignment between code and concepts is the key to managing complexity in large systems.
+
+\section{Before}
+
+Before object-oriented programming, large programs were structured as monolithic procedures with global data.
+
+Imagine you are building a simulation of a shipping port. Ships arrive, dock, unload cargo, load new cargo, and depart. The procedural approach looks like:
+\begin{verbatim}
+MAIN PROGRAM:
+    Initialize ship table, cargo table, dock table.
+    LOOP:
+        Call ARRIVE(ship_id)
+        Call DOCK(ship_id, dock_id)
+        Call UNLOAD(ship_id, dock_id)
+        Call LOAD(ship_id, dock_id)
+        Call DEPART(ship_id, dock_id)
+    END LOOP
+
+SUBROUTINE ARRIVE(ship_id):
+    Find an empty slot in ship table.
+    Record arrival time.
+    RETURN.
+
+SUBROUTINE DOCK(ship_id, dock_id):
+    Check if dock is free.
+    Update dock table to "occupied".
+    Update ship table with dock location.
+    RETURN.
+\end{verbatim}
+
+The problem is that the data (ship table, dock table, cargo table) is separate from the procedures that operate on it. If you add a new type of ship (e.g., a tanker that needs special handling), you must modify all the procedures. The data and the code drift apart, and bugs multiply.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Programmers in the 1960s organized code around actions and procedures, with data structures shared globally across the program. Dahl and Nygaard, building simulations of complex real-world systems like factories and shipyards, noticed that their code became unmanageable because the structure of the program did not match the structure of the problem. They observed that a ship in their simulation had both state (capacity, cargo) and behavior (arrive, dock, unload) that naturally belonged together — and that every modeling challenge demanded the same coupling of data and procedures. This led them to invent the class as a linguistic construct that united state and behavior into a single, reusable unit.
+
+Dahl and Nygaard created Simula, a language designed for simulation, which introduced the \textbf{class} as the fundamental unit of organization.
+
+A Simula class combines data and behavior in a single package:
+\begin{verbatim}
+CLASS Ship;
+BEGIN
+    INTEGER id;
+    REAL capacity;
+    REAL cargoWeight;
+
+    PROCEDURE Arrive;
+    BEGIN
+        Log("Ship ", id, " arriving");
+    END;
+
+    PROCEDURE Dock(dockID);
+    BEGIN
+        ... 
+    END;
+END;
+\end{verbatim}
+
+The key innovations were:
+\begin{itemize}
+    \item \textbf{Encapsulation:} The Ship class contains both the data (id, capacity) and the procedures (Arrive, Dock). Other code interacts with a Ship object through its defined interface, not by directly manipulating its data.
+    \item \textbf{Inheritance:} A "Tanker" class can \textit{inherit} from "Ship" and add specialized behavior, without duplicating the common code.
+    \item \textbf{Instantiation:} You can create multiple "Ship" objects, each with its own state, from a single class definition.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{Classes as Types}
+
+Simula treated classes as types. If you declared a variable as \texttt{REF(Ship)}, it could only hold references to Ship objects (or objects of subclasses of Ship). This was the first time programming languages had a type system that matched the domain model.
+
+\subsection{The Simulation Engine}
+
+Because Simula was designed for discrete-event simulation, it included a built-in scheduler. Objects could "hold" for a period of simulated time, and the scheduler would reactivate them when the time elapsed. This allowed natural modeling of waiting, processing, and queuing behaviors.
+
+\subsection{Inheritance and Virtual Methods}
+
+Simula introduced virtual methods---methods that could be overridden in subclasses. This allowed a general "Dock" class to call \texttt{ship.UnloadCargo()} without knowing whether the ship was a container ship, a tanker, or a bulk carrier. The specific unload behavior was provided by the subclass. This is "polymorphism," though the term was coined later.
+
+
+\section{Tools and Systems}
+Dahl and Nygaard's tools transformed software design:
+
+\textbf{Simula 67.} The first object-oriented programming language with classes, objects, and inheritance.
+
+\textbf{Discrete Event Simulation.} Processes communicating by sending messages, influencing Smalltalk and Java.
+
+\textbf{The Class Hierarchy.} Organizing code into hierarchies for reuse and modularity.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2003_kay]{2003\_kay}} --- Kay's Smalltalk extends the object-oriented paradigm Dahl and Nygaard created
+    \item \textbf{\hyperref[chap:2008_liskov]{2008\_liskov}} --- Liskov's ADTs provide the theoretical foundation for object-oriented design
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{Java, C++, Python, and C\#}
+
+Every major language used in industry today--except for a few functional holdouts--embraces the object-oriented paradigm that Simula pioneered. When you write \texttt{class Car extends Vehicle} in Java, you are using inheritance exactly as Dahl and Nygaard defined it.
+
+\subsection{Design Patterns}
+
+The "Gang of Four" design patterns (Factory, Observer, Strategy, etc.) are all built on the foundation of classes, inheritance, and polymorphism. These patterns are solutions to common problems in OOP design, and they are direct descendants of the concepts Simula introduced.
+
+\subsection{The Limits of OOP}
+
+Not every problem fits the object-oriented mold. Functional programming, which organizes code around transformations of data rather than interactions of objects, has seen a resurgence. But even functional languages like Scala and OCaml incorporate Simula's class system. The paradigm Dahl and Nygaard created has proven to be not the only way, but an indispensable tool in the programmer's toolkit.
+
+
+\section{Turing Award Lecture: ``The Development of the Object-Oriented Programming Language Simula''}
+
+Dahl and Nygaard described the origins of object-oriented programming through the creation of Simula at the Norwegian Computing Center. They traced how simulation needs led to the concepts of classes, objects, inheritance, and dynamic binding. They argued that the object-oriented paradigm emerged naturally from the need to model real-world systems. They reflected on how these ideas influenced subsequent languages from Smalltalk to C++.
+\section{Exercises}
+
+To develop the "Dahl and Nygaard Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Domain Model:} Take a real-world system (e.g., a university registration system). Identify the "objects" in the system (students, courses, professors, classrooms). What data does each object hold? What behaviors does each have? Draw a class diagram showing the relationships.
+    \item \textbf{The Inheritance Hierarchy:} Design a class hierarchy for shapes (Circle, Square, Triangle, Rectangle). What common properties go in the base class? Which properties are specific to each subclass? How does inheritance reduce code duplication?
+    \item \textbf{The Encapsulation Audit:} Look at a piece of code you have written recently. Identify places where you accessed the internal data of another object directly. How would you redesign it to use methods instead? What does this buy you in terms of maintainability?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Dahl and Nygaard were Norwegians working on simulation of physical systems, and their thinking was deeply influenced by the idea that a computer program is a \textit{model} of reality. When you simulate a factory, you are not just writing code---you are building a representation of the world that can be studied, experimented with, and understood.
+
+This philosophy extends beyond simulation. Every program is a model of some aspect of the world: a banking system models financial transactions, a social network models human relationships, a game models a fictional universe. By organizing code around the objects in that model, Dahl and Nygaard showed that we can build software that is easier to understand, easier to change, and easier to reason about---because the structure of the code already reflects the structure of the problem.
+
+The core ideas of Dahl and Nygaard---classes, inheritance, encapsulation---have been overwhelmingly validated; they are the organizing principle for most industrial software today. However, strict class-based inheritance has been partly superseded by composition-based approaches (``prefer composition over inheritance'') and by languages that embrace functional paradigms alongside objects. Modern developments like Rust's ownership model and Go's interfaces show that the field is evolving toward more flexible type systems. For an undergraduate student, the lesson is that \textbf{organizing code around the concepts in your problem domain is timeless}, even as the specific mechanisms evolve.
+
+
+\subsection{Try This: Simula Objects in Python}
+Reimplement Simula's class/object model in Python. Create a \texttt{SimObject} base class with \texttt{activate()}, \texttt{passivate()}, and \texttt{schedule(delay)} methods. Implement a simulation clock and event queue. Simulate a simple queueing system (customers arriving, being served, leaving). Compare the object-oriented design to an equivalent imperative implementation.
+
+\paragraph{What Dahl and Nygaard Got Wrong.}
+
+\textbf{Simula was too slow for general use.} Simula's object-oriented model was elegant but its runtime was slow---simulating discrete events required significant overhead. The language was designed for simulation, not for general-purpose programming, and it never achieved widespread adoption outside of Scandinavia.
+
+\textbf{Single inheritance was too restrictive.} Simula's single inheritance model (each class can inherit from only one parent) was insufficient for many design patterns. Multiple inheritance---which Simula did not support---became common in C++ and other languages, introducing new problems (the diamond problem) that Dahl and Nygaard had avoided by omission.
+
+\textbf{OOP was over-hyped.} The success of Simula's ideas in C++ and Java led to decades of ``object-oriented design'' orthodoxy that often produced over-engineered, hard-to-maintain code. The pendulum has swung back toward functional programming and simpler designs, suggesting that OOP was oversold as a universal paradigm.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{dahl1966} Dahl, O.-J. \& Nygaard, K. (1966). ``SIMULA---An Algol-Based Simulation Language.'' \textit{Communications of the ACM}, 9(9), pp. 671--678.
+\bibitem{dahl2001} Dahl, O.-J. \& Nygaard, K. (2001). ``The Development of the Object-Oriented Programming Language Simula.'' \textit{Communications of the ACM}, 37(4), pp. 109--115.
+\bibitem{meyer1997} Meyer, B. (1997). \textit{Object-Oriented Software Construction} (2nd ed.). Prentice Hall.
+\bibitem{gamma1994} Gamma, E., Helm, R., Johnson, R. \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
+\bibitem{cox1986} Cox, B.J. (1986). \textit{Object-Oriented Programming: An Evolutionary Approach}. Addison-Wesley.
+\bibitem{nygaard2009} Nygaard, K. \& Dahl, O.-J. (2009). ``The Development of the Simula Languages.'' In \textit{History of Programming Languages}, Vol. 2, pp. 325--387.
+\bibitem{stroustrup1985} Stroustrup, B. (1985). \textit{The C++ Programming Language}. Addison-Wesley.
+\end{thebibliography}
+
+\index{object-oriented programming}
+\index{Simula}
+\index{class}
+\index{inheritance}
+
+\section{Open Questions}
+
+Despite the universal adoption of object-oriented ideas, fundamental questions remain about how to combine OOP with immutable data and effect systems---witness the tension between Rust's ownership model and classical inheritance. The research frontier is exploring ``algebraic effects,'' which generalize message passing while decoupling what a program does from how that behavior is implemented, and gradual typing systems that bridge dynamic and static OOP. A long-standing open problem is whether we can design a type system that supports both deep composition hierarchies \textit{and} safe, predictable parallel execution. An undergraduate researcher could explore this by building a small interpreter in Python or OCaml that adds one novel feature---say, first-class classes or a simple effect handler---to a minimal OOP language, and analyzing how it changes the programming model. Such a project directly traces back to the questions Dahl and Nygaard first posed with Simula: what is the \textit{right} unit of modularity?

@@ -1,0 +1,158 @@
+\chapter{1990: Fernando Corbató}
+\index{Corbato, Fernando}
+\label{chap:1990_corbato}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For his pioneering work organizing the concepts and leading the development of the general-purpose, large-scale, time-sharing and resource-sharing computer systems, CTSS and Multics.
+\end{quote}
+
+\section{The Problem}
+
+In the early days of computing, the relationship was one-to-one: one computer, one job, one user. You submitted your punched cards, waited hours for the result, and hoped the machine was available when you needed it. Fernando Corbató asked: \textbf{What if a computer could serve many people at once, with each person feeling like they had the machine to themselves?}
+
+His core intuition was that \textbf{the CPU is fast enough to fool humans}. A single instruction takes microseconds, but a human typing takes milliseconds. Between keystrokes, the CPU can do millions of operations for other users. By rapidly switching between users, the computer creates the illusion that each user has their own dedicated machine.
+
+For the undergraduate student, the intuition is this: \textbf{Concurrency is not just about efficiency; it is about interactivity}. Corbató taught us that by sharing a computer among many users, we could transform computing from a batch-oriented, arms-length activity into a responsive, collaborative medium.
+
+\section{Before}
+
+Before time-sharing, using a computer was a ritual of patience.
+
+Imagine you are a graduate student in 1959. You have written a program to simulate a physical system. To run it:
+\begin{enumerate}
+    \item \textbf{Write the code:} You write your FORTRAN program on a coding sheet.
+    \item \textbf{Keypunch:} A keypunch operator transcribes your coding sheet onto punched cards. If they make a mistake, your program will fail.
+    \item \textbf{Submit:} You take your stack of cards to the computer center and hand them to the operator.
+    \item \textbf{Wait:} Your job joins a queue. Depending on demand, you wait hours or overnight.
+    \item \textbf{Collect:} You pick up your output---a printed listing and possibly a stack of paper with results.
+    \item \textbf{Debug:} If there is an error, you fix it on the coding sheet and repeat the entire cycle.
+\end{enumerate}
+
+A single typo could cost a full day. This environment discouraged exploration and penalized experimentation. The naive intuition was that computers were too expensive to be "wasted" on interactive use---every CPU cycle had to be maximally utilized, even if that meant inconveniencing the humans.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+The prevailing wisdom held that a computer was too expensive to waste on idle time between keystrokes---every CPU cycle should be filled with productive work, which meant batch processing. Corbató noticed that the gap between a CPU's speed and a human's speed was so vast that a single machine could serve dozens of interactive users simultaneously through rapid time-slicing, with no user perceiving the delay. This observation---that interactive responsiveness was more valuable than raw utilization---launched the time-sharing revolution and transformed the computer from a batch calculator into a collaborative tool.
+
+Corbató's "Aha!" moment was the design of a system where \textbf{the CPU gives each user a small "time slice" in rapid rotation}.
+
+The core mechanism is simple:
+\begin{enumerate}
+    \item A timer is set to interrupt the CPU every $T$ milliseconds (typically 10-100 ms).
+    \item When the timer fires, the operating system saves the current user's state (registers, program counter) into a "process control block."
+    \item The OS loads the saved state of the next user in the queue.
+    \item The CPU resumes execution for the next user.
+    \item Repeat at $T$ milliseconds, cycling through all active users.
+\end{enumerate}
+
+Because the time slice is shorter than human perception, each user sees their commands executed instantly---even though the CPU is actually serving dozens of other users in between.
+
+\section{How It Works}
+
+\subsection{CTSS (Compatible Time-Sharing System)}
+
+Corbató's first system, CTSS, was built on an IBM 7090 mainframe. It supported up to 30 simultaneous users, each with a terminal. CTSS introduced:
+\begin{itemize}
+    \item \textbf{Interactive text editors:} Users could edit files in real time, seeing changes immediately.
+    \item \textbf{Remote login:} Users could access the system from terminals located across the MIT campus.
+    \item \textbf{File sharing:} Users could read and write shared files, enabling collaboration.
+\end{itemize}
+
+\subsection{Multics: The Grand Vision}
+
+Corbató's follow-up, Multics (Multiplexed Information and Computing Service), was even more ambitious. It aimed to create a "utility" computing service---like electricity or telephone---available to anyone, anywhere, anytime.
+
+Multics introduced concepts that are now universal:
+\begin{itemize}
+    \item \textbf{Hierarchical file system} with access control lists (ACLs) for security.
+    \item \textbf{Dynamic linking:} Libraries loaded at runtime, not compile time.
+    \item \textbf{Relocation and protection} in hardware: Each user's memory was isolated from others.
+    \item \textbf{Online reconfiguration:} Hardware could be added or removed without shutting down the system.
+\end{itemize}
+
+Multics was too complex and expensive for widespread adoption, but its ideas directly influenced UNIX (which Ken Thompson created after working on Multics).
+
+\subsection{The Scheduling Problem}
+
+Corbató also contributed to the theory of scheduling. He studied how to allocate CPU time fairly among users, balancing responsiveness for interactive users with throughput for batch jobs. This work laid the foundation for modern scheduling algorithms used in Linux, Windows, and macOS.
+
+
+\section{Tools and Systems}
+Corbató's tools enabled interactive computing:
+
+\textbf{CTSS (1961).} The first practical time-sharing system, allowing multiple users to interact simultaneously.
+
+\textbf{Multics (1964).} Pioneering hierarchical file systems, access control lists, and ring-based memory protection. Directly influenced UNIX.
+
+\textbf{Password Security.} CTSS introduced individual user passwords for access control.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1992_lampson]{1992\_lampson}} --- Lampson's work on systems builds on Corbato's time-sharing innovations
+    \item \textbf{\hyperref[chap:2009_thacker]{2009\_thacker}} --- Thacker's Alto extends Corbato's interactive computing vision
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{Cloud Computing}
+
+Corbató's vision of computing as a "utility"---available on demand, metered by usage---is the exact model of modern cloud computing. AWS, Azure, and Google Cloud are essentially Multics at planetary scale: shared infrastructure that gives each customer the illusion of a private data center.
+
+\subsection{Process Scheduling in Modern OSes}
+
+Every time you have 20 browser tabs open while running a video call and a compiler, your operating system is using Corbató's time-slicing technique. The Linux Completely Fair Scheduler (CFS) and the Windows NT scheduler are direct descendants of the scheduling algorithms Corbató developed for CTSS.
+
+\subsection{The Terminal and The Shell}
+
+The interactive command-line interface---the shell---is a Corbató invention. Before time-sharing, there was no "prompt" where you typed commands and got responses. The shell is the user interface of the time-shared computer, and it remains one of the most powerful tools in computing.
+
+
+\paragraph{What Corbató Got Wrong.}
+
+\textbf{Time-sharing introduced security vulnerabilities.} Corbató's shared-resource model---multiple users on one machine---created entirely new attack surfaces. Shared memory, shared file systems, and shared CPU time meant that one user could potentially access another user's data or disrupt the system. The security challenges of time-sharing proved far harder than Corbató anticipated, and many of the access control mechanisms he developed were eventually superseded by hardware-enforced isolation.
+
+\textbf{Multics was overly ambitious and slow to deploy.} Corbató's Multics project, while technically brilliant, took nearly a decade to reach production status and consumed enormous resources. The ``better is the enemy of good'' problem afflicted Multics: its ambition for security, reliability, and modularity resulted in a system too complex and expensive for widespread adoption. UNIX, which borrowed Multics ideas but kept them simple, succeeded where Multics did not.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{corbato1963} Corbató, F.J. et al. (1963). \textit{The Compatible Time-Sharing System: A Programmer's Guide}. MIT Press.
+\bibitem{corbato1965} Corbató, F.J. \& Vyssotsky, V.A. (1965). ``Introduction and Overview of the Multics System.'' \textit{Proceedings of the Fall Joint Computer Conference}, AFIPS, pp. 185--196.
+\bibitem{corbato1991} Corbató, F.J. (1991). ``On Building Systems That Will Fail.'' \textit{Communications of the ACM}, 34(9), pp. 29--41.
+\bibitem{saltzer1975} Saltzer, J.H. \& Schroeder, M.D. (1975). ``The Protection of Information in Computer Systems.'' \textit{Proceedings of the IEEE}, 63(9), pp. 1278--1308.
+\bibitem{ossanna1975} Ossanna, J.F. \& Saltzer, J.H. (1975). ``The Evolution of Time-Sharing at MIT.'' Technical Report, MIT Laboratory for Computer Science.
+\bibitem{levinson1998} Levinson, H. (1998). ``Time Sharing and CTSS.'' \textit{The Computer History Museum}, pp. 1--12.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``On Building Systems That Will Fail''}
+
+Corbató reflected on the inevitability of system failures and what can be learned from them. He drew on his experience with time-sharing systems, Multics, and other large-scale projects to identify patterns of failure. He argued that complexity is the fundamental enemy of reliability and that modularity and clean interfaces are essential defenses. He offered practical wisdom about managing the tension between ambition and reliability in system design.
+\section{Exercises}
+
+To develop the "Corbató Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Context Switch Experiment:} Write two programs. One does a CPU-intensive calculation (e.g., computing prime numbers). The other sleeps for 5 ms between each calculation. Run them simultaneously on a single CPU (you can limit affinity on most OSes). Measure how many primes each can compute in 10 seconds. How does the sleeping program affect the throughput of the compute-bound one?
+    \item \textbf{The Response Time Test:} Open a terminal and run a program that goes into an infinite loop (\texttt{while true; do true; done}). Does your system become unresponsive? If not, why not? If so, what does this tell you about the priority of the scheduler?
+    \item \textbf{The Multics Thought Experiment:} Imagine designing a "utility computing" system for a university in 1965. What features would you need? How would you bill users? How would you prevent one user from crashing the whole system? Compare your answers to the features of modern cloud platforms.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Fernando Corbató believed that computing was too important to be reserved for a privileged few. His vision of time-sharing was democratic: it brought computing power to hundreds of users, not just the select few who had access to the machine room.
+
+He understood that interactivity changes the way people think. When you can experiment, try things out, and see results immediately, you learn faster and think more creatively. Time-sharing turned the computer from a calculator into a laboratory for the mind. This vision---of computing as an interactive, collaborative, shared medium---is the foundation upon which the modern digital world is built.
+
+Corbató's core insight---that a single CPU can be shared among many users via rapid time-slicing---was entirely correct and remains the foundation of every modern operating system. His ideas have been extended far beyond mainframes: \textbf{virtualization} gives each \textit{guest OS} the illusion of owning the hardware, \textbf{containers} (cgroups, namespaces) share a single kernel among isolated user spaces, and \textbf{cloud computing} meters CPU, memory, and storage as a utility --- exactly the Multics vision at planetary scale. For an undergraduate today, understanding time-sharing is the gateway to reasoning about concurrency, scheduling, and resource abstraction, which are the core challenges of every modern distributed system.
+
+
+\subsection{Try This: Time-Sharing Simulation}
+Simulate a simple time-sharing system in Python. Create a pool of 4 ``users'' (threads) and a round-robin scheduler with a time quantum of 2ms. Each user has a different task (compute factorial, sum a range, etc.). Measure the turnaround time for each user under: (1) batch processing (one at a time), (2) round-robin scheduling. How does the average turnaround time compare?
+
+\index{time-sharing}
+\index{Multics}
+\index{CTSS}
+
+\section{Open Questions}
+
+Despite five decades of progress, scheduling remains an art as much as a science --- modern datacenters run workloads with wildly different requirements (latency-sensitive web servers, throughput-oriented batch jobs, GPU-accelerated ML training), and no single scheduling policy dominates. The research frontier is \textbf{co-scheduling across resources}: how does an OS (or hypervisor) jointly allocate CPU, memory, cache, and network bandwidth to meet diverse service-level objectives? For an undergraduate, a concrete entry point is to implement a small jitter-bounded scheduler (e.g., a Constant Bandwidth Server for a real-time task) and measure its behavior against the Linux Completely Fair Scheduler under mixed workloads.

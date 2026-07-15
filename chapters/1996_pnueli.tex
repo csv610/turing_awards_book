@@ -1,0 +1,156 @@
+\chapter{1996: Amir Pnueli}
+\index{Pnueli, Amir}
+\label{chap:1996_pnueli}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For seminal work introducing temporal logic into computing science and for outstanding contributions to program and system verification.
+\end{quote}
+
+\section{The Problem}
+
+Standard mathematical logic deals with static truths: "2 + 2 = 4" is true, and it is always true. But computer programs are dynamic---they change over time. A program starts in one state, executes instructions, and transitions through a sequence of states. Amir Pnueli asked: \textbf{How do we reason about systems that evolve?}
+
+His core intuition was that \textbf{we need a logic that explicitly includes time}. Not just "this is true," but "this will eventually become true" and "this will never be true" and "this has always been true since the system started."
+
+For the undergraduate student, the intuition is this: \textbf{In concurrent and reactive systems, the order of events matters as much as the events themselves}. Pnueli taught us that proving a system correct means proving properties of its behavior over time, not just properties of its final state.
+
+\section{Before}
+
+Before Pnueli's temporal logic, verifying the behavior of concurrent systems was done by testing---and hoping.
+
+Consider a simple "mutual exclusion" protocol, where two threads share a resource and must ensure they do not use it simultaneously. The programmer writes the code, adds some locks, and tests it with two threads. It works. Then they test it with ten threads. It works. But is it correct? Could there be a sequence of events---a particular interleaving of thread executions---that leads to a crash?
+
+The problem is that concurrent systems have an astronomical number of possible interleavings. Testing can only cover a tiny fraction. The naive intuition was that if you tested enough scenarios and saw no crashes, your system was probably correct. Pnueli showed that "probably correct" is not a standard we should accept.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Logicians and computer scientists had long reasoned about programs as static mathematical objects — a program was correct or incorrect, like a theorem, judged by its final output. Pnueli noticed that reactive systems (operating systems, network protocols, flight controllers) never terminate, so their correctness cannot be a snapshot property. He observed that what matters for these systems is the unfolding behavior over time: safety ("nothing bad ever happens"), liveness ("something good eventually happens"), and fairness ("every process gets its turn"). This demanded a logic with temporal operators that no static logic could express.
+
+Pnueli introduced \textbf{Temporal Logic} as a formalism for specifying and reasoning about the behavior of programs over time.
+
+Temporal Logic extends standard propositional logic with four key operators:
+
+\begin{itemize}
+    \item $\Box P$ ("Always P"): P is true now and will remain true forever.
+    \item $\Diamond P$ ("Eventually P"): P will become true at some point in the future.
+    \item $\bigcirc P$ ("Next P"): P will be true in the next time step.
+    \item $P \ \mathcal{U}\ Q$ ("P Until Q"): P is true until Q becomes true.
+\end{itemize}
+
+With these operators, we can express the properties we care about in concurrent systems:
+\begin{itemize}
+    \item \textbf{Safety:} $\Box \lnot (critical_i \land critical_j)$ --- "It is never the case that two threads are in their critical sections simultaneously."
+    \item \textbf{Liveness:} $\Box (requested \rightarrow \Diamond served)$ --- "Every request is eventually served."
+    \item \textbf{Fairness:} $\Box \Diamond enabled \rightarrow \Box \Diamond executed$ --- "If a process is infinitely often enabled, it is infinitely often executed."
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{The Model Checking Problem}
+
+Pnueli's temporal logic led to the development of \textbf{Model Checking}: given a model of a system (typically a finite state machine) and a temporal logic formula, does the model satisfy the formula?
+
+The model checking algorithm works as follows:
+\begin{enumerate}
+    \item Represent the system's state space as a directed graph, where nodes are states and edges are transitions.
+    \item Convert the temporal logic formula into a set of constraints on the state graph.
+    \item Traverse the graph to verify that all states and paths satisfy the constraints.
+\end{enumerate}
+
+If the model fails the formula, the model checker produces a "counterexample trace"---an actual execution path that violates the property. This is immensely useful for debugging: instead of just being told "your system is wrong," the developer sees the exact sequence of events that leads to the failure.
+
+\subsection{The State Explosion Problem}
+
+The fundamental challenge of model checking is "state explosion": the number of states grows exponentially with the number of components in the system. A system with 100 Boolean variables has $2^{100}$ states---far too many to enumerate.
+
+Pnueli and others developed techniques to mitigate this:
+\begin{itemize}
+    \item \textbf{Symbolic model checking:} Represent sets of states using Boolean formulas (BDDs), which can often represent large state spaces compactly.
+    \item \textbf{Abstraction:} Simplify the system model while preserving the properties being checked.
+    \item \textbf{Compositional reasoning:} Verify components separately and combine the results.
+\end{itemize}
+
+\subsection{The "No Deadlock" Guarantee}
+
+A classic application of temporal logic is proving the absence of deadlock. A deadlock occurs when two or more threads are each waiting for the other to release a resource. This can be expressed in temporal logic as: there is a state from which no thread can make progress. A model checker can verify that no such state exists in the system.
+
+
+\section{Tools and Systems}
+Pnueli's tools revolutionized software verification:
+
+\textbf{Temporal Logic (1977).} For reasoning about concurrent program behavior over time.
+
+\textbf{The CTL/CTL* Framework.} Computational Tree Logic for branching-time specifications.
+
+\textbf{Program Verification Tools.} SPIN, NuSMV, and TLA+ that verify concurrent systems.
+\section{Impact Today}
+
+\subsection{Hardware Verification}
+
+Temporal logic model checking is standard practice in the hardware industry. Intel, AMD, and ARM use model checkers to verify that their CPU designs are free from deadlocks, livelocks, and other concurrency bugs. A single bug in a processor that ships millions of units is catastrophic---model checking catches these bugs before silicon.
+
+\subsection{Software Verification in the Cloud}
+
+Microsoft's Terminator project uses temporal logic to verify that Windows device drivers will eventually terminate. Amazon Web Services uses model checking to verify the correctness of its distributed systems, including the DynamoDB consistency protocol.
+
+\subsection{Autonomous Systems}
+
+Self-driving cars and drones are safety-critical concurrent systems. Temporal logic is used to specify and verify properties like: "When the car detects an obstacle, it will eventually come to a stop" ($\Box (obstacle \rightarrow \Diamond stopped)$).
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2007_clarke_emerson_sifakis]{2007\_clarke\_emerson\_sifakis}} --- Model checking automates temporal logic verification
+    \item \textbf{\hyperref[chap:2013_lamport]{2013\_lamport}} --- Lamport's TLA+ is a practical temporal specification language
+\end{itemize}
+\paragraph{What Pnueli Got Wrong.}
+
+\textbf{Temporal logic verification was too labor-intensive.} Pnueli's temporal logic framework required writing formal specifications by hand for every property to be verified. For large systems with hundreds of concurrent components, this specification burden was prohibitive. Model checking, which automated the verification process, proved more scalable than Pnueli's theorem-proving approach, and the field moved away from manual temporal logic reasoning toward automated tools.
+
+\textbf{Verification engineering never became a profession.} Pnueli predicted that verification engineering would become as important as software engineering, but this prediction has not been fully realized. Most software is still tested rather than formally verified, and the formal methods community remains a small niche within the broader software industry. The practical barriers to formal verification---cost, expertise, tool maturity---proved higher than Pnueli anticipated.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{pnueli1977} Pnueli, A. (1977). ``The Temporal Logic of Programs.'' \textit{Proceedings of the 18th IEEE FOCS}, pp. 46--57.
+\bibitem{pnueli1996} Pnueli, A. (1996). ``Verification Engineering: A Future Profession.'' \textit{Communications of the ACM}, 39(1), pp. 63--68.
+\bibitem{clarke2009} Clarke, E.M., Emerson, E.A. \& Sifakis, J. (2009). ``Model Checking: Algorithmic Verification and Debugging.'' \textit{Communications of the ACM}, 52(11), pp. 74--84.
+\bibitem{baier2008} Baier, C. \& Katoen, J.-P. (2008). \textit{Principles of Model Checking}. MIT Press.
+\bibitem{holzmann2003} Holzmann, G.J. (2003). \textit{The SPIN Model Checker: Primer and Reference Manual}. Addison-Wesley.
+\bibitem{lamport1994} Lamport, L. (1994). ``The Temporal Logic of Actions.'' \textit{ACM TOPLAS}, 16(3), pp. 872--923.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Verification Engineering: A Future Profession''}
+
+Pnueli argued that formal verification of software and hardware systems will become an essential engineering discipline. He described how temporal logic provides a natural framework for specifying and verifying concurrent and reactive systems. He traced the development of model checking and theorem proving techniques. He predicted that verification engineering would become as important as software engineering itself.
+\section{Exercises}
+
+To develop the "Pnueli Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Temporal Translation:} Take the following English specifications and translate them into temporal logic: (a) "The elevator will never move with the door open." (b) "Every time you press the call button, an elevator will eventually arrive." (c) "The traffic light is never green in both directions simultaneously."
+    \item \textbf{The Counterexample Walkthrough:} Consider two threads sharing a resource, each following a "lock-then-use-then-unlock" pattern. Describe an interleaving that leads to both threads being in the critical section simultaneously. What temporal property does this violate?
+    \item \textbf{The Fairness Assumption:} If a scheduler starves a thread (never gives it CPU time), then the thread's "eventually" properties will not hold. Formulate a fairness assumption in temporal logic that prevents this. What happens to the system's guarantees if the fairness assumption does not hold?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Amir Pnueli added time to logic. This was a profound conceptual leap. Before him, logicians and computer scientists thought of correctness as a property of a single state or a static relationship. Pnueli showed that the time dimension---the sequence of states that a system passes through---is essential to understanding correctness.
+
+His work is the foundation of our ability to build reliable concurrent, distributed, and reactive systems. In a world where every computer is a parallel, event-driven, always-on device, Pnueli's temporal logic is the lens through which we understand correctness.
+
+Temporal logic and model checking have held up as the \textit{de facto} standard for verifying concurrent and reactive systems --- Intel, AMD, ARM, and Amazon all use industrial model checkers rooted in Pnueli's framework. \textbf{The state-explosion problem remains the central challenge}, but symbolic methods (BDDs), SAT-based bounded model checking, and compositional reasoning have extended the reach of verification dramatically. For an undergraduate, Pnueli's work is the best argument for studying formal logic: temporal logic turns hand-waving about ``safety'' and ``liveness'' into precise, checkable specifications, and model checking gives you the satisfying experience of proving a concurrent program correct rather than just testing it.
+
+
+\subsection{Try This: Model Checking}
+Write a simple model checker in Python. Define a system as a state machine (states, transitions) and a property in temporal logic (e.g., ``eventually, a state where \texttt{x > 0} is reached''). Enumerate all reachable states and check whether the property holds in all of them. Test on a simple mutual exclusion protocol and verify that it satisfies safety (no two processes in critical section simultaneously).
+
+\index{temporal logic}
+\index{model checking}
+\index{program verification}
+
+\section{Open Questions}
+
+The state-explosion problem remains the central obstacle --- verifying a concurrent system with hundreds of interacting components is still exponentially hard in the worst case. The frontier has moved to \textbf{symbolic and statistical verification}: using SAT solvers, binary decision diagrams, or Monte Carlo sampling to scale to industrial-size systems. A second frontier is \textbf{verification of learning-enabled systems}: how do you prove that a neural-network controller for a drone satisfies temporal safety properties? An undergraduate can get started by implementing a simple explicit-state model checker for a tiny concurrent language (e.g., two processes with locks), generating counterexample traces, and observing state explosion firsthand as the number of processes grows.

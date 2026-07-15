@@ -1,0 +1,160 @@
+\chapter{2010: Leslie Valiant}
+\index{Valiant, Leslie}
+\label{chap:2010_valiant}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For transformative contributions to the theory of computation, including the theory of probably approximately correct (PAC) learning, the complexity of enumeration and of algebraic computations, and the theory of parallel computation.
+\end{quote}
+
+\section{The Problem}
+
+Before the 1980s, "machine learning" was more art than science. Researchers tried different algorithms, tested them on data, and reported whether they worked. There was no theory to explain \textit{why} an algorithm could learn from examples, or how many examples it needed. Leslie Valiant changed this by asking: \textbf{What does it mean, mathematically, for a machine to learn?}
+
+His core intuition was that \textbf{learning is a computational problem, just like sorting or graph search}. It has well-defined inputs (training examples), outputs (a hypothesis), and resource constraints (time and number of examples). We can prove theorems about learning---upper bounds on the number of examples needed, guarantees on the accuracy of the learned hypothesis.
+
+For the undergraduate student, the intuition is this: \textbf{A "learned" model is not magical; it is the result of a computable process with known guarantees}. Valiant taught us that the power and limits of machine learning can be understood through complexity theory.
+
+\section{Before}
+
+Before Valiant's PAC learning framework, the approach to machine learning was largely empirical.
+
+Imagine you want to teach a computer to recognize handwritten digits. In the 1970s, you might:
+\begin{enumerate}
+    \item Collect a dataset of handwritten digits (say, 100 examples of each digit).
+    \item Try a few different algorithms: template matching, nearest neighbor, a small neural network.
+    \item Test each algorithm on a held-out set.
+    \item Pick the one with the best accuracy.
+\end{enumerate}
+
+The problem is: how do you know if 100 examples per digit is enough? What if you need 10,000? What if no algorithm in your collection can ever learn the task, regardless of how much data you give it? There was no theoretical framework to answer these questions.
+
+The naive intuition was that learning is a "try it and see" activity. Valiant showed that learning can be analyzed theoretically, with rigorous bounds on sample complexity and computational complexity.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Machine learning in the 1970s and early 1980s was an empirical discipline: researchers tried algorithms on datasets and reported whether they worked, with no theoretical understanding of why. Valiant noticed that learning had a structure that could be analyzed mathematically — that one could ask precise questions about sample complexity (how many examples are needed) and computational complexity (how much time is required) and prove theorems with rigorous bounds. He saw that without this mathematical foundation, there was no way to know whether a learning algorithm would generalize, or how much data was sufficient, or even whether a given concept was learnable at all.
+
+Valiant introduced the \textbf{Probably Approximately Correct (PAC)} learning framework, which formalizes what it means for an algorithm to learn from examples.
+
+The setup:
+\begin{itemize}
+    \item There is an unknown "concept" $c$ (e.g., "this image contains a cat") that belongs to a known class of concepts $C$ (e.g., all conjunctions of Boolean features).
+    \item The learner receives labeled examples $(x, c(x))$, where $x$ is drawn from an unknown distribution $D$.
+    \item The learner produces a hypothesis $h$ that approximates $c$.
+\end{itemize}
+
+The PAC guarantee: for any $\epsilon > 0$ and any $\delta > 0$, the learner will, with probability at least $1-\delta$, produce a hypothesis $h$ whose error is at most $\epsilon$. Crucially, the number of examples required depends only on $\epsilon$, $\delta$, and the complexity of the concept class $C$---not on the distribution $D$ or the specific concept $c$.
+
+\section{How It Works}
+
+\subsection{Measuring Concept Complexity}
+
+Valiant's framework was extended by Vapnik and Chervonenkis, who introduced the Vapnik-Chervonenkis (VC) dimension as a measure of the complexity of a concept class. The VC dimension is the size of the largest set of points that the concept class can "shatter"---that is, label in all possible ways.
+
+For example, axis-aligned rectangles in the plane have VC dimension 4. There exists a set of 4 points that can be labeled in all $2^4 = 16$ possible ways by some rectangle, but no set of 5 points can be shattered.
+
+The VC dimension gives a tight bound on the sample complexity: a concept class with VC dimension $d$ requires $\mathcal{O}(d/\epsilon)$ examples to PAC-learn.
+
+\subsection{The Sample Complexity Bound}
+
+One of Valiant's key results is that the number of examples needed for PAC learning is proportional to the VC dimension of the concept class and inversely proportional to the desired error rate:
+
+\[
+m \geq \frac{1}{\epsilon} \left(4 \log_2 \frac{2}{\delta} + 8d \log_2 \frac{13}{\epsilon}\right)
+\]
+
+This tells us that learning is feasible if and only if the concept class has finite VC dimension. It is a fundamental limit: no algorithm, no matter how clever, can learn a concept class with infinite VC dimension from a finite number of examples.
+
+\subsection{The Counting Arguments}
+
+Valiant used "counting arguments" to prove that certain concept classes cannot be learned efficiently. If the number of possible concepts is exponential in the number of examples needed to distinguish them, then no polynomial-time learning algorithm exists. These results established the field of "computational learning theory."
+
+
+\section{Tools and Systems}
+Valiant's tools connect theory to learning:
+
+\textbf{PAC Learning (1984).} The Probably Approximately Correct framework for learnability.
+
+\textbf{The Valiant-Vazirani Theorem.} Unique satisfying assignment detection is NP-complete.
+
+\textbf{Permanent Computation.} Computing the permanent is \#P-complete.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1995_blum]{1995\_blum}} --- Blum's complexity theory provides the framework for Valiant's PAC learning
+    \item \textbf{\hyperref[chap:2011_pearl]{2011\_pearl}} --- Pearl's probabilistic reasoning complements Valiant's learning theory
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{PAC Learning in Practice}
+
+Modern deep learning operates far beyond the guarantees of PAC learning theory. Neural networks can have millions of parameters and VC dimensions in the billions, yet they generalize well. This is the "paradox of deep learning"---the models have enough capacity to memorize the training data, but they learn generalizable patterns instead. Understanding why remains an open problem, and Valiant's framework provides the language for describing it.
+
+\subsection{Federated Learning and Privacy}
+
+Valiant's work on learning from labeled examples is the foundation of supervised learning. In the modern era, concerns about data privacy have led to "federated learning," where models are trained across decentralized devices without sharing raw data. The PAC framework provides the theoretical basis for understanding how much data is needed and what guarantees can be made.
+
+\subsection{The Role of Theory in AI}
+
+Valiant's work reminds us that AI is not just engineering---it is a branch of theoretical computer science. The questions he raised---What can be learned? From how many examples? In how much time?---are the foundational questions of machine learning.
+
+
+\paragraph{What Valiant Got Wrong.}
+
+\textbf{PAC learning assumed too much about data.} Valiant's PAC framework assumed that training data is independently and identically distributed (IID) from the true data distribution. In practice, real-world data is rarely IID---it has temporal correlations, distribution shifts, and adversarial structure. The sample complexity bounds derived under IID assumptions can be wildly optimistic when these assumptions are violated.
+
+\textbf{The theory didn't explain deep learning's success.} PAC learning's sample complexity bounds suggest that the hypothesis classes used by deep neural networks (with billions of parameters) should massively overfit. Yet deep networks generalize well, a phenomenon that the PAC framework cannot explain. The gap between Valiant's theory and modern deep learning practice revealed that the theory was missing something fundamental about how neural networks learn.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{valiant_1984}
+L. G. Valiant, ``A Theory of the Learnable,'' \textit{Communications of the ACM}, vol. 27, no. 11, pp. 1134--1142, 1984.
+
+\bibitem{valiant_turing}
+L. Valiant, ``Probably Approximately Correct: A New Learning Theory,'' ACM Turing Award Lecture, 2010. Available at \url{https://amturing.acm.org/bydate/2010.cfm}.
+
+\bibitem{shalev_shwartz}
+S. Shalev-Shwartz and S. Ben-David, \textit{Understanding Machine Learning: From Theory to Algorithms}. Cambridge University Press, 2014.
+
+\bibitem{kearns_vazirani}
+M. J. Kearns and U. V. Vazirani, \textit{An Introduction to Computational Learning Theory}. MIT Press, 1994.
+
+\bibitem{mitchell_thirty}
+T. M. Mitchell, \textit{Machine Learning}, 3rd ed. McGraw-Hill, 1997.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Probably Approximately Correct: A New Learning Theory''}
+
+Valiant presented his framework for understanding machine learning through the lens of computational complexity. He argued that learning should be viewed as a computational process subject to formal analysis. He introduced the concept of probably approximately correct (PAC) learning and discussed its implications for understanding how machines can learn from data. He connected learning theory to broader questions about the nature of cognition.
+\section{Exercises}
+
+To develop the "Valiant Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The VC Dimension Calculation:} Consider the concept class of "intervals on the real line" (e.g., "all numbers between 3 and 7"). What is the VC dimension? Can you find a set of points that can be shattered? What is the largest such set?
+    \item \textbf{The Sample Complexity Experiment:} Train a simple classifier (like a decision tree) on a binary classification problem with varying amounts of training data. Plot the test accuracy as a function of training set size. Does the curve match the PAC learning theory prediction?
+    \item \textbf{The Overfitting Demonstration:} Train a very complex model (like a deep decision tree) on a small dataset. Observe that it achieves 100\% training accuracy but poor test accuracy. Explain this in terms of VC dimension: the model has high capacity but insufficient data to constrain it.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Leslie Valiant gave us a mathematical language for talking about learning. Before him, learning was a psychological or philosophical concept. After him, it became a computational one, with theorems, proofs, and bounds.
+
+His work raises a profound question: is all human learning a form of PAC learning? When a child learns to recognize a dog from a few examples, are they using a process that Valiant's framework can describe? The answer is not settled, but Valiant showed that the question can be posed mathematically. He bridged the gap between the abstract world of computation and the practical world of learning from experience.
+
+Valiant's PAC learning framework remains a foundational theory---its sample complexity bounds are correct, and the VC dimension is now a standard tool in statistical learning theory. However, modern deep learning challenges the PAC framework: neural networks generalize well despite having enormous VC dimensions, a paradox that remains an active research frontier. The rise of \textbf{federated learning}, \textbf{differential privacy}, and \textbf{adversarial robustness} are all analyzed through the lens Valiant created. For an undergraduate, PAC learning provides the rigorous vocabulary to understand \textit{why} learning works and, more importantly, when it might fail---essential knowledge for anyone building data-driven systems.
+
+
+\subsection{Try This: Probabilistic Algorithm}
+Implement Valiant's randomized algorithm for graph connectivity. Given a graph, randomly sample edges and compute connected components. Compare the result to a deterministic BFS/DFS. For large random graphs near the connectivity threshold, measure how many random samples are needed to get a correct answer with high probability.
+
+\index{PAC learning}
+\index{computational complexity}
+\index{probabilistic algorithm}
+
+\section{Open Questions}
+
+The central open question in computational learning theory is understanding \textbf{deep learning generalization}: why do overparameterized networks generalize well despite having enormous VC dimensions? The current research frontier includes \textit{in-context} learning, where models learn from examples at inference time without weight updates, and the theory of \textbf{foundation models} that acquire general-purpose representations from internet-scale data. An undergraduate researcher could contribute by studying the sample complexity of fine-tuning pretrained models---a question that bridges Valiant's PAC framework with modern practice.

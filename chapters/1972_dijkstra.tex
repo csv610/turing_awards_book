@@ -1,0 +1,209 @@
+\chapter{1972: Edsger Dijkstra}
+\index{Dijkstra, Edsger}
+\label{chap:1972_dijkstra}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For fundamental contributions to programming as a high, intellectual challenge; for eloquent insistence and practical demonstration that programs should be composed correctly, not just debugged into correctness; for illuminating perception of problems at the foundations of program design.
+\end{quote}
+
+\section{The Problem}
+
+In the 1960s, software was becoming critical infrastructure. Airlines ran their reservations on it. Banks ran their ledgers on it. The telephone network ran on it. And every one of these systems was tested by running it and hoping it did not crash. No one could \textit{prove} that a program was correct---not because the math was too hard, but because no one had developed the conceptual tools to even ask the question.
+
+The specific challenge Dijkstra confronted was this: \textbf{How do you know a program does what you think it does?} The answer in 1965 was: you run it a thousand times, and if it does not crash, you ship it. This was not merely unsatisfying---it was dangerous. The IBM OS/360 operating system, one of the largest software projects of the era, shipped with thousands of known bugs, and its developers estimated that for every bug found in testing, another lurked undetected.
+
+Dijkstra's contribution was to transform this engineering problem into a mathematical one. He showed that program correctness could be established through rigorous reasoning, not just empirical testing. The tools he built---assertions, structured programming, semaphores---made this reasoning possible. The 1972 Turing Award recognized this body of work, which changed the foundations of how software is designed, verified, and taught.
+
+\section{Before}
+
+Before Dijkstra, programming was an act of improvisation.
+
+The primary control-flow mechanism was the \texttt{GOTO} statement: an unconditional jump from one line of code to another. Every language of the era---FORTRAN, COBOL, assembly---made \texttt{GOTO} the default. If you wanted a loop, you jumped backward. If you wanted a conditional, you jumped over a block. If you wanted a subroutine, you jumped to its address and jumped back when done.
+
+The consequences were devastating:
+
+\textbf{Hidden state.} When execution jumped from line 10 to line 500, the programmer had no way to know what invariants held at line 500. Had a certain variable been initialized? Had a certain condition been checked? The target of the jump had no metadata about its preconditions. Every jump was a leap into the dark.
+
+\textbf{Butterfly effects.} Changing a single \texttt{GOTO} at the top of a 10,000-line program could alter the execution path for every subsequent statement, causing crashes in completely unrelated code. Programmers spent more time tracing execution paths through tangled jumps than writing new logic.
+
+\textbf{Unverifiability.} Because the execution path could be anything, it was logically impossible to reason about a program's behavior. You could not say ``At this point, variable $X$ is positive'' because you could not determine how execution reached that point. Program verification was not just difficult---it was conceptually incoherent under unstructured control flow.
+
+The state of the art in program testing was equally primitive. The most sophisticated approach was ``stress testing'': running the program on many inputs and hoping for the best. IBM's OS/360 team famously discovered that fixing one bug often introduced another---a phenomenon Fred Brooks would later call ``the tragedy of the commons'' in software development. Dijkstra himself observed that testing could show the presence of bugs but never their absence, a insight that would become the foundation of formal verification. The ``debugging'' methodology was: run the program, observe a failure, add a print statement near the suspected location, run again, narrow down the cause, apply a fix, and hope the fix did not introduce a new bug. This cycle could take weeks for a single defect, and there was no way to know when you were done. Testing could show the presence of bugs but never their absence.
+
+\section{The Breakthrough: Structured Programming and Program Verification}
+
+Dijkstra's insight was not a single idea but a connected chain of reasoning that transformed the field.
+
+\paragraph{Step 1: Assertions as the Foundation of Reasoning.}
+
+In 1968, Dijkstra introduced the concept of \textbf{assertions}---logical statements embedded in code that must be true at a specific point in execution. An assertion is not a runtime check; it is a mathematical claim about the program's state.
+
+Consider a simple loop that sums the elements of an array:
+\begin{verbatim}
+sum = 0;
+i = 0;
+{inv: sum = a[0]+...+a[i-1] and 0 <= i <= n}
+while (i < n) {
+    sum = sum + a[i];
+    i = i + 1;
+}
+{post: sum = a[0]+...+a[n-1]}
+\end{verbatim}
+
+The invariant \texttt{\{inv: sum = a[0]+...+a[i-1] and 0 <= i <= n\}} is a claim that holds before the loop, at every iteration, and after the loop. By proving the invariant is preserved by the loop body, we prove the postcondition without ever running the program.
+
+This was Dijkstra's foundational move: by embedding logical claims into the code, we transform the verification problem from ``test every input'' to ``prove the logic.''
+
+\paragraph{Step 2: The Elimination of GOTO.}
+
+Dijkstra's 1968 letter ``Go To Statement Considered Harmful'' was the public declaration of a private conviction: \texttt{GOTO} was not merely bad style but a fundamental obstacle to reasoning. His argument was precise:
+
+A program without \texttt{GOTO} can be decomposed into blocks with a single entry point and a single exit point. Each block has a clear precondition (what must be true before it executes) and a clear postcondition (what is true after it executes). The correctness of the whole program reduces to the correctness of each block, plus the correctness of the connections between them.
+
+With \texttt{GOTO}, this decomposition is impossible. A jump can enter a block from anywhere, destroying the precondition. Dijkstra proved this formally: programs written with only sequence, selection (\texttt{if/else}), and iteration (\texttt{while}) can be verified using the Floyd-Hoare axiomatic method, while programs with \texttt{GOTO} cannot be verified in general.
+
+\paragraph{Step 3: The Structured Program Theorem.}
+
+B{\"o}hm and Jacopini proved in 1966 that any flowchart can be rewritten using only sequence, selection, and iteration---without \texttt{GOTO}. Dijkstra's contribution was to show that this was not just a theoretical curiosity but a practical necessity. He demonstrated that structured programs are not merely equivalent in power to unstructured ones; they are \textit{verifiable} in a way that unstructured programs are not. The restriction is not a limitation but a liberation: by giving up the ability to jump anywhere, you gain the ability to prove anything.
+
+\section{How It Works}
+
+The mechanics of Dijkstra's verification approach are best illustrated by the Owicki-Gries method for concurrent programs, which extends his ideas to parallel execution.
+
+For a sequential program, the verification rule for a loop is:
+\[
+\frac{\{P \land B\} \ S \ \{P\}}{\{P\} \ \textbf{while} \ B \ \textbf{do} \ S \ \{P \land \lnot B\}}
+\]
+where $P$ is the loop invariant, $B$ is the guard, and $S$ is the loop body. The rule says: if $P$ holds and the guard $B$ is true, and executing $S$ preserves $P$, then after the loop terminates, $P$ holds and $B$ is false.
+
+For concurrent programs, Dijkstra's semaphores introduce an additional challenge: interference. When two processes share a resource, each must maintain its own invariants while the other is running. The Owicki-Gries method requires that each assertion in one process is \textbf{non-interfering} with the assertions in every other process. Formally, for every assertion $Q$ in process $P_1$ and every atomic statement $S$ in process $P_2$:
+\[
+Q \land \text{guard}(S) \implies \text{wp}(S, Q)
+\]
+where $\text{wp}(S, Q)$ is Dijkstra's \textbf{weakest precondition}: the weakest condition under which executing $S$ guarantees $Q$.
+
+The weakest precondition is itself one of Dijkstra's key inventions. For a statement $S$ and postcondition $Q$, $\text{wp}(S, Q)$ is computed by:
+\begin{itemize}
+    \item Assignment: $\text{wp}(x := E, Q) = Q[x/E]$ (substitute $E$ for $x$ in $Q$).
+    \item Sequence: $\text{wp}(S_1; S_2, Q) = \text{wp}(S_1, \text{wp}(S_2, Q))$.
+    \item Conditional: $\text{wp}(\textbf{if} \ B \ \textbf{then} \ S_1 \ \textbf{else} \ S_2, Q) = (B \implies \text{wp}(S_1, Q)) \land (\lnot B \implies \text{wp}(S_2, Q))$.
+    \item Loop: $\text{wp}(\textbf{while} \ B \ \textbf{do} \ S, Q)$ is the strongest invariant $P$ such that the loop rule applies.
+\end{itemize}
+
+This framework gave programmers a mechanical procedure for verifying programs: write down the postcondition, compute weakest preconditions backward through each statement, and check that the initial conditions satisfy the result.
+
+\section{Tools and Systems}
+
+Dijkstra's ideas produced concrete tools that changed how software was built:
+
+\textbf{The THE Multiprogramming System (1968).} Dijkstra led the design of the THE operating system at the Technological University of Eindhoven. It was the first operating system designed with structured programming principles from the start. The system was decomposed into layers, each built and verified independently. The bottom layer handled interrupts and processor scheduling. The next layer managed memory. Each layer could be reasoned about in isolation, with clearly defined interfaces to the layers above and below. The THE system demonstrated that the verification ideas were not merely theoretical---they could be applied to build real, working systems.
+
+\textbf{Semaphores.} Dijkstra invented the semaphore as a synchronization primitive for the THE system. A semaphore is an integer variable with two atomic operations:
+\begin{itemize}
+    \item \textbf{P (proberen, to test):} Decrement the semaphore. If the value is negative, block the calling process.
+    \item \textbf{V (verhogen, to increment):} Increment the semaphore. If processes are blocked, wake one.
+\end{itemize}
+
+Semaphores solved the mutual exclusion problem: two processes could share a critical section without race conditions. Dijkstra proved that the semaphore protocol maintains the invariant that at most one process is in the critical section at any time. This proof was one of the first applications of formal verification to a concurrent system.
+
+\textbf{The Dining Philosophers Problem.} Dijkstra formulated this problem to illustrate the challenges of concurrent resource allocation: five philosophers sit around a table, each needing two forks to eat, but there are only five forks. The problem reveals the dangers of deadlock (everyone picks up one fork and waits forever) and starvation (one philosopher never gets both forks). Dijkstra's solution uses semaphores to enforce a protocol that guarantees progress. The problem remains the standard illustration of concurrency challenges in every operating systems course.
+
+\textbf{Structured programming languages.} Dijkstra's advocacy directly influenced the design of Pascal (Wirth, 1970), C (Ritchie, 1972), and every subsequent language. These languages made \texttt{if/else}, \texttt{while}, and \texttt{for} the primary control-flow mechanisms, relegating \texttt{goto} to a rarely used escape hatch.
+
+\section{Impact Today}
+
+Dijkstra's ideas are woven into the fabric of modern computing:
+
+\textbf{Type systems as proofs.} In languages like Rust and Haskell, the type system is a proof assistant. When Rust's borrow checker rejects a program, it is computing a weakest precondition: ``This program will not compile because it might violate memory safety.'' The compiler is doing, mechanically, what Dijkstra proposed doing by hand. The Curry-Howard correspondence---the mathematical equivalence between types and propositions---is the formal foundation of this connection, and Dijkstra's assertion-based reasoning is its practical ancestor.
+
+\textbf{Design by Contract.} Bertrand Meyer's Eiffel language (1986) and the Design by Contract methodology formalized Dijkstra's assertions into preconditions, postconditions, and invariants attached to software components. Every method in a modern OOP system carries implicit contracts: ``I expect these inputs; I guarantee these outputs.'' Formal specification languages like JML (for Java) and ACSL (for C) make these contracts machine-checkable.
+
+\textbf{Model checking.} Clarke, Emerson, and Sifakis (2007 Turing Award) built on Dijkstra's verification foundations to create model checking: an automated method for verifying that a concurrent system satisfies a temporal logic specification. Model checkers like SPIN and TLA+ explore all possible execution paths and report violations. Leslie Lamport's TLA+ (2013 Turing Award) is used at Amazon, Microsoft, and Google to verify distributed systems---exactly the kind of reasoning Dijkstra envisioned, scaled to systems with millions of states.
+
+\textbf{The Rust borrow checker.} Rust's ownership and borrowing system is a compile-time proof that no data races or use-after-free bugs can occur. The compiler tracks the lifetime of every reference and rejects programs where the proof fails. This is Dijkstra's dream realized at industrial scale: the compiler proves correctness, and the programmer never runs a test to check for memory safety bugs.
+
+\textbf{Concurrent programming primitives.} Modern languages offer higher-level alternatives to semaphores---channels (Go), async/await (Rust, JavaScript), software transactional memory (Haskell)---but they solve the same problem Dijkstra identified: ensuring that concurrent processes coordinate without race conditions. The verification challenges are the same; only the tools have changed.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's axiomatic semantics builds directly on Dijkstra's assertions
+    \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's CSP extends structured concurrency beyond semaphores
+\end{itemize}
+\section{Turing Award Lecture: ``The Humble Programmer''}
+
+Dijkstra argued that the competent programmer approaches tasks with full humility, aware of the strictly limited size of their own skull. He traced how the complexity of software systems grew enormously and insisted that programming must become a rigorous discipline. He advocated for structured programming and argued against clever tricks that sacrifice clarity. He emphasized that the tools and languages we use profoundly shape our thinking, and that mathematical elegance is not a luxury but essential for managing complexity.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The GOTO Maze.} Write a factorial program using only \texttt{GOTO} (no loops, no conditionals). Then rewrite it with a \texttt{while} loop. Notice how the structured version admits a loop invariant that the \texttt{GOTO} version does not.
+
+    \item \textbf{Weakest Preconditions.} Compute $\text{wp}(x := x + 1, x > 5)$. What is the weakest condition under which incrementing $x$ guarantees $x > 5$?
+
+    \item \textbf{Semaphore Invariants.} Two processes, $P_1$ and $P_2$, share a semaphore $S$ initialized to 1. Both execute:
+    \begin{verbatim}
+    P(S);
+    critical_section();
+    V(S);
+    \end{verbatim}
+    Prove that at most one process is in the critical section at any time. Hint: the invariant is $S \in \{0, 1\}$ and the number of processes in the critical section equals $1 - S$.
+
+    \item \textbf{The Dining Philosophers.} Implement the Dining Philosophers problem in Python using \texttt{threading.Semaphore}. Introduce a deliberate deadlock (every philosopher picks up the left fork first, then waits for the right). Now fix it by imposing an ordering: even-numbered philosophers pick up the right fork first. Why does the ordering prevent deadlock?
+\end{enumerate}
+
+\subsection{Try This: The Dining Philosophers}
+Implement the Dining Philosophers problem in Python using \texttt{threading.Semaphore}. Introduce a deliberate deadlock (every philosopher picks up the left fork first, then waits for the right). Now fix it by imposing an ordering: even-numbered philosophers pick up the right fork first. Why does the ordering prevent deadlock? Log the events to verify correct behavior.
+
+\paragraph{What Dijkstra Got Wrong.}
+
+\textbf{Structured programming was insufficient for large systems.} Dijkstra's advocacy of structured programming---sequence, selection, iteration---was correct for sequential code but inadequate for concurrent and distributed systems. The real complexity of modern systems comes from parallelism, not from GOTO statements. Dijkstra's tools (semaphores, Hoare logic) addressed concurrency but were too difficult for most programmers to use in practice.
+
+\textbf{The ``GOTO wars'' were counterproductive.} Dijkstra's letter ``Go To Statement Considered Harmful'' was deliberately provocative, and the resulting decade-long debate consumed enormous energy that could have been spent on more productive topics. The letter became a cultural meme rather than a technical argument, and it distracted the field from more important questions about program correctness.
+
+\textbf{Formal verification remained impractical.} Despite decades of research inspired by Dijkstra's vision, formal verification is still not standard practice for most software. The annotation burden is too high, the tools are too difficult to use, and the benefits are not obvious for small programs. Dijkstra's dream of ``programming as a mathematical discipline'' remains largely unrealized for everyday software development.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{dijkstra1968}
+Dijkstra, E.\ W.\ (1968). Go to statement considered harmful. \textit{Communications of the ACM}, 11(3), 147--148.
+
+\bibitem{dijkstra1972}
+Dijkstra, E.\ W.\ (1972). The humble programmer. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{dijkstra1965}
+Dijkstra, E.\ W.\ (1965). Cooperating sequential processes. Technical Report EWD-123, Technological University, Eindhoven.
+
+\bibitem{dijkstra1976}
+Dijkstra, E.\ W.\ (1976). \textit{A Discipline of Programming}. Prentice-Hall.
+
+\bibitem{hoare1969}
+Hoare, C.\ A.\ R.\ (1969). An axiomatic basis for computer programming. \textit{Communications of the ACM}, 12(10), 576--580.
+
+\bibitem{lamport1994}
+Lamport, L.\ (1994). \textit{Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers}. Addison-Wesley.
+
+\bibitem{benari1983}
+Ben-Ari, M.\ (1983). \textit{Principles of Concurrent Programming}. Prentice-Hall.
+
+\end{thebibliography}
+
+\index{structured programming}
+\index{semaphore}
+\index{GOTO}
+\index{program verification}
+\index{weakest precondition}
+\index{Dining Philosophers}
+
+\section{Open Questions}
+
+Dijkstra's program verification dream remains only partially realized. Complete formal verification is practical for small, critical subsystems (microkernel kernels, cryptographic protocols, compiler backends) but not for large applications. The frontier includes:
+
+\textbf{Scaling verification to millions of lines.} Tools like Dafny, F*, and the CompCert verified compiler push the boundaries, but the annotation burden remains high. Can machine learning assist in generating proofs or suggesting invariants?
+
+\textbf{Verifying machine learning systems.} Neural networks are fundamentally different from the discrete, deterministic programs Dijkstra's methods were designed for. How do you verify that a neural network will not make a catastrophic error? This is an active research area combining formal methods with probabilistic reasoning.
+
+\textbf{Concurrent and distributed verification.} The rise of cloud computing means that the most critical systems are distributed across thousands of machines. TLA+ and model checking provide tools for reasoning about these systems, but the state spaces are enormous. Abstraction and compositional verification---reasoning about parts independently---remain open challenges.

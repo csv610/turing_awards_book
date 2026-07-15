@@ -1,0 +1,208 @@
+\chapter{2018: Geoffrey Hinton}
+\index{Hinton, Geoffrey}
+\label{chap:2018_hinton}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.
+\end{quote}
+
+\section{The Problem}
+
+Neural networks had been a promising idea since the 1940s, but by the 1980s they were widely considered a dead end. The problem was specific and devastating: \textbf{No one knew how to train a network with more than one or two layers of weights.}
+
+A single-layer network (the Perceptron) could learn simple patterns, but it could not learn XOR---the most basic nonlinear function. The natural solution was to add hidden layers between input and output, creating a deeper network that could represent more complex functions. But adding layers created a new problem: \textbf{credit assignment}. When the network made an error at the output, how do you determine which weight in which layer is responsible? The error at the output is the result of millions of weights interacting through nonlinear functions. Without a way to assign blame to individual weights, you cannot update them. Without updating weights, you cannot learn.
+
+This was the problem Geoffrey Hinton solved. His breakthrough was backpropagation---an algorithm that computes the gradient of the error with respect to every weight in the network, layer by layer, from output to input. Every weight receives a precisely proportional update: weights that contributed more to the error receive larger corrections. This algorithm is the foundation of all modern deep learning. The 2018 Turing Award (shared with Yann LeCun and Yoshua Bengio) recognized this contribution, which transformed artificial intelligence from a field of hand-crafted rules into one of learned representations.
+
+\section{Before}
+
+\paragraph{The Perceptron (1958).}
+
+Frank Rosenblatt's Perceptron was a single-layer neural network that learned to classify inputs by adjusting weights. The forward pass computes:
+\[
+y = f\left(\sum_i w_i x_i + b\right)
+\]
+where $f$ is a threshold function (output 1 if the sum exceeds a threshold, 0 otherwise). Training adjusts the weights using a simple rule: if the output is wrong, nudge each weight in the direction that would reduce the error.
+
+The Perceptron could learn linearly separable functions---AND, OR, simple pattern matching. It could not learn XOR, because XOR is not linearly separable: no straight line in the input space separates the positive examples from the negative ones.
+
+\paragraph{The Perceptron Convergence Theorem and Its Aftermath.}
+
+Rosenblatt proved that the Perceptron learning rule converges to a correct solution if one exists (i.e., if the function is linearly separable). This was a powerful theoretical result, but it was also a trap: it convinced the field that neural networks were limited to linear problems.
+
+Minsky and Papert's 1969 book \textit{Perceptrons} formalized this limitation. They proved that no single-layer network can learn XOR, parity, or any function that is not linearly separable. They then argued---incorrectly, as it turned out---that extending the approach to multiple layers would be computationally intractable. The argument was not a proof of impossibility but a judgment about practicality: training multi-layer networks seemed hopeless because no one knew how to compute the gradients needed for weight updates.
+
+\paragraph{The Credit Assignment Problem.}
+
+Consider a network with two hidden layers. The output layer computes an error. To update the weights in the first hidden layer, you need to know how a change in those weights affects the output. But the output is separated from those weights by two layers of nonlinear transformations. The chain rule of calculus tells you how to compute this derivative, but it requires knowing the derivatives of the activation functions at each layer, and the weights connecting the layers. No practical algorithm existed for computing these derivatives efficiently across many layers.
+
+Researchers tried workarounds. Some used evolutionary algorithms (randomly perturbing weights and keeping improvements). Some used hand-coded features (extracting relevant information manually, then feeding it to a single-layer classifier). Some abandoned neural networks entirely and pursued symbolic AI---expert systems, logic programming, knowledge bases. The ``AI winter'' of the 1970s and 1980s was partly caused by the failure of neural networks to scale. Hinton was one of a small group of researchers who kept working on neural networks when the rest of the field had moved on. None of these approaches could learn the hierarchical representations that deep networks were designed to capture.
+
+\section{The Breakthrough: Backpropagation}
+
+Hinton's contribution (with Rumelhart and Williams, 1986) was to show that the chain rule of calculus, applied backward through the network, provides an efficient algorithm for computing the gradient of the error with respect to every weight.
+
+\paragraph{The Forward Pass.}
+
+A neural network computes its output by a sequence of transformations:
+\[
+z^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}, \quad a^{(l)} = \sigma(z^{(l)})
+\]
+where $l$ indexes the layer, $W^{(l)}$ is the weight matrix, $b^{(l)}$ is the bias vector, $\sigma$ is the activation function (e.g., sigmoid, ReLU), and $a^{(l)}$ is the activation (output) of layer $l$. The input is $a^{(0)} = x$, and the final output is $a^{(L)}$ where $L$ is the number of layers.
+
+The error at the output is:
+\[
+E = \frac{1}{2} \| a^{(L)} - t \|^2
+\]
+where $t$ is the target.
+
+\paragraph{The Backward Pass (Backpropagation).}
+
+To compute $\frac{\partial E}{\partial W^{(l)}}$ for any layer $l$, we apply the chain rule backward from the output:
+
+\textbf{Step 1: Compute the output error signal.}
+\[
+\delta^{(L)} = (a^{(L)} - t) \odot \sigma'(z^{(L)})
+\]
+where $\odot$ denotes element-wise multiplication and $\sigma'$ is the derivative of the activation function.
+
+\textbf{Step 2: Propagate the error backward.}
+\[
+\delta^{(l)} = \left( (W^{(l+1)})^T \delta^{(l+1)} \right) \odot \sigma'(z^{(l)})
+\]
+This is the key equation. The error at layer $l$ depends on the error at layer $l+1$ through the weight matrix $W^{(l+1)}$. The error ``backpropagates'' through the network, layer by layer.
+
+\textbf{Step 3: Compute the gradient.}
+\[
+\frac{\partial E}{\partial W^{(l)}} = \delta^{(l)} (a^{(l-1)})^T, \quad \frac{\partial E}{\partial b^{(l)}} = \delta^{(l)}
+\]
+
+\paragraph{Why This Works.}
+
+The chain rule is not an approximation---it is an exact mathematical identity. The gradient computed by backpropagation is the true gradient of the error function with respect to every weight. Gradient descent (updating each weight in the direction that reduces the error) is guaranteed to converge to a local minimum. The ``local'' qualifier is important: the error surface of a deep network has many local minima, and gradient descent may get stuck in a suboptimal one. In practice, modern networks are large enough that most local minima are nearly as good as the global minimum, making this a theoretical concern with limited practical impact.
+
+\paragraph{The Computational Efficiency.}
+
+Backpropagation computes the gradient for all $N$ weights in $O(N)$ time---the same order as the forward pass. This is because each layer's gradient computation depends only on the layer above it. There is no exponential blowup, no combinatorial explosion. The algorithm scales linearly with the size of the network, making it practical for networks with billions of parameters.
+
+\section{How It Works}
+
+Consider a minimal network: one input $x$, one hidden neuron, one output. The forward pass:
+\[
+h = \sigma(w_1 x), \quad o = \sigma(w_2 h)
+\]
+The error: $E = \frac{1}{2}(t - o)^2$.
+
+Computing the gradient for $w_2$:
+\[
+\frac{\partial E}{\partial w_2} = \frac{\partial E}{\partial o} \cdot \frac{\partial o}{\partial w_2} = -(t - o) \cdot o(1-o) \cdot h
+\]
+
+Computing the gradient for $w_1$:
+\[
+\frac{\partial E}{\partial w_1} = \frac{\partial E}{\partial o} \cdot \frac{\partial o}{\partial h} \cdot \frac{\partial h}{\partial w_1} = -(t - o) \cdot o(1-o) \cdot w_2 \cdot h(1-h) \cdot x
+\]
+
+The crucial observation: the error at $w_1$ depends on the error at $w_2$ through the term $w_2 \cdot o(1-o)$. The error flows backward through the connection $w_2$ to reach $w_1$. For a deep network with $L$ layers, the error flows backward through $L$ weight matrices, each contributing a multiplicative factor. If the activation derivatives are small (as with the sigmoid for large inputs), the gradient can vanish exponentially---the ``vanishing gradient problem.'' Hinton's later work on deep belief networks and ReLU activations addressed this practical limitation.
+
+\section{Tools and Systems}
+
+Hinton's ideas produced the tools that built the deep learning revolution:
+
+\textbf{Boltzmann Machines (1985).} Hinton and Sejnowski developed Boltzmann machines---stochastic recurrent neural networks that learn to represent probability distributions. Each unit is either on or off, and the network settles into a configuration that reflects the statistics of the training data. The training algorithm, contrastive divergence, approximates the gradient of the log-likelihood by running the network briefly from a data sample. Boltzmann machines were the first deep generative models, and they introduced the idea of unsupervised pretraining---learning a representation from unlabeled data before fine-tuning on a labeled task.
+
+\textbf{Deep Belief Networks (2006).} Hinton showed that a stack of restricted Boltzmann machines (RBMs) could be trained layer by layer, then ``unrolled'' into a deep feedforward network and fine-tuned with backpropagation. This was the breakthrough that made deep networks practical again after a decade of skepticism. The key insight: unsupervised pretraining initializes the weights in a region of parameter space where backpropagation converges to a good solution, avoiding the vanishing gradient problem.
+
+\textbf{Dropout (2012).} Hinton introduced dropout---a regularization technique where random neurons are temporarily removed during training. This prevents the network from relying too heavily on any single neuron, forcing it to learn redundant representations. Dropout dramatically improved generalization and became a standard technique in deep learning.
+
+\textbf{The backpropagation codebase.} Hinton's group released reference implementations of backpropagation that became the basis for early deep learning frameworks. The ideas flowed through his students---Yann LeCun (convolutional neural networks), Yoshua Bengio (deep representation learning), Ruslan Salakhutdinov (deep Boltzmann machines)---and into the open-source ecosystem that produced PyTorch, TensorFlow, and JAX.
+
+\section{Impact Today}
+
+Backpropagation is the algorithm that powers the modern AI revolution. Every neural network---from GPT to AlphaFold to Stable Diffusion---trains using backpropagation or a variant:
+
+\textbf{Large Language Models.} GPT-4, Claude, and Gemini are transformer networks with hundreds of billions of parameters, trained on trillions of tokens using backpropagation. The algorithm has not changed since 1986; only the scale has.
+
+\textbf{Computer Vision.} Convolutional neural networks (LeCun, Hinton's student) trained with backpropagation achieve superhuman accuracy on image classification, object detection, and segmentation. Medical imaging, autonomous driving, and satellite analysis all depend on these systems.
+
+\textbf{Protein Structure Prediction.} AlphaFold (DeepMind) uses backpropagation to train a neural network that predicts protein structures from amino acid sequences, solving a 50-year-old grand challenge in biology.
+
+\textbf{Automatic Differentiation.} PyTorch, TensorFlow, and JAX implement backpropagation as their core computation. When a researcher writes a forward pass in Python, the framework automatically constructs the backward pass. Hinton's algorithm is literally the foundation of the $500$ billion deep learning industry.
+
+\textbf{Beyond Backpropagation.} Hinton's more recent ideas---contrastive learning (SimCLR), forward-forward algorithms, and capsule networks---continue to push the boundaries of what neural networks can learn and how efficiently they can learn it.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2018_lecun]{2018\_lecun}} --- LeCun's CNNs are a key deep learning architecture
+    \item \textbf{\hyperref[chap:2018_bengio]{2018\_bengio}} --- Bengio's work on deep learning, sequence-to-sequence models, and representation learning
+    \item \textbf{\hyperref[chap:2010_valiant]{2010\_valiant}} --- PAC learning provides theoretical foundations for neural network learning
+\end{itemize}
+\section{Turing Award Lecture: ``Deep Learning''}
+
+Hinton described the development of deep neural networks and backpropagation, tracing the field from its early enthusiasm through the 'AI winter' to its modern renaissance. He discussed how unsupervised learning and autoencoders can discover useful representations of data without labels. He argued that backpropagation through neural networks provides a powerful general mechanism for learning hierarchical representations. He reflected on the future of deep learning and its implications for intelligence.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{Backpropagation by Hand.} Compute the gradients for the two-weight network above using a ReLU activation ($\sigma(z) = \max(0, z)$) instead of sigmoid. What happens to the gradient when the hidden neuron is ``dead'' ($h = 0$)?
+
+    \item \textbf{The Gradient Check.} Implement a simple two-layer network in NumPy. Compute the analytical gradient using backpropagation. Then numerically approximate the gradient for one weight by perturbing it: $\frac{\partial E}{\partial w} \approx \frac{E(w + \epsilon) - E(w - \epsilon)}{2\epsilon}$. Verify that the analytical and numerical gradients match to within $10^{-5}$. This is the standard method for debugging backpropagation implementations.
+
+    \item \textbf{The Vanishing Gradient.} Build a 10-layer sigmoid network with small random weights. Compute the gradient at the first layer after one forward-backward pass. How large is it? Now use ReLU activations. How does the gradient change? This exercise reveals why depth was considered impractical before modern initialization and activation techniques.
+
+    \item \textbf{The XOR Solution.} XOR is not linearly separable, so a single-layer Perceptron cannot learn it. Build a two-layer network (one hidden neuron with ReLU, one output neuron with sigmoid) and train it with backpropagation on the four XOR inputs. Trace the weight updates: how does the hidden layer learn to transform the inputs so that the output layer can separate them?
+\item \textbf{Research Project:} Train a small neural network (2-3 hidden layers) on MNIST using only NumPy (no PyTorch/TensorFlow). Implement backpropagation from scratch. Compare your training time with a PyTorch implementation.
+
+\item \textbf{Open-Source Contribution:} Reproduce a result from a recent deep learning paper using the author's published code. Document any discrepancies you find.
+
+\end{enumerate}
+
+\subsection{Try This: Dropout and Batch Normalization}
+Train a neural network on MNIST (using any framework). First train without dropout or batch norm---record the training and test accuracy. Then add dropout (rate 0.5) and batch normalization. Compare the learning curves. How do these techniques address the overfitting problem Hinton identified?
+
+\paragraph{What Hinton Got Wrong.}
+
+\textbf{Backpropagation is biologically implausible.} Hinton's backpropagation algorithm, inspired by biological neural networks, is not how biological neurons actually learn. Real neurons use local learning rules (Hebbian learning), not global error propagation through reverse-mode differentiation. The biological metaphor that motivated the work is misleading.
+
+\textbf{Deep learning is not ``intelligent.''} Hinton has repeatedly claimed that deep learning systems are approaching human-level intelligence. In practice, these systems are brittle, lack common sense, and fail catastrophically on out-of-distribution inputs. The gap between narrow pattern recognition and general intelligence is far larger than Hinton has acknowledged.
+
+\textbf{The energy cost is unsustainable.} Training a large language model produces hundreds of tons of CO$_2$ emissions. Hinton's vision of AI as a universal problem solver may be technically achievable but environmentally unsustainable. The ``bigger is better'' paradigm that Hinton championed has costs that the field has not adequately addressed.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{rumelhart_1986}
+D. E. Rumelhart, G. E. Hinton, and R. J. Williams, ``Learning Representations by Back-Propagating Errors,'' \textit{Nature}, vol. 323, no. 6088, pp. 533--536, 1986.
+
+\bibitem{hinton_turing}
+G. Hinton, ``Deep Learning,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
+
+\bibitem{goodfellow_deep}
+I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+
+\bibitem{hinton_dropout}
+N. Srivastava et al., ``Dropout: A Simple Way to Prevent Neural Networks from Overfitting,'' \textit{Journal of Machine Learning Research}, vol. 15, no. 1, pp. 1929--1958, 2014.
+
+\bibitem{lecun_2015}
+Y. LeCun, Y. Bengio, and G. Hinton, ``Deep Learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015.
+\end{thebibliography}
+
+\index{deep learning}
+\index{backpropagation}
+\index{neural network}
+\index{dropout}
+\index{capsule network}
+
+\section{Open Questions}
+
+Backpropagation remains the dominant training algorithm, but several fundamental questions persist:
+
+\textbf{Biological plausibility.} Real neurons do not send error signals backward along the same axon. Hinton's ``forward-forward'' algorithm and equilibrium propagation explore local learning rules that could occur in biological neural tissue. Could the brain use a learning algorithm that is functionally equivalent to backpropagation but mechanistically different?
+
+\textbf{Optimization landscape.} Why does gradient descent find good solutions in non-convex loss surfaces with billions of parameters? The theory of neural tangent kernels and the loss surface geometry of deep networks are active research areas.
+
+\textbf{Sample efficiency.} Backpropagation requires thousands of labeled examples to learn a new concept. Humans learn from one or two. Closing this gap---achieving ``few-shot learning''---is a major open challenge.
+
+\textbf{Verifiability.} Can we prove properties of networks trained with backpropagation? Formal verification of neural networks is an emerging field, but scaling it to production-size models remains unsolved.

@@ -1,0 +1,137 @@
+\chapter{2019: Ed Catmull}
+\index{Catmull, Ed}
+\label{chap:2019_catmull}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For fundamental contributions to 3D computer graphics, and the revolutionary impact of these techniques on computer-generated imagery (CGI) in filmmaking and other applications.
+\end{quote}
+
+\section{The Problem}
+
+When you look at a 3D scene on a screen, your brain interprets a flat grid of pixels as a three-dimensional world. The illusion works because each pixel represents a point on a surface at a specific distance from the viewer. Edwin Catmull's core intuition was that \textbf{the computer should track the depth of every pixel and use that information to decide what is visible, what is in shadow, and how surfaces connect}.
+
+For the undergraduate student, the intuition is this: \textbf{A picture is not just a grid of colors; it is a grid of surfaces with depth, texture, and orientation}. Catmull invented the fundamental algorithms that transform 3D models into the rich, realistic images we see in movies and games today.
+
+\section{Before}
+
+Before Catmull, the standard approach to hidden surface removal was the ``painter's algorithm'': sort all polygons by depth and render them from back to front. This is simple to implement and works for simple scenes.
+
+But the painter's algorithm fails whenever polygons intersect, form cycles in depth, or even just overlap in complex ways. A scene with a spiral staircase, for example, has no consistent back-to-front ordering. The algorithm would either render the stairs incorrectly or require the artist to manually cut polygons into depth-sorted pieces.
+
+Beyond hidden surfaces, graphics before Catmull was ``flat shaded'': each polygon had a single uniform color. Curved surfaces were approximated by many small flat polygons, producing faceted, artificial-looking objects. There was no way to wrap a photographic image onto a 3D surface.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1970s, computer graphics rendered 3D scenes using the painter's algorithm — sort all polygons by depth and draw them back to front — which failed whenever polygons intersected or formed cycles in depth. Catmull noticed that the problem was one of granularity: the industry was thinking about visibility at the polygon level, but the correct unit of visibility is the pixel. He realized that if every pixel stored not just its color but also its depth, the hidden surface problem became trivial — simply overwrite the stored pixel whenever a closer surface is found, regardless of polygon ordering. This shift from polygon-level sorting to per-pixel depth tracking eliminated the need for any global ordering, handled arbitrary scene complexity in linear time, and was simple enough to be implemented directly in hardware.
+
+Catmull solved two fundamental problems:
+
+\textbf{Z-buffering:} Instead of sorting polygons, maintain a buffer that stores the depth (Z coordinate) of the closest surface at each pixel. When rendering a new polygon, compare the depth of each pixel to the stored value. If closer, replace both the color and the depth. This handles intersecting polygons, cyclic overlap, and arbitrary scene complexity with a simple, linear-time algorithm. The Z-buffer is updated as:
+\[
+\text{if } z_{\text{new}} < \text{Z-buffer}[x,y] \text{ then } \text{Frame-buffer}[x,y] = \text{Color}_{\text{new}}, \quad \text{Z-buffer}[x,y] = z_{\text{new}}
+\]
+
+\textbf{Texture mapping:} Instead of filling a polygon with a flat color, map a 2D image (a texture) onto the 3D surface. Each vertex of the polygon is assigned a texture coordinate $(u,v)$ in the image. During rendering, the texture coordinates for each pixel are interpolated across the polygon, and the corresponding texel is looked up. This allowed a single polygon to represent a brick wall, a character's face, or a grassy field.
+
+\section{How It Works}
+
+Consider a triangle with vertices $A$, $B$, $C$ in 3D space, each with texture coordinates $(u_A, v_A)$, $(u_B, v_B)$, $(u_C, v_C)$. For a pixel $P$ inside the triangle with barycentric coordinates $(\alpha, \beta, \gamma)$:
+\[
+P = \alpha A + \beta B + \gamma C
+\]
+The texture coordinates at $P$ are linearly interpolated:
+\[
+u_P = \alpha u_A + \beta u_B + \gamma u_C, \quad v_P = \alpha v_A + \beta v_B + \gamma v_C
+\]
+The color at $P$ is then $\text{Texture}[u_P, v_P]$.
+
+The challenge is handling perspective distortion: when a surface tilts away from the viewer, the texture should compress appropriately. Catmull's solution uses perspective-correct interpolation, where the interpolation is performed in 3D space before projection to 2D.
+
+\subsection{Subdivision Surfaces}
+
+With Jim Clark, Catmull also developed subdivision surfaces. Instead of defining curved surfaces with complex parametric equations, subdivision surfaces start with a coarse polygonal mesh and recursively refine it. Each iteration subdivides each polygon and computes smooth vertex positions by averaging neighboring vertices. After a few iterations, the mesh converges to a mathematically smooth surface. This became the standard for modeling organic shapes in computer animation.
+
+
+\section{Tools and Systems}
+Catmull's tools define computer graphics:
+
+\textbf{Z-Buffering.} Hardware-accelerated hidden surface removal in every GPU.
+
+\textbf{Texture Mapping.} Wrapping 2D images onto 3D surfaces.
+
+\textbf{Catmull-Clark Subdivision Surfaces.} Standard for character modeling in film and games.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2019_hanrahan]{2019\_hanrahan}} --- Hanrahan's rendering work extends Catmull's graphics innovations
+    \item \textbf{\hyperref[chap:2003_kay]{2003\_kay}} --- Kay's GUI vision required the graphics technology Catmull pioneered
+\end{itemize}
+
+\section{Impact Today}
+
+Every modern GPU implements Z-buffering in hardware. Every 3D game, every animated film, every architectural visualization uses texture mapping. Catmull's techniques are so fundamental that they are invisible---like the alphabet of computer graphics.
+
+Catmull went on to co-found Pixar, where his rendering technologies were used to create the first fully computer-animated feature film (Toy Story) and dozens of films that followed. His management philosophy, documented in his book \textit{Creativity, Inc.}, emphasized that technical excellence and creative excellence are inseparable.
+
+\subsection{The Pixar Pipeline}
+
+Catmull's technical vision at Pixar extended beyond individual algorithms to the entire production pipeline. The RenderMan interface standard, which Catmull helped define, specified how 3D scenes are described to a renderer, separating the scene description from the rendering algorithm. This modularity allowed Pixar to upgrade its rendering technology over time---from simple rasterization to REYES micro-polygon rendering to full path tracing---without changing the artist's workflow. The lesson for software engineers: define clean interfaces between components, and the components can evolve independently.
+
+Catmull also championed the ``brain trust''---a feedback process where technical and creative staff critique each other's work without authority to mandate changes. This organizational innovation was as important as his technical contributions: it created a culture where bad ideas could be killed early and good ideas could emerge from any level of the organization.
+
+\paragraph{What Catmull Got Wrong.}
+
+\textbf{Catmull-Clark subdivision was computationally expensive.} Catmull's subdivision surface algorithm, while producing beautiful smooth surfaces, required significant computational resources for real-time rendering. In the 1970s and 1980s, the computational cost limited subdivision surfaces to offline rendering. Real-time applications had to use simpler polygon meshes and approximate the smooth appearance through other means like normal mapping.
+
+\textbf{The rendering pipeline was too monolithic.} Catmull's vision of a unified rendering pipeline---where geometry, texturing, and shading were integrated into a single coherent system---was elegant but rigid. Modern rendering has moved toward more flexible, programmable pipelines (shader programs, compute shaders) that allow developers to customize every stage. The fixed-function pipeline Catmull championed proved too inflexible for the diverse needs of modern graphics.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{catmull_1974}
+E. Catmull, ``A Subdivision Algorithm for Computer Display of Curved Surfaces,'' Doctoral dissertation, University of Utah, 1974.
+
+\bibitem{catmull_turing}
+E. Catmull, ``The Pixar Story: How Creativity Leads to Innovation,'' ACM Turing Award Lecture, 2019. Available at \url{https://amturing.acm.org/bydate/2019.cfm}.
+
+\bibitem{catmull_clark}
+E. Catmull and J. Clark, ``Recursively Generated B-Spline Surfaces on Arbitrary Topological Meshes,'' \textit{Computer-Aided Design}, vol. 10, no. 6, pp. 350--355, 1978.
+
+\bibitem{pharr_gpu}
+M. Pharr and W. Jakob, \textit{Physically Based Rendering: From Theory to Implementation}, 3rd ed. Morgan Kaufmann, 2016.
+
+\bibitem{apo_silva}
+A. S. Glassner, \textit{Principles of Digital Image Synthesis}. Morgan Kaufmann, 1995.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``The Pixar Story: How Creativity Leads to Innovation''}
+
+Catmull described how Pixar built a culture that fosters creativity and innovation through the combination of technology and art. He reflected on the role of computer graphics in enabling new forms of storytelling and visual expression. He discussed the leadership principles that enabled Pixar to produce a string of successful films while pushing technological boundaries. He argued that managing the creative process requires protecting it from fear and hierarchy.
+
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Z-Buffer Simulation:} Draw three overlapping triangles on graph paper. Assign each a depth value. Simulate the Z-buffer algorithm by scanning each cell and keeping the closest triangle. Compare to the painter's algorithm.
+    \item \textbf{The Texture Coordinate Puzzle:} Take a 2D grid of numbers (a simple texture) and map it onto the surface of a cylinder. Where does the texture distort? How would you fix it?
+    \item \textbf{The Subdivision by Hand:} Draw a simple square mesh (4 vertices). Apply one iteration of Catmull-Clark subdivision: add a vertex at the center of each face and each edge, then compute new vertex positions by averaging. How many vertices do you have after one iteration?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Catmull began his career as both a computer scientist and an animator at the University of Utah. He was unusual in treating computer graphics not just as an engineering problem but as a creative medium. His insight was that the best tools for artists are those grounded in accurate physics and mathematics---the computer should handle the complexity of light, depth, and texture so that the artist can focus on story and emotion.
+
+Z-buffering and texture mapping remain universal in real-time graphics (games, VR, AR). Catmull-Clark subdivision surfaces are the standard for character modeling in film and games. Modern developments include \textbf{displacement mapping} (where textures actually deform the surface geometry), \textbf{virtual texturing} (streaming massive textures from disk), and \textbf{hardware ray tracing} (which complements rasterization with physically accurate light transport). For an undergraduate, Catmull's work shows that the most impactful computer science research often solves concrete, visible problems---like ``how do I draw the right thing in the right place?''
+
+
+\subsection{Try This: Bézier Curves}
+Implement Bézier curve evaluation in Python using de Casteljau's algorithm. Given 4 control points, compute the curve at $t = 0, 0.1, 0.2, \ldots, 1.0$ and plot the result using \texttt{matplotlib}. Now implement Bézier surface evaluation for a $4 \times 4$ grid of control points. Render the surface as a wireframe. This is the core of Catmull's rendering pipeline.
+
+\index{computer graphics}
+\index{texture mapping}
+\index{subdivision surface}
+\index{rendering}
+
+\section{Open Questions}
+
+Real-time rendering continues to push toward photorealism. Open problems include efficient rendering of massive scenes (millions of unique objects, not just repeated instances), real-time global illumination at high frame rates, and representation of complex materials (skin, hair, fabric) without artist intervention. Neural rendering---using deep learning to generate or enhance frames---is an emerging alternative to traditional rasterization and ray tracing pipelines.

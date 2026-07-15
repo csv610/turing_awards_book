@@ -1,0 +1,380 @@
+\chapter{2008: Barbara Liskov}
+\index{Liskov, Barbara}
+\label{chap:2008_liskov}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For contributions to practical and theoretical foundations of programming language and system design, especially related to data abstraction, fault tolerance, and distributed computing.
+\end{quote}
+
+\section{The Problem}
+
+In 1972, a programmer at a university computing center wrote a library that implemented a stack data structure. It used an array internally. The library worked perfectly. A year later, a colleague needed a stack that could grow dynamically---the array-based version had a fixed capacity. The colleague rewrote the library to use a linked list. The new library worked, but it broke every program that had been compiled against the old library. Programs that called \texttt{stack\_size()} stopped working because the new library did not implement that function. Programs that stored the stack as a flat array in memory (for serialization to disk) could no longer do so, because the linked-list version scattered data across the heap.
+
+The fundamental problem was this: \textbf{the programs were not using a ``stack''---they were using a specific array-based implementation, and every assumption about that implementation was baked into the calling code}. Changing the representation meant changing the interface, which meant changing every program that used it. The ``stack'' abstraction was an illusion; the implementation was the reality.
+
+Barbara Liskov confronted a broader version of this problem: \textbf{In existing programming languages, there was no formal mechanism for defining a data type by its behavior rather than its representation}. Every data structure was defined by how it was stored in memory. A ``list'' was an array or a linked list. A ``tree'' was a set of pointers. A ``set'' was a hash table or a sorted array. The programmer had to choose the representation at the time of writing, and every piece of code that used the data structure was committed to that choice.
+
+Liskov's contribution was to invent the \textbf{abstract data type (ADT)}---a data type defined solely by the operations it supports and their behavioral contracts, independent of the underlying representation. The 2008 Turing Award recognized this foundational concept, which is the basis for object-oriented programming, software engineering, and modern type systems.
+
+\section{Before}
+
+Before Liskov's work on data abstraction, a programmer's view of data was inseparable from its physical representation.
+
+Consider a program that manages a symbol table---a mapping from variable names to their values. In C, the naive approach was:
+
+\begin{verbatim}
+int symbol_values[100];
+char symbol_names[100][8];
+int symbol_count = 0;
+\end{verbatim}
+
+Every function that accessed the symbol table had to know about the arrays, their sizes, and the meaning of \texttt{symbol\_count}. If you later decided to use a hash table instead of a linear array, you had to:
+
+\begin{enumerate}
+    \item Change the global declarations.
+    \item Update every function that reads or writes the table.
+    \item Fix any assumptions about the ordering of entries.
+    \item Recompile every program that uses the table.
+    \item Test every program that uses the table.
+    \item Hope you did not miss any reference.
+\end{enumerate}
+
+The consequences were severe:
+
+\textbf{Ripple effects.} Changing a data structure's representation could break code across an entire codebase. In large systems, programmers avoided changing data structures because the risk of breaking distant, unrelated code was too high. This led to ``defensive programming``: choosing the safest representation at the start and never changing it, even when a better representation became available.
+
+\textbf{Code duplication.} Different parts of a system implemented the same data structure differently, because sharing a single implementation meant coupling to a specific representation. The same linked list was implemented five times in five different subsystems, each with slightly different interfaces.
+
+\textbf{Testing impossibility.} You could not test a data structure in isolation, because the test code depended on the implementation details. Swapping one implementation for another required rewriting all the tests.
+
+The state of the art in 1972 was best illustrated by the experience of building large systems in assembly language or early high-level languages. Every data structure was an arrangement of bytes in memory. The programmer's job was to manage those bytes directly. The concept of ``information hiding''---that some details should be private to a module---did not exist in any programming language.
+
+\section{The Breakthrough: Abstract Data Types and CLU}
+
+Liskov's insight was that \textbf{a data type should be defined as a set of operations with specified behaviors, and the implementation should be hidden behind this interface}.
+
+In her CLU language (developed at MIT from 1974 to 1975), an ADT looked like this:
+
+\begin{verbatim}
+stack = cluster is create, push, pop, empty
+    rep = array[int]
+    
+    create = proc () returns (cvt)
+        return (rep$new())
+    end create
+    
+    push = proc (s: cvt, x: int)
+        rep$addh(s, x)
+    end push
+    
+    pop = proc (s: cvt) returns (int) signals (empty)
+        if rep$empty(s) then
+            signal empty
+        end
+        return (rep$remh(s))
+    end pop
+    
+    empty = proc (s: cvt) returns (bool)
+        return (rep$empty(s))
+    end empty
+end stack
+\end{verbatim}
+
+The key elements are:
+
+\begin{itemize}
+    \item The \texttt{cluster} keyword defines the ADT.
+    \item The \texttt{rep} clause specifies the representation---\texttt{array[int]}---which can be changed without affecting users.
+    \item The \texttt{cvt} type is the ``concrete view'' used inside the cluster, hidden from external users. External code can only interact with stacks through the cluster's operations.
+    \item The operations (\texttt{create}, \texttt{push}, \texttt{pop}, \texttt{empty}) define the interface. Users do not know or care that the stack uses an array internally.
+\end{itemize}
+
+The crucial property is that the \texttt{rep} is \textit{hidden}: external code cannot access the array directly. It can only call \texttt{push}, \texttt{pop}, and \texttt{empty}. This means you can change the representation from an array to a linked list, or to a completely different data structure, without changing any code outside the cluster.
+
+\subsection{The Liskov Substitution Principle}
+
+Liskov's most widely known contribution is the \textbf{Liskov Substitution Principle (LSP)}, which she introduced with her student Jeannette Wing in 1987.
+
+The principle states: \textit{If $S$ is a subtype of $T$, then objects of type $T$ may be replaced with objects of type $S$ without altering any of the desirable properties of the program.}
+
+In simpler terms: \textbf{A subclass should be usable wherever its parent class is expected, without the user needing to know the difference.}
+
+\subsection{A Violation Example}
+
+Consider the classic Rectangle/Square problem:
+
+\begin{verbatim}
+class Rectangle:
+    def set_width(self, w):
+        self.width = w
+    def set_height(self, h):
+        self.height = h
+    def area(self):
+        return self.width * self.height
+
+class Square(Rectangle):
+    def set_width(self, w):
+        super().set_width(w)
+        super().set_height(w)  # square: width = height
+    def set_height(self, h):
+        super().set_width(h)
+        super().set_height(h)
+\end{verbatim}
+
+A \texttt{Square} is a subtype of \texttt{Rectangle}---it has the same methods, the same attributes. But it violates LSP. If code expects a \texttt{Rectangle} and calls:
+\begin{verbatim}
+r = get_rectangle()  # might return a Square
+r.set_width(5)
+r.set_height(10)
+assert r.area() == 50  # fails if r is a Square!
+\end{verbatim}
+
+If \texttt{r} is actually a \texttt{Square}, then \texttt{set\_height(10)} also sets the width to 10, and the area is 100, not 50. The code that works with a \texttt{Rectangle} breaks when given a \texttt{Square}, even though \texttt{Square} is a subtype of \texttt{Rectangle}.
+
+The violation is not a coding error---it is a design error. The \texttt{Square} class strengthened the postcondition of \texttt{set\_height} (it also changes the width, which the parent class does not guarantee). LSP tells us: if you cannot substitute a subtype without breaking the caller's assumptions, the subtyping relationship is wrong.
+
+\subsection{Behavioral Subtyping}
+
+Liskov and Wing formalized subtyping in terms of ``behavioral contracts.'' A subtype must:
+
+\begin{itemize}
+    \item \textbf{Preserve invariants:} The properties that are always true of the parent type must remain true in the subtype. If a Rectangle's invariant is ``width and height are independent,'' the subtype must preserve this.
+    \item \textbf{Not strengthen preconditions:} The subtype's methods cannot require more than the parent. If the parent's \texttt{pop()} works on any non-empty stack, the subtype cannot add the precondition ``pop only works on stacks with even size.''
+    \item \textbf{Not weaken postconditions:} The subtype's methods cannot guarantee less than the parent. If the parent's \texttt{pop()} returns the most recently pushed item, the subtype cannot return an arbitrary item.
+\end{itemize}
+
+This formalization gave software engineers a precise tool for evaluating whether an inheritance hierarchy is correct. Before Liskov and Wing, programmers designed class hierarchies based on intuition (``a Square \textit{is} a Rectangle''). After Liskov and Wing, they could test whether the hierarchy was sound by checking the contracts.
+
+\section{How It Works}
+
+\subsection{Information Hiding in Practice}
+
+Liskov's ADT concept is realized in modern programming through several mechanisms:
+
+\textbf{Interfaces (Java, C\#).} An interface declares a set of methods without specifying an implementation. Any class that implements the interface can be substituted for any other:
+\begin{verbatim}
+interface Stack<T> {
+    void push(T item);
+    T pop();
+    boolean isEmpty();
+}
+\end{verbatim}
+The client code depends only on the \texttt{Stack} interface, not on any specific implementation. You can swap an array-backed implementation for a linked-list implementation without changing client code.
+
+\textbf{Abstract classes (Python, C++).} An abstract class provides partial implementation and declares some methods as abstract (without implementation). Subclasses must implement the abstract methods.
+
+\textbf{Modules and packages.} The module system in languages like ML, Rust, and Go provides visibility control: some functions are public (part of the interface) and some are private (implementation details).
+
+\subsection{CLU's Contribution}
+
+CLU introduced several concepts that are now standard in programming languages:
+
+\begin{itemize}
+    \item \textbf{Data abstraction:} The \texttt{cluster} mechanism for defining ADTs with hidden representations.
+    \item \textbf{Iterators:} CLU introduced the concept of iterators as first-class constructs for traversing collections, anticipating Python's \texttt{for x in collection} by 30 years.
+    \item \textbf{Exception handling:} CLU introduced \texttt{signal} and \texttt{handle} for structured exception handling, now standard in every major language.
+    \item \textbf{Generic programming:} CLU's type parameters (written \texttt{cluster is} with type variables) anticipated Java's generics and C++'s templates.
+\end{itemize}
+
+\subsection{A Complete Example: The Stack ADT}
+
+To see how Liskov's ideas work in practice, consider designing a Stack ADT in a modern language:
+
+\begin{verbatim}
+from typing import TypeVar, Generic
+
+T = TypeVar('T')
+
+class Stack(Generic[T]):
+    """A stack of items, LIFO order."""
+    
+    def push(self, item: T) -> None:
+        """Add item to the top. Post: not empty."""
+        ...
+    
+    def pop(self) -> T:
+        """Remove and return top item. 
+           Pre: not empty. 
+           Post: size decreased by 1."""
+        ...
+    
+    def is_empty(self) -> bool:
+        """Return True if stack has no items."""
+        ...
+    
+    def size(self) -> int:
+        """Return number of items."""
+        ...
+\end{verbatim}
+
+The client code uses only these four methods. It does not know whether the stack is backed by an array, a linked list, a dynamic array, or a tree. You can change the implementation without touching any client code. This is information hiding in action.
+
+Now implement it with a dynamic array:
+\begin{verbatim}
+class ArrayStack(Stack[T]):
+    def __init__(self):
+        self._data = []
+    
+    def push(self, item: T):
+        self._data.append(item)
+    
+    def pop(self) -> T:
+        if self.is_empty():
+            raise IndexError("pop from empty stack")
+        return self._data.pop()
+    
+    def is_empty(self) -> bool:
+        return len(self._data) == 0
+    
+    def size(self) -> int:
+        return len(self._data)
+\end{verbatim}
+
+And with a linked list:
+\begin{verbatim}
+class Node:
+    def __init__(self, data, next=None):
+        self.data = data
+        self.next = next
+
+class LinkedStack(Stack[T]):
+    def __init__(self):
+        self._top = None
+        self._size = 0
+    
+    def push(self, item: T):
+        self._top = Node(item, self._top)
+        self._size += 1
+    
+    def pop(self) -> T:
+        if self.is_empty():
+            raise IndexError("pop from empty stack")
+        item = self._top.data
+        self._top = self._top.next
+        self._size -= 1
+        return item
+    
+    def is_empty(self) -> bool:
+        return self._top is None
+    
+    def size(self) -> int:
+        return self._size
+\end{verbatim}
+
+Both implementations satisfy the same contract. Client code that uses \texttt{Stack[T]} works with either implementation without modification. This is the power of Liskov's abstraction.
+
+\section{Tools and Systems}
+
+\textbf{CLU (1975).} Developed by Barbara Liskov and her students at MIT. CLU introduced data abstraction (clusters), iterators, exception handling, and generic programming. It was the first language to implement Liskov's ADT concepts.
+
+\textbf{The Liskov Substitution Principle.} The ``L'' in the SOLID principles of object-oriented design (Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion). LSP guides the design of class hierarchies and module interfaces.
+
+\textbf{Thor (1994).} A distributed object-oriented database system designed by Liskov and her students at MIT. Thor provided transparent access to persistent objects distributed across a network, applying Liskov's abstraction principles to distributed systems.
+
+\textbf{Byzantine fault tolerance.} Liskov made significant contributions to understanding and tolerating Byzantine faults---failures where components behave arbitrarily or maliciously. Her work on this topic is foundational for blockchain and distributed consensus protocols.
+
+\section{Impact Today}
+
+\subsection{The SOLID Principles}
+
+Liskov's Substitution Principle is the ``L'' in SOLID, the set of five object-oriented design principles articulated by Robert C. Martin. Along with the Single Responsibility, Open-Closed, Interface Segregation, and Dependency Inversion principles, LSP guides the design of modular, maintainable software. Every object-oriented design textbook teaches LSP as a fundamental constraint on inheritance hierarchies.
+
+\subsection{Modern Type Systems}
+
+Liskov's ideas are built into every modern type system:
+
+\begin{itemize}
+    \item \textbf{Java's interfaces and abstract classes} enforce the separation of interface from implementation.
+    \item \textbf{C++'s abstract base classes} and pure virtual functions provide the same capability.
+    \item \textbf{Rust's traits} enforce behavioral contracts at compile time, with the compiler checking that trait implementations satisfy the required semantics.
+    \item \textbf{TypeScript's structural typing} extends Liskov's vision: types are compared by their structure (what methods they have), not their declaration.
+    \item \textbf{Go's implicit interfaces} are a direct application of Liskov's philosophy: a type satisfies an interface by implementing its methods, without explicitly declaring the relationship.
+\end{itemize}
+
+\subsection{Design by Contract}
+
+Bertrand Meyer's Eiffel language (1986) and the Design by Contract methodology formalized Liskov's assertions into preconditions, postconditions, and invariants attached to software components. Every method in a modern OOP system carries implicit contracts: ``I expect these inputs; I guarantee these outputs.'' The Liskov Substitution Principle extends this to subtyping: the subtype's contracts must be compatible with the parent's.
+
+\subsection{Distributed Systems and Fault Tolerance}
+
+Liskov's contributions to distributed systems are equally important. She developed the concept of \textbf{viewstamped replication}---a protocol for maintaining consistent state across multiple machines even when some fail. This protocol is used in distributed databases, blockchain systems, and critical infrastructure.
+
+Her work on Byzantine fault tolerance showed that a system can function correctly even when some components behave maliciously---provided the number of faulty components is less than one-third of the total. This result is fundamental to blockchain consensus protocols (including Bitcoin and Ethereum).
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1972_dijkstra]{1972\_dijkstra}} --- Dijkstra's structured programming enables Liskov's clean interfaces
+    \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's axiomatic semantics provides formal tools for specifying ADT contracts
+\end{itemize}
+
+\section{Turing Award Lecture: ``The Power of Abstraction''}
+
+Liskov argued that abstraction is the most important idea in computing, enabling the management of complexity through hiding details behind clean interfaces. She traced her contributions to programming language design, including data abstraction, the Liskov Substitution Principle, and transactional memory. She showed how abstract data types and their implementations have evolved to support increasingly complex systems. She called for continued emphasis on principled abstraction in software design.
+
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The ADT Design.} Define an interface for a ``priority queue'' without specifying the implementation. What operations does it support? What are the preconditions and postconditions of each operation? Now implement it twice: once with a binary heap and once with an unsorted list. Verify that both implementations satisfy the same contract by writing a test suite that works with either.
+
+    \item \textbf{The LSP Violation Hunt.} Find a real-world class hierarchy that violates LSP. Common examples:
+    \begin{itemize}
+        \item \texttt{Rectangle}/\texttt{Square} (the setter violates independence).
+        \item \texttt{Collection}/\texttt{ImmutableCollection} (adding to an immutable collection is a violation).
+        \item \texttt{Bird}/\texttt{Penguin} (a Penguin cannot fly, but the Bird interface assumes fly() works).
+    \end{itemize}
+    Explain why the substitution would break client code.
+
+    \item \textbf{The Refactoring Exercise.} Take a piece of code you have written that uses a concrete data structure (e.g., a Python list or dictionary) directly. Refactor it to use an abstract interface (a base class or Protocol). What happens to the flexibility of the code? What happens to its testability? Can you now mock the data structure in tests?
+
+    \item \textbf{The Contract Checker.} Implement a Stack in Python with explicit precondition checks: \texttt{pop()} raises an exception if the stack is empty. Write a property-based test (using \texttt{hypothesis}) that verifies the stack satisfies its contract for all possible sequences of push and pop operations.
+\end{enumerate}
+
+\paragraph{What Liskov Got Wrong.}
+
+\textbf{LSP is necessary but not sufficient for good design.} The Liskov Substitution Principle tells you when an inheritance hierarchy is \textit{wrong}, but it does not tell you when it is \textit{right}. You can have a hierarchy that satisfies LSP but is still poorly designed---too deep, too abstract, or modeling the wrong decomposition. LSP is a negative constraint (don't do this) rather than a positive guide (do this instead).
+
+\textbf{The abstraction gap is real.} Liskov's ADT concept promises that you can change the implementation without affecting clients. In practice, the implementation leaks. Different data structures have different performance characteristics: a linked-list stack has $\mathcal{O}(1)$ push but poor cache locality; an array stack has $\mathcal{O}(1)$ amortized push but occasional expensive resizing. Clients that care about performance cannot be truly implementation-agnostic. The abstraction works for correctness but leaks for performance.
+
+\textbf{CLU never achieved widespread adoption.} Despite its conceptual importance, CLU was never widely used outside of MIT. Its ideas were absorbed into later languages (C++, Java, Python, Rust), but the language itself remained a research artifact. Liskov's influence was primarily through ideas, not implementations---which is both a testament to the power of her concepts and a reminder that good ideas need good timing and good communities.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{liskov_1977}
+B. H. Liskov, A. Snyder, R. R. Atkinson, and J. C. Schaffert, ``Abstraction Mechanisms in CLU,'' \textit{Communications of the ACM}, vol. 20, no. 8, pp. 564--576, 1977.
+
+\bibitem{liskov_turing}
+B. Liskov, ``The Power of Abstraction,'' ACM Turing Award Lecture, 2008. Available at \url{https://amturing.acm.org/bydate/2008.cfm}.
+
+\bibitem{liskov_wing_1987}
+B. Liskov and J. M. Wing, ``A Behavioral Notion of Subtyping,'' \textit{ACM Transactions on Programming Languages and Systems}, vol. 16, no. 6, pp. 1811--1841, 1994.
+
+\bibitem{abadi_data}
+M. Abadi and L. Cardelli, \textit{A Theory of Objects}. Springer, 1996.
+
+\bibitem{martin_solid}
+R. C. Martin, \textit{Clean Architecture}. Prentice Hall, 2017.
+\end{thebibliography}
+
+\paragraph{Philosophical Context.}
+
+Barbara Liskov's work is about establishing clear contracts between the parts of a system. An ADT is a contract: the implementor promises that \texttt{pop()} will return the most recently pushed item; the user promises not to call \texttt{pop()} on an empty stack.
+
+This contractual view of software is one of the most powerful ideas in engineering. It allows large systems to be built by teams of people who have never met, each responsible for their own module, confident that the modules will work together because they all honor their contracts.
+
+Liskov taught us that the quality of a system is determined not by the cleverness of its code, but by the clarity of its interfaces. A clean interface is the simplest and most effective path to reliable, maintainable software.
+
+Liskov's ideas about abstract data types and behavioral subtyping have been completely absorbed into mainstream software engineering; they are taught in every introductory course and enforced by modern type systems. The Liskov Substitution Principle has held up as a foundational guideline, though the rise of functional programming and immutable data structures has shifted some emphasis away from classical inheritance. Modern developments like Rust's trait system and TypeScript's structural interfaces extend Liskov's vision of interface-contract discipline beyond class hierarchies. For an undergraduate student, Liskov's work teaches that clear interfaces and behavioral contracts are the single most effective tool for managing software complexity.
+
+\subsection{Try This: LSP Violation Detector}
+Write a Python function that takes two classes (a parent and a subclass) and tests whether the subclass violates LSP. Use \texttt{hypothesis} to generate random method calls on both classes and compare the results. Test it on \texttt{Rectangle}/\texttt{Square} and \texttt{Bird}/\texttt{Penguin}. Does your detector find the violations?
+
+\index{abstract data type}
+\index{Liskov Substitution Principle}
+\index{CLU}
+\index{SOLID}
+
+\section{Open Questions}
+
+The Liskov Substitution Principle provides clear guidelines for type hierarchies, but it does not address the challenge of specifying and enforcing behavioral contracts for side-effecting operations---for example, how do we express that a ``File'' interface guarantees that ``write'' will flush to disk, across all implementations including network file systems? The research frontier includes refinement types (subtyping based on logical predicates) and formal verification of interface contracts using tools like Dafny or Liquid Haskell, which come close to Liskov's ideal of ``programming with contracts.'' A major open question is whether we can design a type system that enforces both data abstraction and fine-grained access control---capabilities, not just types---in a way that scales to large codebases. An undergraduate researcher could explore this by taking a simple ADT (e.g., a bounded queue) and implementing it in a language with design-by-contract support (like Eiffel or a Python library such as ``icontract''), writing preconditions, postconditions, and invariants, then deliberately introducing a violation to see whether the contract catches it.

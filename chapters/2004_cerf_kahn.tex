@@ -1,0 +1,162 @@
+\chapter{2004: Vint Cerf \& Bob Kahn}
+\index{Kahn, Bob}
+\index{Cerf, Vint}
+\label{chap:2004_cerf_kahn}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} With Vinton Cerf, for pioneering work on internetworking, including the design and implementation of the Internet's basic communications protocols, TCP/IP, and for inspired leadership in networking.
+\end{quote}
+
+\section{The Problem}
+
+In the 1970s, there were many computer networks---ARPANET, ALOHAnet, SATNET, packet radio networks---but they could not talk to each other. Each network had its own protocols, its own addressing scheme, and its own internal rules. Vint Cerf and Bob Kahn asked: \textbf{Can we design a common language that allows all these networks to interconnect?}
+
+Their core intuition was that \textbf{the interconnection protocol should be simple and "best-effort," with reliability pushed to the edges of the network}. Instead of building intelligence into the network itself (as the telephone network did), they designed a system where the network only forwards packets, and the end computers handle error correction, ordering, and retransmission.
+
+For the undergraduate student, the intuition is this: \textbf{Sometimes the best way to build a system is to make the core simple and the edges smart}. Cerf and Kahn taught us that a minimalist design can achieve maximum flexibility and scalability.
+
+\section{Before}
+
+Before TCP/IP, connecting two different networks required a custom gateway that translated between their protocols.
+
+Imagine you are a researcher at a university in 1973. Your computer is on the ARPANET. A colleague at another university is on a different experimental network (say, a packet radio network). To exchange data:
+\begin{itemize}
+    \item You must know the details of both networks.
+    \item A specially built "gateway" must translate between the ARPANET protocol and the radio network protocol.
+    \item If you want to connect to a third network, you need another gateway.
+    \item If either network changes its internal protocol, all the gateways must be updated.
+\end{itemize}
+
+The naive intuition was that each network was fundamentally unique and required custom solutions for interconnection. Cerf and Kahn realized that if all networks agreed on a common "internetworking" layer, the problem became manageable.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Network designers in the 1970s built each network with custom protocols tailored to its specific hardware, connecting incompatible networks through fragile per-pair gateways that had to be rewritten every time a network changed. Cerf and Kahn, working with the diverse ARPANET, ALOHAnet, and packet radio networks, noticed that reliable delivery did not need to be implemented inside the network at all. They observed that if packets were simply forwarded hop by hop on a best-effort basis, and the endpoints themselves handled retransmission, reordering, and error correction, then any network technology could interoperate through a single thin protocol layer. This was the insight that gave us the "narrow waist" of IP and the end-to-end principle that made the internet scalable.
+
+Cerf and Kahn designed the TCP/IP protocol suite. The key insight was to split the problem into two layers:
+
+\subsection{IP (Internet Protocol)}
+IP is the "narrow waist" of the internet architecture. It provides:
+\begin{itemize}
+    \item \textbf{A universal addressing scheme:} Every computer on the internet has a unique IP address (32 bits for IPv4, 128 bits for IPv6).
+    \item \textbf{Best-effort packet delivery:} IP attempts to deliver packets to their destination but does not guarantee delivery, ordering, or integrity.
+    \item \textbf{Fragmentation and reassembly:} If a packet is too large for a network's maximum transmission unit (MTU), IP fragments it and reassembles it at the destination.
+\end{itemize}
+
+\subsection{TCP (Transmission Control Protocol)}
+TCP runs on top of IP and provides:
+\begin{itemize}
+    \item \textbf{Connection-oriented communication:} A virtual circuit is established between the sender and receiver.
+    \item \textbf{Reliable delivery:} Lost packets are retransmitted, duplicate packets are discarded, and out-of-order packets are reassembled.
+    \item \textbf{Flow control:} The sender adjusts its transmission rate based on the receiver's capacity.
+    \item \textbf{Congestion control:} If the network is congested, TCP reduces its transmission rate to avoid collapse.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{The Hourglass Model}
+
+The TCP/IP architecture is often described as an "hourglass": at the narrow waist is IP, which every device must implement. Above the waist are the transport protocols (TCP, UDP) and application protocols (HTTP, SMTP, FTP). Below the waist are the link-layer technologies (Ethernet, Wi-Fi, fiber). The narrow waist is what makes the internet extensible: any application can run over any network technology, as long as both support IP.
+
+\subsection{The End-to-End Principle}
+
+Cerf and Kahn's design enshrined the end-to-end principle: the network's job is simply to move packets; all intelligence (reliability, security, quality of service) is implemented at the endpoints. This was a deliberate contrast to the telephone network, where the network itself is intelligent.
+
+The end-to-end principle is what enabled the internet to scale and evolve. New applications (the web, streaming video, social media, VoIP) were built at the edges without requiring changes to the core network.
+
+\subsection{Routing and the Global Table}
+
+For the internet to work, routers must know how to forward packets toward any destination. This requires a distributed, constantly updated map of the internet. Cerf and Kahn contributed to the development of routing protocols (like BGP, the Border Gateway Protocol) that allow routers to exchange reachability information and find paths through the global network.
+
+
+\section{Tools and Systems}
+Cerf and Kahn's tools built the internet:
+
+\textbf{TCP/IP (1974).} The protocol suite connecting the global internet.
+
+\textbf{The Protocol Design Methodology.} Layering protocols for evolution without redesign.
+
+\textbf{The RFC Process.} Documenting internet experiments and designs as standards.
+\section{Impact Today}
+
+\subsection{The Web and Everything Above}
+
+HTTP, the protocol of the World Wide Web, runs on top of TCP/IP. Email (SMTP), file transfer (FTP), secure shell (SSH), streaming media (RTP), and virtually every other internet application are built on the foundation Cerf and Kahn created.
+
+\subsection{IPv4 Exhaustion and IPv6}
+
+The 32-bit addressing of IPv4 provides about 4.3 billion addresses. When the internet was designed, no one anticipated billions of devices. IPv6, with its 128-bit address space, solves this problem---and it is still IP, the same narrow waist Cerf and Kahn defined.
+
+\subsection{The Internet of Things}
+
+Billions of sensors, lightbulbs, thermostats, and wearable devices now connect to the internet. They all use IP. Cerf and Kahn's simple, universal protocol is the common language that allows a smart lightbulb in Beijing to be controlled from a phone in New York.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2016_berners_lee]{2016\_berners\_lee}} --- The World Wide Web runs on TCP/IP
+    \item \textbf{\hyperref[chap:2022_metcalfe]{2022\_metcalfe}} --- Ethernet provides the physical layer for internet connectivity
+\end{itemize}
+\section{Turing Award Lecture: ``The Evolution of the Internet''}
+
+Cerf and Kahn described the development of TCP/IP protocols and the architecture that became the Internet. They traced the design from the original ARPANET project through the decision to create a universal internetworking protocol. They reflected on the engineering principles that enabled the Internet to scale from four nodes to billions. They discussed the unexpected social and economic transformations that followed from their technical design decisions.
+\section{Exercises}
+
+To develop the "Cerf and Kahn Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Packet Trace:} Use \texttt{traceroute} (or \texttt{tracert} on Windows) to trace the path from your computer to a server in another country. Observe the IP addresses of the intermediate routers. How many hops are there? How long does each hop take? What happens if one router is down?
+    \item \textbf{The Reliability Experiment:} Send a large file over UDP (an unreliable protocol) and observe the data loss. Then send the same file over TCP. Measure the difference in transfer time. Why is TCP slower? What is it buying you?
+    \item \textbf{The Protocol Design Problem:} Design a protocol that allows a sensor (with limited battery and processing power) to send a temperature reading to a server. Your protocol should minimize power consumption while ensuring that the server eventually receives the reading. Compare your design to TCP and UDP.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Cerf and Kahn made a deliberate choice to keep the internet's core protocols simple, open, and free. No one owns IP or TCP. Anyone can implement them, connect a device, and become part of the global network. This openness is the fundamental reason the internet grew from a research experiment to the global communication infrastructure.
+
+Their design philosophy---a simple, universal layer with intelligence at the edges---created a platform for innovation that has transformed every aspect of human life. The internet is not just a technology; it is a social and economic system, and its architecture reflects the values of openness, decentralization, and permissionless innovation that Cerf and Kahn built into its core.
+
+The architectural choices Cerf and Kahn made---the end-to-end principle, best-effort delivery, the narrow waist of IP---have proven spectacularly correct and scalable from a few dozen research nodes to billions of devices. The core protocol has been extended (IPv6, TCP variants like Cubic and BBR) but never fundamentally replaced. The biggest challenges to their design come from security (the internet was not built with authentication \textit{in situ}) and from the centralization of services that contradicts the original peer-to-peer vision. For an undergraduate student, the internet's architecture teaches that \textbf{simplicity at the core enables innovation at the edges}---a principle that applies far beyond networking.
+
+
+\subsection{Try This: UDP in Python}
+Implement a simplified version of UDP packet transmission in Python using \texttt{socket}. Send numbered packets from a client to a server. Simulate packet loss (randomly drop 10\% of packets). Implement a simple acknowledgment and retransmission protocol. Measure the throughput versus the loss rate. What does Cerf and Kahn's end-to-end principle mean in this context?
+
+\paragraph{What Cerf and Kahn Got Wrong.}
+
+\textbf{IPv4 address exhaustion was predictable but not prevented.} Cerf and Kahn designed IPv4 with 32-bit addresses, allowing about 4.3 billion unique addresses. In 1974, this seemed more than sufficient. By the 1990s, it was clear that the address space would be exhausted. IPv6, designed with 128-bit addresses (340 undecillion addresses), was standardized in 1998 but adoption has been painfully slow. As of 2025, only about 40\% of internet traffic uses IPv6. The transition from one version of a foundational protocol to another has taken decades.
+
+\textbf{The end-to-end principle was diluted.} Cerf and Kahn's design philosophy was that intelligence should reside at the endpoints (the computers), not in the network. This principle has been steadily eroded by NATs, firewalls, load balancers, CDNs, and cloud functions---all of which place intelligence in the network core. The modern internet is much less end-to-end than Cerf and Kahn intended.
+
+\textbf{Security was not in the original design.} TCP/IP was designed for a trusted research network. Authentication, encryption, and access control were not part of the original protocol suite. IPsec (1998) and TLS (1994) were bolted on later. The internet's security model is a patch on a foundation that assumed trust---a foundational design decision that Cerf and Kahn have acknowledged was a mistake.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{cerf_kahn_1974}
+V. Cerf and R. Kahn, ``A Protocol for Packet Network Intercommunication,'' \textit{IEEE Transactions on Communications}, vol. 22, no. 5, pp. 637--648, 1974.
+
+\bibitem{cerf_kahn_turing}
+V. Cerf and R. Kahn, ``The Evolution of the Internet,'' ACM Turing Award Lecture, 2004. Available at \url{https://amturing.acm.org/bydate/2004.cfm}.
+
+\bibitem{tanenbaum_networks}
+A. S. Tanenbaum and D. J. Wetherall, \textit{Computer Networks}, 5th ed. Pearson, 2011.
+
+\bibitem{clark_design}
+D. D. Clark, ``The Design Philosophy of the DARPA Internet Protocols,'' \textit{ACM SIGCOMM Computer Communication Review}, vol. 18, no. 4, pp. 106--114, 1988.
+
+\bibitem{leiner_internet}
+B. M. Leiner et al., ``A Brief History of the Internet,'' \textit{ACM SIGCOMM Computer Communication Review}, vol. 39, no. 5, pp. 22--31, 2009.
+\end{thebibliography}
+
+\index{TCP/IP}
+\index{internet}
+\index{packet switching}
+\index{protocol}
+
+\section{Open Questions}
+
+The internet's original design deliberately omitted authentication and encryption from the core---security was left as an end-to-end concern---but this has proven inadequate for a world of phishing, ransomware, and state-level surveillance, creating an open problem: can we retrofit security into the architecture without losing the simplicity that made it successful? The research frontier includes Named Data Networking (NDN), which replaces IP's ``where'' addressing with ``what'' naming, and SCION, a path-aware architecture designed for controlled isolation and availability. Another major challenge is routing scalability: the global BGP routing table exceeds one million prefixes and grows relentlessly, threatening the stability of the core infrastructure. An undergraduate could contribute by setting up a small network simulation (using Mininet or ns-3) that implements a modest redesign---say, separating location and identity---and measuring how it affects routing-table size and convergence time. This is the same kind of architectural thinking Cerf and Kahn practiced when they designed TCP/IP.

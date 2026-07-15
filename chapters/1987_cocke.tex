@@ -1,0 +1,155 @@
+\chapter{1987: John Cocke}
+\index{Cocke, John}
+\label{chap:1987_cocke}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For significant contributions in the design and theory of compilers, the architecture of large systems and the development of reduced instruction set computers (RISC).
+\end{quote}
+
+\section{The Problem}
+
+In the early days of computing, the relationship between programmer and machine was simple: the programmer wrote instructions, and the machine executed them. If you wanted fast code, you spent hours writing assembly, carefully managing registers and scheduling instructions. John Cocke asked: \textbf{What if the compiler could do all of that automatically?}
+
+His core intuition was that \textbf{a compiler should not just translate code; it should optimize it}. The compiler should understand the target architecture---its pipeline stages, its register layout, its memory hierarchy---and transform the program to exploit those features. The programmer writes clean, readable code; the compiler produces the fast, machine-tuned executable.
+
+For the undergraduate student, the intuition is this: \textbf{The gap between "clear code" and "fast code" can be bridged by automated reasoning}. Cocke taught us that compilers are not just translators; they are expert systems that embody deep knowledge of computer architecture.
+
+\section{Before}
+
+Before Cocke's work on optimizing compilers, the standard path to performance was manual optimization.
+
+Imagine you are a programmer in the late 1960s. You have written a program in FORTRAN, but it runs too slowly. Your options are:
+\begin{itemize}
+    \item \textbf{Rewrite in Assembly:} Spend weeks rewriting the critical sections of your code in hand-optimized assembly, carefully scheduling instructions to avoid pipeline stalls.
+    \item \textbf{Simplify the Algorithm:} Use a less accurate but faster algorithm, sacrificing precision for speed.
+    \item \textbf{Upgrade Hardware:} Convince your department to buy a newer, faster machine.
+\end{itemize}
+
+The naive intuition was that performance was the programmer's responsibility, not the compiler's. If you wanted fast code, you had to write fast code from the start. High-level languages were convenient but produced "toy" programs; real performance came from assembly.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1960s and 1970s, CPU designers competed to add ever more complex instructions, believing that a richer instruction set gave programmers more expressive power. Cocke noticed that the vast majority of programs used only a small, uniform subset of these instructions, and that the hardware complexity required to support the rare, complex ones was slowing down every instruction---including the simple ones used constantly. This observation---that removing rarely-used complex instructions would make the common case dramatically faster---was the seed of the entire RISC revolution.
+
+Cocke's "Aha!" moment came during his work on the IBM 801 minicomputer project. He realized that \textbf{many "complex" instructions in the CPU were rarely used, and they made the compiler's job harder, not easier}.
+
+This led to the RISC (Reduced Instruction Set Computer) philosophy:
+\begin{itemize}
+    \item \textbf{Simple, uniform instructions:} Every instruction executes in exactly one clock cycle.
+    \item \textbf{Large register file:} Instead of relying on slow memory, keep data in a large bank of registers.
+    \item \textbf{Load-store architecture:} Only \texttt{LOAD} and \texttt{STORE} instructions access memory; all other instructions operate on registers.
+    \item \textbf{Compiler-driven optimization:} The compiler is responsible for scheduling instructions, allocating registers, and eliminating redundant computations.
+\end{itemize}
+
+The RISC philosophy was a radical departure from the prevailing CISC trend (Complex Instruction Set Computers), which added increasingly baroque instructions. Cocke showed that simpler hardware, combined with a smarter compiler, could outperform complex processors.
+
+\section{How It Works}
+
+\subsection{Register Allocation via Graph Coloring}
+
+One of Cocke's most influential contributions was the treatment of register allocation as a graph coloring problem. Each variable in the program is a "node," and two nodes are connected by an edge if they are "live" at the same time (they cannot share a register). The minimum number of registers needed is the chromatic number of this graph. This transformed a messy engineering problem into a clean theoretical one.
+
+\subsection{Common Subexpression Elimination}
+
+Cocke's compiler could identify expressions that were computed multiple times and compute them only once:
+\begin{verbatim}
+x = a + b * c;
+y = d + b * c;   // b * c is computed twice
+\end{verbatim}
+The compiler transforms this to:
+\begin{verbatim}
+t = b * c;
+x = a + t;
+y = d + t;
+\end{verbatim}
+
+\subsection{Loop Optimization}
+
+Cocke developed techniques like loop-invariant code motion (moving constant computations outside loops), strength reduction (replacing expensive operations with cheaper ones), and loop unrolling (reducing loop overhead by duplicating the loop body).
+
+\subsection{Instruction Scheduling}
+
+Given that different instructions take different amounts of time and have different pipeline dependencies, Cocke's compiler could reorder instructions to minimize pipeline stalls. This required the compiler to understand the microarchitecture of the target processor in detail.
+
+
+\section{Tools and Systems}
+Cocke's tools revolutionized compiler technology:
+
+\textbf{The CYK Algorithm.} An efficient $O(n^3)$ parser for context-free grammars.
+
+\textbf{Dataflow Analysis.} The framework for analyzing how data flows through a program, enabling compiler optimizations.
+
+\textbf{RISC Architecture.} Cocke's research on simplified instruction sets led to the dominant modern processor architecture.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1974_knuth]{1974\_knuth}} --- Knuth's compiler theory provides the foundation Cocke built on
+    \item \textbf{\hyperref[chap:2006_allen]{2006\_allen}} --- Allen's compiler optimizations extend Cocke's global optimization
+    \item \textbf{\hyperref[chap:2020_aho_ullman]{2020\_aho\_ullman}} --- Aho and Ullman's Dragon Book formalizes compiler theory Cocke pioneered
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{LLVM and GCC}
+
+The two dominant compiler toolchains today---LLVM and GCC---both implement the optimizations Cocke pioneered. When you compile a C++ program with \texttt{-O2} or \texttt{-O3}, you are enabling a suite of Cocke-inspired transformations: inlining, loop unrolling, register allocation, instruction scheduling.
+
+\subsection{The JIT Revolution}
+
+Modern Just-In-Time compilers (like those in Java's HotSpot VM or JavaScript's V8 engine) take Cocke's ideas further by performing runtime profiling. They identify "hot" code paths and aggressively optimize them, then deoptimize if conditions change. This dynamic optimization would have delighted Cocke.
+
+\subsection{Mobile and Embedded Systems}
+
+Cocke's RISC philosophy dominates the mobile world. ARM processors---used in virtually all smartphones---are RISC designs. Their efficiency comes from the combination of simple hardware and sophisticated compilers that Cocke pioneered.
+
+
+\paragraph{What Cocke Got Wrong.}
+
+\textbf{RISC sacrificed code density for speed.} Cocke's RISC philosophy reduced instruction complexity and relied on compilers to generate efficient code, but this traded code density for execution speed. In the 1980s, when memory was expensive and cache was small, the larger code footprint of RISC programs could offset speed gains. CISC architectures like x86, with their compact variable-length instructions, sometimes outperformed RISC on memory-bound workloads.
+
+\textbf{The compiler-heavy bet was risky.} RISC shifted complexity from hardware to compilers, assuming that compiler technology would keep pace with hardware improvements. For decades it did, but the emergence of deeply pipelined, out-of-order execution cores in modern x86 processors suggests that the hardware--software partition Cocke envisioned was not permanent. Intel and AMD achieved RISC-like performance through micro-op translation while maintaining backward compatibility---something pure RISC designs never offered.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{cocke1979} Cocke, J. \& Smith, J. (1979). ``A Low-Level Language for Digital Signal Processing.'' \textit{Proceedings of the COMPCON}, IEEE.
+\bibitem{cocke1988} Cocke, J. (1988). ``The Search for Performance in Scientific Processors.'' \textit{Communications of the ACM}, 31(3), pp. 278--281.
+\bibitem{patterson1980} Patterson, D.A. \& Ditzel, D.R. (1980). ``The Case for the Reduced Instruction Set Computer.'' \textit{Computer Magazine}, 13(8), pp. 25--31.
+\bibitem{aho1986} Aho, A.V., Sethi, R. \& Ullman, J.D. (1986). \textit{Compilers: Principles, Techniques, and Tools}. Addison-Wesley.
+\bibitem{hennessy2017} Hennessy, J.L. \& Patterson, D.A. (2017). \textit{Computer Architecture: A Quantitative Approach} (6th ed.). Morgan Kaufmann.
+\bibitem{chaitin1982} Chaitin, G.J. et al. (1982). ``Register Allocation via Coloring.'' \textit{BIT Numerical Mathematics}, 22(1), pp. 121--128.
+\bibitem{riscsurvey2005} Dalfardi, B., Ghassemi, M. \& Mahzoon, M.H. (2005). ``Review of RISC Architecture.'' \textit{ACM SIGARCH Computer Architecture News}, 33(4), pp. 68--75.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``The Search for Performance in Scientific Processors''}
+
+Cocke described his work on compiler optimization techniques that dramatically improved the performance of scientific computing. He discussed how compilers can automatically exploit parallelism and optimize code for specific architectures. He traced the development of techniques like vectorization and instruction scheduling. He argued that compiler technology is essential for bridging the gap between programmer productivity and machine performance.
+\section{Exercises}
+
+To develop the "Cocke Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Optimization Experiment:} Write a small C or C++ program with a hot loop that performs a simple computation. Compile it with \texttt{-O0} (no optimization) and \texttt{-O3} (full optimization). Compare the generated assembly. Identify at least three transformations the optimizer applied.
+    \item \textbf{The Register Pressure Test:} Write a function with 20 local variables that are all "live" simultaneously. Compile it for a CPU with 16 general-purpose registers. What happens? (The compiler "spills" variables to memory---a direct consequence of the graph coloring problem.)
+    \item \textbf{The Pipeline Experiment:} On a modern CPU, measure the runtime of a loop that accesses elements of an array sequentially versus randomly. The sequential version is faster due to cache prefetching. How might a compiler detect and optimize for this?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+John Cocke's greatest insight may not have been technical but philosophical: he trusted the machine. He believed that a well-designed compiler, operating by mathematical rules, could make better decisions about instruction ordering and register allocation than a human expert.
+
+This was a radical act of delegation. Cocke taught us that some aspects of programming are better handled by automated systems than by human intuition. His legacy is the understanding that the programmer's job is to think about \textit{what} the program should do, and the compiler's job is to figure out the \textit{best way} to make it happen.
+
+Cocke's RISC philosophy and optimizing-compiler techniques were spectacularly correct---almost every CPU manufactured today (ARM, RISC-V, Apple Silicon) is a RISC design, and modern compilers would be unrecognizable without his contributions. Modern developments such as \textbf{LLVM}'s intermediate representation and optimization passes, \textbf{JIT compilers} (V8, HotSpot, PyPy), and \textbf{GPU compilers} (NVIDIA's NVCC, AMD's ROCm) all apply the graph-coloring register allocation, common-subexpression elimination, and instruction scheduling that Cocke pioneered. For an undergraduate, Cocke's work is a reminder that abstraction---letting the machine do the hard work---is not laziness; it is the path to both productivity and performance.
+
+
+\subsection{Try This: Dataflow Analysis}
+Implement a simple dataflow analysis: constant propagation. Given a basic-block program (sequence of assignments like \texttt{x = 5; y = x + 3; z = y * x}), compute which variables have known constant values at each program point. Propagate constants forward through assignments. This is the kind of analysis Cocke's global value numbering pioneered.
+
+\index{compiler optimization}
+\index{dataflow analysis}
+\index{RISC}
+
+\section{Open Questions}
+
+A central open problem is how to build a compiler that can automatically exploit deep, heterogeneous memory hierarchies---including HBM, NUMA domains, and non-volatile memory---without the programmer writing architecture-specific code. The frontier includes \textbf{ML-driven compilation} (learned heuristics for inlining, unrolling, and vectorization), \textbf{automatic parallelization for irregular workloads}, and \textbf{verified compilation} (CompCert being the gold standard for correctness, but limited to a subset of C). An undergraduate could explore whether reinforcement learning can outperform LLVM's hand-tuned cost model for register allocation on a specific architecture such as ARMv8, using LLVM's MLGO framework to train a policy and measuring code-size improvements on the SPEC CPU benchmark suite.

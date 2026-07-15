@@ -1,0 +1,178 @@
+\chapter{2024: Andrew Barto \& Richard Sutton}
+\index{Sutton, Richard}
+\index{Barto, Andrew}
+\label{chap:2024_barto_sutton}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For developing the conceptual and algorithmic foundations of reinforcement learning.
+\end{quote}
+
+\section{The Problem}
+
+Most machine learning is "supervised": the algorithm is given labeled examples and learns to predict the correct label. But humans and animals do not learn this way. A child does not need 10,000 labeled examples of "hot" to learn not to touch a stove---they touch it once, get burned, and learn. Andrew Barto and Richard Sutton asked: \textbf{What if AI learned the way animals do, through interaction, reward, and punishment?}
+
+Their core intuition was that \textbf{the most fundamental form of learning is learning from the consequences of actions}. An agent takes an action, the environment responds with a reward (positive or negative), and the agent updates its behavior to maximize future reward. This is "reinforcement learning" (RL).
+
+For the undergraduate student, the intuition is this: \textbf{Intelligence is not about knowing the right answer; it is about discovering it through interaction}. Barto and Sutton taught us that the ability to learn from experience---rather than from examples---is the key to autonomous intelligence.
+
+\section{Before}
+
+Before reinforcement learning, building an autonomous agent required programming every behavior explicitly.
+
+Imagine you want to build a robot that navigates a maze. The naive approach:
+\begin{itemize}
+    \item Map the maze manually.
+    \item Compute the optimal path offline.
+    \item Program the robot to follow that path.
+\end{itemize}
+
+If the maze changes---a wall is moved, a new obstacle appears---you must remap and reprogram. The robot has no ability to adapt to its environment.
+
+Similarly, early game-playing AI was programmed with explicit strategies: "If the opponent moves to position X, respond with move Y." These strategies were brittle, requiring expert knowledge for each new game.
+
+The naive intuition was that intelligent behavior must be programmed. Barto and Sutton showed that behavior can be \textit{learned} through interaction, without explicit programming.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1970s and 1980s, machine learning was dominated by supervised learning (learning from labeled examples) and explicit programming (hand-coding every rule). Barto and Sutton noticed that neither approach captured how animals actually learn — a child does not need thousands of labeled examples to learn that a hot stove burns; one interaction suffices. They observed that learning from delayed rewards, which psychologists had studied for decades under the name "conditioning," could be formalized as a precise computational problem: an agent takes actions, receives feedback (rewards or punishments), and must learn to maximize cumulative reward over time. The critical insight was temporal difference (TD) learning — instead of waiting until the end of an episode to evaluate an action, the agent could learn from its own predictions, updating its estimates step by step based on the discrepancy between predicted and received reward.
+
+Barto and Sutton formalized RL as a mathematical framework based on the \textbf{Markov Decision Process (MDP)}:
+
+An MDP is defined by:
+\begin{itemize}
+    \item $\mathcal{S}$: A set of states (all possible configurations of the environment).
+    \item $\mathcal{A}$: A set of actions the agent can take.
+    \item $P(s' | s, a)$: The transition probability---the probability of moving to state $s'$ after taking action $a$ in state $s$.
+    \item $R(s, a, s')$: The reward received after the transition.
+    \item $\gamma$: A discount factor (how much the agent values future rewards versus immediate rewards).
+\end{itemize}
+
+The agent's goal is to learn a \textbf{policy} $\pi(s) \to a$ that maximizes the total discounted reward over time.
+
+\section{How It Works}
+
+\subsection{Temporal Difference (TD) Learning}
+
+The key insight of TD learning is that the agent can learn from its \textit{predictions} as well as from actual outcomes. When an agent predicts a certain reward and receives a different reward, the discrepancy (the "TD error") is used to update the prediction.
+
+Mathematically:
+\[
+V(s_t) \leftarrow V(s_t) + \alpha [r_{t+1} + \gamma V(s_{t+1}) - V(s_t)]
+\]
+
+Where $V(s)$ is the estimated value of state $s$, $\alpha$ is the learning rate, and the term in brackets is the TD error.
+
+The beauty of TD learning is that it works incrementally---the agent updates its estimates after every step, without waiting for the final outcome. This makes it much more efficient than "Monte Carlo" methods that wait until the end of an episode to update.
+
+\subsection{Q-Learning}
+
+Q-learning, developed by Chris Watkins (influenced by Barto and Sutton), learns a function $Q(s, a)$ that estimates the total future reward of taking action $a$ in state $s$ and then following the optimal policy.
+
+The Q-learning update:
+\[
+Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha [r_{t+1} + \gamma \max_a Q(s_{t+1}, a) - Q(s_t, a_t)]
+\]
+
+Q-learning is "off-policy": it can learn the optimal policy even while following a different, exploratory policy. This separation of exploration (trying new actions) and exploitation (using known good actions) is a key principle of RL.
+
+\subsection{The Exploration-Exploitation Tradeoff}
+
+The fundamental challenge of RL is the exploration-exploitation tradeoff. Should the agent take the action it believes is best (exploitation), or try a new action that might be better (exploration)?
+
+Too much exploration: the agent wastes time on suboptimal actions. Too much exploitation: the agent might miss a better strategy. Barto and Sutton studied this tradeoff extensively, developing algorithms like $\epsilon$-greedy (take the best action with probability $1-\epsilon$, a random action with probability $\epsilon$) and softmax action selection.
+
+
+\section{Tools and Systems}
+Barto and Sutton's tools built modern reinforcement learning:
+
+\textbf{Temporal Difference Learning.} Predicting future rewards by updating estimates based on prediction errors.
+
+\textbf{Q-Learning.} Learning optimal actions without a model of the environment.
+
+\textbf{The RL Textbook.} \textit{Reinforcement Learning: An Introduction}, the standard textbook.
+\section{Impact Today}
+
+\subsection{AlphaGo and Game-Playing AI}
+
+DeepMind's AlphaGo, which defeated the world champion Go player in 2016, used reinforcement learning combined with deep neural networks. The system learned by playing millions of games against itself, discovering strategies that humans had never conceived.
+
+\subsection{Robotics}
+
+Reinforcement learning is used to train robots to perform complex tasks: walking, grasping objects, flying drones. The robot learns through trial and error in simulation (or in the real world), discovering motor skills that are too complex to program by hand.
+
+\subsection{Autonomous Driving}
+
+RL is used for decision-making in autonomous vehicles: when to change lanes, how to merge, how to navigate intersections. The vehicle learns from simulated experience and real-world driving data.
+
+\subsection{Large Language Models}
+
+Reinforcement Learning from Human Feedback (RLHF) is used to fine-tune large language models like ChatGPT. The model generates responses, human raters provide feedback (rewards), and the model learns to produce responses that maximize human satisfaction. This is Barto and Sutton's framework applied to language.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Deep reinforcement learning combines RL with neural networks
+\end{itemize}
+\paragraph{What Barto and Sutton Got Wrong.}
+
+\textbf{RL requires careful reward shaping.} Barto and Sutton's framework assumed that a reward signal could guide learning, but designing reward functions that produce desired behavior proved fiendishly difficult. Sparse rewards in real-world problems---where the agent only gets feedback rarely---make training prohibitively slow. The reward engineering problem is not solved by the RL framework; it is an additional challenge that practitioners must handle manually.
+
+\textbf{Sample efficiency remained poor.} The model-free algorithms Barto and Sutton championed (Q-learning, SARSA) required millions of interactions with the environment to learn effective policies. This made them impractical for real-world applications where each interaction is expensive (robotics, clinical trials, autonomous driving). The promise of learning from experience without a model remained theoretical for most practical applications.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{sutton_barto}
+R. S. Sutton and A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed. MIT Press, 2018.
+
+\bibitem{barto_turing}
+A. Barto and R. Sutton, ``Reinforcement Learning: An Introduction,'' ACM Turing Award Lecture, 2024. Available at \url{https://amturing.acm.org/bydate/2024.cfm}.
+
+\bibitem{sutton_td}
+R. S. Sutton, ``Learning to Predict by the Methods of Temporal Differences,'' \textit{Machine Learning}, vol. 3, no. 1, pp. 9--44, 1988.
+
+\bibitem{watkins_qlearning}
+C. J. C. H. Watkins and P. Dayan, ``Q-Learning,'' \textit{Machine Learning}, vol. 8, nos. 3--4, pp. 279--292, 1992.
+
+\bibitem{mnih_dqn}
+V. Mnih et al., ``Human-Level Control through Deep Reinforcement Learning,'' \textit{Nature}, vol. 518, no. 7540, pp. 529--533, 2015.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Reinforcement Learning: An Introduction''}
+
+Barto and Sutton described the development of reinforcement learning as a formal framework for learning from interaction with an environment. They traced the field from its roots in animal learning psychology and dynamic programming through temporal-difference learning and policy gradient methods. They argued that the agent-environment interaction framework provides a unifying perspective on learning, planning, and control. They discussed how deep reinforcement learning combines neural networks with RL principles to achieve remarkable results.
+\section{Exercises}
+
+To develop the "Barto-Sutton Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Grid World:} Implement a simple grid world with a goal state (reward +1) and a trap state (reward -1). Use Q-learning to find the optimal policy. Observe how the agent's behavior changes over time from random exploration to goal-directed navigation.
+    \item \textbf{The Exploration Tradeoff:} In your grid world, vary the exploration rate $\epsilon$ from 0 to 1. How does the learning speed change? How does the final policy quality change? Find the optimal $\epsilon$.
+    \item \textbf{The Reward Design Problem:} Design a reward function for teaching a simulated robot to walk. If you give a positive reward for forward movement, the robot might learn to flop forward. If you add a penalty for falling, it might learn to stand still. How do you design rewards that produce the desired behavior?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Barto and Sutton's work is built on a philosophical commitment: that intelligence is not something you can program directly, but something that emerges from interaction with the environment. The right framework for intelligence is not "if-then" rules but a learning system that improves through experience.
+
+This view has deep roots in psychology and neuroscience. The TD learning algorithm is closely related to the "Rescorla-Wagner" model of animal learning, and the role of dopamine in the brain is thought to encode the TD error signal.
+
+For Barto and Sutton, reinforcement learning is not just a set of algorithms; it is a theory of how intelligence works. Their framework has unified research in AI, neuroscience, psychology, and economics, providing a common language for understanding how agents---biological or artificial---learn to make decisions in an uncertain world.
+
+The reinforcement learning framework developed by Barto and Sutton has been thoroughly validated and has become one of the most impactful areas of AI---TD learning and Q-learning are correct and effective across a wide range of domains. Modern developments include \textbf{deep RL} (DQN, PPO, SAC), where neural networks approximate value functions to achieve superhuman performance in games and robotics, and \textbf{RLHF} (Reinforcement Learning from Human Feedback), the standard method for aligning large language models with human preferences. For an undergraduate, RL provides a unified framework for understanding learning through interaction---a perspective that applies not only to AI agents but to any system that improves through trial and error, from game-playing bots to recommendation systems.
+
+
+\subsection{Try This: Multi-Armed Bandit}
+Implement the $\epsilon$-greedy algorithm for the multi-armed bandit problem. Create 10 ``slot machines'' with unknown reward distributions. Run 1000 episodes with $\epsilon = 0.1$. Plot the average reward over time and the percentage of times the optimal arm is selected. Compare to $\epsilon = 0.01$ and $\epsilon = 0.5$. Which explores better?
+
+\index{reinforcement learning}
+\index{temporal difference}
+\index{multi-armed bandit}
+\index{Q-learning}
+
+\section{Open Questions}
+
+A major open challenge is \textbf{sample efficiency}: how can RL agents learn from far fewer interactions, matching the efficiency of animal learning? The research frontier includes \textbf{model-based RL}, where the agent learns a world model and plans inside it, and \textbf{hierarchical RL}, where skills are composed at multiple time scales. An undergraduate could implement a simple Q-learning agent for a grid-world environment and experiment with different exploration strategies to understand the exploration-exploitation tradeoff firsthand.

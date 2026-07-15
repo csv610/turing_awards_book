@@ -1,0 +1,180 @@
+\chapter{1985: Richard Karp}
+\index{Karp, Richard}
+\label{chap:1985_karp}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For his continuing contributions to the theory of algorithms including the development of efficient algorithms for network flow and other combinatorial optimization problems, the identification of polynomial-time computability with the intuitive notion of algorithmic efficiency, and, most notably, contributions to the theory of NP-completeness.
+\end{quote}
+
+\section{The Problem}
+
+Stephen Cook proved that SAT is NP-complete---a single problem that captures the difficulty of all NP problems. But Cook's proof was a theoretical tour de force, not a practical guide. Richard Karp asked the next question: \textbf{Does NP-completeness actually appear in real problems that people care about?}
+
+His core intuition was that \textbf{hardness spreads through reduction like a virus}. If you can prove that one problem is NP-complete, you can use it to show that dozens of other problems are also NP-complete, simply by translating one into the other.
+
+For the undergraduate student, the intuition is this: \textbf{Recognizing the pattern of a hard problem saves you a lifetime of wasted effort}. Karp gave us a catalog of "hardness archetypes." When a student encounters a new problem, they can check: "Is this like graph coloring? Like the traveling salesperson? Like set cover?" If so, they know immediately that the problem is NP-complete, and they can pivot to heuristic or approximate approaches instead of searching for a polynomial-time algorithm that likely does not exist.
+
+\section{Before}
+
+Before Karp's work, computer scientists approached each combinatorial problem as a fresh challenge.
+
+Imagine you are a researcher in 1970. You encounter a scheduling problem: given $N$ jobs and $M$ machines, with various constraints on start times and dependencies, find the shortest possible completion time. You spend months trying to design an efficient algorithm. You fail. The problem seems to require checking all $N!$ permutations of jobs.
+
+You suspect the problem is "hard," but you have no way to prove it, and no way to know whether the difficulty is inherent or just a limitation of your approach. Another researcher across the country is working on a different problem---say, finding the minimum number of colors to color a map---and they are struggling too. Neither of you realizes that you are fighting the same beast.
+
+The naive intuition was that each problem had its own unique character and required its own unique solution. Karp showed that beneath the surface, many problems share a common structure of hardness.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+After Cook proved that SAT was NP-complete, most researchers treated it as a single theoretical curiosity — an isolated result about logic with little bearing on the practical problems engineers actually solved. Karp noticed that NP-completeness was not confined to abstract logic; it pervaded the real world of combinatorial optimization. Others saw each hard problem — graph coloring, the traveling salesperson, set cover — as a separate challenge requiring its own algorithmic ingenuity. Karp's critical observation was that these problems could be connected through a web of polynomial-time reductions, creating a taxonomy of hardness. By systematically reducing 21 diverse problems to each other, he showed practitioners a practical warning (stop searching for exact polynomial solutions) and gave researchers a powerful toolkit for classifying new problems by their difficulty.
+
+In his landmark 1972 paper, "Reducibility Among Combinatorial Problems," Karp did something extraordinary: he showed that 21 diverse problems were all NP-complete.
+
+The list included:
+\begin{itemize}
+    \item \textbf{Satisfiability (SAT):} The original NP-complete problem.
+    \item \textbf{0-1 Integer Programming:} Can we assign integer values (0 or 1) to variables to satisfy a set of linear constraints?
+    \item \textbf{Clique:} Does a graph contain a complete subgraph of size $K$?
+    \item \textbf{Vertex Cover:} Can we select $K$ vertices so that every edge touches at least one of them?
+    \item \textbf{Hamiltonian Circuit:} Does a graph contain a cycle that visits every vertex exactly once?
+    \item \textbf{Traveling Salesperson:} Find the shortest route visiting $N$ cities exactly once.
+    \item \textbf{Graph Coloring:} Can a graph be colored with $K$ colors so that no adjacent vertices share a color?
+\end{itemize}
+
+Karp proved each problem was NP-complete by constructing a polynomial-time reduction from a problem already known to be NP-complete. The chain of reductions formed a web that connected all these seemingly unrelated problems.
+
+\section{How It Works}
+
+\subsection{Reducing 3-SAT to Clique --- A Worked Example}
+
+To illustrate Karp's technique, consider the reduction from 3-SAT (a SAT variant where every clause has exactly three literals) to the Clique problem.
+
+We start with a concrete formula:
+\[
+(x_1 \lor x_2 \lor x_3) \land (\lnot x_1 \lor x_2 \lor \lnot x_3) \land (x_1 \lor \lnot x_2 \lor x_3)
+\]
+
+This is three clauses, each with three literals. We build a graph as follows:
+\begin{itemize}
+    \item Create one vertex for every literal in every clause. With three clauses of three literals, we have 9 vertices.
+    \item Add an edge between two vertices if they come from different clauses AND they are not contradictory (one is not the negation of the other).
+\end{itemize}
+
+Let us construct the edges for our example. The formula has clauses $C_1 = (x_1 \lor x_2 \lor x_3)$, $C_2 = (\lnot x_1 \lor x_2 \lor \lnot x_3)$, and $C_3 = (x_1 \lor \lnot x_2 \lor x_3)$.
+
+Consider the literal $x_1$ from $C_1$. It can connect to literals in $C_2$ and $C_3$ as long as they are not contradictory:
+\begin{itemize}
+    \item From $C_2$: connects to $x_2$ (no contradiction) and $\lnot x_3$ (no contradiction), but NOT to $\lnot x_1$ (contradicts $x_1$).
+    \item From $C_3$: connects to $\lnot x_2$ (no contradiction) and $x_3$ (no contradiction), but also connects to $x_1$ (same literal, no contradiction since they are in different clauses).
+\end{itemize}
+
+We repeat this for every vertex. Now, a clique of size 3 (the number of clauses) in this graph corresponds to picking one literal from each clause such that no two literals contradict each other. In our example, the clique $(x_1\text{ from }C_1,\; x_2\text{ from }C_2,\; x_3\text{ from }C_3)$ is valid because:
+\begin{itemize}
+    \item $x_1$ does not contradict $x_2$ (both can be true).
+    \item $x_1$ does not contradict $x_3$ (both can be true).
+    \item $x_2$ from $C_2$ does not contradict $x_3$ from $C_3$ (both can be true).
+\end{itemize}
+
+This clique corresponds to the satisfying assignment $x_1 = \text{True}, x_2 = \text{True}, x_3 = \text{True}$.
+
+The critical guarantee: if the formula is unsatisfiable, no such clique exists. Any clique of size 3 would give us a consistent set of literals covering all clauses, which is a satisfying assignment. Since the formula has no satisfying assignment, no clique of size 3 can exist.
+
+This is the magic of reduction: we have translated a logical problem (SAT) into a graph problem (Clique). A solution to either problem gives a solution to the other.
+
+\subsection{Why Polynomial Time Matters}
+
+The requirement that the reduction itself be computable in polynomial time is crucial. If the reduction took exponential time, it would not help---we could already solve the original problem in exponential time by brute force. The polynomial-time guarantee means that the reduction is "efficient," and any efficient solution to the target problem would give an efficient solution to the source problem.
+
+In our 3-SAT to Clique reduction, the construction is clearly polynomial: for each of the $3k$ literals (where $k$ is the number of clauses), we check every literal in every other clause to decide whether to add an edge. This is at most $9k^2$ checks---easily polynomial in the input size.
+
+\subsection{Reducing Clique to Vertex Cover}
+
+Karp also showed how problems reduce into each other in chains. Consider reducing Clique to Vertex Cover:
+
+Given a graph $G = (V, E)$ and a target clique size $K$, construct the complement graph $\bar{G} = (V, \bar{E})$ where $\bar{E}$ contains exactly the edges NOT in $E$. Now, a clique of size $K$ in $G$ corresponds to a set of $K$ vertices with no edges between them in $\bar{G}$---that is, an independent set of size $K$ in $\bar{G}$. In any graph, a set $S$ is an independent set if and only if $V \setminus S$ is a vertex cover. So a clique of size $K$ in $G$ exists iff $\bar{G}$ has a vertex cover of size $|V| - K$.
+
+This chain: SAT $\to$ Clique $\to$ Vertex Cover, connecting logic to graph theory to optimization.
+
+
+\section{Tools and Systems}
+Karp's tools defined algorithm analysis:
+
+\textbf{Karp's 21 NP-Complete Problems (1972).} Showing 21 classic optimization problems are all polynomial-time reducible to each other.
+
+\textbf{Randomized Algorithms.} Karp developed the first efficient randomized algorithms, including a minimum-cut algorithm running in $O(n^2)$ time.
+
+\textbf{The Edmonds-Karp Algorithm.} An efficient maximum-flow algorithm running in $O(VE^2)$ time.
+\section{Impact Today}
+
+\subsection{The NP-Completeness Reflex}
+
+Every educated software engineer today has the "NP-completeness reflex": when faced with a new optimization problem, they immediately ask, "Could this be NP-complete?" They learn to recognize the hallmarks---decisions that depend on each other, constraints that conflict, a search space that seems to grow combinatorially.
+
+\subsection{Approximation Algorithms}
+
+Karp's work drove the development of approximation algorithms. For many NP-complete problems, we can find solutions that are guaranteed to be within a certain percentage of optimal. For example, the "nearest neighbor" heuristic for the Traveling Salesperson Problem gives a route that is at most twice the optimal length. The study of approximation ratios---how close we can get to optimality in polynomial time---is a direct descendant of Karp's taxonomy.
+
+\subsection{Parameterized Complexity}
+
+A modern extension of Karp's framework is parameterized complexity: some NP-complete problems have efficient solutions when a particular parameter is small. For example, the Vertex Cover problem is NP-complete in general, but if the desired cover size $K$ is small, we can solve it in $\mathcal{O}(2^K \cdot N)$ time, which is efficient when $K$ is tiny. This insight---that hardness depends on which aspect of the problem we focus on---emerged from Karp's detailed study of what makes each problem hard.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1982_cook]{1982\_cook}} --- Karp's 21 NP-complete problems build on Cook's theorem
+    \item \textbf{\hyperref[chap:1986_hopcroft_tarjan]{1986\_hopcroft\_tarjan}} --- Graph algorithms complement Karp's combinatorial optimization
+\end{itemize}
+\section{Turing Award Lecture: ``Combinatorics, Complexity, and Randomness''}
+
+Karp presented his perspective on the development of theoretical computer science over 25 years. He traced his journey from accidental entry into the field through pioneering work on NP-completeness and combinatorial optimization. He discussed the interplay between algorithm design and complexity theory, covering topics from the traveling salesman problem to probabilistic computation. He celebrated the beauty and elegance found in algorithm structure while acknowledging the deep challenges that remain.
+\section{Exercises}
+
+To develop the "Karp Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Pattern Recognition Test:} For each of the following problems, decide whether it is likely NP-complete or solvable in polynomial time: (a) Finding the shortest path between two cities, (b) Finding the longest path between two cities, (c) Assigning 100 students to 5 class sections while respecting their preferences. Explain your reasoning by identifying which NP-complete archetype each resembles.
+    \item \textbf{The Full Reduction Walkthrough:} Take the 3-SAT formula $(x_1 \lor x_2 \lor \lnot x_3) \land (\lnot x_1 \lor \lnot x_2 \lor x_3) \land (x_1 \lor \lnot x_2 \lor \lnot x_3)$. Construct the corresponding Clique graph vertex by vertex. Is there a clique of size 3? What satisfying assignment does it correspond to?
+    \item \textbf{The Reduction Sketch:} Show that the "Independent Set" problem (find $K$ vertices with no edges between them) can be reduced to the "Clique" problem. Hint: consider the complement of the graph. Now show the reverse: reduce Clique to Independent Set. What does this symmetry tell you about the relationship between these two problems?
+    \item \textbf{The Approximation Tradeoff:} For the Vertex Cover problem, implement a greedy algorithm that repeatedly picks the vertex covering the most uncovered edges. How far from optimal is the result? Can you construct a graph where the greedy algorithm performs arbitrarily badly? How does this inform your strategy when facing an NP-complete problem in practice?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Richard Karp's work reveals a deep truth about computation: there is a natural "substrate" of hardness that manifests itself in countless different forms. The traveling salesperson, the exam scheduler, the circuit designer, and the cryptographer are all, in some sense, trying to solve the same problem.
+
+This insight is both humbling and empowering. It humbles us by showing that some problems are genuinely beyond our computational reach. But it empowers us by giving us a shared language to recognize these problems, to classify them, and to deploy the right strategies---heuristics, approximation, or brute force---depending on the stakes.
+
+Karp's most important lesson for the undergraduate is not a theorem but a mindset: when you encounter a hard problem, do not fight it in isolation. Ask whether it resembles something already known. The history of NP-completeness shows that the loneliest struggles are often the ones someone else has already fought. The smartest move is to recognize the pattern and stand on the shoulders of those who came before.
+
+Karp's reductions are mathematically rigorous and have never been refuted---his 21 NP-complete problems remain the canonical reference for computational hardness. Modern developments such as \textbf{approximation algorithms} (which guarantee near-optimal solutions in polynomial time), \textbf{parameterized complexity} (which isolates hardness in a specific parameter), and \textbf{AI-driven combinatorial optimization} (using graph neural networks and reinforcement learning) all build on Karp's taxonomy. For an undergraduate, Karp's most valuable lesson is pattern recognition: when you see a new problem, ask which of the known hard problems it resembles, and you will instantly know whether to seek an exact solution, an approximation, or a heuristic.
+
+
+\subsection{Try This: Reduction Workshop}
+Implement the reduction from 3-SAT to Vertex Cover. Given a 3-SAT formula (e.g., \texttt{(x1 OR NOT x2 OR x3) AND (NOT x1 OR x2 OR x3)}), construct the corresponding Vertex Cover graph. Verify that the formula is satisfiable if and only if the graph has a vertex cover of size $k$. Test on small instances.
+
+\paragraph{What Karp Got Wrong.}
+
+\textbf{NP-completeness was a dead end for practitioners.} Karp's reductions proved that many problems are NP-complete, but this theoretical result did not help practitioners solve them. Knowing that a problem is NP-complete tells you that no efficient exact algorithm exists (unless P=NP), but it does not tell you what to do instead. Approximation algorithms, heuristics, and parameterized complexity were developed later, but Karp's framework did not provide them.
+
+\textbf{The P vs NP question remained open.} Karp's work made the P vs NP question central to computer science, but it also made it seem more intractable. The problem has resisted all attempts at solution for fifty years, and some researchers believe it may be independent of standard mathematical axioms. Karp's emphasis on the problem may have been counterproductive if the problem is truly unsolvable.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{karp1972} Karp, R.M. (1972). ``Reducibility Among Combinatorial Problems.'' In \textit{Complexity of Computer Computations}, Plenum Press, pp. 85--103.
+\bibitem{karp1986} Karp, R.M. (1986). ``Combinatorics, Complexity, and Randomness.'' \textit{Proceedings of the 14th ACM Turing Award Lecture}, pp. 697--728.
+\bibitem{cook1971} Cook, S.A. (1971). ``The Complexity of Theorem-Proving Procedures.'' \textit{Proceedings of the 3rd ACM STOC}, pp. 151--158.
+\bibitem{garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
+\bibitem{arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
+\bibitem{impgaliazzo1990} Impagliazzo, R. \& Zuckerman, D. (1990). ``How to Recycle Random Bits.'' \textit{Proceedings of the 30th IEEE FOCS}, pp. 248--255.
+\end{thebibliography}
+
+\index{NP-completeness}
+\index{reduction}
+\index{combinatorial optimization}
+
+\section{Open Questions}
+
+A deep open question is whether there exist NP-complete problems that are also solvable in quasi-polynomial time ($2^{\text{poly}(\log n)}$), which would sit between P and NP-complete and reshape our understanding of computational hardness. The frontier includes \textbf{unique games conjecture} and its connections to approximability, \textbf{fine-grained complexity} (tight lower bounds for specific problems like edit distance and APSP), and \textbf{learning-augmented algorithms} that combine online algorithms with machine-learned predictions. An undergraduate could explore whether a modern graph neural network can learn heuristics for Karp's 21 canonical problems---for instance, training a GNN to predict a good vertex cover or traveling-salesperson tour---and compare the learned heuristics against classic greedy and local-search approaches on a standard benchmark like the TSPLIB dataset.

@@ -1,0 +1,135 @@
+\chapter{1994: Edward Feigenbaum}
+\index{Feigenbaum, Edward}
+\label{chap:1994_feigenbaum}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For pioneering the design and construction of large scale artificial intelligence systems, demonstrating the practical importance and potential commercial impact of artificial intelligence technology.
+\end{quote}
+
+\section{The Problem}
+
+In the early days of AI, the dominant approach was to build general-purpose reasoning algorithms. The hope was that a sufficiently clever search algorithm, combined with a few axioms of logic, would produce intelligent behavior. Edward Feigenbaum realized that this was wrong. His core intuition was that \textbf{the power of an AI system comes not from its reasoning algorithm, but from the breadth and depth of its knowledge}.
+
+This is the ``Knowledge Principle'': a simple program with a million facts can outperform a brilliant program with only a hundred. Intelligence is not just about how you think; it is about \textit{what you know}.
+
+For the undergraduate student, the intuition is this: \textbf{Data is the most important component of any intelligent system}. Feigenbaum taught us that before you optimize your algorithm, you should ask: ``Do I have enough knowledge about the problem domain?''
+
+\section{Before}
+
+Before Expert Systems, AI research was dominated by the ``General Problem Solver'' (GPS) approach, developed by Newell and Simon. GPS used a generic algorithm---means-ends analysis---to solve any problem expressible in its formal language.
+
+The results were disappointing. GPS could solve simple puzzles (like the Towers of Hanoi), but it failed on real-world problems like medical diagnosis. The reason was not that the search algorithm was weak; it was that the system lacked the vast body of medical knowledge that a human doctor uses.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+AI researchers of the era focused almost exclusively on designing smarter general-purpose reasoning algorithms, believing that a clever search strategy combined with a few logical axioms could solve any problem. Feigenbaum noticed that the real bottleneck was not reasoning power but domain knowledge---a simple system armed with thousands of expert facts routinely outperformed elegant algorithms with shallow knowledge. This observation---that intelligence is rooted in what you know, not just how you think---shifted AI from algorithm-centric to knowledge-centric and launched the expert systems revolution.
+
+Feigenbaum championed a new approach: \textbf{Knowledge Engineering}. Instead of building a general reasoner, he built systems that captured the knowledge of human experts in a specific domain. This knowledge was encoded as ``production rules'': IF-THEN statements that represented the expert's decision-making process.
+
+A typical rule in the MYCIN medical diagnosis system:
+\begin{verbatim}
+IF  the stain of the organism is gram-positive
+AND the morphology of the organism is coccus
+AND the growth mode is chains
+THEN there is strong evidence (0.7) that the organism is streptococcus
+\end{verbatim}
+
+The number \texttt{0.7} is a ``certainty factor''---an expression of the rule's reliability. MYCIN used a calculus of certainty factors to combine evidence from multiple rules and reach a diagnosis.
+
+\section{How It Works}
+
+\subsection{The Knowledge Base}
+
+The knowledge base contains:
+\begin{itemize}
+    \item \textbf{Factual knowledge:} ``The normal human body temperature is 37 degrees Celsius.''
+    \item \textbf{Heuristic knowledge:} ``If a patient has a high fever and a stiff neck, consider meningitis.''
+    \item \textbf{Metaknowledge:} ``If the bacterial culture result is not available, use the Gram stain result instead.''
+\end{itemize}
+
+Building the knowledge base required ``knowledge engineers'' who interviewed domain experts and translated their expertise into rules. This was painstaking work---Feigenbaum estimated that each rule required several hours of expert time.
+
+\subsection{The Inference Engine}
+
+The inference engine applies the rules to the facts using:
+\begin{itemize}
+    \item \textbf{Forward chaining:} Start with known facts, fire all rules whose conditions are met, add new facts, repeat. This is data-driven reasoning.
+    \item \textbf{Backward chaining:} Start with a hypothesis, find rules that could prove it, check if their conditions are met, and recurse. This is goal-driven reasoning.
+\end{itemize}
+
+\subsection{The Explanation Facility}
+
+A crucial feature was the ability to explain reasoning. A doctor could ask ``Why do you think the patient has meningitis?'' and the system would display the chain of rules it used. This transparency was essential for trust.
+
+
+\section{Tools and Systems}
+Feigenbaum's tools created the expert systems industry:
+
+\textbf{DENDRAL (1965).} The first expert system, identifying molecular structures from mass spectra.
+
+\textbf{MYCIN (1976).} An expert system for diagnosing bacterial infections with about 600 rules.
+
+\textbf{The Knowledge Engineering Methodology.} Formalizing the process of building expert systems.
+\section{Impact Today}
+
+While expert systems have been supplanted by machine learning, their influence is visible everywhere:
+\begin{itemize}
+    \item \textbf{Knowledge graphs:} Google's Knowledge Graph, Wikipedia's infoboxes, and Facebook's Social Graph are large-scale knowledge bases in the Feigenbaum tradition.
+    \item \textbf{Rule engines:} Business rule management systems (like Drools) and fraud detection systems still use production rules.
+    \item \textbf{Explainable AI:} The modern push for ``explainable AI'' is a return to the principle that AI should justify its conclusions.
+    \item \textbf{Large language models:} Modern LLMs vindicate Feigenbaum's insight in a new form: a model with billions of parameters (the ``knowledge'') outperforms clever algorithms trained on small data.
+\end{itemize}
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2011_pearl]{2011\_pearl}} --- Pearl's Bayesian networks complement expert systems' rule-based approach
+\end{itemize}
+
+\paragraph{What Feigenbaum Got Wrong.}
+
+\textbf{Expert systems were brittle.} Feigenbaum's expert systems captured human knowledge as rigid IF-THEN rules, but they could not handle uncertainty, exceptions, or novel situations gracefully. When a rule didn't match, the system either crashed or produced nonsensical outputs. The knowledge acquisition bottleneck---the difficulty of extracting and encoding expert knowledge---proved so severe that building and maintaining expert systems was prohibitively expensive.
+
+\textbf{The knowledge acquisition bottleneck was fatal.} Feigenbaum assumed that experts could articulate their knowledge explicitly enough to encode in rules. In practice, much expert knowledge is tacit, contextual, and resistant to formalization. The manual knowledge engineering process could not keep pace with changing domains, and the resulting systems were too narrow and too fragile to survive in commercial environments. The ``AI winter'' of the late 1980s was partly a consequence of this fundamental limitation.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{feigenbaum1977} Feigenbaum, E.A. (1977). ``The Art of Artificial Intelligence: Themes and Case Studies of Knowledge Engineering.'' \textit{Proceedings of the 5th IJCAI}, pp. 1014--1029.
+\bibitem{feigenbaum1996} Feigenbaum, E.A. (1996). ``How the 'What' Becomes the 'How'.'' \textit{Communications of the ACM}, 39(1), pp. 97--102.
+\bibitem{shortliffe1976} Shortliffe, E.H. (1976). \textit{Computer-Based Medical Consultations: MYCIN}. Elsevier.
+\bibitem{jackson1998} Jackson, P. (1998). \textit{Introduction to Expert Systems} (3rd ed.). Addison-Wesley.
+\bibitem{buchanan2005} Buchanan, B.G. (2005). ``A (Very) Brief History of Artificial Intelligence.'' \textit{AI Magazine}, 26(4), pp. 53--60.
+\bibitem{duda1976} Duda, R.O., Hart, P.E. \& Nilsson, N.J. (1976). ``Subjective Bayesian Methods for Rule-Based Inference Systems.'' \textit{Proceedings of the AFIPS National Computer Conference}, pp. 1073--1082.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``How the 'What' Becomes the 'How'''}
+
+Feigenbaum described how expert systems capture human expertise in machine-readable form, transforming declarative knowledge about 'what' is known into procedural knowledge about 'how' to solve problems. He traced the development of the expert systems paradigm at Stanford and beyond. He argued that knowledge engineering is the central challenge of AI. He predicted that knowledge-based systems would transform medicine, science, and industry.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Expert Interview:} Pick a domain you know well (e.g., baking a cake, debugging a program). Write down 10 rules that capture your decision-making process. How many rules would you need to capture your complete expertise?
+    \item \textbf{The Rule Chain:} Write a forward-chaining rule system that deduces a diagnosis from symptoms (fever + headache = cold vs. flu). Show the chain of rule firings.
+    \item \textbf{The Knowledge vs. Algorithm Debate:} Which would you trust more for medical diagnosis: 10,000 rules with a simple engine, or 100 rules with a brilliant algorithm? What does this tell you about the knowledge principle?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Feigenbaum's work was a humbling moment for AI. It conceded that general intelligence---the dream of a single algorithm that could solve any problem---was not within reach. Practical AI required deep, domain-specific knowledge, carefully extracted from human experts. This insight has held up: intelligence is not a generic property but is intimately tied to knowledge.
+
+The Knowledge Principle has been vindicated, though the mechanism shifted from hand-crafted rules to statistical learning. Modern large language models embody Feigenbaum's insight at scale: vast knowledge (billions of parameters) combined with a relatively simple transformer outperforms clever algorithms trained on small data. The bottleneck remains knowledge acquisition---LLMs hallucinate, lack causality, and cannot reliably update their knowledge. For an undergraduate, Feigenbaum's durable lesson is that data and domain knowledge matter more than algorithmic sophistication.
+
+
+\subsection{Try This: Expert System Shell}
+Build a simple expert system in Python. Define rules as IF-THEN pairs with confidence factors (e.g., \texttt{IF fever AND cough THEN flu confidence 0.8}). Implement forward chaining: given a set of observations, fire all matching rules and combine confidence factors using the MYCIN formula. Test on a medical or diagnostic domain.
+
+\index{expert system}
+\index{MYCIN}
+\index{knowledge engineering}
+
+\section{Open Questions}
+
+Modern AI's knowledge bottleneck is different but equally challenging: how do we build systems that acquire knowledge reliably, update it when facts change, and combine statistical pattern matching with precise, interpretable reasoning? The research frontier is \textbf{neurosymbolic AI}: combining neural networks with symbolic knowledge representations. An undergraduate can explore this by building a small expert system in a domain like board-game strategy and comparing it to a neural network on the same task.

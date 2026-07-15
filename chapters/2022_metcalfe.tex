@@ -1,0 +1,156 @@
+\chapter{2022: Robert Metcalfe}
+\index{Metcalfe, Robert}
+\label{chap:2022_metcalfe}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For the invention, standardization, and commercialization of Ethernet.
+\end{quote}
+
+\section{The Problem}
+
+In the early 1970s, connecting computers was a niche activity for researchers. The dominant model was the "star" topology: a central mainframe with dumb terminals connected to it. Robert Metcalfe asked: \textbf{What if computers could be connected in a simple, cheap, decentralized way, without a central switch or mainframe?}
+
+His core intuition was that \textbf{a network's value comes from the connections between devices, not from the devices themselves}. A computer alone is useful. Two connected computers are more than twice as useful. A thousand connected computers are exponentially more valuable than a thousand isolated ones. This became known as Metcalfe's Law: the value of a network is proportional to the square of the number of its users ($V \propto n^2$).
+
+For the undergraduate student, the intuition is this: \textbf{Build systems that enable connections}. Metcalfe taught us that the most important feature of any technology is not its individual capabilities but its ability to connect to other technologies.
+
+\section{Before}
+
+Before Ethernet, connecting multiple computers in the same building was expensive and complex.
+
+The standard approach was a "star network": each computer was connected to a central switch or mainframe via a dedicated cable. For $N$ computers, you needed $N$ cables and a switch with $N$ ports. If you wanted redundancy, you needed multiple switches and more cables. The cost grew linearly with the number of connections, but the complexity grew faster.
+
+A more flexible alternative was "token ring": a single cable formed a loop through all computers. But token ring was fragile---if one computer failed or the cable was broken at any point, the entire network went down.
+
+The naive intuition was that networking was a premium feature for specialized environments. Most computers were standalone. Metcalfe envisioned a world where connectivity was as cheap and ubiquitous as electrical power.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the early 1970s, connecting computers in the same building required expensive central switches, dedicated point-to-point cabling, or fragile token-ring loops where one broken node brought down the entire network. Metcalfe noticed that the radio-based Aloha network at the University of Hawaii, where multiple transmitters shared a single radio channel by retransmitting after collisions, contained a principle that could be adapted to wired local networking. He observed that a coaxial cable running through a building could serve as a shared communication medium, and that if each computer listened before transmitting (carrier sense) and detected collisions when two transmitted simultaneously, the network could operate without any central coordination — simple, cheap, and remarkably robust. Where the telecom industry saw the need for complex switching infrastructure, Metcalfe saw that a wire and a clever contention protocol were sufficient.
+
+Metcalfe's Ethernet was a radical simplification. The design was:
+
+\begin{itemize}
+    \item \textbf{A shared cable (the "ether"):} All computers were connected to a single coaxial cable. There was no central switch. Every computer saw all traffic.
+    \item \textbf{CSMA/CD (Carrier Sense Multiple Access with Collision Detection):} Before sending, a computer "listens" to the cable to check if it is idle. If it is busy, it waits. If two computers send simultaneously, a collision occurs. Both detect the collision and wait a random amount of time before retrying.
+    \item \textbf{Broadcast:} Every packet is sent to all computers on the segment. Each computer checks the destination address and ignores packets not addressed to it.
+\end{itemize}
+
+The beauty of this design was its simplicity. No central switch. No complex routing. No token management. Just a cable and a simple protocol for sharing it.
+
+\section{How It Works}
+
+\subsection{The Physical Layer}
+
+The original Ethernet ran at 3 Mbps over a coaxial cable up to 500 meters long. Each computer connected to the cable using a "vampire tap" that pierced the cable's insulation. Later versions used twisted pair copper (10Base-T) and fiber optics, with speeds increasing to 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps, 100 Gbps, and beyond.
+
+\subsection{The Frame Format}
+
+An Ethernet frame contains:
+\begin{itemize}
+    \item \textbf{Preamble:} 8 bytes for synchronization.
+    \item \textbf{Destination and source MAC addresses:} 6 bytes each, globally unique identifiers burned into each network interface.
+    \item \textbf{EtherType:} Identifies the upper-layer protocol (IPv4, IPv6, ARP).
+    \item \textbf{Payload:} 46 to 1500 bytes of data.
+    \item \textbf{Frame Check Sequence:} 4 bytes for error detection (CRC-32).
+\end{itemize}
+
+\subsection{The Collision Domain}
+
+In the original Ethernet, all computers on a segment shared the same "collision domain." As the network grew, collisions became more frequent, reducing performance. The solution was to use switches---devices that create separate collision domains for each connected computer. Modern Ethernet is "switched," meaning collisions are essentially eliminated. But the CSMA/CD protocol remains in the standard for backward compatibility.
+
+\subsection{The Evolution to Switched Ethernet}
+
+The transition from shared to switched Ethernet was a key inflection point. Switches learn which MAC addresses are on each port and forward traffic only to the relevant port. This eliminates collisions and allows full-duplex communication (send and receive simultaneously). Modern Ethernet is a switched, full-duplex technology that bears little resemblance to the shared cable of 1973, but the frame format and addressing scheme remain the same.
+
+
+\section{Tools and Systems}
+Metcalfe's tools built modern networking:
+
+\textbf{Ethernet (1973).} The dominant local area network technology.
+
+\textbf{Metcalfe's Law.} Network value proportional to $n^2$, explaining internet growth.
+
+\textbf{3Com Corporation.} Making Ethernet accessible to personal computers.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2016_berners_lee]{2016\_berners\_lee}} --- Berners-Lee's web runs on networks built with Metcalfe's Ethernet
+    \item \textbf{\hyperref[chap:2004_cerf_kahn]{2004\_cerf\_kahn}} --- Cerf and Kahn's TCP/IP and Metcalfe's Ethernet together define modern networking
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{Ethernet Everywhere}
+
+Ethernet is the dominant LAN technology. It is in your home router, your office network, and the world's data centers. Over 100 billion Ethernet ports have been shipped. The technology has evolved from 3 Mbps to 400 Gbps while maintaining backward compatibility.
+
+\subsection{Metcalfe's Law}
+
+Metcalfe's Law---the network's value is $V \propto n^2$---has been used to explain the growth of the internet, social media, and platform businesses. Facebook, Uber, Airbnb, and eBay all benefited from the network effects Metcalfe identified. His law is taught in business schools as the fundamental principle of platform economics.
+
+\subsection{Wi-Fi and Wireless Networking}
+
+Wi-Fi is essentially wireless Ethernet. It uses the same frame format, the same addressing scheme, and the same CSMA/CA (Collision Avoidance) protocol adapted for the wireless medium. Metcalfe's Ethernet standard provided the template for wireless networking.
+
+
+\paragraph{What Metcalfe Got Wrong.}
+
+\textbf{Metcalfe's Law overstated network value.} Metcalfe's Law---that a network's value scales with the square of its users---is a useful heuristic but an oversimplification. Not all network connections are equally valuable; the value of connecting two users depends on what they do together, not just that they are connected. The law was used to justify inflated valuations for social networks and communication platforms that did not always deliver proportional returns.
+
+\textbf{CSMA/CD was too optimistic about cooperation.} Ethernet's collision-detection protocol assumed that all nodes would follow the rules---back off after collisions, retransmit fairly, and share the medium cooperatively. In practice, misbehaving nodes could monopolize bandwidth, and the protocol degraded badly under heavy load. Switched Ethernet, which eliminated shared-medium collisions entirely, eventually superseded the original design---admitting that the cooperative model was insufficient.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{metcalfe_1976}
+R. M. Metcalfe and D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, vol. 19, no. 7, pp. 395--404, 1976.
+
+\bibitem{metcalfe_turing}
+R. Metcalfe, ``Ethernet at 50,'' ACM Turing Award Lecture, 2022. Available at \url{https://amturing.acm.org/bydate/2022.cfm}.
+
+\bibitem{spurgeon_ethernet}
+C. Spurgeon and J. Charles, \textit{Ethernet: The Definitive Guide}, 2nd ed. O'Reilly, 2014.
+
+\bibitem{abbate_inventing}
+J. Abbate, \textit{Inventing the Internet}. MIT Press, 1999.
+
+\bibitem{metcalfe_law}
+G. Gilder, ``Metcalfe's Law and Legacy,'' \textit{Forbes ASAP}, 1993.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Ethernet at 50''}
+
+Metcalfe described the invention of Ethernet at Xerox PARC and its evolution into the dominant networking technology. He reflected on the design decisions—packet switching, broadcast medium, and collision detection—that made Ethernet successful. He discussed how Ethernet's openness and simplicity enabled it to defeat proprietary networking alternatives. He traced the transformation from laboratory experiment to the foundation of the modern internet.
+\section{Exercises}
+
+To develop the "Metcalfe Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Collision Simulation:} Simulate five computers sharing an Ethernet segment. Each computer generates a packet at a random time. If two packets collide, both wait a random time before retransmitting. Measure the throughput as a function of load. At what load does the network saturate?
+    \item \textbf{The Network Effect Analysis:} Pick a social network or platform you use. List its features. Which features become more valuable as more people join? Which features are independent of network size? Quantify the "value per user" as a function of the total user base.
+    \item \textbf{The Switch vs. Hub Experiment:} If you have access to a network switch and a network hub (or can simulate them), measure the throughput of a network under load with each device. Explain the difference in terms of collision domains and full-duplex capability.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Ethernet was a radical idea in 1973: a shared medium where all computers compete for bandwidth. It was the opposite of the centralized, hierarchical networking models of the time.
+
+This design reflected Metcalfe's philosophy: trust the participants to cooperate. CSMA/CD assumes that computers will follow the rules, back off after collisions, and share the medium fairly. It worked because it was simple, cheap, and decentralized.
+
+Metcalfe's Ethernet proved that the future of networking was not in massive central switches but in simple, standardized connections that any device could use. This philosophy---open, cheap, decentralized---is the same philosophy that drove the growth of the internet and the web. It is the philosophy that connected the world.
+
+Ethernet's design has been spectacularly successful---the original CSMA/CD protocol has been superseded by switched Ethernet (eliminating collisions), but the frame format, addressing, and overall architecture have survived nearly unchanged for 50 years. Modern developments include \textbf{Gigabit and Terabit Ethernet} that maintain backward compatibility, \textbf{Power over Ethernet} that delivers electricity alongside data, and \textbf{Time-Sensitive Networking} for industrial applications. For an undergraduate, Ethernet teaches that the best engineering solutions are simple, open, and standardized. Metcalfe's Law---that a network's value grows with the square of its users---is equally important as a business and social principle explaining the success of platforms from Facebook to Bitcoin.
+
+
+\subsection{Try This: Network Effects}
+Build a simple simulation of Metcalfe's Law in Python. Create a graph of $N$ nodes. For each $N$ from 2 to 100, compute the number of possible connections ($N(N-1)/2$) and plot it. Now simulate a social network: add nodes and edges, and measure how the ``value'' (e.g., number of shortest paths between random pairs) grows with network size. Does it grow as $N$ or $N^2$?
+
+\index{Ethernet}
+\index{networking}
+\index{Metcalfe's Law}
+
+\section{Open Questions}
+
+An open question is how to scale Ethernet to support \textbf{time-sensitive networking} for industrial and automotive applications where microsecond-level latency guarantees are required. The research frontier includes \textbf{in-network computing}, where programmable switches perform computation on packets as they traverse the network, and \textbf{terabit Ethernet} for data center backbones. An undergraduate could simulate network topologies to analyze the tradeoffs between switched and shared-medium designs, exploring how Metcalfe's original CSMA/CD principles apply in modern settings.

@@ -1,0 +1,196 @@
+\chapter{1982: Stephen Cook}
+\index{Cook, Stephen}
+\label{chap:1982_cook}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For his advancement of our understanding of the complexity of computation in a significant and profound way. His seminal paper, ``The Complexity of Theorem Proving Procedures,'' presented at the 1971 ACM SIGACT Symposium on the Theory of Computing, laid the foundations for the theory of NP-Completeness.
+\end{quote}
+
+\section{The Problem}
+
+By the 1970s, computer scientists had a growing catalog of problems that seemed to resist efficient solution. The Traveling Salesperson Problem. Graph coloring. Boolean satisfiability. Circuit minimization. Each had been studied independently, and each seemed to require exponential time. But no one could prove that exponential time was \textit{necessary}. Maybe a clever polynomial-time algorithm existed for each of them, and researchers simply had not found it yet.
+
+The specific challenge Stephen Cook confronted was: \textbf{Is there a way to characterize which problems are truly hard---not just unsolved, but unsolvable in polynomial time?} And if so, is there a way to show that many different hard problems are actually the same problem in disguise?
+
+Cook's 1971 paper ``The Complexity of Theorem-Proving Procedures'' answered both questions. He proved that Boolean satisfiability (SAT) is ``as hard as'' any problem whose solution can be verified quickly (the class NP), and that if any NP problem has a polynomial-time algorithm, they all do. This result---the Cook-Levin Theorem---created the foundation of computational complexity theory and established the P vs NP problem as the central open question in computer science. The 1982 Turing Award recognized this contribution.
+
+\section{Before}
+
+Before Cook, each hard computational problem was studied in isolation. Researchers designed bespoke algorithms for scheduling, graph coloring, and circuit design without recognizing any underlying unity. The field had a collection of results but no unifying framework.
+
+\paragraph{NP was not yet a formal concept.}
+
+In the early 1970s, the class P (problems solvable in polynomial time) was well established. But the complementary class---problems whose solutions can be \textit{verified} in polynomial time---had no standard name and no formal definition. The intuition existed: checking a proof is easier than finding one. But no one had formalized this intuition into a complexity class.
+
+\paragraph{Reductions existed but were ad hoc.}
+
+Researchers occasionally showed that one problem could be transformed into another. Karp (1972) would later show that 21 classic optimization problems are all polynomial-time reducible to each other. But before Cook, there was no ``universal'' problem to reduce to. Each reduction was a one-off construction, and there was no canonical starting point.
+
+\paragraph{No lower bounds were known.}
+
+It was unknown whether any natural problem required more than polynomial time. Some researchers suspected that P = NP---that every problem whose solution could be verified quickly could also be solved quickly. Others believed P $\neq$ NP but could not prove it. The question was so fundamental that it resisted all attempts at resolution. Cook's breakthrough was to show that the question could be reformulated: instead of asking about all NP problems at once, one could focus on a single ``universal'' problem---SAT---and reduce everything to it. Sorting requires $O(n \log n)$ comparisons (optimal). Shortest path requires $O(n^2)$ (with a Fibonacci heap, $O(n + m \log m)$). But for problems like SAT, no polynomial algorithm was known, and no one could prove that no such algorithm existed. The gap between the best known algorithm and the best possible algorithm was unquantified.
+
+\section{The Breakthrough: The Cook-Levin Theorem}
+
+Cook's insight was that a single problem---SAT---could serve as a ``universal'' representative for the entire class NP.
+
+\paragraph{The Key Idea.}
+
+Cook observed that the execution of a nondeterministic Turing machine can be encoded as a Boolean formula. Specifically: given a nondeterministic Turing machine $M$ and an input $x$, there exists a Boolean formula $\phi$ such that $\phi$ is satisfiable if and only if $M$ accepts $x$ in polynomial time.
+
+The construction works as follows:
+
+\textbf{Step 1: Encode the computation as a table.} A Turing machine computation on input $x$ can be represented as a two-dimensional table: rows are time steps, columns are tape cells. Entry $(t, c)$ contains the symbol on tape cell $c$ at time $t$. The table has $T$ rows (for $T$ time steps) and $n + T$ columns (for the input tape plus space used during computation).
+
+\textbf{Step 2: Encode the table entries as Boolean variables.} Let $q_{t,c,s}$ be a Boolean variable that is true if cell $c$ at time $t$ contains symbol $s$. Let $h_{t,c}$ be true if the head is at cell $c$ at time $t$. Let $s_t$ be true if the machine is in state $q$ at time $t$.
+
+\textbf{Step 3: Encode the transition function as clauses.} The Turing machine's transition function specifies: if the machine is in state $q$ and reads symbol $s$, it writes $s'$, moves the head, and enters state $q'$. This is encoded as a set of clauses that must be satisfied by the table. For each time step $t$ and cell $c$:
+\[
+\text{If } q_t \land s_{t,c} \text{ then } s'_{t+1,c} \land \text{head moves}
+\]
+This is converted to CNF by standard methods.
+
+\textbf{Step 4: Encode acceptance.} Add a clause asserting that the machine reaches an accepting state at some time step $T$.
+
+The resulting formula $\phi$ is satisfiable if and only if $M$ accepts $x$ within $T$ steps. Since $T$ is polynomial in the input size (by the definition of NP), the formula has polynomial size, and the reduction runs in polynomial time.
+
+\paragraph{Why This Matters.}
+
+The Cook-Levin Theorem establishes that SAT is \textbf{NP-hard}: any problem in NP can be reduced to SAT in polynomial time. This means:
+\begin{itemize}
+    \item If someone finds a polynomial-time algorithm for SAT, every NP problem is solvable in polynomial time ($P = NP$).
+    \item If SAT truly requires exponential time, no NP problem has a polynomial-time solution ($P \neq NP$).
+\end{itemize}
+
+The theorem transforms a vague intuition (``these problems seem hard'') into a precise mathematical statement (``these problems are all equivalent, and they are all equivalent to SAT''). It gives the field a single ``north star''---the P vs NP question---and a single canonical problem---SAT---against which all other hard problems can be measured.
+
+\paragraph{The Asymmetry of the Result.}
+
+Cook's theorem has a remarkable asymmetry. It is easy to show that SAT is in NP: given an assignment, you can verify it in polynomial time. The hard part is showing that SAT is NP-hard---that every NP problem reduces to it. This asymmetry (easy verification, hard construction) mirrors the P vs NP question itself.
+
+\section{How It Works}
+
+The technical machinery behind Cook's theorem is \textbf{polynomial-time reduction}. A problem $A$ reduces to problem $B$ if there is a function $f$ that maps instances of $A$ to instances of $B$ such that:
+\begin{itemize}
+    \item $f$ runs in polynomial time.
+    \item $x \in A$ if and only if $f(x) \in B$.
+\end{itemize}
+
+If $A$ reduces to $B$, then $B$ is ``at least as hard'' as $A$: any algorithm for $B$ gives an algorithm for $A$ (apply $f$, then solve $B$).
+
+Cook's proof constructs the reduction from any NP problem to SAT. The construction is mechanical: given an NP problem $L$ and a nondeterministic Turing machine $M$ that decides $L$, Cook builds a formula $\phi$ that is satisfiable iff $M$ accepts. The formula has:
+\begin{itemize}
+    \item Variables for tape contents, head position, and state at each time step.
+    \item Clauses encoding the transition function (one step at a time).
+    \item A clause asserting acceptance.
+\end{itemize}
+
+The size of the formula is polynomial in the size of the input, and the construction runs in polynomial time. This is the reduction: any instance of $L$ maps to a satisfiable formula iff the instance is in $L$.
+
+\section{Tools and Systems}
+
+Cook's theoretical work spawned practical tools that are used daily by engineers:
+
+\textbf{SAT Solvers.} Modern SAT solvers (MiniSat, Glucose, CaDiCaL) can handle formulas with millions of variables and clauses. They use \textbf{conflict-driven clause learning} (CDCL): when the solver discovers a conflict (an unsatisfiable subformula), it analyzes the conflict, derives a new clause that prevents the same conflict from recurring, and backtracks. This is not a polynomial-time algorithm (it can still take exponential time in the worst case), but in practice it solves industrial SAT instances that arise in hardware verification, software testing, and planning.
+
+\textbf{SMT Solvers.} Satisfiability Modulo Theories (SMT) solvers like Z3 extend SAT with theories of arithmetic, arrays, bitvectors, and strings. They are used for program verification (Dafny, F*), symbolic execution (KLEE), and automated reasoning. An SMT solver can determine whether a program has a bug by encoding the program and its specification as a logical formula and checking satisfiability.
+
+\textbf{SAT-based Verification.} Intel, AMD, and other chip manufacturers use SAT solvers to verify that their processor designs are correct. The design is encoded as a formula that is satisfiable iff the design has a bug. A SAT solver that returns ``unsatisfiable'' proves the design is correct. This application uses Cook's theorem in reverse: instead of reducing an NP problem to SAT, we reduce a verification problem to SAT and let the solver determine correctness.
+
+\textbf{Constraint Programming.} Systems like Google's OR-Tools encode optimization problems as constraint satisfaction problems and solve them using SAT-inspired techniques. Scheduling, routing, and resource allocation---the classic NP-hard problems---are solved in practice by these tools for instances that arise in industry.
+
+\section{Impact Today}
+
+Cook's work defines the landscape of computational complexity:
+
+\textbf{The P vs NP Problem.} One of the seven Clay Millennium Prize Problems, with a \$1 million bounty. Despite 50 years of effort, no one has proved $P = NP$ or $P \neq NP$. The consensus among complexity theorists is that $P \neq NP$, but no proof exists. This is arguably the most important open problem in all of mathematics and computer science.
+
+\textbf{Cryptography.} Modern public-key cryptography (RSA, elliptic curve, Diffie-Hellman) depends on the assumption that certain problems are hard. If $P = NP$, these systems would be broken instantly. Cook's work provides the theoretical foundation for understanding \textit{why} cryptography works and \textit{when} it might fail.
+
+\textbf{Approximation Algorithms.} For many NP-hard problems, we cannot find the exact optimal solution in polynomial time, but we can find solutions that are provably close to optimal. The theory of NP-completeness, built on Cook's foundation, tells us which problems admit good approximations and which do not. For example, the Traveling Salesperson Problem with triangle inequality admits a 1.5-approximation, but without triangle inequality, no polynomial-time approximation within any constant factor is possible (unless $P = NP$).
+
+\textbf{Parameterized Complexity.} The theory of fixed-parameter tractability (Downey and Fellows) classifies problems not just by input size but by structural parameters. A problem that is NP-hard in general may be tractable when restricted to instances with small treewidth, bounded tree-depth, or other structural properties. This framework, built on Cook's foundation, guides the design of algorithms for real-world instances.
+
+\textbf{Proof Complexity.} The study of how long proofs must be---the complexity of proofs themselves---is directly connected to P vs NP. If $P = NP$, then every theorem with a short proof could be found automatically. The study of proof systems (resolution, Frege, extended Frege) is an active research area that traces directly to Cook's work.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1985_karp]{1985\_karp}} --- Karp proved 21 problems are NP-complete using Cook's framework
+    \item \textbf{\hyperref[chap:1993_hartmanis_stearns]{1993\_hartmanis\_stearns}} --- Complexity theory foundations complement Cook's NP-completeness
+    \item \textbf{\hyperref[chap:1995_blum]{1995\_blum}} --- Blum's abstract complexity extends Cook's framework
+    \item \textbf{\hyperref[chap:2000_yao]{2000\_yao}} --- Yao's work on pseudorandomness connects to complexity lower bounds
+\end{itemize}
+\paragraph{What Cook Got Wrong.}
+
+\textbf{NP-completeness classified problems but didn't help solve them.} Cook's framework brilliantly identified which problems are hard, but it offered no guidance on what to do about them. Knowing that a problem is NP-complete tells practitioners nothing about how to find good approximate solutions, which heuristics work best for specific instances, or how to exploit problem structure. The practical impact required decades of additional work on approximation algorithms, parameterized complexity, and SAT solvers.
+
+\textbf{The P vs NP question may be unprovable.} Cook's work elevated P vs NP to the central open problem in computer science, but there is growing evidence that proving P $\neq$ NP may be beyond current mathematical techniques. The barrier results (relativization, natural proofs, algebrization) suggest that entirely new proof paradigms are needed. The question may be undecidable in certain formal systems, raising the possibility that Cook's most famous open problem has no conventional resolution.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{cook1971}
+Cook, S.\ A.\ (1971). The complexity of theorem-proving procedures. In \textit{Proceedings of the Third Annual ACM Symposium on Theory of Computing}, 151--158.
+
+\bibitem{cook1982}
+Cook, S.\ A.\ (1982). An overview of computational complexity. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{papadimitriou2003}
+Papadimitriou, C.\ H.\ (2003). \textit{Computational Complexity}. Addison-Wesley.
+
+\bibitem{garey1979}
+Garey, M.\ R., \& Johnson, D.\ S.\ (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.\ H.\ Freeman.
+
+\bibitem{aronson2016}
+Aaronson, S.\ (2016). \textit{Quantum Computing since Democritus}. Cambridge University Press.
+
+\bibitem{arora2009}
+Arora, S., \& Barak, B.\ (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
+
+\bibitem{sipser2012}
+Sipser, M.\ (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
+
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``An Overview of Computational Complexity''}
+
+Cook presented a historical overview of computational complexity, emphasizing the fundamental issues of defining intrinsic problem difficulty and proving complexity bounds. He surveyed the development from Turing's foundational work through NP-completeness, discussing the P versus NP question. He covered probabilistic and parallel computation models as alternatives to deterministic computation. He highlighted open problems and the interplay between combinatorial techniques and complexity theory.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The NP Verification Game.} Consider the Hamiltonian Cycle problem: given a graph, find a cycle that visits every vertex exactly once. Verify a proposed solution in $O(n)$ time. Now try to find the solution by brute force: how many permutations must you check? This illustrates the asymmetry between NP verification and NP search.
+
+    \item \textbf{Reduction Practice.} Show that the 3-SAT problem (SAT where each clause has exactly 3 literals) is NP-complete by reducing from SAT. Given a SAT instance with clauses of arbitrary length, construct an equivalent 3-SAT instance with at most 3 literals per clause. Hint: a clause $(x_1 \lor x_2 \lor \cdots \lor x_k)$ can be replaced by $(x_1 \lor x_2 \lor z_1) \land (\lnot z_1 \lor x_3 \lor z_2) \land \cdots$
+
+    \item \textbf{The SAT Solver Experiment.} Download MiniSat (a simple open-source SAT solver). Encode a small scheduling problem (3 people, 3 time slots, each person has constraints) as a SAT formula. Solve it with MiniSat. How does the runtime scale when you increase to 10 people? 20?
+
+    \item \textbf{The NP-Hardness Argument.} Suppose you discover that your company's scheduling problem is NP-complete. What practical implications does this have? Should you (a) try harder to find an exact algorithm, (b) use a heuristic, (c) use an approximation algorithm, or (d) restrict the problem to small instances? Justify your answer.
+\item \textbf{Research Project:} Implement a SAT solver (DPLL or CDCL algorithm) and test it on random 3-SAT instances near the phase transition. Measure how runtime scales with problem size.
+
+\item \textbf{Open-Source Contribution:} Contribute to an existing SAT solver like MiniSat or CaDiCaL. Document your findings in a technical report.
+
+\end{enumerate}
+
+\subsection{Try This: SAT Solver Experiment}
+Implement a simple DPLL (Davis-Putnam-Logemann-Loveland) SAT solver in Python. Given a CNF formula, use recursive backtracking with unit propagation and pure literal elimination. Test it on random 3-SAT instances of increasing size (10, 20, 50 variables). Measure the runtime. Near the phase transition (around 4.26 clauses per variable), does the runtime spike? This is the experimental signature of NP-hardness.
+
+\index{NP-completeness}
+\index{P vs NP}
+\index{SAT}
+\index{polynomial-time reduction}
+
+\section{Open Questions}
+
+Cook's work opened doors that remain wide open:
+
+\textbf{The P vs NP Problem.} No proof of $P \neq NP$ is known despite sustained effort by the world's best complexity theorists. The barrier results (relativization, natural proofs, algebrization) show that known proof techniques are insufficient. A fundamentally new idea is needed.
+
+\textbf{Quantum Complexity.} Can quantum computers solve NP-complete problems efficiently? The class QIP (quantum interactive proofs) equals PSPACE, but it is not known whether quantum computers can solve NP-complete problems. The relationship between BQP (the class of problems efficiently solvable by quantum computers) and NP is open.
+
+\textbf{Fine-grained Complexity.} The Strong Exponential Time Hypothesis (SETH) asserts that SAT cannot be solved in $O(2^{(1-\epsilon)n})$ time for any $\epsilon > 0$. If true, this implies tight lower bounds for many problems (edit distance, longest common subsequence). Proving or refuting SETH is a major open problem.
+
+\textbf{Automated Theorem Proving.} If $P = NP$, then every theorem with a short proof could be found automatically. Current automated theorem provers (Lean, Coq, Isabelle) use SAT and SMT solvers as backends. Understanding the connection between proof search and NP-completeness is an active area at the intersection of complexity theory and artificial intelligence.

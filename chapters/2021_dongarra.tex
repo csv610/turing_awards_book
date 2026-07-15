@@ -1,0 +1,162 @@
+\chapter{2021: Jack Dongarra}
+\index{Dongarra, Jack}
+\label{chap:2021_dongarra}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For his pioneering contributions to numerical algorithms and libraries that enabled high performance computational software to keep pace with exponential hardware improvements for over four decades.
+\end{quote}
+
+\section{The Problem}
+
+By the 1970s, computer architects had built increasingly powerful machines---vector processors, parallel supercomputers, distributed clusters. But these machines were incredibly hard to program. Jack Dongarra saw that the bottleneck was not hardware but software. His core intuition was that \textbf{the performance of a supercomputer is determined not by its theoretical peak speed, but by the quality of its software libraries}.
+
+A supercomputer might have a theoretical peak of 1 petaflop ($10^{15}$ floating-point operations per second), but if the software cannot keep the processors fed with data, the actual performance might be 1\% of peak. Dongarra focused on building libraries that deliver the theoretical performance in practice.
+
+For the undergraduate student, the intuition is this: \textbf{The speed of your program depends on how well it uses the hardware's memory hierarchy}. Dongarra taught us that cache misses, not CPU speed, are the primary determinant of performance on modern hardware.
+
+\section{Before}
+
+Before standardized numerical libraries, every scientist who needed to solve a linear algebra problem wrote their own code.
+
+Imagine you are a climate scientist in 1978. Your model requires solving a system of 10,000 linear equations. You must:
+\begin{enumerate}
+    \item Write a Gaussian elimination routine.
+    \item Implement pivoting for numerical stability.
+    \item Handle the data layout to minimize memory access.
+    \item Debug the code on your specific machine.
+    \item Optimize for the specific Fortran compiler version.
+    \item Repeat the entire process when you move to a new machine.
+\end{enumerate}
+
+Every scientist in every field was rewriting the same algorithms. Most implementations were buggy, slow, and non-portable. The naive intuition was that numerical software is a "write once and discard" activity---each project starts from scratch.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1970s, every scientist who needed to solve a system of linear equations wrote their own Fortran routine, and every new computer required rewriting and reoptimizing that code from scratch. Dongarra noticed that the vast majority of scientific computing boiled down to a small set of dense linear algebra operations — matrix multiply, LU decomposition, eigenvalue computation — yet each research group was independently reinventing and debugging the same algorithms. He observed that if a single, highly optimized library could be written once for each architecture, and if that library used blocked algorithms that automatically tuned themselves to the machine's cache hierarchy, every scientist could achieve near-peak performance on any hardware without writing a single line of low-level code. This realization that standardization and reuse, rather than fresh implementation, were the path to scientific computing productivity created the LINPACK and LAPACK libraries that today drive everything from climate simulations to deep learning.
+
+Dongarra led the development of a series of standardized numerical libraries that transformed scientific computing:
+
+\subsection{LINPACK}
+LINPACK (1979) provided routines for solving linear systems and least-squares problems. It was written in Fortran and designed to be portable across different machines. For the first time, a scientist could write code using LINPACK and expect it to work---and be fast---on any computer.
+
+\subsection{LAPACK}
+LAPACK (1992) succeeded LINPACK. Its key innovation was "blocked algorithms" that operate on blocks of data (rather than individual elements) to maximize cache utilization. LAPACK automatically tunes itself to the cache sizes of the target machine, achieving near-peak performance on a wide range of architectures.
+
+\subsection{BLAS (Basic Linear Algebra Subprograms)}
+The BLAS library provides low-level operations: vector addition, dot products, matrix-vector multiplication, matrix-matrix multiplication. While simple, these operations are the building blocks of almost all scientific computing. By optimizing BLAS for each specific machine (using assembly, cache tiling, and SIMD instructions), the entire ecosystem benefits.
+
+\subsection{The TOP500 List}
+Dongarra established the TOP500 list of the world's fastest supercomputers, based on the LINPACK benchmark. This list provides a standard, objective measure of supercomputer performance, driving competition and accountability in the HPC industry. Every version of the list, published twice a year since 1993, has been maintained by Dongarra.
+
+\section{How It Works}
+
+\subsection{The Hierarchy Optimization}
+
+Dongarra's key technical insight was that modern computers are limited not by computation but by memory bandwidth. A CPU can perform billions of operations per second, but main memory can only deliver data at gigabytes per second. The ratio is mismatched by orders of magnitude.
+
+The solution is to organize computation to maximize cache reuse:
+\begin{itemize}
+    \item \textbf{Blocking:} Process data in blocks that fit in the L1 or L2 cache, rather than scanning the entire dataset.
+    \item \textbf{Loop unrolling:} Reduce loop overhead and expose more opportunities for instruction-level parallelism.
+    \item \textbf{Vectorization:} Use SIMD (Single Instruction, Multiple Data) instructions to perform multiple operations at once.
+    \item \textbf{Prefetching:} Load data into the cache before it is needed, hiding memory latency.
+\end{itemize}
+
+\subsection{The Matrix Multiply Case Study}
+
+Matrix multiplication $C = A \times B$ is the canonical example. The naive triple loop is slow because $B$ is accessed column-wise, causing cache misses on every access. By transposing $B$ (or using a blocked algorithm), the same computation runs 10-100x faster. Dongarra's libraries apply these optimizations automatically.
+
+\subsection{The Impact on Machine Learning}
+
+Modern machine learning frameworks (PyTorch, TensorFlow, JAX) use Dongarra's libraries under the hood. When you call \texttt{torch.mm(a, b)} for matrix multiplication, the actual computation is performed by a BLAS library (often Intel MKL or NVIDIA cuBLAS) that embodies Dongarra's optimization techniques.
+
+
+\section{Tools and Systems}
+Dongarra's tools power scientific computing:
+
+\textbf{LAPACK (1990).} The standard library for numerical linear algebra.
+
+\textbf{BLAS.} Low-level interface for vector and matrix operations used by NumPy, MATLAB, and R.
+
+\textbf{HPL.} Benchmark for ranking the world's fastest supercomputers.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1970_wilkinson]{1970\_wilkinson}} --- Wilkinson's numerical analysis is the foundation Dongarra's libraries build on
+    \item \textbf{\hyperref[chap:1974_knuth]{1974\_knuth}} --- Knuth's algorithm analysis informs Dongarra's performance optimization
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{Frontier and the Exascale Era}
+
+In 2022, Frontier became the first official exascale supercomputer (1.1 exaflops = $1.1 \times 10^{18}$ operations per second). It was measured using the LINPACK benchmark that Dongarra created. Exascale computing will enable simulations of unprecedented detail: climate modeling with kilometer-scale resolution, drug discovery through molecular dynamics, and fusion energy research.
+
+\subsection{Scientific Discovery Through Simulation}
+
+Dongarra's libraries are used in every field that relies on simulation: climate science, astrophysics, computational chemistry, genomics, fluid dynamics, and materials science. When a researcher publishes a paper with a simulation result, the performance of that simulation is enabled by Dongarra's work.
+
+\subsection{The Open-Source Philosophy}
+
+Dongarra made his libraries freely available. This was a deliberate choice, driven by the belief that scientific software should not be a barrier to scientific progress. His open-source approach became the model for subsequent scientific computing projects.
+
+
+\paragraph{What Dongarra Got Wrong.}
+
+\textbf{LAPACK/BLAS required expert tuning.} Dongarra's standardized libraries achieved remarkable performance, but extracting that performance required expert knowledge of the underlying hardware. Porting BLAS-optimized code to new architectures---especially GPUs and specialized accelerators---was a significant undertaking. The assumption that a single library could serve all platforms proved optimistic as hardware diversified.
+
+\textbf{The standardization approach was too rigid.} Dongarra's BLAS standardization created a stable interface but made it difficult to innovate on the API. New operations like batched linear algebra, mixed-precision computation, and sparse-dense hybrids did not fit neatly into the BLAS framework. The standard's rigidity forced researchers to work around it rather than through it, slowing adoption of new computational patterns.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{dongarra_1979}
+J. J. Dongarra et al., ``LINPACK Users' Guide.'' SIAM, 1979.
+
+\bibitem{dongarra_turing}
+J. Dongarra, ``Numerical Linear Algebra and High-Performance Computing,'' ACM Turing Award Lecture, 2021. Available at \url{https://amturing.acm.org/bydate/2021.cfm}.
+
+\bibitem{lapack}
+E. Anderson et al., \textit{LAPACK Users' Guide}, 3rd ed. SIAM, 1999.
+
+\bibitem{blas_ref}
+C. L. Lawson, R. J. Hanson, D. R. Kincaid, and F. T. Krogh, ``Basic Linear Algebra Subprograms for Fortran Usage,'' \textit{ACM Transactions on Mathematical Software}, vol. 5, no. 3, pp. 308--323, 1979.
+
+\bibitem{golub_vanloan}
+G. H. Golub and C. F. Van Loan, \textit{Matrix Computations}, 4th ed. Johns Hopkins University Press, 2013.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Numerical Linear Algebra and High-Performance Computing''}
+
+Dongarra described his decades of work on making numerical linear algebra algorithms efficient on modern parallel and distributed computing systems. He discussed the development of the BLAS standards and libraries like LAPACK and ScaLAPACK that enabled portable high-performance computing. He argued that algorithm design must co-evolve with hardware technology to extract maximum performance. He discussed the future of computing in the era of exascale and quantum systems.
+\section{Exercises}
+
+To develop the "Dongarra Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Cache Miss Experiment:} Write a program that multiplies two 1000x1000 matrices using a naive triple loop. Measure the time. Now rewrite the multiplication using a blocked algorithm (block size 64 or 128). Measure the time again. Explain the difference.
+    \item \textbf{The BLAS Comparison:} Use Python with NumPy to multiply two matrices. Compare the time with a naive Python triple loop. NumPy uses BLAS under the hood. What speedup do you observe? Where does it come from?
+    \item \textbf{The LINPACK Benchmark:} Run the LINPACK benchmark (or the HPL benchmark) on your own computer. Compare the measured performance to the theoretical peak. What fraction of peak do you achieve? What limits the performance?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Jack Dongarra did not invent a flashy new technology or a revolutionary algorithm. He built the infrastructure that makes all other scientific computing possible. His libraries are the foundation upon which climate models, drug discovery, and astrophysical simulations are built.
+
+His career is a testament to the importance of "infrastructure" work---the unglamorous but essential task of building reliable, efficient, and portable tools that enable others to do their best work. In a field that often celebrates novelty, Dongarra showed that maintenance, portability, and standardization are contributions of equal magnitude.
+
+Dongarra's approach---standardized, highly optimized numerical libraries---has been completely validated; LAPACK and BLAS remain the gold standard for dense linear algebra, and the TOP500 list continues to drive competition in supercomputing. Modern developments include \textbf{GPU-accelerated libraries} (cuBLAS, rocBLAS) that extend his optimization techniques to massively parallel hardware, and \textbf{automatic tuning} frameworks (ATLAS, FFTW) that adapt algorithms to the specific machine \textit{in situ}. For an undergraduate, Dongarra's work reveals that software infrastructure often matters more than raw algorithmic innovation---a fast algorithm on unoptimized code can lose to a simpler algorithm on highly tuned libraries. This insight applies directly when leveraging NumPy, PyTorch, or TensorFlow, which are built on his legacy.
+
+
+\subsection{Try This: BLAS Operations}
+Implement the three levels of BLAS operations in Python using numpy: Level 1 (vector-vector: dot product, axpy), Level 2 (matrix-vector: matrix-vector multiply), Level 3 (matrix-matrix: matrix multiply). Time each level and verify that Level 3 is much faster per operation due to better cache utilization. This is why Dongarra's work matters for performance.
+
+\index{BLAS}
+\index{LAPACK}
+\index{linear algebra}
+\index{high-performance computing}
+
+\section{Open Questions}
+
+A critical open question is how to program \textbf{exascale and post-exascale systems} that combine CPUs, GPUs, and specialized accelerators while managing massive parallelism and deep memory hierarchies. The research frontier includes \textbf{automatic performance tuning} (auto-tuning) that adapts algorithms to the specific hardware without human intervention, and \textbf{fault-tolerant algorithms} that can survive hardware failures at scale. An undergraduate could contribute by implementing a blocked matrix multiply and measuring how different block sizes affect cache performance on their own machine.

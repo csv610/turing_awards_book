@@ -1,0 +1,161 @@
+\chapter{1998: Jim Gray}
+\index{Gray, Jim}
+\label{chap:1998_gray}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For seminal contributions to database and transaction processing research and technical leadership in system implementation.
+\end{quote}
+
+\section{The Problem}
+
+Every computer system, no matter how well-designed, will eventually fail. The hard drive will crash. The power will go out. The network will drop a packet. The software will encounter an unexpected input. Jim Gray's core intuition was that \textbf{the hallmark of a great system is not that it never fails, but that it recovers gracefully when failure happens}.
+
+Gray approached data management with the same mindset that an architect approaches a building in an earthquake zone: you cannot stop the earthquake, but you can design a building that survives it. Similarly, you cannot prevent hardware failures, but you can design a database that preserves data integrity through any failure.
+
+For the undergraduate student, the intuition is this: \textbf{Reliability is a property of the system architecture, not the hardware}. Gray taught us that a system built from cheap, unreliable components can be made reliable through careful design, while a system built on expensive, "reliable" components can still fail if the software does not handle errors properly.
+
+\section{Before}
+
+Before Gray systematized transaction processing, data integrity was a matter of user discipline.
+
+Imagine you are a bank teller in the 1970s, using a terminal to process a transfer of \$100 from Account A to Account B. The sequence of operations is:
+\begin{enumerate}
+    \item Read Account A balance: \$500.
+    \item Subtract \$100 from Account A: \$400.
+    \item Write new balance to Account A.
+    \item Read Account B balance: \$300.
+    \item Add \$100 to Account B: \$400.
+    \item Write new balance to Account B.
+\end{enumerate}
+
+Now imagine the power fails after step 3 but before step 4. When the system comes back up, Account A shows \$400 but Account B still shows \$300. \$100 has vanished. This is a "partial update"---the system violated the invariant that money is conserved.
+
+The naive approach to this problem was procedural: "Tell the operators to run these recovery scripts if the system crashes." It was fragile, human-dependent, and frequently failed. Gray showed that the system itself should guarantee data integrity, independent of human intervention.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+System builders treated crashes as exceptional events, writing ad-hoc recovery scripts that a human operator would run after the fact. Gray, examining thousands of real system failures at Tandem and IBM, noticed a pattern: nearly every instance of data loss boiled down to the same root cause — a partial update that left the system in an inconsistent state. He realized that recovery could not be an afterthought handled by fallible humans; it had to be baked into the system's fundamental operations. This led him to define the ACID properties as a compact specification of what any reliable transaction system must guarantee, and to invent write-ahead logging and two-phase commit as concrete mechanisms for achieving those guarantees.
+
+Gray formalized the concept of a "transaction" as a sequence of operations that satisfies four properties, known as \textbf{ACID}:
+
+\begin{itemize}
+    \item \textbf{Atomicity:} The transaction is "all or nothing." If it fails partway through, all changes are undone (rolled back) as if the transaction never happened.
+    \item \textbf{Consistency:} The transaction transforms the database from one valid state to another valid state. All invariants (like "total money is conserved") are preserved.
+    \item \textbf{Isolation:} Concurrent transactions appear to execute sequentially. Each transaction sees a consistent snapshot of the database, as if no other transactions are running.
+    \item \textbf{Durability:} Once a transaction is committed, its changes survive any subsequent failure (power loss, crash, etc.).
+\end{itemize}
+
+These properties are not just a wish list---Gray showed exactly how to implement them in practice.
+
+\section{How It Works}
+
+\subsection{Write-Ahead Logging (WAL)}
+
+The key to implementing atomicity and durability is Write-Ahead Logging. The principle is simple: \textbf{before you write any change to the database, you write a description of the change to a log file}.
+
+The log contains a sequence of records, each describing a change: "Transaction 42 changed page 105 from value X to value Y." The log is written to stable storage (a disk that survives crashes) before the actual database page is modified.
+
+If the system crashes:
+\begin{itemize}
+    \item On restart, the system examines the log. Any transaction that was committed (has a "commit" record in the log) but whose changes were not yet written to disk is "redone."
+    \item Any transaction that was not committed (no "commit" record) is "undone" by reversing its changes using the before-images in the log.
+\end{itemize}
+
+This is called "redo/undo" recovery, and it guarantees Atomicity and Durability.
+
+\subsection{Isolation Through Locking}
+
+Gray also developed the theory of concurrency control. The standard approach is "two-phase locking":
+\begin{enumerate}
+    \item \textbf{Lock acquisition phase:} Before a transaction reads or writes a data item, it acquires the appropriate lock (shared for reads, exclusive for writes).
+    \item \textbf{Lock release phase:} After the transaction commits or aborts, it releases all its locks.
+\end{enumerate}
+
+If transactions follow this protocol, their execution is serializable---equivalent to executing them one at a time in some order.
+
+\subsection{Two-Phase Commit (2PC)}
+
+For transactions that span multiple databases (or multiple servers), Gray developed the Two-Phase Commit protocol. 2PC ensures that all participants agree on the outcome: either all commit or all abort. It involves a "coordinator" that asks each participant "ready?" and then, based on the responses, tells them all to commit or all to abort.
+
+
+\section{Tools and Systems}
+Gray's tools are the backbone of modern data systems:
+
+\textbf{The ACID Properties.} Formalizing Atomicity, Consistency, Isolation, Durability for transactions.
+
+\textbf{SQL and the Relational Model.} Contributing to System R, the first SQL implementation.
+
+\textbf{Granularity of Locking.} The theory of row, page, and table locking.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1981_codd]{1981\_codd}} --- Gray's ACID transactions extend Codd's relational model
+    \item \textbf{\hyperref[chap:2014_stonebraker]{2014\_stonebraker}} --- Stonebraker's databases implement Gray's transaction concepts
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The Database Industry}
+
+Every major relational database---Oracle, PostgreSQL, MySQL, SQL Server---implements ACID transactions using the techniques Gray pioneered. When you transfer money between bank accounts on a mobile app, ACID guarantees are working invisibly to ensure the money is never lost.
+
+\subsection{Distributed Transactions in the Cloud}
+
+Modern distributed databases like Google Spanner and Amazon Aurora use extensions of Gray's protocols to provide ACID transactions across globally distributed data centers. Spanner uses the TrueTime API (synchronized clocks) combined with two-phase commit to provide external consistency---the strongest form of transactional isolation.
+
+\subsection{Beyond ACID: NoSQL and Eventual Consistency}
+
+In the 2000s, the "NoSQL" movement challenged ACID's dominance, arguing that the overhead of distributed transactions limits scalability. Systems like DynamoDB and Cassandra offer "eventual consistency" instead of strong consistency. However, Gray's insight remains: if you need data integrity, you need some form of transactional guarantee. The debate is not about whether to use transactions, but about which subset of ACID properties your application actually needs.
+
+
+\section{Turing Award Lecture: ``What Next? A Few Remaining Problems in Information Technology''}
+
+Gray outlined a set of grand challenges in information technology, including scalable systems, digital preservation, and understanding the web. He argued that computing still faces fundamental unsolved problems in reliability, scalability, and usability. He described the need for systems that can manage petabytes of data and serve billions of users. He challenged the research community to tackle problems of societal importance.
+\section{Exercises}
+
+To develop the "Gray Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Failure Simulation:} Write a simple bank account program that transfers money between two accounts. Introduce a random failure (crash) at any point during the transfer. How much money is lost after 1000 transfers? Now implement a write-ahead log. How does the behavior change?
+    \item \textbf{The Isolation Level Design:} Consider a social media application. A user posts an update, and their followers see it in their feed. What happens if a follower sees the feed while the post is being written? Does it matter if they see a partial result? What level of isolation is acceptable here?
+    \item \textbf{The Distributed Commit Puzzle:} You have two databases on different servers. A transaction must write to both. Design a protocol that ensures either both servers apply the changes or neither does. Assume that either server can crash at any time. This is the Two-Phase Commit problem.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Jim Gray was unique among Turing Award winners in his focus on practical, industrial-strength systems. His theories of transaction processing were developed not in isolation, but in response to real problems he encountered building production databases at IBM, Tandem, and Microsoft.
+
+He embodied the principle that a theory is only as good as the systems it enables. His work on ACID transactions, write-ahead logging, and two-phase commit is taught in every database course because it works---it has been proven correct in systems that have processed trillions of dollars in transactions. Gray's legacy is the quiet confidence that every time we make a digital payment, the system will not lose our money.
+
+ACID transactions, write-ahead logging, and two-phase commit are among the most battle-tested ideas in computer science --- they have handled trillions of real-world financial transactions without fundamental revision. The NoSQL movement of the 2000s challenged ACID's universality, showing that weaker consistency models (eventual consistency, CRDTs) can achieve higher availability and throughput at the cost of stronger guarantees. \textbf{Gray's insight survives this challenge intact}: you can choose weaker consistency, but you must understand exactly which ACID properties you are surrendering and why your application can tolerate the loss. For an undergraduate, Gray's work is the best introduction to the principle that \textbf{reliability is a product of architecture, not hardware} --- a lesson that extends from databases to every fault-tolerant system you will ever build.
+
+
+\subsection{Try This: Transaction Simulation}
+Implement a simple bank account system with ACID transactions in Python. Support \texttt{BEGIN}, \texttt{TRANSFER(from, to, amount)}, and \texttt{COMMIT}. Implement logging and rollback: if a transaction fails midway, undo all its changes. Test by running multiple concurrent transfers and verifying that the total balance is always conserved.
+
+\paragraph{What Gray Got Wrong.}
+
+\textbf{ACID transactions were too heavy for distributed systems.} Gray's ACID transactions assumed a single database server with centralized control. In distributed systems---which dominate modern computing---strict ACID transactions are prohibitively expensive. Eventual consistency, sagas, and compensating transactions are pragmatic alternatives that sacrifice ACID guarantees for availability and partition tolerance.
+
+\textbf{The CAP theorem was discovered after ACID.} Gray's transaction model assumed that consistency, availability, and partition tolerance could all be achieved simultaneously. Gilbert and Lynch proved in 2002 that they cannot---the CAP theorem shows that a distributed system can guarantee at most two of the three. Gray's model was correct for centralized systems but incomplete for distributed ones.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{gray1998} Gray, J. (1998). ``What Next? A Few Remaining Problems in Information Technology.'' \textit{Communications of the ACM}, 39(1), pp. 105--111.
+\bibitem{gray1993} Gray, J. \& Reuter, A. (1993). \textit{Transaction Processing: Concepts and Techniques}. Morgan Kaufmann.
+\bibitem{haerder1983} Haerder, T. \& Reuter, A. (1983). ``Principles of Transaction-Oriented Database Recovery.'' \textit{ACM Computing Surveys}, 15(4), pp. 287--317.
+\bibitem{bernstein1987} Bernstein, P.A., Hadzilacos, V. \& Goodman, N. (1987). \textit{Concurrency Control and Recovery in Database Systems}. Addison-Wesley.
+\bibitem{kleppmann2017} Kleppmann, M. (2017). \textit{Designing Data-Intensive Applications}. O'Reilly Media.
+\bibitem{codd1970} Codd, E.F. (1970). ``A Relational Model of Data for Large Shared Data Banks.'' \textit{Communications of the ACM}, 13(6), pp. 377--387.
+\bibitem{gilbert2002} Gilbert, S. \& Lynch, N. (2002). ``Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.'' \textit{ACM SIGACT News}, 33(2), pp. 51--59.
+\end{thebibliography}
+
+\index{transaction}
+\index{ACID}
+\index{database}
+\index{write-ahead log}
+
+\section{Open Questions}
+
+ACID transactions are well understood for a single database, but \textbf{globally distributed transactions} with strong consistency remain a challenge --- Google Spanner achieves them via atomic clocks, but the cost and latency are not acceptable for every workload. The research frontier is \textbf{deterministic databases}: by making transaction ordering deterministic (rather than lock-based), systems gain predictability and fault-tolerance without two-phase commit overhead. An undergraduate can implement a simple key-value store with write-ahead logging and a checkpoint mechanism, then crash-test it --- learning concretely why ARIES-style recovery is both subtle and essential for real-world reliability.

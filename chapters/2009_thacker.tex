@@ -1,0 +1,156 @@
+\chapter{2009: Charles Thacker}
+\index{Thacker, Charles}
+\label{chap:2009_thacker}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For the pioneering design and realization of the first modern personal computer --- the Alto at Xerox PARC --- and seminal inventions and contributions to local area networks (including the Ethernet), multiprocessor workstations, snooping cache coherence protocols, and tablet personal computers.
+\end{quote}
+
+\section{The Problem}
+
+Most computer hardware design in the 1970s was driven by a single goal: raw performance. Faster clock speeds, more memory, wider data buses. Charles Thacker took a different approach. His core intuition was that \textbf{the design of a computer should be driven by the user's experience, not by benchmark scores}.
+
+Thacker understood that a computer that is fast but hard to use is useless. The value of a computer comes from the interaction between the human and the machine---the responsiveness of the display, the feel of the mouse, the clarity of the graphical interface. Hardware should be designed to optimize this interaction, not just to maximize theoretical throughput.
+
+For the undergraduate student, the intuition is this: \textbf{The best hardware is the hardware you barely notice}. Thacker taught us that successful system design is invisible---it disappears into the user's workflow, amplifying intent without demanding attention.
+
+\section{Before}
+
+Before Thacker's work on the Xerox Alto, the typical interaction with a computer was through a character-based terminal connected to a shared mainframe.
+
+The experience was:
+\begin{itemize}
+    \item You sat at a terminal that displayed only monochrome text, 24 rows by 80 columns.
+    \item You typed a command and waited for the mainframe to respond.
+    \item The screen refreshed line by line, not as a bitmap.
+    \item There was no mouse, no graphics, no windows---just a cursor and text.
+\end{itemize}
+
+This environment was adequate for data entry and programming, but it was incapable of supporting the graphical, intuitive interfaces we take for granted. Drawing a picture, editing a document with WYSIWYG formatting, or viewing a photograph was impossible.
+
+The naive assumption was that the terminal was good enough. Thacker and his team at Xerox PARC rejected this assumption completely. They built a computer designed from the ground up for graphical, interactive use.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the early 1970s, personal computing meant terminals connected to shared mainframes, with character-based interfaces and no graphical capabilities. While the rest of the industry focused on making larger, faster mainframes, Thacker noticed that the real barrier to personal computing was not throughput but interaction: a computer needed a bitmap display, a pointing device, a graphical user interface, local storage, and a network to be truly useful to a single person. He saw that these components were not luxuries but fundamentals — that a personal computer had to feel responsive and intuitive, not just compute quickly.
+
+The Xerox Alto, designed in 1973, was the first computer to combine all the elements of a modern personal workstation:
+\begin{itemize}
+    \item \textbf{A bitmapped display:} The Alto had a full-page, portrait-oriented screen with 606 $\times$ 808 pixel resolution. Every pixel could be individually controlled, allowing arbitrary graphics, multiple fonts, and overlapping windows.
+    \item \textbf{A mouse:} The three-button mouse allowed direct manipulation of objects on screen.
+    \item \textbf{A graphical user interface:} The Alto's software used windows, icons, menus, and scroll bars.
+    \item \textbf{Ethernet networking:} The Alto was designed to be connected to other Altos and to laser printers via Ethernet.
+    \item \textbf{A removable disk drive:} A 2.5 MB cartridge disk provided local storage.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{The Microcoded Processor}
+
+The Alto used a custom processor built from AMD 2901 bit-slice components. Its instruction set was microcoded, meaning that complex operations (like bit-blit for graphics) could be implemented as single instructions. This was a key innovation: by putting graphics operations close to the hardware, the Alto could render windows and text faster than a general-purpose CPU of the same era.
+
+\subsection{The Bit-Blit Operation}
+
+The "bit-block transfer" (bit-blit) was the Alto's secret weapon for graphics. This single instruction could copy, move, or combine rectangular regions of pixels from one part of memory to another. Scrolling a window, dragging an icon, and rendering text all boiled down to bit-blit operations. This was the foundation of the responsive graphical experience.
+
+\subsection{The Drawing Program Architecture}
+
+The Alto's software, much of it written in a language called BCPL, used a "display list" architecture. Objects on the screen were represented as a list of drawing commands. When an object needed to move or change, only the affected region was redrawn using bit-blit. This was the precursor to the display list model used in modern game engines and GUI frameworks.
+
+\subsection{Ethernet and the Laser Printer}
+
+Thacker worked with Bob Metcalfe on the Ethernet system that connected Altos to shared laser printers. The laser printer itself was a parallel breakthrough---it could render a full page of high-resolution text and graphics, turning the Alto from a personal computer into a complete document creation and publishing system.
+
+
+\section{Tools and Systems}
+Thacker's tools built the personal computer:
+
+\textbf{The Xerox Alto (1973).} Principal hardware designer of the first personal computer with GUI.
+
+\textbf{Ethernet.} Contributing to high-speed local area networking.
+
+\textbf{Interpress.} A page description language influencing PostScript.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1990_corbato]{1990\_corbato}} --- Corbato's time-sharing innovations paved the way for Thacker's Alto
+    \item \textbf{\hyperref[chap:1992_lampson]{1992\_lampson}} --- Lampson and Thacker collaborated on the Alto at PARC
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The Macintosh}
+
+Steve Jobs visited Xerox PARC in 1979 and was astonished by the Alto. The Macintosh, released in 1984, was Apple's commercial version of the Alto's vision. It had a bitmapped screen, a mouse, and a graphical interface. The rest is history.
+
+\subsection{Microsoft Windows}
+
+Microsoft Windows, first released in 1985, brought the Alto's GUI paradigm to the IBM PC platform. Over the next decade, Windows became the dominant computing environment, used by hundreds of millions of people.
+
+\subsection{Modern Laptops and Tablets}
+
+Every modern laptop, tablet, and smartphone is a descendant of the Alto. They combine a high-resolution display, a pointing device (touchscreen or trackpad), networking, and graphics acceleration. The Alto's core insight---that hardware should be designed for interaction---is now universal.
+
+\subsection{Cache Coherence}
+
+Later in his career, Thacker made foundational contributions to cache coherence protocols for multiprocessor systems. The techniques he developed ensure that when multiple CPUs share memory, all processors see a consistent view of the data. This is essential for the performance of modern multi-core processors.
+
+
+\paragraph{What Thacker Got Wrong.}
+
+\textbf{The Alto didn't achieve mass adoption.} Thacker's Xerox Alto was a research prototype that demonstrated the personal computing vision, but only about 2,000 units were ever built. At roughly \$32,000 each (1973 dollars), it was far too expensive for personal use. The personal computer revolution required the dramatic cost reduction that companies like Apple and Commodore achieved---a business and manufacturing challenge that Thacker's hardware expertise did not address.
+
+\textbf{The Alto's influence was indirect, not direct.} Thacker's design decisions were correct in principle, but the Alto itself was not the machine that changed the world. Apple's Lisa and Macintosh, which borrowed heavily from PARC, succeeded partly because they solved the manufacturing and marketing problems the Alto ignored. Thacker's lesson is that architectural brilliance without cost engineering and market awareness produces prototypes, not revolutions.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{thacker_1979}
+C. P. Thacker et al., ``Alto: A Personal Computer,'' in \textit{Computer Structures: Principles and Examples}. McGraw-Hill, 1981, pp. 549--572.
+
+\bibitem{thacker_turing}
+C. Thacker, ``A Retrospective on the Development of the Alto and Ethernet,'' ACM Turing Award Lecture, 2009. Available at \url{https://amturing.acm.org/bydate/2009.cfm}.
+
+\bibitem{metcalfe_1976}
+R. M. Metcalfe and D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, vol. 19, no. 7, pp. 395--404, 1976.
+
+\bibitem{smith_1988}
+I. E. Sutherland, ``The Xerox Alto: One Perspective on the Development of the Personal Computer,'' \textit{Annals of the History of Computing}, vol. 30, no. 4, pp. 3--11, 2008.
+
+\bibitem{lampson_local}
+B. W. Lampson, ``Local Computing,'' in \textit{Advances in Computers}, vol. 37, Academic Press, 1993, pp. 1--52.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``A Retrospective on the Development of the Alto and Ethernet''}
+
+Thacker described his role in creating the Xerox Alto and the Ethernet local area network at Xerox PARC. He reflected on the design decisions that made these systems so influential, from the bitmapped display to the distributed computing architecture. He argued that building working prototypes is essential for exploring new computing paradigms. He discussed how the Alto's influence extended through the Apple Macintosh to modern personal computing.
+\section{Exercises}
+
+To develop the "Thacker Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Interaction Audit:} For one hour, pay attention to every interaction you have with your computer. How many times do you move the mouse? Click? Type? Switch windows? What fraction of these interactions feel "instant" versus "laggy"? What is the hardware responsible for the responsive ones?
+    \item \textbf{The Bit-Blit Simulation:} Draw two overlapping rectangles on graph paper. Label each cell with its coordinates. Describe the sequence of bit-blit operations needed to bring the back rectangle to the front. How many pixels must be copied?
+    \item \textbf{The Bootstrap Design:} Imagine you are designing the first personal workstation in 1973. You have limited budget, limited chip technology, and no prior art. What three hardware features are most important for creating an interactive graphical experience? How do you prioritize them?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Charles Thacker was a "systems builder" in the purest sense---he did not invent one famous algorithm or theory, but he designed and built the machines that made the personal computing revolution possible. The Alto was not a commercial product (only about 2,000 were built), but it was the prototype that showed the world what a personal computer could be.
+
+Thacker's work reminds us that software and hardware are inseparable. The most elegant software is useless if the hardware cannot deliver it to the user. And the most powerful hardware is wasted if the software cannot harness it. The magic of the Alto was that Thacker designed the hardware and the software together, as a unified system, with the user's experience as the guiding principle.
+
+Thacker's design decisions for the Alto---bitmapped display, mouse, GUI, Ethernet---were decisively correct and became the template for every personal computer that followed. The specific hardware implementation (microcoded bit-blit, custom processor) was superseded by commodity CPUs and GPUs, but the architectural principles survive in every modern system-on-chip. Modern developments like AR/VR headsets and touch-based tablets are still working through the implications of Thacker's human-centered hardware philosophy. For an undergraduate student, Thacker's career shows that \textbf{hardware and software must be designed together, with the user experience as the primary constraint}---a lesson that applies equally to system-on-chip design and web development.
+
+
+\subsection{Try This: Multiprocessor Scheduling}
+Simulate a multiprocessor scheduler in Python. Create a pool of 4 ``CPUs'' and a queue of tasks with varying execution times. Implement: (1) round-robin scheduling, (2) work-stealing scheduling. Measure the makespan (total time to complete all tasks) for each. When does work-stealing outperform round-robin?
+
+\index{Xerox Alto}
+\index{Ethernet}
+\index{bitmap display}
+
+\section{Open Questions}
+
+The fundamental challenge Thacker addressed---designing hardware around the human user---is more open than ever as computing moves beyond the desktop: how do we build AR/VR systems that feel as responsive and natural as the Alto's GUI felt in 1973? The research frontier includes neuromorphic hardware (chips designed to mimic neural computation for low-power interaction), approximate computing (trading perfect numerical accuracy for dramatic energy savings in perceptually tolerant applications), and energy-efficient architectures for always-on wearable devices. A deep open question is whether the bitmapped display + mouse paradigm that Thacker pioneered has reached its limits---or whether entirely new interaction metaphors (gaze tracking, gesture, brain-computer interfaces) can achieve the same revolutionary leap that the Alto represented over the teletype. An undergraduate could contribute by building a minimal graphics system on a microcontroller or FPGA that implements a hardware bit-blit operation (a few dozen lines of Verilog), then writing a simple game or drawing program on top of it. This directly recapitulates the hardware--software co-design that Thacker mastered.

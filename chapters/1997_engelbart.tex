@@ -1,0 +1,157 @@
+\chapter{1997: Douglas Engelbart}
+\index{Engelbart, Douglas}
+\label{chap:1997_engelbart}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For an inspiring vision of the future of interactive computing and the invention of key technologies to help realize it, including the mouse, hypertext, and the universal asynchronous receiver/transmitter (UART) and network computers.
+\end{quote}
+
+\section{The Problem}
+
+In the 1960s, the prevailing view of computers was that they were "giant brains"---machines that could think faster than humans. Douglas Engelbart completely rejected this framing. He saw the computer not as a replacement for the human mind, but as an \textbf{augmentation} of it.
+
+His core intuition was that \textbf{the human-computer system is a single cognitive unit}. The human brings intuition, creativity, and context. The computer brings precision, memory, and speed. Together, they can solve problems that neither could solve alone. The goal of computing, in Engelbart's view, is not to automate human thinking, but to amplify it.
+
+For the undergraduate student, the intuition is this: \textbf{The most important interface in computing is the one between the human and the machine}. Engelbart taught us that every tool---the mouse, the window, the hyperlink---is a prosthesis for the mind, extending our ability to think, communicate, and create.
+
+\section{Before}
+
+Before Engelbart, interacting with a computer was a deeply cumbersome process.
+
+Imagine you are a research scientist in 1962. You have an idea for a new mathematical model. To explore it with the computer, you must:
+\begin{enumerate}
+    \item Write your idea as a FORTRAN program on a coding sheet.
+    \item Walk to the keypunch room and have the program transcribed onto cards.
+    \item Submit the cards to the computer center.
+    \item Wait hours or days for the output.
+    \item If the output reveals a flaw in your idea, repeat the entire cycle.
+\end{enumerate}
+
+This workflow discourages exploration. It forces a rigid, "first-think-then-compute" model of problem-solving. You cannot try out a half-formed idea, see what happens, and refine it in real time. The computer is not a partner in thinking; it is an oracle that must be consulted through a slow, formal ritual.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+The computing establishment saw the computer as a "giant brain" that would replace human thinking with automation. Engelbart, studying how radar operators and pilots coordinated in real time, noticed something different: the most effective humans used tools to amplify their natural abilities rather than cede control to machines. He observed that a pilot with radar, a navigator, and a radio could solve problems far beyond any individual's capacity — the human–machine system, not the machine alone, was the unit of cognition. This led him to design tools that augment human intelligence from within the loop, not automate people out of it.
+
+In 1968, Douglas Engelbart gave a demonstration that is now legendary: "The Mother of All Demos." In 90 minutes, he showed a live system that contained almost every element of modern personal computing:
+
+\begin{itemize}
+    \item \textbf{The Mouse:} A wooden shell with two wheels, designed to point at things on screen. Engelbart patented it, but the patent expired before the mouse became ubiquitous.
+    \item \textbf{The Graphical User Interface:} Windows, menus, icons, and a pointing device---all running on a screen.
+    \item \textbf{Hypertext:} Text with clickable links that connected documents. This was the conceptual precursor to the World Wide Web.
+    \item \textbf{Collaborative Editing:} Two people, in different locations, editing the same document simultaneously. This was the first demonstration of real-time collaboration.
+    \item \textbf{Video Conferencing:} The presentation itself included a live video feed from Engelbart's lab to the conference auditorium.
+    \item \textbf{The "NLS" System:} "oNLine System" was the name of the software that integrated all these capabilities.
+\end{itemize}
+
+\section{How It Works}
+
+\subsection{The Chorded Keyboard}
+
+Engelbart's system included a special "chorded" keyboard with five keys. By pressing combinations of keys (like playing chords on a piano), the user could enter commands without moving their hands from the mouse. This was an early exploration of the idea that input devices should minimize physical movement to maximize speed.
+
+The chorded keyboard could produce 31 different combinations ($2^5 - 1$), enough for all the basic editing commands. An experienced user could issue commands without looking at the keyboard, keeping their eyes on the screen at all times.
+
+\subsection{The Mouse Mechanism}
+
+The original mouse used two perpendicular wheels to track movement. As each wheel rotated, it turned a potentiometer that changed the voltage, which the computer read as X and Y coordinates. The name "mouse" came from the tail-like wire trailing behind it.
+
+The first mouse was built in 1964 by Bill English, based on Engelbart's sketches. It had only one button---a design choice that persisted for decades in Apple's mice. Engelbart originally envisioned a device with multiple buttons and even experimented with a knee-operated "pedal" for additional input channels.
+
+\subsection{The Hypertext Engine}
+
+NLS's hypertext system was not just static links. It stored documents in a hierarchical structure called a "journal." Any piece of text could be linked to any other piece, and links could be bidirectional (you could navigate back). The system also automatically tracked "views"---different ways of looking at the same document, from outline to full detail.
+
+This was decades ahead of its time. The World Wide Web (1990) implemented only a subset of NLS's features: one-way links, no bidirectional navigation, no hierarchical journaling. Even today, features like bidirectional links and transclusion (embedding one document inside another) are only beginning to appear in tools like Obsidian and Roam.
+
+\subsection{The Collaborative Protocol}
+
+For real-time collaboration, NLS used a protocol that broadcast every keystroke and mouse movement to all participants. This was incredibly bandwidth-intensive for the time (1968), but it provided true WYSIWIS (What You See Is What I See) collaboration.
+
+The protocol had to handle network latency and packet loss over the ARPANET, the precursor to the modern Internet. Engelbart's team implemented error correction and retransmission at the application layer, anticipating modern techniques like operational transformation used by Google Docs.
+
+
+\section{Tools and Systems}
+Engelbart's tools launched interactive computing:
+
+\textbf{The Mouse (1964).} Patented as an input device for direct manipulation.
+
+\textbf{NLS (1968).} The first system integrating mouse, hypertext, video conferencing, and collaborative editing.
+
+\textbf{The Mother of All Demos (1968).} Introducing the world to the mouse, hypertext, and real-time collaboration.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2016_berners_lee]{2016\_berners\_lee}} --- Berners-Lee's web builds on Engelbart's hypertext and interactive computing vision
+    \item \textbf{\hyperref[chap:2003_kay]{2003\_kay}} --- Kay's Dynabook concept parallels Engelbart's augmentation vision
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{The Personal Computer}
+
+Every modern desktop, laptop, and tablet is a realization of Engelbart's vision. The mouse (or trackpad), the windowed GUI, the hyperlinked web, and collaborative tools like Google Docs all trace their lineage to the 1968 demo.
+
+\subsection{The World Wide Web}
+
+Tim Berners-Lee cited Engelbart's hypertext as a direct inspiration for the World Wide Web. The web is, in a sense, a global-scale implementation of the hypertext system Engelbart demonstrated in 1968.
+
+\subsection{Modern Collaboration Tools}
+
+Google Docs, Microsoft Teams, Slack, Figma---all are descendants of Engelbart's collaborative editing system. The ability to work on the same document simultaneously, from different locations, was a fundamental part of his vision. The challenges he faced (latency, conflict resolution, real-time synchronization) are still active research areas.
+
+
+\paragraph{What Engelbart Got Wrong.}
+
+\textbf{The mouse was too simple.} Engelbart invented the mouse as part of a comprehensive ``Augmented Human Intellect'' system, but the world adopted only the mouse while ignoring the richer collaborative and knowledge-management tools he built around it. The mouse became a commodity input device rather than the gateway to Engelbart's broader vision of computer-augmented human intelligence. His more ambitious ideas---hypertext with bidirectional links, structured documents, collaborative annotation---were largely neglected for decades.
+
+\textbf{The bootstrapping strategy was too abstract.} Engelbart's ``bootstrapping'' approach---using computers to improve the process of building better computers---was philosophically profound but practically difficult to implement. The NLS system was complex and required significant training, limiting its adoption. The vision of exponentially accelerating intellectual productivity through tool-building remained more aspiration than measurable methodology, and the ``collective IQ'' he predicted did not materialize through his specific framework.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{engelbart1968} Engelbart, D.C. (1968). ``The Mother of All Demos.'' \textit{Proceedings of the AFIPS Spring Joint Computer Conference}, pp. 526--527.
+\bibitem{engelbart1997} Engelbart, D.C. (1997). ``Increasing Human Intelligence: Augmenting Human Intellect.'' \textit{Communications of the ACM}, 40(9), pp. 83--89.
+\bibitem{engelbart1962} Engelbart, D.C. (1962). ``Augmenting Human Intellect: A Conceptual Framework.'' \textit{Stanford Research Institute Report AF152}.
+\bibitem{bardin2000} Bardini, T. (2000). \textit{Bootstrapping: Douglas Engelbart, Coevolution, and the Origins of Personal Computing}. Stanford University Press.
+\bibitem{bernerslee1999} Berners-Lee, T. (1999). \textit{Weaving the Web}. HarperCollins.
+\bibitem{english1967} English, W.K., Engelbart, D.C. \& Berman, M.L. (1967). ``Display-Selection Techniques for Text Manipulation.'' \textit{IEEE Transactions on Human Factors in Electronics}, HFE-8(1), pp. 5--15.
+\bibitem{croquet2006} Smith, D.A. \& Kay, A.C. (2006). ``Croquet---A Collaboration System Architecture.'' \textit{Proceedings of the 6th SIGCHI ACE}, pp. 1--8.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Increasing Human Intelligence: Augmenting Human Intellect''}
+
+Engelbart described his pioneering vision of using computers to augment human intellectual capabilities, building on his earlier work on the mouse, hypertext, and collaborative computing. He argued that the real power of computing lies not in automating tasks but in amplifying human thinking. He described his framework for systematic improvement of human problem-solving abilities through tool development. He called for research into coherent systems that support knowledge workers.
+\section{Exercises}
+
+To develop the "Engelbart Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Interface Critique:} Pick a tool you use daily (e.g., your code editor). List every input mechanism it supports (mouse, keyboard shortcuts, touch, voice). Is there a task that requires you to switch between input methods in a way that breaks your flow? How would Engelbart redesign the interface to be more fluid?
+    \item \textbf{The Collaboration Protocol:} Design a protocol for real-time collaborative editing of a document. How do you handle conflicts when two users edit the same sentence? Do you use "last writer wins" (simple), operational transformation (Google Docs), or conflict-free replicated data types (CRDTs)? What are the tradeoffs of each approach?
+    \item \textbf{The Augmentation Thought Experiment:} Think of a problem you struggle with (e.g., learning a new language, planning a complex project). Design a computer tool that would "augment" your ability to handle this problem. What information does the tool need? How does it interact with you? How does it close the feedback loop between thinking and doing?
+    \item \textbf{The Mouse vs. Keyboard Efficiency:} Time yourself performing a simple task (e.g., copy a url from one browser tab to another) using only the mouse, then using only keyboard shortcuts. Which is faster? What does this tell you about Engelbart's chorded keyboard design?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Engelbart was not just an inventor; he had a theory of how to improve human intelligence. He called it the "bootstrapping" strategy: build tools that help people build better tools.
+
+The first computers helped us calculate. Those computers helped us design better computers. Those better computers helped us design better software. Each generation of tool amplifies our ability to build the next generation of tools. Engelbart believed this process was accelerating and would eventually lead to a "collective IQ" far beyond what any individual could achieve alone.
+
+His legacy is the understanding that the computer is not a solution in itself. It is a meta-tool---a tool for making tools---whose ultimate purpose is to expand the reach of the human mind.
+
+Engelbart's vision was spectacularly correct --- every graphical user interface, hypertext system, and collaborative editor in use today descends from his 1968 demo. \textbf{What held back his full vision was not conceptual failure but infrastructure}: the web eventually delivered hypertext at global scale (though without bidirectional links or the journal structure he designed), and real-time collaboration tools like Google Docs and Figma have only recently caught up to NLS's 1968 capabilities. For an undergraduate, Engelbart's most important idea is the \textbf{bootstrapping strategy}: the computer is not a solution but a meta-tool for building better tools, and the deepest design problem is not the machine but the human--machine interface. This perspective is more relevant than ever as we design the next generation of collaborative and AI-augmented systems.
+
+
+\subsection{Try This: Build a Hypertext System}
+Build a minimal hypertext system in Python. Create a dictionary of ``documents'' (strings) with ``links'' (references to other documents). Implement: (1) render a document with highlighted links, (2) follow a link to another document, (3) track the browsing history. This is Engelbart's ``Mother of All Demos'' vision in miniature.
+
+\index{hypertext}
+\index{mouse}
+\index{Mother of All Demos}
+\index{augmentation}
+
+\section{Open Questions}
+
+Engelbart's dream of a ``collective IQ'' --- a system that amplifies group intelligence beyond individual capability --- remains largely unrealized. Current collaboration tools are good at \textit{sharing} information but poor at \textit{synthesizing} it. The research frontier is \textbf{human-AI co-creation}: how should an AI assistant participate in a collaborative editing session without breaking group dynamics or conceptual integrity? For an undergraduate, a tangible project is to build a prototype of a bidirectional hypertext system (like the NLS journal but for a modern wiki) and study whether it changes how a small team organizes knowledge, echoing Engelbart's original bootstrapping methodology.

@@ -1,0 +1,176 @@
+\chapter{2011: Judea Pearl}
+\index{Judea Pearl}
+\label{chap:2011_pearl}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For fundamental contributions to artificial intelligence through the development of a calculus for probabilistic and causal reasoning.
+\end{quote}
+
+\section{The Problem}
+
+Early AI systems were built on the logic of "yes" and "no." If a patient has a fever AND a cough, then they might have the flu. But the real world is not that clean. A patient might have a fever and a cough without having the flu. A patient might have the flu without a cough. Judea Pearl realized that \textbf{intelligence requires reasoning with probabilities, not certainties}.
+
+His core intuition was that \textbf{the human mind naturally reasons in terms of probabilities, and we can model this mathematically}. When a doctor says "there is a 70\% chance of flu," they are not being imprecise---they are being accurate about the inherent uncertainty of the situation.
+
+For the undergraduate student, the intuition is this: \textbf{Uncertainty is not a sign of ignorance; it is a precise description of knowledge}. Pearl taught us that probabilistic reasoning is not a "softer" version of logic; it is a more expressive language for describing what we know and what we do not.
+
+\section{Before}
+
+Before Pearl's Bayesian networks, AI systems used rule-based systems (like the expert systems of Feigenbaum and Reddy) or pure first-order logic.
+
+Consider a medical diagnosis system. The rule-based approach would have rules like:
+\begin{verbatim}
+IF fever = YES AND cough = YES THEN diagnosis = FLU
+\end{verbatim}
+
+The problems with this approach:
+\begin{itemize}
+    \item \textbf{Brittleness:} If the patient has a fever and a cough but the diagnosis is "allergy," the rule gives the wrong answer. The system has no way to express "this rule usually holds but sometimes does not."
+    \item \textbf{No uncertainty propagation:} If the fever test is 90\% reliable, and the cough observation is 80\% reliable, how does the system combine these uncertainties? The rule-based system has no answer.
+    \item \textbf{Hard-coded exceptions:} Every exception requires a new, more specific rule. The rule base becomes impossible to maintain.
+\end{itemize}
+
+The naive intuition was that knowledge is a collection of certain facts and deterministic rules. Pearl showed that the world is fundamentally probabilistic, and any AI system that ignores this will be fragile and limited.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+AI systems in the 1970s and 1980s used rule-based expert systems or first-order logic, which could only represent certain or deterministic knowledge. Pearl noticed that human reasoning in domains like medicine and engineering was fundamentally probabilistic — a doctor says ``70\% chance of flu'' not out of imprecision but because the world is inherently uncertain — yet there was no formal framework for combining probability with the structured, graphical reasoning that AI systems needed. He saw that probability theory needed a graph-based representation where nodes represent variables and edges represent causal or correlational dependencies, enabling efficient inference even in complex domains with many interacting factors.
+
+Pearl's "Aha!" moment was the invention of \textbf{Bayesian Networks} (also called belief networks or probabilistic graphical models).
+
+A Bayesian network is a directed acyclic graph where:
+\begin{itemize}
+    \item Each \textbf{node} represents a random variable (e.g., "Fever," "Flu," "Cough").
+    \item Each \textbf{edge} represents a probabilistic dependency (e.g., the Flu causes Fever).
+    \item Each node has a \textbf{conditional probability table} (CPT) that specifies the probability of the variable given the values of its parents.
+\end{itemize}
+
+For example, a simple diagnostic network might have:
+\begin{verbatim}
+Flu -> Fever (P(Fever|Flu) = 0.9, P(Fever|NoFlu) = 0.1)
+Flu -> Cough (P(Cough|Flu) = 0.8, P(Cough|NoFlu) = 0.2)
+\end{verbatim}
+
+Given evidence (e.g., "Fever = YES"), the network computes the posterior probability of each node using Bayes' theorem. The key innovation is that the graph structure makes the computation tractable---instead of requiring a full joint probability table over all variables (exponentially large), the network factorizes the distribution into local dependencies.
+
+\section{How It Works}
+
+\subsection{From Correlation to Causation}
+
+Pearl's later work tackled one of the hardest problems in science: distinguishing correlation from causation. The classic example: ice cream sales and drowning deaths are correlated, but one does not cause the other. A hidden variable (hot weather) causes both.
+
+Pearl developed the "do-calculus," a set of three rules that allow reasoning about interventions. The key operator is $do(X = x)$, which represents "setting variable $X$ to value $x$ by intervention, not by observation."
+
+Consider the difference:
+\begin{itemize}
+    \item $P(Y | X = x)$: The probability of $Y$ given that we \textit{observe} $X = x$. This is correlation.
+    \item $P(Y | do(X = x))$: The probability of $Y$ given that we \textit{force} $X = x$ by intervention. This is causation.
+\end{itemize}
+
+\subsection{The Ladder of Causation}
+
+Pearl identified three levels of causal reasoning:
+\begin{enumerate}
+    \item \textbf{Association (Seeing):} "What is the probability of disease given a positive test?"
+    \item \textbf{Intervention (Doing):} "What is the probability of disease if I force everyone to take this drug?"
+    \item \textbf{Counterfactuals (Imagining):} "Would this patient have recovered if they had not taken the drug?"
+\end{enumerate}
+
+Standard machine learning operates at Level 1 (association). Pearl's framework enables Levels 2 and 3.
+
+\subsection{Causal Discovery}
+
+Pearl also developed algorithms for discovering causal structure from data. Given a dataset of observations, these algorithms can infer which variables are causes of which others, up to Markov equivalence. This is the foundation of the field of "causal discovery."
+
+
+\section{Tools and Systems}
+Pearl's tools transformed AI and statistics:
+
+\textbf{Belief Networks (1988).} Graphical models for probabilistic relationships.
+
+\textbf{The Pearl Propagation Algorithm.} Linear-time exact inference in tree-structured networks.
+
+\textbf{Causal Reasoning.} Mathematical framework for causal inference with do-calculus.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Hinton's neural networks and Pearl's causal inference address different aspects of AI
+    \item \textbf{\hyperref[chap:2024_barto_sutton]{2024\_barto\_sutton}} --- Reinforcement learning combines Pearl's probabilistic models with decision-making
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{Do-Calculus in Data Science}
+
+Pearl's do-calculus is used in epidemiology to estimate the effect of treatments from observational data. When randomized trials are impossible (you cannot force people to smoke), the do-calculus provides formulas for computing causal effects from observational data.
+
+\subsection{Fairness in AI}
+
+Causal reasoning is essential for fairness in machine learning. If an algorithm uses race as a feature, is it discriminating, or is race a proxy for a legitimate causal factor? Only causal models can answer this question.
+
+\subsection{Drug Discovery}
+
+Pharmaceutical companies use Pearl's causal models to understand the mechanisms of disease and predict the effects of potential drug targets. Causal reasoning is more robust than pure correlation-based machine learning when data is scarce or biased.
+
+
+\section{Turing Award Lecture: ``The Heuristics of Causation and Explanation''}
+
+Pearl argued that causation—understanding why things happen—is fundamentally different from association—knowing what happens—and requires a distinct mathematical framework. He described his work on causal Bayesian networks and do-calculus as providing the first formal tools for causal inference. He argued that this framework enables machines to reason about interventions and counterfactuals. He predicted that causal reasoning would transform AI, medicine, and social science.
+\section{Exercises}
+
+To develop the "Pearl Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Bayesian Network Construction:} Draw a Bayesian network for a simple problem: "Does it rain? Does the grass get wet? Is the sprinkler on?" Define the conditional probability tables. Observe how observing "wet grass" changes the probability of "rain" versus "sprinkler."
+    \item \textbf{The Simpson's Paradox Analysis:} Find a real-world example of Simpson's Paradox (where a trend appears in different groups but disappears when the groups are combined). Explain it using a causal diagram. What is the hidden confounder?
+    \item \textbf{The Do-Calculus Exercise:} Consider the causal diagram: $Z \rightarrow X \rightarrow Y$, where $Z$ is a confounder. Write an expression for $P(Y | do(X = x))$ in terms of observable probabilities. (This is the "adjustment formula.")
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Judea Pearl has argued that the human brain is fundamentally a Bayesian inference engine. We constantly update our beliefs based on new evidence, combine information from multiple sources, and reason about cause and effect.
+
+Whether or not this is literally true, his framework has transformed how we build intelligent systems. It has given us a principled way to handle uncertainty, combine prior knowledge with data, and---most profoundly---reason about what would happen if we changed the world. For Pearl, that is the essence of intelligence: not just predicting the future, but understanding how our actions shape it.
+
+Pearl's Bayesian networks and causal inference framework have been thoroughly validated---his do-calculus is now standard in epidemiology, social science, and economics for estimating causal effects from observational data. Modern developments include \textbf{causal representation learning}, where deep neural networks discover causal structure from high-dimensional data, and scalable \textbf{causal discovery} algorithms that handle thousands of variables. For an undergraduate, Pearl's work provides the essential ability to distinguish correlation from causation in a world awash with data and spurious patterns. Understanding that data speaks but causation requires intervention---as formalized by the $do(\cdot)$ operator---is a critical intellectual defense against misleading claims.
+
+
+\subsection{Try This: Bayesian Network}
+Implement a simple Bayesian network in Python. Define a network with 3-4 variables (e.g., Rain, Sprinkler, Grass Wet) and their conditional probability tables. Implement exact inference by enumeration and approximate inference by sampling (Monte Carlo). Compare the results. This is the machinery behind Pearl's causal reasoning.
+
+\paragraph{What Pearl Got Wrong.}
+
+\textbf{Causal inference did not replace statistical correlation.} Pearl's causal inference framework is theoretically superior to correlation-based statistics, but it requires strong assumptions about the causal graph that are often unwarranted. In practice, most data scientists continue to use correlation-based methods because they are simpler, faster, and require fewer assumptions.
+
+\textbf{The do-calculus did not become standard.} Pearl's do-calculus---a formal system for causal reasoning---is mathematically elegant but practically inaccessible to most data scientists. The tools for applying do-calculus (causal graphs, instrumental variables, regression discontinuity) are specialized and not part of the standard data science curriculum.
+
+\textbf{AI did not adopt causal reasoning.} Pearl argued that AI must move beyond pattern recognition to causal reasoning. In practice, the deep learning revolution (which Pearl critiques) has been far more successful commercially than the causal inference approach he advocates. The field chose scale over understanding.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{pearl_1988}
+J. Pearl, \textit{Probabilistic Reasoning in Intelligent Systems}. Morgan Kaufmann, 1988.
+
+\bibitem{pearl_turing}
+J. Pearl, ``The Heuristics of Causation and Explanation,'' ACM Turing Award Lecture, 2011. Available at \url{https://amturing.acm.org/bydate/2011.cfm}.
+
+\bibitem{pearl_causality}
+J. Pearl, \textit{Causality: Models, Reasoning, and Inference}, 2nd ed. Cambridge University Press, 2009.
+
+\bibitem{spirtes_causal}
+P. Spirtes, C. Glymour, and R. Scheines, \textit{Causation, Prediction, and Search}, 2nd ed. MIT Press, 2000.
+
+\bibitem{bengio_review}
+Y. Bengio et al., ``A Meta-Optimization Approach to Causal Representation Learning,'' \textit{ICML Workshop on Causal Representation Learning}, 2021.
+\end{thebibliography}
+
+\index{Bayesian network}
+\index{causal inference}
+\index{do-calculus}
+\index{belief propagation}
+
+\section{Open Questions}
+
+A major open question is whether \textbf{causal discovery} can be reliably automated from observational data alone, or whether interventional experiments remain essential. The current research frontier includes \textbf{causal representation learning}---discovering latent causal variables from high-dimensional observations like images or text---and integrating causal reasoning into deep learning architectures. An undergraduate researcher could explore how Pearl's do-calculus applies to fairness in machine learning, particularly whether causal models can detect and mitigate algorithmic bias.

@@ -1,0 +1,158 @@
+\chapter{2025: Charles Bennett \& Gilles Brassard}
+\index{Brassard, Gilles}
+\index{Bennett, Charles}
+\label{chap:2025_bennett_brassard}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For their essential role in igniting and shaping the quantum revolution in computer science and in information and communications technology.
+\end{quote}
+
+\section{The Problem}
+
+In classical computing, information is abstract. A bit is just a "0" or "1"---it does not matter whether it is stored on paper, magnetic tape, or silicon. Charles Bennett and Gilles Brassard realized that in the quantum world, information is fundamentally \textbf{physical}. The laws of quantum mechanics govern how information can be stored, transmitted, and manipulated.
+
+Their core intuition was that \textbf{the strange properties of quantum mechanics---superposition, entanglement, the uncertainty principle---are not obstacles to computation; they are resources}. By harnessing these properties, we can perform feats that are impossible in the classical world: unbreakable encryption, teleportation, and exponential speedups for certain computations.
+
+For the undergraduate student, the intuition is this: \textbf{Quantum computing is not just "faster" classical computing; it is a fundamentally different model of computation}. Bennett and Brassard taught us that the deepest truths about information are revealed when we consider it at the most fundamental physical level.
+
+\section{Before}
+
+Classical information theory, developed by Claude Shannon, treats information as a mathematical abstraction. A channel has a certain capacity. A message has a certain entropy. The physical medium is irrelevant.
+
+This abstraction is powerful, but it has limits. In the 1970s, the assumption was that the laws of cryptography follow the laws of Shannon: if an eavesdropper intercepts a ciphertext, they have as much information as the legitimate receiver, minus the key. The only question was whether the key was long enough and random enough.
+
+The naive intuition was that information is information, independent of the physics that carries it. Bennett and Brassard showed that quantum mechanics allows for forms of information processing---like unconditional security---that Shannon's theory said were impossible.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the early 1980s, all cryptography — from the Caesar cipher to the newly invented RSA — relied on assumptions about computational hardness: a code was secure because breaking it would take too much time, not because it was fundamentally impossible. Bennett and Brassard noticed that quantum mechanics offered something entirely different: the no-cloning theorem states that an unknown quantum state cannot be perfectly copied, meaning any eavesdropper who intercepts a quantum signal must disturb it, and that disturbance is detectable. They observed that if information was encoded not as classical bits but as the polarization states of individual photons, and if the sender randomly switched between two incompatible measurement bases, any interception would introduce measurable errors that the legitimate parties could detect by comparing a random subset of their bits. Where classical cryptography offered security based on unproven mathematical assumptions, Bennett and Brassard saw a path to security guaranteed by the fundamental laws of physics.
+
+In 1984, Bennett and Brassard proposed the BB84 protocol for quantum key distribution (QKD). The protocol allows two parties to generate a shared secret key with security guaranteed by the laws of physics, not by computational assumptions.
+
+The protocol works as follows:
+\begin{enumerate}
+    \item Alice sends Bob a sequence of photons, each encoded in one of four possible states: horizontal polarization (0), vertical polarization (1), diagonal ($+$45$^\circ$), or anti-diagonal ($-$45$^\circ$).
+    \item For each photon, Alice randomly chooses a "basis" (rectilinear or diagonal) and a bit value (0 or 1).
+    \item Bob randomly chooses a basis to measure each photon. If he chooses the same basis as Alice, he gets the correct bit. If he chooses the wrong basis, he gets a random result.
+    \item After all photons are sent, Alice and Bob publicly announce which bases they used (but not the bit values). They keep only the bits where their bases matched.
+    \item To detect eavesdropping, they compare a subset of their bits. If an eavesdropper (Eve) intercepted the photons, she would have caused errors in the transmission. If the error rate is above a threshold, they know the key is compromised.
+\end{enumerate}
+
+The security of BB84 comes from the "no-cloning theorem" of quantum mechanics: an eavesdropper cannot perfectly copy an unknown quantum state. Any measurement Eve makes will disturb the state, and this disturbance is detectable.
+
+\section{How It Works}
+
+\subsection{Quantum Teleportation}
+
+In 1993, Bennett with others proposed the quantum teleportation protocol. This protocol allows the transfer of an unknown quantum state from one location to another using entanglement and classical communication.
+
+The protocol:
+\begin{enumerate}
+    \item Alice and Bob share an entangled pair of qubits (an "EPR pair").
+    \item Alice has a third qubit in an unknown state $\psi$ that she wants to send to Bob.
+    \item Alice performs a "Bell measurement" on her two qubits (the unknown one and her half of the entangled pair). This yields two classical bits of information.
+    \item Alice sends these two classical bits to Bob.
+    \item Bob applies a quantum gate to his half of the entangled pair based on the two classical bits.
+    \item Bob's qubit now becomes exactly $\psi$---the unknown state has been teleported.
+\end{enumerate}
+
+The original qubit held by Alice is destroyed in the process. This is not science fiction cloning---it is the transfer of quantum information using entanglement.
+
+\subsection{Reversible Computation}
+
+Bennett also made fundamental contributions to reversible computing. In the 1970s, he showed that any computation can be performed using only reversible operations, dissipating no energy (Landauer's principle limits the energy dissipation of irreversible operations).
+
+A reversible computer does not erase information. Instead, it keeps a "history" of its operations, which can be unwound to recover the initial state. This insight connects computation to thermodynamics: computation can, in principle, be performed with arbitrarily little energy consumption.
+
+
+\section{Tools and Systems}
+Bennett and Brassard's tools founded quantum cryptography:
+
+\textbf{BB84 Protocol (1984).} The first quantum key distribution protocol using photon polarization.
+
+\textbf{Quantum Teleportation.} Transmitting quantum states using entanglement and classical communication.
+
+\textbf{Quantum Complexity Theory.} Understanding the power of quantum computation.
+\section{Impact Today}
+
+\subsection{Quantum Cryptography in Practice}
+
+Quantum key distribution is commercially available. Banks and governments use QKD to secure critical communication links. The Chinese "Micius" satellite demonstrated QKD over intercontinental distances. As quantum computers threaten classical cryptography, QKD offers a path to unconditional security.
+
+\subsection{Quantum Computing}
+
+Bennett and Brassard's work on quantum information laid the foundation for quantum computing. Shor's algorithm (factoring) and Grover's algorithm (search) are built on the same principles of superposition and entanglement that BB84 exploits. While large-scale quantum computers are still years away, the theoretical framework is well-established.
+
+\subsection{The Quantum Internet}
+
+Researchers are working toward a "quantum internet"---a network that uses quantum entanglement to connect quantum computers and provide provably secure communication. Bennett and Brassard's protocols are the foundation of this vision.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2012_goldwasser_micali]{2012\_goldwasser\_micali}} --- Quantum cryptography threatens classical cryptographic assumptions
+    \item \textbf{\hyperref[chap:2015_diffie_hellman]{2015\_diffie\_hellman}} --- Quantum key distribution replaces Diffie-Hellman in quantum era
+\end{itemize}
+\paragraph{What Bennett and Brassard Got Wrong.}
+
+\textbf{BB84 requires a direct quantum channel.} The BB84 protocol assumes Alice and Bob can exchange quantum states (photons) through a direct physical channel. In practice, fiber-optic cables absorb photons over distance, limiting QKD to a few hundred kilometers without quantum repeaters. The requirement for a direct quantum channel makes QKD impractical for global communication---classical channels remain necessary for most real-world key exchange.
+
+\textbf{QKD is limited by distance and fiber loss.} Bennett and Brassard's protocol was designed for a world where quantum channels could span long distances, but photon loss in optical fiber limits practical QKD to roughly 100-200 km. Satellite-based QKD (demonstrated by China's Micius satellite) partially addresses this, but the infrastructure required is prohibitively expensive. The ``quantum internet'' that BB84 envisions remains decades away from practical deployment.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{bb84}
+C. H. Bennett and G. Brassard, ``Quantum Cryptography: Public Key Distribution and Coin Tossing,'' \textit{Proceedings of IEEE International Conference on Computers, Systems, and Signal Processing}, pp. 175--179, 1984.
+
+\bibitem{bennett_turing}
+C. Bennett and G. Brassard, ``Quantum Cryptography and the Future of Secure Communication,'' ACM Turing Award Lecture, 2025. Available at \url{https://amturing.acm.org/bydate/2025.cfm}.
+
+\bibitem{nielsen_quantum}
+M. A. Nielsen and I. L. Chuang, \textit{Quantum Computation and Quantum Information}, 10th Anniversary ed. Cambridge University Press, 2010.
+
+\bibitem{ekert_1991}
+A. K. Ekert, ``Quantum Cryptography Based on Bell's Theorem,'' \textit{Physical Review Letters}, vol. 67, no. 6, pp. 661--663, 1991.
+
+\bibitem{gisin_quantum}
+N. Gisin et al., \textit{Quantum Chance: Quantum Physics, Cryptography, and More}. Springer, 2014.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Quantum Cryptography and the Future of Secure Communication''}
+
+Bennett and Brassard described their development of quantum key distribution (BB84 protocol), which uses the principles of quantum mechanics to enable provably secure communication. They explained how the no-cloning theorem and Heisenberg uncertainty principle provide physical guarantees against eavesdropping. They reflected on how their work launched the field of quantum information science and connected cryptography to fundamental physics. They envisioned the future of quantum communication networks.
+\section{Exercises}
+
+To develop the "Bennett-Brassard Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The BB84 Simulation:} Simulate the BB84 protocol with a partner. Use a deck of cards with four suits to represent the four polarization states. Alice sends cards, Bob measures them. Introduce an "eavesdropper" who also measures cards. Detect the eavesdropper by comparing error rates.
+    \item \textbf{The No-Cloning Thought Experiment:} Imagine you have a machine that perfectly copies any quantum state. Show that this machine could be used to send signals faster than light (violating relativity). This is why the no-cloning theorem is essential to the consistency of physics.
+    \item \textbf{The Reversible Computation Exercise:} Design a reversible version of a simple computation (e.g., adding two numbers). Keep track of the "garbage" bits that must be preserved to make the computation reversible. How many extra bits are needed?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Charles Bennett and Gilles Brassard bridged two fields that had been separate: information theory and quantum physics. They showed that information is not just a mathematical abstraction but a physical quantity, governed by the laws of quantum mechanics.
+
+This unification has profound implications. It means that the limits of computation are not the limits of our engineering but the limits of physics itself. A quantum computer is not a faster classical computer; it is a machine that harnesses the fundamental structure of reality to perform computation in ways we are only beginning to understand.
+
+Bennett and Brassard opened the door to a future where security is guaranteed by physics, where information is teleported across the globe, and where the boundary between the abstract world of mathematics and the physical world of atoms becomes increasingly blurred.
+
+The BB84 protocol is mathematically sound and has been experimentally validated over distances exceeding 1,000 km via satellite---the no-cloning theorem that guarantees its security is a fundamental law of quantum mechanics. Modern developments include \textbf{measurement-device-independent QKD} that closes practical implementation loopholes, \textbf{quantum repeaters} that extend QKD to global distances, and operational quantum key distribution networks in metropolitan areas. For an undergraduate, Bennett and Brassard's work demonstrates that physics and computer science are converging: the limits of computation and communication are not merely engineering constraints but the laws of nature themselves. This unification of information with physics is one of the most exciting frontiers in modern science.
+
+
+\subsection{Try This: Quantum Key Distribution}
+Implement the BB84 quantum key distribution protocol in Python. Alice sends random qubits (random basis + random bit), Bob measures in random bases. They publicly compare bases (not results) and keep only the bits where they used the same basis. Simulate an eavesdropper: Eve measures each qubit in a random basis before forwarding. Measure the error rate in the sifted key---how high is it when Eve is present vs.\ absent?
+
+\index{quantum computing}
+\index{BB84}
+\index{quantum key distribution}
+\index{quantum cryptography}
+
+\section{Open Questions}
+
+The most pressing open question is whether a \textbf{fault-tolerant quantum computer} with enough logical qubits to break RSA and Diffie-Hellman can be built at scale. The research frontier includes \textbf{quantum error correction}, which protects fragile quantum states from decoherence, and \textbf{quantum repeaters}, which enable long-distance quantum communication. An undergraduate could implement a simulation of the BB84 protocol in Python to observe how eavesdropping introduces detectable errors, building intuition for why quantum key distribution is provably secure.

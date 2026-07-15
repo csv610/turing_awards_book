@@ -1,0 +1,180 @@
+\chapter{2012: Shafi Goldwasser \& Silvio Micali}
+\index{Micali, Silvio}
+\index{Goldwasser, Shafi}
+\label{chap:2012_goldwasser_micali}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} Along with Silvio Micali, for transformative work that laid the complexity-theoretic foundations for the science of cryptography, and in the process pioneered new methods for efficient verification of mathematical proofs in complexity theory.
+\end{quote}
+
+\section{The Problem}
+
+The classic puzzle: Alice says "I know the password to the secret door." Bob says "Prove it." Alice can walk through the door, but that proves nothing---Bob cannot tell if she knew the password or just happened to be on the other side. Alice could tell Bob the password, but then Bob would know it too. Goldwasser and Micali asked: \textbf{Can Alice prove she knows the password without revealing a single bit of information about it?}
+
+Their core intuition was that \textbf{proofs can be interactive, probabilistic, and zero-knowledge}. A proof does not have to be a static document of logical deduction. It can be a conversation with challenge-response rounds, where the verifier becomes arbitrarily confident through repeated interaction, and the prover reveals nothing beyond the truth of the statement.
+
+For the undergraduate student, the intuition is this: \textbf{Randomness and interaction fundamentally change what it means to "prove" something}. Goldwasser and Micali taught us that secure systems can be built on the principle of "zero knowledge"---convincing someone of a fact without leaking any information.
+
+\section{Before}
+
+Before zero-knowledge proofs, the only way to prove you knew a secret was to reveal it.
+
+Consider a digital signature. If Alice wants to prove she signed a document, she reveals her private key. Bob can then verify the signature---but now Bob can also forge signatures, because he knows Alice's private key. The proof destroys the secret.
+
+Similarly, consider proving that a computer correctly executed a program. The naive approach: re-run the program and compare the outputs. But this reveals the program logic and the input data. There was no way to verify correctness without re-executing the computation and exposing the data.
+
+The naive intuition was that verification requires access to the information being verified. Goldwasser and Micali showed that this is false---verification and knowledge can be separated.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+For centuries, the only way to prove knowledge of a secret was to reveal the secret itself — you cannot prove you know a password without showing it. Goldwasser and Micali noticed that the very structure of traditional proofs was unnecessarily restrictive: a proof need not be a static document but could be an interactive, probabilistic conversation where the verifier asks challenges and the prover responds. They saw that in this interactive setting, a prover could convince a verifier of a statement's truth with arbitrarily high probability while revealing zero information beyond the statement itself — turning the centuries-old assumption that verification requires revelation on its head.
+
+A zero-knowledge proof (ZKP) is an interactive protocol between a prover $P$ and a verifier $V$ that satisfies three properties:
+
+\begin{enumerate}
+    \item \textbf{Completeness:} If the statement is true, the honest prover can convince the honest verifier (with high probability).
+    \item \textbf{Soundness:} If the statement is false, no cheating prover can convince the honest verifier (except with negligible probability).
+    \item \textbf{Zero-Knowledge:} The verifier learns nothing beyond the truth of the statement. Everything they see could have been simulated without the prover's secret.
+\end{enumerate}
+
+\subsection{The Ali Baba Cave}
+
+The classic analogy: there is a circular cave with two paths ($A$ and $B$) that converge at a locked door. The door can only be opened with a secret password. Alice knows the password. She wants to prove this to Bob without revealing it.
+
+Protocol:
+\begin{enumerate}
+    \item Bob stands outside the cave. Alice enters and randomly chooses path $A$ or $B$.
+    \item Bob shouts a random path: "$A$" or "$B$".
+    \item Alice exits through the path Bob shouted. If she took path $B$ and Bob shouts "$A$", she must use the password to open the door and emerge through $A$. If she took path $A$ and Bob shouts "$A$", she just walks out.
+    \item If Alice does not know the password, she can only succeed if she guesses which path Bob will shout (50\% probability).
+    \item After $n$ rounds, a cheating Alice succeeds with probability $1/2^n$. After 20 rounds, the probability of cheating is less than one in a million.
+\end{enumerate}
+
+Bob learns nothing about the password except that Alice knows it.
+
+\section{How It Works}
+
+\subsection{A Concrete Protocol: Graph Isomorphism Zero-Knowledge Proof}
+
+The cave analogy is intuitive, but a concrete cryptographic protocol makes the concept precise. Consider the Graph Isomorphism problem: given two graphs $G_0$ and $G_1$, the prover claims to know a permutation $\pi$ such that $\pi(G_0) = G_1$ (the graphs are the same up to relabeling vertices).
+
+The zero-knowledge protocol works as follows:
+\begin{enumerate}
+    \item \textbf{Commit:} The prover randomly picks a permutation $\sigma$ and sends the verifier a new graph $H = \sigma(G_0)$. This is a random relabeling of $G_0$.
+    \item \textbf{Challenge:} The verifier randomly picks $b \in \{0, 1\}$ and asks the prover to show the isomorphism between $G_b$ and $H$.
+    \item \textbf{Response:} 
+        \begin{itemize}
+            \item If $b = 0$, the prover reveals $\sigma$ (since $H = \sigma(G_0)$ directly).
+            \item If $b = 1$, the prover reveals $\sigma \circ \pi^{-1}$ (the composition of $\sigma$ and the inverse of $\pi$), showing $H = (\sigma \circ \pi^{-1})(G_1)$.
+        \end{itemize}
+    \item \textbf{Verification:} The verifier checks that the revealed permutation correctly maps $G_b$ to $H$.
+\end{enumerate}
+
+Why is this zero-knowledge? In each round, the verifier sees either $\sigma$ or $\sigma \circ \pi^{-1}$, but both are just random permutations that the verifier could have generated themselves. The verifier learns nothing about $\pi$---they only learn that the prover knows some permutation connecting $G_0$ and $G_1$.
+
+To see why it is sound: if the prover does not know $\pi$, they cannot answer both challenges correctly. If they knew which challenge was coming, they could cheat: pick $H = \sigma(G_0)$ and then answer $b=0$ easily, but could not answer $b=1$. Since the verifier chooses $b$ randomly, the cheating prover succeeds with probability at most $1/2$ per round. After 40 rounds, the chance of successful cheating is $1/2^{40}$, effectively zero.
+
+This protocol is the template for all zero-knowledge proofs: commit to a random choice, respond to a random challenge, and verify the response.
+
+\subsection{Interactive Proofs and Complexity}
+
+Goldwasser and Micali introduced the complexity class IP (Interactive Proofs), which captures problems that can be verified through interaction. They showed that IP includes problems (like graph non-isomorphism) that are not known to be verifiable through static proofs. Later work showed that IP = PSPACE---interactive proofs are surprisingly powerful.
+
+\subsection{Pseudorandom Functions}
+
+Goldwasser, Micali, and Charles Rackoff showed how to construct pseudorandom functions (PRFs)---functions that look like truly random functions to any polynomial-time distinguisher. PRFs are the building blocks of many cryptographic protocols, including encryption schemes and message authentication codes.
+
+\subsection{Probabilistic Encryption}
+
+Goldwasser and Micali also introduced the concept of "probabilistic encryption." Unlike deterministic encryption (where the same plaintext always produces the same ciphertext), probabilistic encryption uses randomness so that encrypting the same message multiple times yields different ciphertexts. This prevents attackers from detecting patterns in encrypted data.
+
+
+\section{Tools and Systems}
+Goldwasser and Micali's tools revolutionized cryptography:
+
+\textbf{Semantic Security (1982).} Rigorous definition of encryption security.
+
+\textbf{Zero-Knowledge Proofs (1985).} Proving truth without revealing information.
+
+\textbf{The Goldwasser-Micali Cryptosystem.} The first provably secure public-key encryption.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2002_rsa]{2002\_rsa}} --- RSA's public-key cryptography provides the foundation for zero-knowledge proofs
+    \item \textbf{\hyperref[chap:2015_diffie_hellman]{2015\_diffie\_hellman}} --- Diffie-Hellman key exchange enables Goldwasser-Micali's secure protocols
+\end{itemize}
+
+\section{Impact Today}
+
+\subsection{ZK-Rollups and Blockchain}
+
+Blockchain systems like Ethereum have a scalability problem: every node must verify every transaction. ZK-Rollups use zero-knowledge proofs (specifically, zk-SNARKs) to prove that a batch of transactions is valid, without revealing the transactions themselves. This reduces the verification work from linear in the number of transactions to constant time.
+
+\subsection{Private Authentication}
+
+Zero-knowledge proofs allow users to authenticate to a service without revealing their identity. "Anonymous credentials" use ZKPs to prove that the user meets certain criteria (e.g., "over 21 years old") without revealing their exact birthdate or name.
+
+\subsection{Verifiable Computation}
+
+A client can delegate a complex computation to an untrusted server and receive a zero-knowledge proof that the computation was performed correctly. This is the foundation of "verifiable cloud computing": you can rent compute time from a cloud provider and verify the result without re-executing the computation.
+
+
+\section{Turing Award Lecture: ``Probabilistic Encryption''}
+
+Goldwasser and Micali described their work on provably secure encryption, showing how probabilistic techniques can achieve security that is mathematically guaranteed rather than merely assumed. They introduced the concept of semantic security and demonstrated how it could be achieved through number-theoretic constructions. They argued that cryptographic security should be based on computational complexity assumptions rather than obscurity. They traced the development of modern cryptographic theory.
+\section{Exercises}
+
+To develop the "Goldwasser-Micali Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Zero-Knowledge Protocol Design:} Design a zero-knowledge protocol for proving that you know a solution to a Sudoku puzzle without revealing the solution. (Hint: you can permute the rows, columns, and numbers of the solution without changing its validity.) How many rounds would you need to reduce the cheating probability to below $1/1000$?
+    \item \textbf{The Graph Isomorphism Simulation:} In the graph isomorphism protocol, suppose the prover does not know $\pi$ but tries to cheat by guessing the challenge. Walk through both cases: the prover guesses $b=0$ and prepares $H = \sigma(G_0)$, or guesses $b=1$ and prepares $H = \sigma(G_1)$. In each case, what happens when the verifier asks the wrong challenge? What is the exact probability of successful cheating per round?
+    \item \textbf{The Challenge-Response Protocol:} Implement a simple challenge-response protocol where a server proves it knows a secret key by correctly decrypting a random challenge. Is this zero-knowledge? What information might be leaked? How would you modify it to achieve zero-knowledge?
+    \item \textbf{The Soundness vs. Zero-Knowledge Tradeoff:} In the cave protocol, what happens if Bob can see which path Alice originally entered? Does the protocol remain zero-knowledge? What about soundness? This exercise reveals why the physical analogy breaks down in important ways.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Goldwasser and Micali fundamentally changed our understanding of what a proof is. Before their work, a proof was a static object---a sequence of logical deductions written on paper. After their work, a proof became a dynamic process---a conversation between a prover and a verifier, where randomness and interaction provide guarantees that static proofs cannot match.
+
+This insight has revolutionized cryptography, complexity theory, and distributed systems. It has enabled technologies---from privacy-preserving blockchains to verifiable cloud computing---that were science fiction a few decades ago. Goldwasser and Micali showed that the deepest secrets can be verified without being revealed, changing forever what we mean by "truth" and "trust" in a digital world.
+
+The zero-knowledge proof framework is logically sound and has been dramatically extended---interactive proofs were later shown to characterize PSPACE, and the concept has been refined into practical, non-interactive systems. Modern developments include \textbf{zk-SNARKs} and \textbf{zk-STARKs}, which make zero-knowledge proofs succinct enough for production use in blockchain scalability, private transactions, and verifiable computation. For an undergraduate, zero-knowledge proofs demonstrate one of the most counterintuitive truths in computer science: that you can convince someone of a fact's truth without revealing any information beyond that fact. This insight is foundational for understanding modern privacy-preserving technologies and the future of digital trust.
+
+
+\subsection{Try This: Zero-Knowledge Proof}
+Implement the ``Where's Waldo'' zero-knowledge proof protocol in Python. Alice commits to Waldo's location using a cryptographic commitment. Bob challenges her to reveal either the row, the column, or the image without Waldo. Alice responds to each challenge. After 20 rounds, Bob is convinced Alice knows Waldo's location without learning where it is. Verify that Bob cannot deduce the location.
+
+\paragraph{What Goldwasser and Micali Got Wrong.}
+
+\textbf{Zero-knowledge proofs were too slow for practice.} Goldwasser and Micali's zero-knowledge proofs were theoretically revolutionary but computationally prohibitive. The original protocols required hundreds of rounds of interaction and enormous computational overhead. Practical ZK proofs (zk-SNARKs, zk-STARKs) took decades to develop and are still slow compared to non-cryptographic computation.
+
+\textbf{The ``probabilistic'' model was confusing.} Goldwasser and Micali introduced probabilistic encryption---the idea that encrypting the same message twice should produce different ciphertexts. This was conceptually radical but confusing to practitioners who expected deterministic encryption. The probabilistic model is now standard, but the transition was painful.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{goldwasser_micali_1984}
+S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' \textit{Journal of Computer and System Sciences}, vol. 28, no. 2, pp. 270--299, 1984.
+
+\bibitem{goldwasser_turing}
+S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' ACM Turing Award Lecture, 2012. Available at \url{https://amturing.acm.org/bydate/2012.cfm}.
+
+\bibitem{goldwasser_zk}
+S. Goldwasser, S. Micali, and C. Rackoff, ``The Knowledge Complexity of Interactive Proof Systems,'' \textit{SIAM Journal on Computing}, vol. 18, no. 1, pp. 186--208, 1989.
+
+\bibitem{katz_cryptography}
+J. Katz and Y. Lindell, \textit{Introduction to Modern Cryptography}, 3rd ed. CRC Press, 2021.
+
+\bibitem{stark_zk}
+E. Ben-Sasson et al., ``Scalable, Transparent, and Post-Quantum Secure Computational Integrity,'' \textit{IACR Cryptology ePrint Archive}, 2018.
+\end{thebibliography}
+
+\index{zero-knowledge proof}
+\index{probabilistic encryption}
+\index{interactive proof}
+
+\section{Open Questions}
+
+A central open question is whether \textbf{succinct non-interactive zero-knowledge proofs} (zk-SNARKs) can be made post-quantum secure without sacrificing efficiency. The research frontier includes \textbf{universal and updatable} trusted setups, and \textbf{zero-knowledge machine learning} where a model's inference is verified without revealing its weights. An undergraduate could explore the concrete efficiency of different ZK proof systems or implement a simple ZK protocol to understand the tradeoffs between proof size, prover time, and verifier time.

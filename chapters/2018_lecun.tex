@@ -1,0 +1,139 @@
+\chapter{2018: Yann LeCun}
+\index{LeCun, Yann}
+\label{chap:2018_lecun}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} For conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.
+\end{quote}
+
+\section{The Problem}
+
+When you look at an image, you do not scan every pixel and compare it to a memorized template. You recognize a face whether it is in the top-left corner, the center, or the bottom-right. Yann LeCun's core intuition was that \textbf{a visual feature detector that works in one location should work in every location}. A system that learns to detect edges in the top-left corner should automatically detect edges in the bottom-right corner, without having to relearn them.
+
+For the undergraduate student, the intuition is this: \textbf{Patterns are translation-invariant}. LeCun designed a neural network architecture---the Convolutional Neural Network---that builds this invariance in from the start, making vision systems dramatically more efficient and data-parsimonious.
+
+\section{Before}
+
+Before LeCun's work, neural networks applied to images used fully connected layers: every pixel was connected to every neuron in the next layer. A modest $256 \times 256$ image has $65,536$ pixels. A fully connected layer with $1,000$ neurons would have $65$ million weights. This was impractical in the 1980s---too many parameters to learn, too much computation, and severe overfitting.
+
+Moreover, fully connected networks treat each pixel independently. A cat pixel in the top-left is different from a cat pixel in the bottom-right. The network must learn to recognize a cat in every position separately, requiring huge datasets and impractically many parameters.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the 1980s, neural networks for vision used fully connected layers where every pixel was wired to every neuron, creating millions of parameters for even modest images. LeCun noticed something that seemed subtle but was transformative: a feature detector that recognizes an edge in the top-left corner of an image is equally useful at the bottom-right corner, yet fully connected networks forced the model to relearn the same detector at every location independently. He observed that weight sharing --- forcing the same small set of filter weights to slide across the entire image --- would reduce parameters by orders of magnitude while simultaneously building translation invariance into the architecture itself. Where others saw a computational necessity (connect everything to everything), LeCun saw an opportunity to encode the fundamental structure of visual data directly into the network's wiring.
+
+LeCun's breakthrough was to design an architecture that mirrors the structure of the visual cortex:
+
+\begin{itemize}
+    \item \textbf{Convolutional layers:} Instead of connecting every pixel to every neuron, a small ``filter'' (e.g., $5 \times 5$) slides across the image, computing the same operation at every location. The weights of the filter are shared across all positions. This reduces parameters from millions to tens of thousands.
+    \item \textbf{Pooling layers:} After convolution, the network downsamples the representation by taking the maximum or average value in each local region. This makes the representation robust to small translations.
+    \item \textbf{Hierarchical composition:} Early layers detect simple features (edges, corners). Middle layers combine these into shapes (circles, rectangles). Later layers combine shapes into objects (faces, cars).
+\end{itemize}
+
+The name ``convolutional'' comes from the mathematical operation: each filter computes the cross-correlation (or convolution) between the filter weights and the image patch at each position.
+
+\section{How It Works}
+
+LeCun's LeNet-5 (1998) is the canonical CNN architecture for handwritten digit recognition:
+
+\begin{verbatim}
+Input: 32x32 grayscale image
+C1: 6 filters of size 5x5 -> 6 feature maps of 28x28
+S2: 2x2 average pooling -> 6 feature maps of 14x14
+C3: 16 filters of size 5x5 -> 16 feature maps of 10x10
+S4: 2x2 average pooling -> 16 feature maps of 5x5
+C5: 120 filters of size 5x5 -> 120 feature maps of 1x1
+F6: fully connected layer with 84 units
+Output: 10 units (one per digit, softmax)
+\end{verbatim}
+
+The convolution operation for a single filter:
+\[
+y[i,j] = \sum_{m=0}^{k-1} \sum_{n=0}^{k-1} w[m,n] \cdot x[i+m, j+n] + b
+\]
+where $w$ is the $k \times k$ filter, $x$ is the input image, $y$ is the output feature map, and $b$ is a bias term. The same weights $w$ are applied at every position $(i,j)$, which is the key to translation invariance and parameter efficiency.
+
+
+\section{Tools and Systems}
+LeCun's tools are the backbone of computer vision:
+
+\textbf{LeNet-5 (1998).} The first practical convolutional neural network.
+
+\textbf{Convolutional Neural Networks.} Architecture inspiring AlexNet, VGG, ResNet, and all modern vision systems.
+
+\textbf{The Conjugate Gradient Optimizer.} Faster optimization for training neural networks.
+\section{Impact Today}
+
+LeCun's CNNs are the backbone of modern computer vision. Every application---self-driving car perception, facial recognition, medical image diagnosis, satellite imagery analysis---uses convolutional layers. Architecture innovations like ResNet (residual connections), Inception (parallel convolutions at different scales), and U-Net (encoder-decoder for segmentation) are all built on LeCun's foundation.
+
+Beyond vision, CNNs have been applied to speech recognition (1D convolutions over time), text classification (convolutions over word embeddings), and any problem with spatially or temporally structured data.
+
+
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Hinton's backpropagation enables LeCun's CNN training
+    \item \textbf{\hyperref[chap:2018_bengio]{2018\_bengio}} --- Bengio's work on generative models complements LeCun's discriminative models
+\end{itemize}
+
+\paragraph{What LeCun Got Wrong.}
+
+\textbf{CNNs required massive labeled datasets.} LeCun's convolutional networks achieved impressive results on MNIST and similar benchmarks, but their reliance on supervised learning with millions of labeled examples made them impractical for many real-world applications. The assumption that large labeled datasets would always be available proved wrong---in medical imaging, satellite imagery, and other domains, labeled data is scarce and expensive. Self-supervised and few-shot learning methods emerged partly to address this limitation.
+
+\textbf{Unsupervised learning remained unsolved.} LeCun advocated strongly for unsupervised learning as the path to truly intelligent systems, arguing that the brain learns primarily from unlabeled sensory data. Despite decades of effort, unsupervised learning has not achieved the sample efficiency or representation quality of supervised learning at scale. The recent success of large language models suggests that self-supervised learning on text may be more tractable than unsupervised learning on visual data.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+\bibitem{lecun_1998}
+Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-Based Learning Applied to Document Recognition,'' \textit{Proceedings of the IEEE}, vol. 86, no. 11, pp. 2278--2324, 1998.
+
+\bibitem{lecun_turing}
+Y. LeCun, ``A Path Towards Autonomous Machine Intelligence,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
+
+\bibitem{lecun_2015}
+Y. LeCun, Y. Bengio, and G. Hinton, ``Deep Learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015.
+
+\bibitem{krizhevsky_2012}
+A. Krizhevsky, I. Sutskever, and G. E. Hinton, ``ImageNet Classification with Deep Convolutional Neural Networks,'' \textit{Advances in Neural Information Processing Systems}, vol. 25, 2012.
+
+\bibitem{goodfellow_deep}
+I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``A Path Towards Autonomous Machine Intelligence''}
+
+LeCun presented his vision for how machines can learn to understand the world through predictive models and self-supervised learning. He argued that current deep learning systems lack the ability to build internal models of how the world works. He proposed a new architecture combining energy-based models with hierarchical representations. He discussed how this approach could enable machines to learn common sense and causal reasoning.
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Sliding Window:} Take a $5 \times 5$ grid of numbers. Apply a $3 \times 3$ edge-detection filter: $[[-1,0,1], [-1,0,1], [-1,0,1]]$ (vertical edge detector). Slide it across the grid and record the output. What patterns activate this filter?
+    \item \textbf{The Parameter Count:} Compute the number of parameters in a fully connected layer (256x256 image, 1024 hidden units) versus a convolutional layer (64 filters of size $3 \times 3$). The difference is the efficiency gain of weight sharing.
+    \item \textbf{The Invariance Test:} Take an image of a handwritten digit, shift it by one pixel, and feed it to a simple CNN in your mind. Which layer would detect the shift? Which layer would become invariant to it? How does pooling help?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+LeCun's work was directly inspired by Hubel and Wiesel's Nobel Prize-winning research on the cat visual cortex, which discovered that the visual system uses a hierarchy of simple cells (detecting oriented edges) and complex cells (responding to edges regardless of position). LeCun's CNNs are arguably the most successful example of biologically inspired AI---the architecture of the visual cortex translated into mathematics and implemented in silicon.
+
+CNNs remain the standard architecture for computer vision, though transformers (ViT, vision transformers) have recently challenged their dominance. LeCun has advocated for \textbf{self-supervised learning} (learning representations from unlabeled data) and \textbf{world models} (internal models of how the physical world works) as the next frontier. For an undergraduate, LeNet-5 is an ideal starting point for understanding deep learning: small enough to train on a laptop, deep enough to demonstrate the power of hierarchical feature learning.
+
+
+\subsection{Try This: Convolution from Scratch}
+Implement 2D convolution in Python using numpy (no \texttt{scipy.signal.convolve2d}). Given a $5 \times 5$ image and a $3 \times 3$ kernel, compute the convolution output. Visualize the input, kernel, and output. Now apply edge-detection kernels (Sobel, Prewitt) to a photograph. This is the fundamental operation LeCun's convolutional networks use.
+
+\index{convolutional neural network}
+\index{deep learning}
+\index{image recognition}
+
+\paragraph{What LeCun Got Wrong.}
+
+\textbf{CNNs required massive labeled datasets.} LeCun's convolutional networks achieved impressive results on MNIST and similar benchmarks, but their reliance on supervised learning with millions of labeled examples made them impractical for many real-world applications. The assumption that large labeled datasets would always be available proved wrong---in medical imaging, satellite imagery, and other domains, labeled data is scarce and expensive. Self-supervised and few-shot learning methods emerged partly to address this limitation.
+
+\textbf{Unsupervised learning remained unsolved.} LeCun advocated strongly for unsupervised learning as the path to truly intelligent systems, arguing that the brain learns primarily from unlabeled sensory data. Despite decades of effort, unsupervised learning has not achieved the sample efficiency or representation quality of supervised learning at scale. The recent success of large language models suggests that self-supervised learning on text may be more tractable than unsupervised learning on visual data.
+
+\section{Open Questions}
+
+CNNs are not the final word in vision. They lack the global context that transformers provide, and their fixed receptive field limits reasoning about long-range spatial relationships. LeCun has proposed \textbf{hierarchical joint embedding predictive architecture (H-JEPA)} as a path toward more general visual understanding. Open problems include achieving human-level sample efficiency (humans learn to recognize objects from a few examples, not millions), handling occlusion and novel viewpoints robustly, and integrating vision with reasoning for tasks like visual question answering.

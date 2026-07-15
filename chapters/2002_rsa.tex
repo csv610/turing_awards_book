@@ -1,0 +1,268 @@
+\chapter{2002: Ronald Rivest, Adi Shamir \& Leonard Adleman}
+\index{Adleman, Leonard}
+\index{Shamir, Adi}
+\index{Rivest, Ronald}
+\label{chap:2002_rsa}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} Together with Ronald Rivest and Adi Shamir, for their ingenious contribution to making public-key cryptography useful in practice.
+\end{quote}
+
+\section{The Problem}
+
+In 1975, two diplomats in separate countries needed to exchange a secret message. The process was absurd: before leaving for their postings, they had each received an identical padlock and key from a trusted courier. The sender locked the message with the padlock; the courier delivered it; the receiver unlocked it with the matching key. This system worked for two diplomats. Now imagine 1,000 people who all want to communicate securely with each other. Each pair needs a unique padlock and key. That is $1000 \times 999 / 2 \approx 500{,}000$ padlocks. Each person must carry 999 keys. When a new person joins, everyone needs a new padlock. When someone leaves, 999 padlocks must be replaced.
+
+For a billion people---the size of the internet---this system collapses under its own weight. The naive approach required pre-arranged secrets, which made it impossible for two strangers on opposite sides of the world to communicate securely without some trusted intermediary carrying padlocks between them.
+
+The problem that Rivest, Shamir, and Adleman confronted was this: \textbf{Before 1977, it was impossible for two strangers to communicate securely without first sharing a secret through a physical channel}. This was not merely inconvenient; it was a fundamental limitation that made large-scale secure communication---online banking, e-commerce, encrypted email---conceptually impossible. Diffie and Hellman had proposed a theoretical solution (public-key cryptography) in 1976, but no one had built a practical implementation. The question was: does a concrete mathematical construction exist that makes this work?
+
+Rivest, Shamir, and Adleman showed that one does. Their RSA algorithm, published in 1977, demonstrated that the factoring of large integers---a problem mathematicians had studied for centuries with no efficient algorithm known---could serve as the foundation for practical encryption. The 2002 Turing Award recognized this contribution, which made the secure internet possible.
+
+\section{Before}
+
+Before public-key cryptography, all practical encryption systems were \textbf{symmetric}: the same key used to encrypt was also used to decrypt. This created a chicken-and-egg problem: to communicate securely, you first needed to communicate securely to share the key.
+
+The standard solutions all had fatal limitations:
+
+\textbf{Physical key distribution.} Diplomats, military officers, and intelligence agents carried padlocks, codebooks, or key cards. This worked for small numbers of well-prepared individuals. It did not scale to millions of users, and the physical courier was a single point of failure (and a target for interception).
+
+\textbf{Trusted third parties.} Kerberos, developed at MIT in the 1980s, used a central ``key distribution center'' that issued temporary session keys. This worked within a single organization but required a trusted server for every pair of communicating parties. Two strangers on the internet could not use Kerberos without first agreeing on a trusted server.
+
+\textbf{The key distribution bottleneck.} Even within a single organization, managing keys was a nightmare. A company with 1,000 employees needed $\binom{1000}{2} = 499{,}500$ unique pairwise keys. Every new employee required 999 new keys. Every departure required 999 key revocations. The administrative overhead grew quadratically.
+
+The state of the art in 1976 was best illustrated by the experience of MIT's Project Athena, which was trying to build a secure network for 10,000 users. The team estimated that key distribution alone---the logistics of generating, distributing, storing, and revoking keys---would consume more resources than the actual computing. The key distribution problem was not a minor inconvenience; it was the central bottleneck that prevented secure communication from scaling.
+
+\section{The Breakthrough: The RSA Algorithm}
+
+The breakthrough came from a combination of mathematical insight and practical engineering.
+
+\paragraph{The Mathematical Foundation.}
+
+Rivest, Shamir, and Adleman observed that certain mathematical operations are \textit{asymmetric}: easy in one direction, hard in the reverse. Specifically:
+
+\textbf{Multiplication is easy.} Given two large prime numbers $p$ and $q$, computing their product $n = p \times q$ is straightforward. For 100-digit primes, a computer can do this in microseconds.
+
+\textbf{Factoring is hard.} Given only the product $n$, recovering the original primes $p$ and $q$ is believed to be computationally infeasible for large numbers. No efficient algorithm is known for general integer factorization.
+
+This asymmetry is not merely a practical observation---it is a conjecture that has withstood decades of cryptanalytic effort. The best known factoring algorithm (the general number field sieve) runs in sub-exponential time: roughly $e^{O(n^{1/3} \log^{2/3} n)}$ where $n$ is the number of digits. For a 2048-bit number (about 617 digits), this is beyond the reach of all known computers.
+
+\paragraph{The Construction.}
+
+The RSA algorithm uses this asymmetry, combined with Euler's theorem from number theory, to create a \textbf{trapdoor one-way function}: a function that is easy to compute but hard to invert \textit{unless you know a secret} (the ``trapdoor'').
+
+Here is the construction:
+
+\textbf{Key Generation:}
+\begin{enumerate}
+    \item Choose two large primes $p$ and $q$ (each about 1024 bits).
+    \item Compute $n = p \times q$ (the modulus, about 2048 bits).
+    \item Compute $\phi(n) = (p-1)(q-1)$ (Euler's totient function).
+    \item Choose a public exponent $e$ such that $1 < e < \phi(n)$ and $\gcd(e, \phi(n)) = 1$. Common choice: $e = 65537$ (which is $2^{16} + 1$, a Fermat prime, making exponentiation efficient).
+    \item Compute the private exponent $d$ such that $d \times e \equiv 1 \pmod{\phi(n)}$. This is computed using the extended Euclidean algorithm.
+\end{enumerate}
+
+The \textbf{public key} is $(e, n)$---this is published openly. The \textbf{private key} is $(d, n)$---this is kept secret.
+
+\textbf{Encryption:} To encrypt a message $M$ (represented as an integer less than $n$):
+\[
+C = M^e \bmod n
+\]
+
+\textbf{Decryption:} To decrypt a ciphertext $C$:
+\[
+M = C^d \bmod n
+\]
+
+The correctness follows from Euler's theorem: $M^{ed} \equiv M \pmod{n}$ whenever $\gcd(M, n) = 1$. The proof works for all $M$ by the Chinese Remainder Theorem.
+
+\paragraph{Why It Works.}
+
+The security rests on three facts:
+\begin{enumerate}
+    \item Computing $M^e \bmod n$ is easy (modular exponentiation via repeated squaring: $\mathcal{O}(\log e)$ multiplications).
+    \item Computing $C^d \bmod n$ is easy (same algorithm, different exponent).
+    \item Computing $d$ from $(e, n)$ requires knowing $\phi(n)$, which requires factoring $n$ into $p$ and $q$.
+\end{enumerate}
+
+An attacker who intercepts the public key $(e, n)$ and the ciphertext $C$ cannot compute $M$ without factoring $n$---a problem believed to be computationally infeasible for 2048-bit moduli.
+
+\section{How It Works}
+
+\subsection{A Worked Example}
+
+Let us walk through a tiny RSA example with small numbers to see the mechanics.
+
+\textbf{Key generation:}
+\begin{itemize}
+    \item Choose $p = 61$, $q = 53$.
+    \item Compute $n = 61 \times 53 = 3233$.
+    \item Compute $\phi(n) = (61-1)(53-1) = 60 \times 52 = 3120$.
+    \item Choose $e = 17$ (which is coprime to 3120: $\gcd(17, 3120) = 1$).
+    \item Compute $d$ such that $17d \equiv 1 \pmod{3120}$. Using the extended Euclidean algorithm: $d = 2753$ (since $17 \times 2753 = 46801 = 15 \times 3120 + 1$).
+\end{itemize}
+
+Public key: $(17, 3233)$. Private key: $(2753, 3233)$.
+
+\textbf{Encryption:} Encrypt the message $M = 65$ (the ASCII code for ``A''):
+\[
+C = 65^{17} \bmod 3233
+\]
+Computing by repeated squaring:
+\begin{align*}
+65^1 &\equiv 65 \pmod{3233} \\
+65^2 &\equiv 4225 \equiv 992 \pmod{3233} \\
+65^4 &\equiv 992^2 = 984064 \equiv 2707 \pmod{3233} \\
+65^8 &\equiv 2707^2 = 7327849 \equiv 67 \pmod{3233} \\
+65^{16} &\equiv 67^2 = 4489 \equiv 1256 \pmod{3233}
+\end{align*}
+So $65^{17} = 65^{16} \times 65 \equiv 1256 \times 65 = 81640 \equiv 2790 \pmod{3233}$.
+
+Ciphertext: $C = 2790$.
+
+\textbf{Decryption:} Decrypt $C = 2790$:
+\[
+M = 2790^{2753} \bmod 3233
+\]
+By Euler's theorem, $2790^{2753} \equiv 65 \pmod{3233}$. The message $M = 65$ is recovered.
+
+An attacker who knows only the public key $(17, 3233)$ and the ciphertext $2790$ would need to factor 3233 to find $d$. For this tiny number, factoring is trivial ($61 \times 53$). For a 2048-bit number, factoring is infeasible.
+
+\subsection{Digital Signatures}
+
+RSA also enables \textbf{digital signatures}: mathematical proofs that a message came from a specific sender and was not tampered with.
+
+To \textbf{sign} a message $M$:
+\begin{enumerate}
+    \item Compute the hash $h = H(M)$ (a fixed-size digest, e.g., SHA-256).
+    \item Compute the signature $s = h^d \bmod n$ using the sender's \textit{private} key.
+    \item Send $(M, s)$ to the recipient.
+\end{enumerate}
+
+To \textbf{verify} a signature $s$ on message $M$:
+\begin{enumerate}
+    \item Compute $h = H(M)$.
+    \item Compute $h' = s^e \bmod n$ using the sender's \textit{public} key.
+    \item If $h' = h$, the signature is valid.
+\end{enumerate}
+
+The signature provides three guarantees:
+\begin{itemize}
+    \item \textbf{Authentication:} Only the holder of the private key could have created $s$ such that $s^e \equiv H(M) \pmod{n}$.
+    \item \textbf{Integrity:} If even one bit of $M$ changes, $H(M)$ changes, and the signature verification fails.
+    \item \textbf{Non-repudiation:} The sender cannot deny having signed the message, because only they possess the private key.
+\end{itemize}
+
+\subsection{The Key Size Tradeoff}
+
+RSA security depends on key size. As factoring algorithms improve and computers get faster, the key size must increase:
+
+\begin{itemize}
+    \item \textbf{1977:} 512-bit keys were considered secure. RSA's original challenge used a 129-digit (428-bit) number.
+    \item \textbf{2024:} 2048-bit keys are the minimum recommended. 4096-bit keys are recommended for high-security applications.
+    \item \textbf{Future:} If quantum computers become practical, all RSA key sizes become insecure (see below).
+\end{itemize}
+
+The key size growth is driven by improvements in factoring algorithms and computing power. The general number field sieve (developed in 1993) factored a 512-bit number in 1999 and a 768-bit number in 2009. The next target is 1024 bits, which is expected to be factored within the next decade.
+
+\section{Tools and Systems}
+
+\textbf{The RSA Algorithm (1977).} The first practical public-key cryptosystem. Published in ``On Digital Signatures and Public Key Cryptosystems'' by Rivest, Shamir, and Adleman.
+
+\textbf{OpenSSL and BoringSSL.} The most widely used cryptographic libraries, implementing RSA and other public-key algorithms. Every HTTPS connection on the internet uses these libraries.
+
+\textbf{GPG/PGP.} Pretty Good Privacy, created by Phil Zimmermann in 1991, uses RSA (and later elliptic-curve algorithms) for email encryption and digital signatures. It was the first widely deployed application of public-key cryptography for personal use.
+
+\textbf{X.509 certificates.} The standard format for public key certificates used in TLS/HTTPS. An X.509 certificate binds a public key to an identity (e.g., ``this key belongs to google.com''), signed by a Certificate Authority using RSA (or ECDSA).
+
+\section{Impact Today}
+
+\subsection{HTTPS and TLS}
+
+Every time you visit a website with HTTPS, RSA (or its elliptic-curve variant) is involved in establishing the secure connection. The process works as follows:
+\begin{enumerate}
+    \item The server sends its X.509 certificate, containing its RSA public key, signed by a Certificate Authority.
+    \item The browser verifies the certificate's signature using the CA's public key.
+    \item The browser generates a random session key, encrypts it with the server's RSA public key, and sends it.
+    \item The server decrypts the session key with its RSA private key.
+    \item Both sides use the session key for symmetric encryption (AES) of the actual data.
+\end{enumerate}
+
+Over 80\% of web traffic is now encrypted, thanks to the foundations laid by RSA.
+
+\subsection{Code Signing and Software Distribution}
+
+When you install an update on your phone or computer, the update is signed with the developer's private key (using RSA or ECDSA). Your device verifies the signature using the developer's public key. This prevents an attacker from distributing malicious code disguised as a legitimate update.
+
+\subsection{Cryptocurrencies and Blockchain}
+
+Cryptocurrencies use digital signatures (a direct application of RSA's asymmetric model, typically with elliptic-curve variants) to authorize transactions. When you sign a Bitcoin transaction, you are using the same asymmetric principle that Rivest, Shamir, and Adleman introduced.
+
+\subsection{The Post-Quantum Challenge}
+
+RSA's security depends on the hardness of factoring. Quantum computers, using Shor's algorithm, can factor integers in polynomial time: $\mathcal{O}((\log n)^3)$ on a quantum computer with $\mathcal{O}(\log n)$ qubits. This would break RSA completely.
+
+The cryptographic community is actively developing ``post-quantum'' public-key systems based on problems believed to be hard even for quantum computers: lattice-based cryptography (CRYSTALS-Kyber), code-based cryptography (McEliece), and hash-based signatures (SPHINCS+). NIST standardized the first post-quantum algorithms in 2024, beginning the transition away from RSA.
+
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:2015_diffie_hellman]{2015\_diffie\_hellman}} --- Diffie-Hellman key exchange enables RSA's secure deployment
+    \item \textbf{\hyperref[chap:2012_goldwasser_micali]{2012\_goldwasser\_micali}} --- Zero-knowledge proofs extend RSA's cryptographic foundations
+\end{itemize}
+
+\section{Turing Award Lecture: ``The RSA Cryptosystem''}
+
+Rivest, Shamir, and Adleman described the development of the RSA public-key cryptosystem, explaining the mathematical foundations based on the difficulty of factoring large numbers. They discussed how the system enables secure communication without prior shared secrets. They reflected on the surprising journey from theoretical number theory to widespread practical deployment. They addressed the ongoing challenge of keeping RSA secure against advancing computational capabilities.
+
+The lecture was partly a detective story. Rivest described how he had spent months trying various mathematical constructions before discovering that modular exponentiation with a product of large primes had the right one-way property. Shamir, the theoretician of the group, had been skeptical that any practical construction existed. Adleman, the mathematician, had verified the number-theoretic foundations. The paper was rejected by several journals before being published as a technical memo at MIT.
+
+\section{Exercises}
+
+\begin{enumerate}
+    \item \textbf{The Small-Scale RSA.} Take $p = 5$ and $q = 11$. Compute $n = 55$, $\phi(n) = 40$. Choose $e = 3$ (coprime to 40). Compute $d = 27$ (since $3 \times 27 = 81 = 2 \times 40 + 1$). Encrypt $M = 13$: $C = 13^3 \bmod 55 = 2197 \bmod 55 = 52$. Decrypt: $M = 52^{27} \bmod 55 = 13$. You have just implemented RSA.
+
+    \item \textbf{The Factoring Challenge.} Time how long it takes to factor numbers of increasing size using Python's \texttt{sympy.factorint}: 10 digits, 20 digits, 50 digits. The time grows rapidly. Extrapolate: factoring a 617-digit (2048-bit) RSA modulus would take longer than the age of the universe on current hardware.
+
+    \item \textbf{The Digital Signature Workflow.} Generate an RSA key pair using \texttt{openssl genrsa 2048}. Sign a text file using \texttt{openssl dgst -sign}. Modify one character in the file and try to verify the signature. What happens and why?
+
+    \item \textbf{The Timing Attack.} A naive implementation of modular exponentiation leaks information through timing: squaring is faster than multiplication, and the number of multiplications depends on the exponent bits. Implement a simple RSA encryption in Python, measure the time for different plaintexts, and explain how an attacker could use this to recover the private key.
+\end{enumerate}
+
+\paragraph{What Rivest, Shamir, and Adleman Got Wrong.}
+
+\textbf{The ``factorization is hard'' assumption may be fragile.} RSA's security rests entirely on the conjecture that factoring is computationally infeasible. This has not been proved---it is possible that someone will discover a classical factoring algorithm that runs in polynomial time. No such algorithm is known, but the absence of proof of hardness is a real vulnerability. The cryptographic community has been forced to plan for the possibility that factoring may be broken without warning.
+
+\textbf{RSA was slower than necessary for many applications.} RSA encryption and decryption involve modular exponentiation with large numbers, which is computationally expensive. For bulk data encryption, RSA is orders of magnitude slower than symmetric algorithms like AES. The hybrid approach (RSA for key exchange, AES for data) solved this, but early adopters sometimes made mistakes, using RSA for everything and crippling performance.
+
+\textbf{The padding problem.} RSA without proper padding is insecure: the textbook RSA function $C = M^e \bmod n$ is deterministic (the same message always produces the same ciphertext) and vulnerable to several attacks. OAEP padding (Optimal Asymmetric Encryption Padding) was developed later to address this, but the original paper did not fully address the practical requirements for secure padding. Many early implementations used insecure padding schemes.
+
+\subsection{References}
+\begin{thebibliography}{9}
+\bibitem{rivest1978} Rivest, R.L., Shamir, A. \& Adleman, L. (1978). ``A Method for Obtaining Digital Signatures and Public-Key Cryptosystems.'' \textit{Communications of the ACM}, 21(2), pp. 120--126.
+\bibitem{diffie1976} Diffie, W. \& Hellman, M.E. (1976). ``New Directions in Cryptography.'' \textit{IEEE Transactions on Information Theory}, 22(6), pp. 644--654.
+\bibitem{stinson2005} Stinson, D.R. (2005). \textit{Cryptography: Theory and Practice} (3rd ed.). CRC Press.
+\bibitem{menezes1996} Menezes, A.J., van Oorschot, P.C. \& Vanstone, S.A. (1996). \textit{Handbook of Applied Cryptography}. CRC Press.
+\bibitem{lenstra2001} Lenstra, A.K. \& Verheul, E.R. (2001). ``Selecting Cryptographic Key Sizes.'' \textit{Journal of Cryptology}, 14(4), pp. 255--293.
+\bibitem{shor1994} Shor, P.W. (1994). ``Algorithms for Quantum Computation: Discrete Logarithms and Factoring.'' \textit{Proceedings of the 35th IEEE FOCS}, pp. 124--134.
+\bibitem{nist2024} NIST (2024). ``Post-Quantum Cryptography Standards.'' \textit{NIST Special Publication 800-208}.
+\end{thebibliography}
+
+\paragraph{Philosophical Context.}
+
+The RSA algorithm is one of the most beautiful examples of theoretical mathematics finding a profoundly practical application. The properties of prime numbers, which mathematicians had studied for centuries as pure abstraction, turned out to be the key to securing global commerce and communication.
+
+Rivest, Shamir, and Adleman showed that the line between ``pure'' and ``applied'' mathematics is artificial. The most abstract number theory---Euler's theorem, Fermat's little theorem, the distribution of primes---became the bedrock of internet security. Their work is a reminder that the most practical discoveries often come from following curiosity where it leads, without regard to immediate application.
+
+RSA's mathematical foundation---that factoring is hard and that modular exponentiation provides a one-way trapdoor---remains correct and has held up for over four decades of cryptanalytic scrutiny. Its practical dominance has been partly challenged by elliptic-curve cryptography (ECC), which offers equivalent security with smaller keys, and by the looming threat of quantum computing. Post-quantum cryptographic standards (e.g., CRYSTALS-Kyber) are actively being deployed to replace RSA when quantum computers become practical. For an undergraduate student, RSA is the clearest example of how pure number theory can underpin global infrastructure---and a cautionary tale that cryptographic assumptions have an expiration date.
+
+\subsection{Try This: RSA from Scratch}
+Implement RSA encryption in Python without any cryptography libraries. Use \texttt{sympy} for prime generation and modular arithmetic. Generate a 512-bit key pair, encrypt a message, decrypt it, and verify correctness. Then try to factor the modulus using trial division---how long does it take? Compare to the encryption/decryption time.
+
+\index{RSA}
+\index{public-key cryptography}
+\index{factoring}
+\index{digital signature}
+
+\section{Open Questions}
+
+The elephant in the room is quantum computing: Shor's algorithm factors integers in polynomial time, which would completely break RSA, so the community is racing to standardize and deploy post-quantum public-key cryptography based on lattices, codes, or isogenies. Beyond quantum threats, open questions remain about side-channel attacks---can we build implementations that leak zero information through timing, power, or electromagnetic emissions? The research frontier also includes ``tight security reductions'': many real-world RSA-based protocols lack proofs that match their concrete parameters, meaning we may be using oversized keys out of an abundance of caution. An undergraduate could contribute by implementing a small RSA key-generation and encryption system in Python, then mounting a timing attack on a naive modular exponentiation---and finally implementing constant-time exponentiation to see how hard it is to plug the leak. This exercise connects the beautiful mathematics of RSA to the gritty reality that the ``hardness of factoring'' assumption is only as strong as its least careful implementation.

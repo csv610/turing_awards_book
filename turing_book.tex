@@ -1,0 +1,610 @@
+\documentclass[12pt]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{makeidx}
+\usepackage{enumitem}
+\makeindex
+\graphicspath{{./}}
+
+\title{The Giants of Computing: A History of the Turing Award}
+\author{Compiled and edited with AI assistance}
+\date{July 2026}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{0cm}
+    \includegraphics[width=\textwidth]{frontpage.png}
+\end{titlepage}
+\tableofcontents
+
+\chapter*{Preface}
+
+\paragraph{Who This Book Is For.}
+You are an undergraduate student of computer science, mathematics, or engineering. You have taken an introductory programming course. You have heard of the Turing Award---the ``Nobel Prize of Computing''---but you are not sure who won it, what they actually did, or why it matters beyond the podium. You want to understand the big ideas that built the field, and you want to understand them deeply enough to connect them to the code you write, the systems you use, and the research you might one day contribute to.
+
+This book is for you.
+
+\paragraph{What This Book Is.}
+Each chapter profiles one Turing Award laureate (or a team of laureates who shared the prize). The chapters are organized by decade, from 1966 to 2025, tracing sixty years of intellectual history. Every chapter follows the same structure---a pedagogical template designed to take you from first encounter to genuine understanding:
+
+\begin{description}
+\item[The Problem] The specific challenge the laureate confronted. Why it mattered for computer science as a whole. What was at stake if it remained unsolved.
+\item[Before] The state of the field \textit{before} the laureate's contribution. What tools, methods, or theories existed? Why were they inadequate? This section establishes the gap.
+\item[The Breakthrough] The ``Aha!'' moment. What was the new idea, and how did it overcome the limitations of what existed before? Presented with concrete examples rather than abstract formalism.
+\item[How It Works] The mechanism. How does the breakthrough actually work? This section builds up from the conceptual leap to a working understanding, often with walkthroughs of small but complete examples. It assumes only introductory programming and basic discrete mathematics.
+\item[Tools and Systems] The concrete artifacts the laureate built---languages, algorithms, protocols, architectures---that embodied the breakthrough and made it usable.
+\item[Impact Today] Why this matters \textit{now}. How the laureate's original insights have held up, how they appear in modern tools and infrastructure, and how they connect to today's research frontiers.
+\item[Exercises] Problems designed to rewire your mental model. These are thought experiments, simulations, and puzzles that build flexible, transferable understanding.
+\item[Open Questions] What remains unsolved. How the laureate's work opened new doors that are still being explored.
+\end{description}
+
+\paragraph{How to Read This Book.}
+You do not need to read it linearly. Skip around. Follow your interests. Each chapter is self-contained.
+
+For a course, try this: before a lecture on a new topic, read the relevant chapter's The Problem and Before sections (five minutes). After the lecture, read the Breakthrough and How It Works sections (fifteen minutes). Return to the Exercises when you are studying for an exam or working on a project. The Impact Today sections are particularly useful for term papers---they connect foundational ideas to current tools, research, and practice.
+
+For self-study, pick a decade that interests you. The 1970s cover programming languages and algorithms. The 1990s cover the web and systems. The 2020s cover deep learning and quantum computing. Or pick a laureate whose name you have heard in passing---Knuth, McCarthy, Ritchie, Berners-Lee---and start there. Each chapter is a door.
+
+\paragraph{What This Book Is Not.}
+This book is not a textbook. It does not contain problem sets, exam questions, or formal proofs of every theorem. It does not replace a course on algorithms, operating systems, cryptography, or machine learning. What it does is provide something that textbooks often leave out: \textit{context}. Why was this problem important? Why did one solution win out over another? What does this idea feel like from the inside, when you are trying to use it?
+
+The book is also not a comprehensive history. The Turing Award has been given to more than seventy individuals. Each chapter is a snapshot, not a biography. I have focused on the technical ideas that are most accessible to an undergraduate reader and most relevant to contemporary computer science. Many deserving figures appear only in passing. Every omitted name is an invitation to explore further.
+
+\paragraph{A Note on Difficulty.}
+Computer science spans a vast range of abstraction---from the physics of silicon to the semantics of programming languages. The chapters vary in difficulty accordingly. Some are purely conceptual (why is good documentation important?), while others walk through the reduction of 3-SAT to Clique or the details of a garbled circuit protocol. Do not be discouraged if a chapter feels hard. The Intuition Challenges and Technical Deep Dive sections are designed to reward rereading. If you get stuck, skip to the Modern Resonance section and come back. Understanding is not binary; it grows in layers.
+
+\paragraph{About the Template.}
+The chapter template was designed with a specific pedagogical hypothesis: that deep understanding comes from focusing relentlessly on the core contribution. First you understand the problem deeply. Then you see why previous approaches failed. Then you reconstruct the breakthrough for yourself. Then you see exactly how it works. Then you examine the tools it produced. Then you see how it shapes the world you live in. Then you test your understanding. Then you look forward to what remains unsolved.
+
+This cycle mirrors how expert practitioners actually think about ideas. They do not hold a single ``correct'' mental model; they hold many models---the problem, the failed attempts, the insight, the mechanism, the artifacts, the consequences---and they switch between them fluidly depending on the task. The goal of this book is to help you build that fluidity.
+
+\vspace{1em}
+\noindent\textit{July 2026}
+
+\include{chapters/00_alan_turing}
+
+\chapter{Introduction}
+This book explores the lives and contributions of the laureates of the ACM A.M. Turing Award. Each chapter details the major technical breakthroughs of a winner (or group of winners) and explains why their work is essential for undergraduate students of computer science today.
+
+\section{The Turing Award: Computing's Highest Honor}
+
+The ACM A.M. Turing Award, named after British mathematician Alan M. Turing (1912--1954), is widely considered the ``Nobel Prize of Computing.'' First presented in 1966, the award recognizes individuals who have made contributions of lasting and major technical importance to the computing field. Turing himself is regarded as the father of theoretical computer science and artificial intelligence; his 1936 paper ``On Computable Numbers'' established the concept of the Turing machine, which formalized the notion of algorithms and computation.
+
+The award is given by the Association for Computing Machinery (ACM), the world's largest educational and scientific computing society. Past recipients include the inventors of the C programming language, the creators of the World Wide Web, the pioneers of public-key cryptography, and the architects of modern artificial intelligence. The prize money, currently \$1 million, is sponsored by Google.
+
+\section{How the Chapters Are Organized}
+
+The chapters span six decades of computing history, from 1966 to 2025. The chronological organization is deliberate: each era builds on the last. The 1960s lay the theoretical foundations. The 1970s formalize programming languages and algorithms. The 1980s construct the operating systems and networks that power modern computing. The 1990s give us the web, parallel computing, and formal verification. The 2000s and 2010s bring us deep learning, cryptography at scale, and modern systems infrastructure. The 2020s confront quantum computing, reinforcement learning, and the frontiers of computational complexity.
+
+Reading across decades reveals a recurring pattern: an idea is proposed, dismissed, rediscovered years later under different circumstances, and finally becomes mainstream. Backpropagation, for example, was known since the 1960s but did not transform AI until GPUs and large datasets made it practical in the 2010s. This pattern of dormancy and revival is one of the great lessons of computing history.
+
+\section{What This Book Argues}
+
+This book is not a neutral chronicle. It makes an argument: \textbf{that computer science advances through a recurring cycle of insight, rejection, dormancy, and revival---and that the most important breakthroughs come not from engineering cleverness but from deeper mathematical and conceptual abstractions that reorganize how we think about problems}.
+
+Consider the evidence:
+
+\paragraph{The Abstraction Thesis.} Every major breakthrough in this book is, at its core, an act of abstraction. Codd separated the logical organization of data from its physical storage (relational model). Liskov separated the interface of a data type from its implementation (abstract data types). Ritchie and Thompson separated the operating system from the hardware (UNIX). Berners-Lee separated the content of information from its location (hypertext). In each case, the breakthrough was not a new algorithm or a faster machine---it was a new \textit{boundary} that hid complexity and freed the next layer of innovation. The history of computing is the history of finding the right abstractions at the right time.
+
+\paragraph{The Dormancy Thesis.} Many of the ideas that define modern computing were proposed decades before they became practical. Backpropagation was known in the 1960s but did not transform AI until GPUs and large datasets made it feasible in the 2010s. Public-key cryptography was theoretically described in 1976 but took twenty years to deploy at scale. Object-oriented programming was invented in the 1960s (Simula) but did not become mainstream until the 1990s (Java). The gap between a good idea and its widespread adoption is often measured in decades, not years. This means that the most important ideas for the next thirty years may already exist---dormant, waiting for the right circumstances.
+
+\paragraph{The Timing Thesis.} A good idea at the wrong time is indistinguishable from a bad idea. The web existed conceptually before Berners-Lee, but it needed cheap personal computers and widespread networking to become practical. Neural networks existed before Hinton, but they needed GPUs and big data. Diffie and Hellman's key exchange existed before the internet, but it needed e-commerce to create demand. Understanding \textit{why} an idea succeeds at one moment and fails at another is as important as understanding the idea itself.
+
+\paragraph{The Simplicity Thesis.} The most enduring contributions in this book are often the simplest. Dijkstra's structured programming was not a complex theory---it was the observation that three control-flow primitives (sequence, selection, iteration) are sufficient. UNIX was not a complex operating system---it was a collection of small tools connected by pipes. TCP/IP was not a complex protocol---it was a simple end-to-end design that pushed complexity to the edges. The Turing Award has repeatedly recognized the courage to make things simpler, not the ambition to make things more powerful.
+
+These four theses---abstraction, dormancy, timing, and simplicity---are the intellectual threads that connect the sixty-seven chapters of this book. They are not the only possible interpretation of computing history, but they are the one I find most useful for understanding where the field has been and where it is going.
+
+\section{A Note on the Turing Award's Legacy}
+
+The Turing Award does not merely honor technical achievement; it traces the arc of computer science itself. By reading about its recipients, you are reading the story of how a young field---barely seventy years old in 1966---matured into the defining discipline of the twenty-first century. Each chapter is a waypoint on that journey.
+
+% 1960s
+\include{chapters/1966_perlis}
+\include{chapters/1967_wilkes}
+\include{chapters/1968_hamming}
+\include{chapters/1969_minsky}
+
+% 1970s
+\include{chapters/1970_wilkinson}
+\include{chapters/1971_mccarthy}
+\include{chapters/1972_dijkstra}
+\include{chapters/1973_bachman}
+\include{chapters/1974_knuth}
+\include{chapters/1975_newell_simon}
+\include{chapters/1976_rabin_scott}
+\include{chapters/1977_backus}
+\include{chapters/1978_floyd}
+\include{chapters/1979_iverson}
+
+% 1980s
+\include{chapters/1980_hoare}
+\include{chapters/1981_codd}
+\include{chapters/1982_cook}
+\include{chapters/1983_ritchie_thompson}
+\include{chapters/1984_wirth}
+\include{chapters/1985_karp}
+\include{chapters/1986_hopcroft_tarjan}
+\include{chapters/1987_cocke}
+\include{chapters/1988_sutherland}
+\include{chapters/1989_kahan}
+
+% 1990s
+\include{chapters/1990_corbato}
+\include{chapters/1991_milner}
+\include{chapters/1992_lampson}
+\include{chapters/1993_hartmanis_stearns}
+\include{chapters/1994_feigenbaum}
+\include{chapters/1994_reddy}
+\include{chapters/1995_blum}
+\include{chapters/1996_pnueli}
+\include{chapters/1997_engelbart}
+\include{chapters/1998_gray}
+\include{chapters/1999_brooks}
+
+% 2000s
+\include{chapters/2000_yao}
+\include{chapters/2001_dahl_nygaard}
+\include{chapters/2002_rsa}
+\include{chapters/2003_kay}
+\include{chapters/2004_cerf_kahn}
+\include{chapters/2005_naur}
+\include{chapters/2006_allen}
+\include{chapters/2007_clarke_emerson_sifakis}
+\include{chapters/2008_liskov}
+\include{chapters/2009_thacker}
+
+% 2010s
+\include{chapters/2010_valiant}
+\include{chapters/2011_pearl}
+\include{chapters/2012_goldwasser_micali}
+\include{chapters/2013_lamport}
+\include{chapters/2014_stonebraker}
+\include{chapters/2015_diffie_hellman}
+\include{chapters/2016_berners_lee}
+\include{chapters/2017_hennessy_patterson}
+\include{chapters/2018_hinton}
+\include{chapters/2018_lecun}
+\include{chapters/2018_bengio}
+\include{chapters/2019_catmull}
+\include{chapters/2019_hanrahan}
+
+% 2020s
+\include{chapters/2020_aho_ullman}
+\include{chapters/2021_dongarra}
+\include{chapters/2022_metcalfe}
+\include{chapters/2023_widgerson}
+\include{chapters/2024_barto_sutton}
+\include{chapters/2025_bennett_brassard}
+
+% ---------------------------------------------------------------------------
+% APPENDICES
+% ---------------------------------------------------------------------------
+\appendix
+
+\chapter{Glossary of Key Terms}
+
+\begin{description}
+\item[Abstraction] The principle of hiding implementation details behind a simplified interface. Central to programming languages, operating systems, and software engineering.
+
+\item[Algorithm] A finite, well-defined sequence of steps for solving a problem or performing a computation. The concept is formalized by Turing's 1936 paper.
+
+\item[Backpropagation] A method for training multi-layer neural networks by propagating the output error backward through the network using the chain rule of calculus.
+
+\item[BFS / DFS] Breadth-First Search and Depth-First Search. Two fundamental graph traversal strategies. BFS explores nodes level by level; DFS dives as deep as possible before backtracking.
+
+\item[Binary Search] A search algorithm that repeatedly halves the search space by comparing the target to the middle element. Requires sorted input; runs in $O(\log n)$ time.
+
+\item[Cache] A small, fast memory that stores copies of frequently accessed data to reduce average memory access time.
+
+\item[Closure] A function together with its enclosing lexical environment. Allows a function to access variables from the scope in which it was defined, even after that scope has exited.
+
+\item[Compiler] A program that translates source code in a high-level language into machine code or an intermediate representation. The compiler pipeline (lexing, parsing, optimization, code generation) was pioneered by Perlis and others in the 1950s.
+
+\item[Concurrency] The execution of multiple tasks in overlapping time periods. Includes threads, processes, and asynchronous programming.
+
+\item[Context-Free Grammar] A formal grammar in which every production rule has a single nonterminal on the left side. Used to define the syntax of programming languages.
+
+\item[Cryptography] The practice and study of techniques for secure communication in the presence of adversaries. Public-key cryptography, introduced by Diffie, Hellman, Rivest, Shamir, and Adleman, revolutionized the field.
+
+\item[DAG] Directed Acyclic Graph. A directed graph with no cycles. Used to represent dependencies, schedules, and dataflow.
+
+\item[Database] An organized collection of data. Relational databases, pioneered by Codd, organize data into tables with relationships defined by keys.
+
+\item[Dynamic Programming] An algorithmic technique that solves complex problems by breaking them into overlapping subproblems and storing their solutions. Due to Bellman.
+
+\item[Encapsulation] The bundling of data and methods that operate on that data into a single unit (class or module), restricting direct access to some components.
+
+\item[Garbage Collection] Automatic memory management that reclaims memory occupied by objects no longer in use.
+
+\item[GOTO] An unconditional jump statement. Its unrestricted use led to ``spaghetti code,'' prompting Dijkstra's famous argument for structured programming.
+
+\item[Halting Problem] The problem of determining, given an arbitrary program and input, whether the program will eventually halt or run forever. Proven undecidable by Turing in 1936.
+
+\item[Hash Table] A data structure that maps keys to values using a hash function, providing average $O(1)$ time for insertions and lookups.
+
+\item[Heap] A specialized tree-based data structure that satisfies the heap property. Used in priority queues and heapsort.
+
+\item[Heuristic] A practical approach to problem-solving that is not guaranteed to be optimal but is sufficient for the immediate goals. Used extensively in AI and search.
+
+\item[Hyperlink] A reference to data that a reader can follow by clicking or tapping. The fundamental building block of the World Wide Web.
+
+\item[Hypertext] Text displayed on a computer with references (hyperlinks) to other text. The conceptual foundation of the web.
+
+\item[Inheritance] An object-oriented programming mechanism where a new class derives properties and behavior from an existing class.
+
+\item[Interpreter] A program that executes instructions written in a programming language directly, without previously compiling them into machine code.
+
+\item[Karnaugh Map] A visual method for simplifying Boolean algebra expressions. Used in digital circuit design.
+
+\item[Lambda Calculus] A formal system in mathematical logic for expressing computation based on function abstraction and application. Introduced by Alonzo Church in the 1930s.
+
+\item[Linked List] A linear data structure where each element points to the next. Allows efficient insertion and deletion but poor random access.
+
+\item[Liveness Property] A property of concurrent systems stating that something good eventually happens (e.g., every request is eventually served).
+
+\item[Machine Learning] A field of AI in which algorithms learn patterns from data rather than following explicit rules.
+
+\item[Neural Network] A computational model inspired by biological neural networks. Consists of layers of interconnected nodes (neurons) with adjustable weights.
+
+\item[NP-Completeness] A complexity class: a problem is NP-complete if it is in NP and every problem in NP can be reduced to it in polynomial time. Cook's theorem established the satisfiability problem as the first NP-complete problem.
+
+\item[Operating System] System software that manages hardware resources and provides services for application programs. UNIX, created by Ritchie and Thompson, established the modern OS paradigm.
+
+\item[P vs NP] The major open problem in computational complexity theory: does every problem whose solution can be quickly verified also have a solution that can be quickly found?
+
+\item[Parsing] The process of analyzing a string of symbols according to the rules of a formal grammar. A key step in compilers and interpreters.
+
+\item[Pipeline] A technique where the output of one process is connected to the input of another. Central to the UNIX philosophy and to CPU instruction pipelines.
+
+\item[Polymorphism] The ability of different types to be treated through the same interface. A key concept in object-oriented and functional programming.
+
+\item[Process] An instance of a running program. The process model---including fork/exec and protected address spaces---is a foundational UNIX abstraction.
+
+\item[Proof of Correctness] A mathematical demonstration that a program or algorithm satisfies its specification for all possible inputs.
+
+\item[Public-Key Cryptography] A cryptographic system using two keys: a public key for encryption and a private key for decryption. Enabled secure communication over insecure channels.
+
+\item[Queuing Theory] The mathematical study of waiting lines. Used in network analysis, operating system scheduling, and performance modeling.
+
+\item[Recursion] A method of solving a problem where the solution depends on solutions to smaller instances of the same problem.
+
+\item[Relational Model] A data model based on first-order predicate logic, organizing data into relations (tables). Introduced by Edgar F. Codd in 1970.
+
+\item[Safety Property] A property of concurrent systems stating that something bad never happens (e.g., two processes never access the same resource simultaneously).
+
+\item[Semaphore] A synchronization primitive invented by Dijkstra for controlling access to shared resources in concurrent systems.
+
+\item[SOLID Principles] Five design principles for object-oriented software: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
+
+\item[Syntax Tree / AST] A tree representation of the syntactic structure of source code. Abstract Syntax Trees (ASTs) are intermediate representations in compilers.
+
+\item[Turing Machine] An abstract computational model defined by Alan Turing in 1936. Consists of an infinite tape, a head, and a state register. Equivalent in power to any algorithmic process.
+
+\item[Virtual Machine] An emulated computer system. The Java Virtual Machine (JVM) allows Java bytecode to run on any platform with a JVM implementation.
+
+\item[Wrapper Class] A class that encapsulates a primitive type or object, adding methods or enforcing type safety.
+\end{description}
+
+
+\chapter{Connections: How Ideas Evolved Across Decades}
+
+This appendix traces the intellectual threads connecting Turing Award contributions across decades. Understanding these connections reveals that breakthroughs rarely happen in isolation---they build on, react against, or extend earlier work.
+
+\section{The Theory Thread: From Computability to Complexity to Cryptography}
+
+\begin{enumerate}
+\item \textbf{1936: Alan Turing} defines computation with the Turing machine and proves the Halting Problem undecidable.
+
+\item \textbf{1956: Newell \& Simon} build the Logic Theorist, the first AI program, using Turing's framework.
+
+\item \textbf{1965: Hartmanis \& Stearns} establish computational complexity theory, classifying problems by difficulty.
+
+\item \textbf{1971: Stephen Cook} proves SAT is NP-complete, creating the foundation of complexity theory.
+
+\item \textbf{1972: Richard Karp} proves 21 classic problems are NP-complete, showing the universality of Cook's framework.
+
+\item \textbf{1976: Rabin \& Scott} formalize nondeterminism, extending automata theory.
+
+\item \textbf{1980: Manuel Blum} develops abstract complexity theory, connecting complexity to cryptography.
+
+\item \textbf{1982: Goldwasser \& Micali} use complexity theory to create provably secure encryption.
+
+\item \textbf{1985: Diffie \& Hellman} invent public-key cryptography, transforming security.
+
+\item \textbf{2002: Rivest, Shamir, \& Adleman} build RSA, the first practical public-key cryptosystem.
+
+\item \textbf{2023: Avi Wigderson} reshapes understanding of randomness in computation.
+
+\item \textbf{2025: Bennett \& Brassard} use quantum mechanics to break classical cryptographic assumptions.
+\end{enumerate}
+
+\section{The Programming Language Thread: From FORTRAN to Functional Programming}
+
+\begin{enumerate}
+\item \textbf{1957: John Backus} creates FORTRAN, the first high-level language with an optimizing compiler.
+
+\item \textbf{1958: John McCarthy} invents LISP, introducing recursion, garbage collection, and functional programming.
+
+\item \textbf{1960: Peter Naur} defines ALGOL 60 with BNF, establishing the template for language grammar.
+
+\item \textbf{1962: Kenneth Iverson} creates APL, pioneering array programming and notation as thought tool.
+
+\item \textbf{1968: Edsger Dijkstra} argues against GOTO, launching structured programming.
+
+\item \textbf{1970: Niklaus Wirth} creates Pascal, embodying structured programming principles.
+
+\item \textbf{1972: Dennis Ritchie} creates C, combining low-level power with structured programming.
+
+\item \textbf{1977: John Backus} proposes functional programming as an alternative to von Neumann style.
+
+\item \textbf{1973: Robin Milner} creates ML, introducing type inference and polymorphic types.
+
+\item \textbf{1980: Tony Hoare} develops CSP for concurrent programming.
+
+\item \textbf{1991: Barbara Liskov} establishes data abstraction with CLU, influencing all modern OOP languages.
+\end{enumerate}
+
+\section{The AI Thread: From Symbols to Neural Networks to Deep Learning}
+
+\begin{enumerate}
+\item \textbf{1943: McCulloch \& Pitts} propose the artificial neuron.
+
+\item \textbf{1956: Newell \& Simon} build the Logic Theorist, launching symbolic AI.
+
+\item \textbf{1958: Marvin Minsky} builds the SNARC neural network simulator.
+
+\item \textbf{1969: Minsky \& Papert} publish \textit{Perceptrons}, arguing neural networks cannot learn nonlinear functions.
+
+\item \textbf{1986: Hinton, Rumelhart, \& Williams} publish backpropagation, overcoming the limitations Minsky identified.
+
+\item \textbf{1998: Yann LeCun} creates LeNet, the first practical convolutional neural network.
+
+\item \textbf{2006: Yoshua Bengio} develops greedy layer-wise pretraining, making deep networks practical.
+
+\item \textbf{2012: Hinton's team} wins ImageNet, triggering the deep learning revolution.
+
+\item \textbf{2014: Bengio's lab} introduces generative adversarial networks (GANs).
+
+\item \textbf{2018: Hinton, LeCun, \& Bengio} receive the Turing Award for deep learning.
+
+\item \textbf{2024: Barto \& Sutton} receive the Turing Award for reinforcement learning, combining RL with deep learning.
+\end{enumerate}
+
+\section{The Systems Thread: From Time-Sharing to Cloud Computing}
+
+\begin{enumerate}
+\item \textbf{1961: Fernando Corb\'{a}to} builds CTSS, the first practical time-sharing system.
+
+\item \textbf{1964: Corb\'{a}to \& others} build Multics, pioneering hierarchical file systems and access control.
+
+\item \textbf{1969: Ritchie \& Thompson} create UNIX, inheriting Multics ideas.
+
+\item \textbf{1963: Charles Bachman} builds IDS, the first database management system.
+
+\item \textbf{1970: Edgar Codd} proposes the relational model, transforming database theory.
+
+\item \textbf{1973: Butler Lampson} builds the Xerox Alto, launching personal computing.
+
+\item \textbf{1979: Robert Metcalfe} commercializes Ethernet, enabling local area networking.
+
+\item \textbf{1998: Jim Gray} establishes ACID transactions, making databases reliable.
+
+\item \textbf{2004: Cerf \& Kahn}'s TCP/IP enables the global internet.
+
+\item \textbf{2014: Michael Stonebraker} argues ``one size fits none,'' driving specialized databases.
+
+\item \textbf{2016: Tim Berners-Lee}'s Web runs on this entire stack.
+\end{enumerate}
+
+\section{The Graphics Thread: From Sketchpad to Pixar to GPUs}
+
+\begin{enumerate}
+\item \textbf{1963: Ivan Sutherland} builds Sketchpad, the first interactive graphics program.
+
+\item \textbf{1975: Ed Catmull} develops texture mapping and Z-buffering at Utah.
+
+\item \textbf{1984: Catmull \& others} found Pixar, applying graphics to filmmaking.
+
+\item \textbf{1988: Pat Hanrahan} develops RenderMan's shading language.
+
+\item \textbf{2019: Catmull \& Hanrahan} receive the Turing Award for 3D graphics.
+\end{enumerate}
+
+\chapter{Relevancy of Turing Award Work Today}
+
+The following table summarizes the lasting impact of each Turing Award laureate's work on modern computing (2026). It is organized by year.
+
+\begin{center}
+\small
+\begin{longtable}{|p{0.9cm}|p{2.2cm}|p{3.0cm}|p{8.3cm}|}
+\hline
+\textbf{Year} & \textbf{Laureate(s)} & \textbf{Core Contribution} & \textbf{Relevancy Today} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Year} & \textbf{Laureate(s)} & \textbf{Core Contribution} & \textbf{Relevancy Today} \\
+\hline
+\endhead
+\hline
+\endfoot
+
+1966 & Alan Perlis & Compiler construction, APL, structured programming & Every compiler (GCC, LLVM, V8, Roslyn) descends from the techniques Perlis helped pioneer. APL's array-oriented style lives on in NumPy, MATLAB, and Julia. \\
+\hline
+1967 & Maurice Wilkes & EDSAC, microprogramming, program libraries & Microprogramming underpins CISC processor design (x86). Package managers (npm, pip, Cargo) are direct descendants of Wilkes' subroutine library concept. \\
+\hline
+1968 & Richard Hamming & Error-correcting codes, Hamming distance & Hamming codes protect every SSD, RAID array, and QR code. The Hamming distance is fundamental to cryptography, information retrieval, and machine learning clustering. \\
+\hline
+1969 & Marvin Minsky & AI, perceptrons, frames, Society of Mind & Minsky's critiques of perceptrons led to deep learning; his frame concept influenced knowledge representation in expert systems and object-oriented design. \\
+\hline
+1970 & James Wilkinson & Numerical linear algebra, backward error analysis & LAPACK, BLAS, and every scientific computing library (NumPy, SciPy, MATLAB) use Wilkinson's error analysis to guarantee numerical results. \\
+\hline
+1971 & John McCarthy & LISP, time-sharing, AI, formal reasoning about programs & LISP's ideas (recursion, garbage collection, garbage collection) live in Clojure, Racket, and Scheme. AI reasoning traces to McCarthy's work. \\
+\hline
+1972 & Edsger Dijkstra & Structured programming, semaphores, program verification & Dijkstra's structured programming is universal. Semaphores underpin all concurrency primitives. Formal verification tools (TLA+, SPIN, Model Checkers) stem from his work. \\
+\hline
+1973 & Charles Bachman & Database management systems, Bachman diagrams & Every SQL database (PostgreSQL, MySQL, Oracle) descends from Bachman's IDS. Entity-Relationship diagrams are standard in software engineering. \\
+\hline
+1974 & Donald Knuth & Algorithm analysis, TeX, The Art of Computer Programming & Knuth's analysis of algorithms is the foundation of every algorithms course. TeX/LaTeX is the standard for academic publishing. \\
+\hline
+1975 & Allen Newell \& Herbert Simon & AI, cognitive science, Physical Symbol System Hypothesis & The hypothesis that intelligence requires symbol manipulation remains central to AI, robotics, and cognitive science. \\
+\hline
+1976 & Michael Rabin \& Dana Scott & Non-deterministic automata, automata theory & Non-determinism is the foundation of complexity theory (NP, PSPACE). Scott's domain theory underpins programming language semantics. \\
+\hline
+1977 & John Backus & FORTRAN, BNF, functional programming & FORTRAN still dominates scientific computing. BNF describes every programming language grammar. Functional programming ideas appear in Haskell, Rust, JavaScript. \\
+\hline
+1978 & Robert Floyd & Program verification, parsing theory, Floyd-Warshall & Floyd's method of assertions underpins all formal verification. The Floyd-Warshall algorithm is standard in network routing and GPS navigation. \\
+\hline
+1979 & Kenneth Iverson & APL, array programming, notation & APL's array programming paradigm lives in NumPy, Julia, R, and MATLAB. Iverson's ``notation as tool of thought'' influenced language design philosophy. \\
+\hline
+1980 & Tony Hoare & Hoare logic, CSP, Quicksort & Hoare logic is the basis of every program verifier. CSP influenced Go's channels, Erlang/OTP, and all actor-model frameworks. Quicksort remains the most-used sorting algorithm. \\
+\hline
+1981 & Edgar Codd & Relational database model & Every relational database (PostgreSQL, MySQL, SQL Server, Oracle) implements Codd's model. SQL is the most widely-used data language. \\
+\hline
+1982 & Stephen Cook & NP-completeness, Cook-Levin Theorem & P vs NP remains unsolved. Identifying problems as NP-complete guides algorithm design across optimization, scheduling, cryptography, and AI planning. \\
+\hline
+1983 & Dennis Ritchie \& Ken Thompson & C language, UNIX operating system & C powers Linux, Windows kernels, embedded systems, and every operating system. UNIX/POSIX is the basis of Linux, macOS, iOS, and Android. \\
+\hline
+1984 & Niklaus Wirth & Pascal, Modula-2, Oberon, structured programming & Pascal influenced Ada, Delphi, and teaching languages. Modula-2's module system is standard in Java, Python, and Rust. \\
+\hline
+1985 & Richard Karp & NP-completeness proofs, randomized algorithms & Karp's 21 NP-complete problems remain the standard reference. Randomized algorithms are used in cryptography, distributed systems, and machine learning. \\
+\hline
+1986 & John Hopcroft \& Robert Tarjan & Graph algorithms, data structures & DFS, strongly connected components, and planarity testing are in every algorithms course and used in compilers, web crawlers, and social network analysis. \\
+\hline
+1987 & John Cocke & Compiler optimization, RISC architecture & Every modern compiler uses Cocke's optimization techniques. RISC processors (ARM, RISC-V) dominate mobile and embedded computing. \\
+\hline
+1988 & Ivan Sutherland & Computer graphics, Sketchpad, HMDs & Sketchpad pioneered CAD, GUIs, and VR. Sutherland's HMD concept led to modern VR/AR headsets (Meta Quest, Apple Vision Pro). \\
+\hline
+1989 & William Kahan & IEEE 754 floating-point standard & Every programming language, CPU, and GPU implements Kahan's IEEE 754 standard. Critical for scientific computing, finance, and AI. \\
+\hline
+1990 & Fernando Corb\'{a}to & Time-sharing, CTSS, Multics & Time-sharing evolved into cloud computing (AWS, Azure, GCP). Multics' ideas live in UNIX security, access control, and virtual memory. \\
+\hline
+1991 & Robin Milner & ML, type inference, CCS, LCF & ML's type inference influences Haskell, OCaml, TypeScript, and Rust. CCS shaped process calculi for concurrent systems. LCF methodology underpins Coq, Lean, and Isabelle. \\
+\hline
+1992 & Butler Lampson & Personal computing, distributed systems & Lampson's workstations evolved into modern PCs and laptops. His distributed systems research underpins cloud computing and microservices. \\
+\hline
+1993 & Juris Hartmanis \& Richard Stearns & Computational complexity theory & Complexity classes (P, NP, PSPACE) guide algorithm design, cryptography, and optimization across all of CS. \\
+\hline
+1994 & Edward Feigenbaum \& Raj Reddy & Expert systems, large-scale AI & Expert systems evolved into modern decision-support systems. Feigenbaum's knowledge engineering methodology influenced medical AI and diagnostics. \\
+\hline
+1995 & Manuel Blum & Complexity theory, cryptographic protocols & Blum's work underpins zero-knowledge proofs, verifiable computation, and blockchain consensus mechanisms. \\
+\hline
+1996 & Amir Pnueli & Temporal logic, program verification & Temporal logic is used in hardware verification (Intel, AMD), model checking (SPIN, NuSMV), and TLA+ specifications. \\
+\hline
+1997 & Douglas Engelbart & Mouse, hypertext, interactive computing & The mouse remains the primary pointing device. Hypertext became the World Wide Web. Engelbart's ``Mother of All Demos'' anticipated modern collaboration tools. \\
+\hline
+1998 & Jim Gray & Database transactions, ACID properties & Every relational database implements Gray's ACID transactions. Cloud databases (Spanner, Cosmos DB) extend these ideas globally. \\
+\hline
+1999 & Frederick Brooks & Software engineering, ``No Silver Bullet'' & Brooks' Law (adding people to late projects) and ``No Silver Bullet'' remain core lessons in software project management. \\
+\hline
+2000 & Andrew Yao & Computational complexity, cryptography, communication complexity & Yao's work underpins pseudorandom number generation, zero-knowledge proofs, and secure multi-party computation. \\
+\hline
+2001 & Ole-Johan Dahl \& Kristen Nygaard & Object-oriented programming, Simula & Every OOP language (Java, C++, Python, C\#, Swift) descends from Simula's classes, objects, and inheritance. \\
+\hline
+2002 & Ron Rivest, Adi Shamir, Leonard Adleman & RSA public-key cryptography & RSA secures HTTPS, code signing, email encryption, and digital certificates. Still deployed in millions of systems worldwide. \\
+\hline
+2003 & Alan Kay & Smalltalk, object-oriented programming, personal computing & MVC architecture, message passing, and dynamic typing from Smalltalk influence Ruby, Python, and modern IDEs. Kay's ``Dynabook'' vision anticipated laptops and tablets. \\
+\hline
+2004 & Vint Cerf \& Bob Kahn & TCP/IP internet protocols & TCP/IP is the foundation of the entire internet. Every connected device---phones, servers, IoT---uses these protocols. \\
+\hline
+2005 & Peter Naur & ALGOL 60, BNF, compiler design & BNF remains the standard for describing programming language syntax. Parser generators (YACC, ANTLR, tree-sitter) use BNF-based grammars. \\
+\hline
+2006 & Frances Allen & Compiler optimization, parallel compilation & Allen's optimization techniques are in every modern compiler. Her work on parallel compilation anticipated multicore and GPU computing. \\
+\hline
+2007 & Edmund Clarke, Ernest Emerson, Joseph Sifakis & Model checking & Model checking tools (SPIN, NuSMV, CBMC) are used by Intel, AMD, Microsoft, and NASA to verify hardware and software correctness. \\
+\hline
+2008 & Barbara Liskov & Data abstraction, Liskov Substitution Principle, CLU & The Liskov Substitution Principle is one of the SOLID principles of object-oriented design, taught in every software engineering course. \\
+\hline
+2009 & Charles Thacker & Xerox Alto, Ethernet, personal computing & The Alto's design influenced every modern PC. Ethernet remains the dominant LAN technology, and Thacker's tablet concepts anticipated the iPad. \\
+\hline
+2010 & Leslie Valiant & PAC learning, computational learning theory & PAC learning is the theoretical foundation of machine learning. It defines what is ``learnable'' and guides design of learning algorithms. \\
+\hline
+2011 & Judea Pearl & Bayesian networks, causal inference, do-calculus & Bayesian networks power spam filters, medical diagnosis, and search engines. Pearl's causal inference is used in epidemiology, economics, and AI fairness. \\
+\hline
+2012 & Shafi Goldwasser \& Silvio Micali & Zero-knowledge proofs, semantic security & Zero-knowledge proofs underpin zk-SNARKs (Zcash, Ethereum), verifiable computation, and privacy-preserving protocols. \\
+\hline
+2013 & Leslie Lamport & Distributed systems, Paxos, TLA+, logical clocks & Paxos is implemented in Google Chubby, Apache ZooKeeper, and etcd. TLA+ is used at Amazon, Microsoft, and Google for formal specification. \\
+\hline
+2014 & Michael Stonebraker & Ingres, Postgres, stream processing & PostgreSQL is one of the most popular databases globally. Stonebraker's ``one size fits none'' philosophy drives modern specialized databases (column stores, time series, graph). \\
+\hline
+2015 & Whitfield Diffie \& Martin Hellman & Diffie-Hellman key exchange, public-key cryptography & DH key exchange is used in every TLS/HTTPS connection. It enables secure communication for billions of internet users daily. \\
+\hline
+2016 & Tim Berners-Lee & World Wide Web, HTTP, HTML, URI & The Web has 5+ billion users. HTTP/3, HTML5, and URIs power every website, web app, and REST API. Berners-Lee's Solid project aims to decentralize the web. \\
+\hline
+2017 & John Hennessy \& David Patterson & RISC architecture, computer architecture methodology & ARM processors (in every smartphone) and RISC-V (open-source ISA) are direct descendants. Hennessy and Patterson's textbook is the standard for architecture education. \\
+\hline
+2018 & Geoffrey Hinton, Yann LeCun, Yoshua Bengio & Deep learning, neural networks, backpropagation & Deep learning powers ChatGPT, autonomous vehicles, medical imaging, protein folding (AlphaFold), and virtually every modern AI system. \\
+\hline
+2019 & Ed Catmull \& Pat Hanrahan & 3D graphics, rendering, Pixar RenderMan & RenderMan renders every Pixar film. Z-buffering is in every GPU. Path tracing powers modern game engines and architectural visualization. \\
+\hline
+2020 & Alfred Aho \& Jeffrey Ullman & Compiler theory, Dragon Book, formal languages & The Dragon Book is still the standard compiler textbook. Lex/YACC concepts live in ANTLR, tree-sitter, and LLVM. \\
+\hline
+2021 & Jack Dongarra & LINPACK, LAPACK, BLAS, high-performance computing & LAPACK and BLAS are used by NumPy, TensorFlow, PyTorch, and every scientific computing library. HPL benchmarks rank the world's supercomputers (Top500). \\
+\hline
+2022 & Robert Metcalfe & Ethernet & Ethernet remains the dominant wired LAN technology. Metcalfe's Law (network value $\propto n^2$) explains the economics of social networks and platform businesses. \\
+\hline
+2023 & Avi Wigderson & Computational complexity, randomness, expanders & Wigderson's work on derandomization, expander graphs, and zero-knowledge proofs is central to cryptography, coding theory, and network design. \\
+\hline
+2024 & Andrew Barto \& Richard Sutton & Reinforcement learning, TD learning, Q-learning & RL powers game AI (AlphaGo, Atari), robotics, recommendation systems, and RLHF for aligning large language models (ChatGPT, Claude). \\
+\hline
+2025 & Charles Bennett \& Gilles Brassard & Quantum cryptography, BB84 protocol, quantum teleportation & BB84 is the foundation of quantum key distribution (QKD). Quantum networks are being deployed in China, Europe, and the US. Quantum computing threatens RSA; post-quantum cryptography is urgent. \\
+\hline
+
+\end{longtable}
+\end{center}
+
+\chapter{Further Reading and Resources}
+
+\section{Books}
+\begin{itemize}
+    \item Knuth, D. E. \textit{The Art of Computer Programming} (Vols.\ 1--4A). Addison-Wesley, 1968--2011. The definitive reference on algorithms and combinatorial analysis.
+    \item McCarthy, J. ``Recursive Functions of Symbolic Expressions and Their Computation by Machine.'' \textit{Communications of the ACM}, 1960. The original LISP paper.
+    \item Dijkstra, E. W. ``Go To Statement Considered Harmful.'' \textit{Communications of the ACM}, 1968. The essay that launched the structured programming revolution.
+    \item Turing, A. M. ``On Computable Numbers, with an Application to the Entscheidungsproblem.'' \textit{Proceedings of the London Mathematical Society}, 1936. The foundational paper of theoretical computer science.
+    \item Codd, E. F. ``A Relational Model of Data for Large Shared Data Banks.'' \textit{Communications of the ACM}, 1970. The paper that introduced the relational database model.
+    \item Hinton, G. E., Sejnowski, T. J. \textit{Unsupervised Learning: Foundations of Neural Computation}. MIT Press, 1999. Deep learning foundations by one of its pioneers.
+    \item Pearl, J. \textit{Probabilistic Reasoning in Intelligent Systems}. Morgan Kaufmann, 1988. The definitive text on probabilistic graphical models.
+    \item Berners-Lee, T. \textit{Weaving the Web}. HarperBusiness, 1999. The personal story behind the creation of the World Wide Web.
+    \item Ritchie, D. M. \textit{The Development of the C Language}. ACM SIGPLAN Notices, 1993. A first-person account of C's creation.
+    \item Valiant, L. G. ``A Theory of the Learnable.'' \textit{Communications of the ACM}, 1984. The PAC learning paper that launched computational learning theory.
+\end{itemize}
+
+\section{Online Resources}
+\begin{itemize}
+    \item ACM Turing Award official page: \url{https://amturing.acm.org/} --- Full biographies and lectures by every laureate.
+    \item Computer History Museum: \url{https://computerhistory.org/} --- Oral histories and exhibits covering the history of computing.
+    \item MIT OpenCourseWare --- Courses on algorithms, operating systems, and AI that cover many of the topics in this book.
+    \item Coursera / edX --- Courses by Turing laureates including Hinton, Pearl, and Patterson.
+    \item The Papers of Donald Knuth: \url{https://www-cs-faculty.stanford.edu/\~knuth/} --- Knuth's personal website with selected papers.
+\end{itemize}
+
+\section{Podcasts and Lectures}
+\begin{itemize}
+    \item ACM Turing Award Lectures --- Video recordings of every laureate's acceptance lecture.
+    \item \textit{The Great Moments in Computer History} podcast --- Covers many of the breakthroughs described in this book.
+    \item Stanford CS106B / MIT 6.006 --- Introductory courses that teach algorithms and data structures discussed in the Knuth, Hopcroft, and Karp chapters.
+\end{itemize}
+
+
+\chapter{Errata and Acknowledgments}
+
+This book was generated with the assistance of large language models and reflects the state of knowledge as of July 2026. While every effort has been made to ensure accuracy, readers are encouraged to consult the primary sources cited in the Further Reading chapter for authoritative details.
+
+Corrections, suggestions, and feedback are welcome. Computer science is a living discipline, and its history is still being written.
+
+\printindex
+\end{document}

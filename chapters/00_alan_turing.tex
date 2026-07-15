@@ -1,0 +1,185 @@
+\chapter{Alan Turing: The Man Who Invented Computer Science}
+\index{Turing, Alan}
+\label{chap:alan_turing}
+
+\begin{quote}
+\textbf{Alan Mathison Turing (1912--1954).} British mathematician, logician, cryptanalyst, and philosopher. Widely regarded as the father of theoretical computer science and artificial intelligence. The ACM A.M. Turing Award, the highest distinction in computer science, is named in his honor.
+\end{quote}
+
+Every chapter in this book profiles a Turing Award laureate---a person who received computing's highest honor. But before any award existed, before any of these laureates began their careers, one person created the intellectual foundation on which the entire field rests. That person was Alan Turing.
+
+This chapter tells his story: the problems he solved, the machines he envisioned, the code he broke, and the questions he posed that still drive research seventy years after his death. Understanding Turing is not optional for a computer scientist. It is the starting point.
+
+\section{The Entscheidungsproblem: Can Machines Think?}
+
+In 1936, the mathematics world faced a question posed by David Hilbert in 1928: \textbf{Is there a general procedure that can decide, for any given mathematical statement, whether it is provable?} This question---the \textit{Entscheidungsproblem} (``decision problem'')---was one of Hilbert's three famous problems that he believed would establish the foundations of mathematics.
+
+The question was deceptively simple. Mathematicians had been proving theorems for centuries. Surely there must be a recipe---an algorithm---that could take any statement and determine, mechanically, whether it was true or false. Hilbert believed such a recipe existed. He believed mathematics was \textit{complete} (every true statement could be proved) and \textit{consistent} (no contradiction could be derived).
+
+Alan Turing, a 24-year-old graduate student at Cambridge, proved him wrong.
+
+\subsection{The Turing Machine}
+
+Turing's approach was radical. Instead of working within existing mathematical frameworks, he asked a different question: \textbf{What does it mean to compute at all?} To answer this, he invented an abstract device that would later bear his name.
+
+The \textbf{Turing machine} is a thought experiment, not a physical object. It consists of:
+
+\begin{itemize}
+\item An infinitely long tape divided into cells, each containing a symbol from a finite alphabet (say, 0, 1, or blank).
+\item A head that can read the symbol on the current cell, write a new symbol, and move one cell left or right.
+\item A state register that remembers the current state of the machine.
+\item A finite table of rules (the ``program'') that tells the machine what to do: given the current state and the symbol being read, write a new symbol, move the head, and enter a new state.
+\end{itemize}
+
+That is all. No magic. No infinity of memory. No parallel processing. Just a tape, a head, a state, and a table of rules. Yet Turing proved that this simple device can simulate \textit{any} computation that can be precisely described.
+
+The power of the Turing machine lies in its generality. A Turing machine can add numbers. It can sort lists. It can evaluate Boolean formulas. It can run programs. If a problem can be solved by any method whatsoever---by a human with pen and paper, by an electronic computer, by any conceivable device---then a Turing machine can solve it too. This is the \textbf{Church-Turing thesis}: the class of problems solvable by a Turing machine is exactly the class of problems for which an algorithm exists.
+
+\subsection{Computable Numbers and the Halting Problem}
+
+Turing used his machine to answer Hilbert's question with a devastating result. He defined the class of \textbf{computable numbers}---real numbers whose digits can be generated one by one by a Turing machine. He then showed that the set of all Turing machines is \textit{countable} (there are only as many of them as there are natural numbers), while the set of all real numbers is \textit{uncountable}. Therefore, most real numbers are not computable. Mathematics contains truths that no algorithm can ever reach.
+
+But Turing went further. He proved that the \textbf{Halting Problem} is undecidable: there is no general algorithm that can determine, for an arbitrary program and input, whether that program will eventually halt or run forever. The proof is a masterpiece of diagonal reasoning. If such an algorithm existed, it could be used to construct a program that does the opposite of what it is predicted to do---a contradiction.
+
+The Halting Problem has profound implications. It means that no debugger can detect all infinite loops. No static analyzer can catch all bugs. No security tool can determine, in general, whether a program contains malware. The limits of computation are not engineering problems to be solved---they are mathematical facts to be accepted.
+
+\section{The ACE and the stored-Program Computer}
+
+In 1945, after World War II, Turing joined the National Physical Laboratory (NPL) in London, where he designed the \textbf{Automatic Computing Engine (ACE)}---one of the first detailed designs for a stored-program electronic computer.
+
+The concept of a stored-program computer---where instructions and data share the same memory---was proposed by John von Neumann in his famous 1945 report on the EDVAC. But Turing's ACE design was independent and, in some respects, more detailed. Turing's report described:
+
+\begin{itemize}
+\item A binary architecture using mercury delay lines for memory
+\item A detailed instruction set including conditional branching and subroutines
+\item A two-level programming system: ``automatic'' (machine code) and ``interpretive'' (high-level)
+\item The concept of a ``programming environment'' where programmers could write and test code interactively
+\end{itemize}
+
+The ACE was never built in Turing's lifetime in its full form, but a smaller version---the Pilot ACE---was completed in 1950 and was one of the fastest computers in the world at the time. More importantly, Turing's design documents influenced the development of computers worldwide, including the Manchester Mark 1 and the American IAS machine.
+
+Turing moved to the University of Manchester in 1948, where he worked on the Manchester Mark 1, one of the first stored-program computers to operate. He wrote the first compiler for this machine---a remarkable feat for someone who had invented the theoretical foundations of computation just twelve years earlier.
+
+\section{Breaking the Enigma: Codebreaking at Bletchley Park}
+
+Between 1939 and 1945, Turing worked at Bletchley Park, Britain's codebreaking center, where he played a pivotal role in breaking the German Enigma cipher.
+
+The Enigma machine was an electromechanical device used by the German military to encrypt communications. It used a series of rotating wheels (rotors) to scramble letters, with the settings changing daily. The number of possible configurations was approximately $10^{23}$---far too many to try by brute force. The Germans believed Enigma was unbreakable.
+
+Turing's approach was to exploit structural weaknesses in the machine rather than trying every possible setting. He designed the \textbf{Bombe}, an electromechanical device that could rapidly test possible Enigma configurations by looking for logical contradictions. The Bombe did not try all $10^{23}$ possibilities. Instead, it used known plaintext (``cribs'')---words or phrases expected to appear in the message---to narrow the search to a manageable number of candidates.
+
+By 1942, Turing and his colleagues at Bletchley Park were reading thousands of German messages per day. Historians estimate that the intelligence derived from Enigma decryption---codenamed ``Ultra''---shortened the war by approximately two years and saved millions of lives.
+
+Turing's work at Bletchley Park remained classified until the 1970s. For decades, the public knew nothing of his wartime contributions. It was only long after his death that the full scope of his codebreaking achievements became known.
+
+\section{The Turing Test and Artificial Intelligence}
+
+In 1950, Turing published a paper in \textit{Mind} magazine that posed a question still debated today: \textbf{``Can machines think?''}
+
+Turing recognized that the question itself was problematic. ``Think'' is hard to define. Instead, he proposed an operational test: the \textbf{Imitation Game}, now known as the \textbf{Turing Test}. A human interrogator communicates via text with two entities---one human, one machine---without knowing which is which. If the interrogator cannot reliably distinguish the machine from the human, the machine is said to exhibit intelligent behavior.
+
+Turing's proposal was deliberately provocative. He did not claim that passing the test means a machine truly ``thinks.'' He argued that the question of machine thinking is meaningless---what matters is whether the machine can \textit{behave} in ways indistinguishable from a thinking being. This is a pragmatic, engineering-oriented view of intelligence that remains influential in AI research.
+
+The paper also addressed objections to machine intelligence:
+
+\begin{itemize}
+\item \textbf{The Theological Objection:} ``Thinking is a function of man's immortal soul.'' Turing's response: this is an assertion, not an argument.
+\item \textbf{The Mathematical Objection:} ``There are things that mathematics cannot decide.'' Turing's response: machines can be wrong too---just as humans are.
+\item \textbf{Lady Lovelace's Objection:} ``A computer can only do what it is told to do.'' Turing's response: modern computers already do surprising things---and this was in 1950.
+\end{itemize}
+
+Turing's paper launched the field of artificial intelligence. Every modern AI system---from Deep Blue to GPT-4 to self-driving cars---can be traced, intellectually, to Turing's 1950 question.
+
+\section{Morphogenesis: Biology and Mathematics}
+
+Turing's final published paper, ``The Chemical Basis of Morphogenesis'' (1952), applied mathematical reasoning to biology. He asked: \textbf{How does a developing embryo know where to put spots, stripes, and other patterns?}
+
+Turing proposed that patterns arise from the interaction of two chemical substances---an \textit{activator} that promotes growth and an \textit{inhibitor} that suppresses it. If the activator diffuses faster than the inhibitor, the system can become unstable, producing spots, stripes, or other patterns. This is now called a \textbf{reaction-diffusion system}.
+
+The paper was largely ignored for decades. But in the 1990s, biologists discovered that Turing's mechanism actually operates in nature: the stripes of zebrafish, the spots of leopards, and the patterns on seashells all appear to arise from reaction-diffusion processes. Turing's last paper, written in the last years of his life, turned out to be prescient.
+
+\section{The Tragedy of Alan Turing}
+
+On June 7, 1954, Alan Turing was found dead in his home in Wilmslow, Cheshire. He was 41 years old. The cause of death was cyanide poisoning. The coroner ruled it a suicide.
+
+The context is devastating. In 1952, Turing had been prosecuted for homosexual acts, which were then illegal in Britain. He was convicted, stripped of his security clearance, and subjected to chemical castration---a ``treatment'' he described with characteristic dry humor. He was permitted to continue his academic work, but his career was effectively destroyed.
+
+The British government's treatment of Turing is now widely regarded as one of the great injustices of the twentieth century. In 2009, Prime Minister Gordon Brown issued an official public apology on behalf of the British government. In 2013, Queen Elizabeth II granted Turing a posthumous royal pardon.
+
+Turing's death came at the height of his intellectual powers. He was working on morphogenesis, on the foundations of quantum mechanics, and on new ideas in computation. The world lost not just a great scientist but a mind that was still generating groundbreaking ideas.
+
+\section{Why Turing Matters}
+
+Alan Turing's contributions to science are unique in their breadth and depth. He:
+
+\begin{itemize}
+\item \textbf{Founded theoretical computer science} by defining computation itself with the Turing machine.
+\item \textbf{Proved the limits of computation} with the Halting Problem and the undecidability of the Entscheidungsproblem.
+\item \textbf{Designed one of the first electronic computers} (the ACE) with detailed architectural specifications.
+\item \textbf{Broke the Enigma cipher} and contributed to the Allied victory in World War II.
+\item \textbf{Founded the field of artificial intelligence} by proposing the Turing Test and addressing objections to machine intelligence.
+\item \textbf{Applied mathematics to biology} with his reaction-diffusion model of pattern formation.
+\end{itemize}
+
+No single person has done more to create the intellectual foundations of computing. The Turing Award---the prize whose recipients are profiled in every subsequent chapter of this book---exists because of him. When you read about Dijkstra's structured programming, Cook's NP-completeness, Hinton's deep learning, or Berners-Lee's World Wide Web, you are reading about ideas that Turing's work made possible.
+
+The computer on which you are reading this book is, in a very real sense, Turing's machine made physical. Every program it runs, every algorithm it executes, every computation it performs is a descendant of the abstract device that a 24-year-old mathematician described in a paper he called ``On Computable Numbers, with an Application to the Entscheidungsproblem.''
+
+Understanding Turing is not just a historical exercise. It is the foundation on which everything else in this book---and in computer science itself---is built.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{turing1936}
+Turing, A.\ M.\ (1936). On computable numbers, with an application to the Entscheidungsproblem. \textit{Proceedings of the London Mathematical Society}, s2-42(1), 230--265.
+
+\bibitem{turing1950}
+Turing, A.\ M.\ (1950). Computing machinery and intelligence. \textit{Mind}, 59(236), 433--460.
+
+\bibitem{copeland2004}
+Copeland, B.\ J.\ (2004). \textit{The Essential Turing: Seminal Writings in Computing, Logic, Philosophy, Artificial Intelligence, and Artificial Life}. Oxford University Press.
+
+\bibitem{hodges2014}
+Hodges, A.\ (2014). \textit{Alan Turing: The Enigma} (Updated ed.). Princeton University Press.
+
+\bibitem{turing1952}
+Turing, A.\ M.\ (1952). The chemical basis of morphogenesis. \textit{Philosophical Transactions of the Royal Society of London B}, 237(641), 37--72.
+
+\bibitem{turing1948}
+Turing, A.\ M.\ (1948). Intelligent machinery. National Physical Laboratory Report.
+
+\bibitem{arbib2003}
+Arbib, M.\ A.\ (Ed.). (2003). \textit{The Handbook of Brain Theory and Neural Networks} (2nd ed.). MIT Press.
+
+\end{thebibliography}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item \textbf{The Halting Problem.} Explain in your own words why the Halting Problem cannot be solved. What is the core of Turing's diagonal argument?
+
+\item \textbf{Turing Machines vs.\ Real Computers.} A real computer has finite memory. A Turing machine has an infinite tape. Does this difference matter in practice? Why or why not?
+
+\item \textbf{The Turing Test.} Do you think a machine could pass the Turing Test today? What would that mean for the question ``Can machines think?''
+
+\item \textbf{Morphogenesis.} Turing's reaction-diffusion model was ignored for decades before being confirmed by biologists. Why do you think it took so long for the biology community to recognize its significance?
+
+\item \textbf{Ethics.} How does Turing's personal story---his prosecution, his punishment, his death---affect how we think about the relationship between science and society?
+\end{enumerate}
+
+\index{Turing machine}
+\index{Entscheidungsproblem}
+\index{Turing test}
+\index{halting problem}
+\index{morphogenesis}
+
+\section{Open Questions}
+
+\begin{enumerate}
+\item \textbf{Is the Halting Problem ``practically'' solvable?} For many real programs, termination can be decided by static analysis tools. Where is the boundary between decidable and undecidable in practice?
+
+\item \textbf{Can machines think?} The Turing Test is a behavioral test. Does passing it constitute genuine intelligence, or merely the simulation of intelligence? Is there a difference?
+
+\item \textbf{Turing's Legacy.} If Turing had not been prosecuted, what might he have contributed to computer science in the 1950s and beyond? What was lost?
+\end{enumerate}

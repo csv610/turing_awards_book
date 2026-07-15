@@ -1,0 +1,181 @@
+\chapter{1967: Maurice Wilkes}
+\index{Wilkes, Maurice}
+\label{chap:1967_wilkes}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} Professor Wilkes is best known as the builder and designer of the EDSAC, the second computer with an internally stored program. Built in 1949, the EDSAC used a mercury delay line memory. He is also known as the author, with Wheeler and Gill, of a volume on ``Preparation of Programs for Electronic Digital Computers'' in 1951, in which program libraries were effectively introduced.
+\end{quote}
+
+\section{The Problem}
+
+Imagine you are a scientist in 1945. You have a "computer," but it doesn't work like the devices we know today. To "program" the machine, you don't type code into a file; you physically manipulate the hardware. You flip switches, turn dials, and plug cables into a massive board of sockets. The "program" is not a piece of text---it is the physical configuration of the wires.
+
+If you want to change the calculation from a square root to a sine wave, you don't "edit" a file. You spend three days rewiring the machine.
+
+Maurice Wilkes provided the conceptual leap that ended this era. His core intuition was that \textbf{the instructions for the computer should be treated exactly like the data the computer processes}.
+
+If a computer can store a number in its memory, why can't it store a command? If it can read a piece of data to add it to another, why can't it read an instruction to perform an addition? By treating the program as "stored data," Wilkes transformed the computer from a specialized piece of hardware into a universal machine.
+
+For the undergraduate student, the intuition here is the realization that \textbf{software is just a special kind of data}. This insight is what makes every modern computing device possible. Without the stored-program concept, there would be no operating systems, no apps, and no "loading" screens---only a series of very expensive, very rigid calculators.
+
+\section{Before}
+
+To appreciate the stored-program revolution, we must understand the sheer friction of "hard-wired" computing.
+
+In the "naive" era of early electronic computers (like the early ENIAC), the hardware was the program. The sequence of operations was determined by the physical path that the electrical signals took through the vacuum tubes and wires.
+
+The limitations were catastrophic:
+\begin{itemize}
+    \item \textbf{Extreme Setup Time:} "Programming" was a physical labor. Changing a program meant manually disconnecting and reconnecting hundreds of cables.
+    \item \textbf{Zero Portability:} A program "written" for one machine was a physical map of that specific machine's wiring. It could not be moved to another computer.
+    \item \textbf{The "Human Bottleneck":} The speed of the computer was irrelevant if it took a week for a human to rewire it for the next task.
+\end{itemize}
+
+The intuition of the time was that a computer was a \textit{fixed-function device}. You built a "ballistics computer" to calculate artillery trajectories. If you wanted to calculate the weather, you built a "weather computer." The idea that one set of hardware could be used for any task was a conceptual barrier that seemed almost insurmountable.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+Before Wilkes, the prevailing practice treated a computer's memory as a place to store \emph{numbers}---the instructions that controlled the machine lived in the wiring, the patch panel, or the read-only drum. Programmers and engineers alike assumed that data and program were fundamentally different kinds of things that belonged in different places. Wilkes noticed something that others had overlooked: the memory was already storing binary patterns, and an instruction \emph{was} just another binary pattern. If the memory could hold a number, it could hold an instruction with no hardware modification at all. This observation was the key to the breakthrough because it meant a single, unified memory could store both the program and its data, making the computer reprogrammable in seconds instead of hours and transforming it from a fixed-purpose calculator into a universal machine whose identity was defined by software, not wiring.
+
+Wilkes, while leading the development of the EDSAC (Electronic Delay Storage Automatic Calculator), realized that the memory of the computer could be used for two different things simultaneously: the \textit{numbers} (data) and the \textit{instructions} (the program).
+
+This is the "Aha!" moment: \textbf{The CPU doesn't need to know the difference between a piece of data and an instruction until the very moment it executes it}.
+
+By storing the program in memory, Wilkes achieved three revolutionary outcomes:
+\begin{enumerate}
+    \item \textbf{Rapid Reprogramming:} To change a program, you no longer move wires; you simply load a different sequence of bits into memory. The "setup time" dropped from days to seconds.
+    \item \textbf{Self-Modifying Code:} Because the program is just data, the program can \textit{change itself}. A loop is essentially a program that says, "Go back to the memory address where we started this sequence." This is the birth of iteration and control flow.
+    \item \textbf{The Universal Machine:} The hardware becomes a generic "execution engine." The identity of the machine is now defined by the software it is currently running.
+\end{enumerate}
+
+\section{How It Works}
+
+\subsection{The Architecture of EDSAC}
+
+The EDSAC was one of the first practical implementations of the von Neumann architecture. Its technical brilliance lay in its use of \textit{mercury delay lines} for memory.
+
+In these systems, data was stored as acoustic waves traveling through a tube of mercury. The CPU had to "catch" the wave as it reached the end of the tube. While primitive, this allowed the machine to store both the program and the data in a single, unified space. The "instruction pointer" (a register that tracks where we are in the program) simply moved from one memory address to the next.
+
+\subsection{How the Stored-Program Actually Executes}
+
+To understand the stored-program concept at a concrete level, consider how a simple addition is executed. The memory contains a sequence of instructions, each encoded as a binary number. The control unit:
+\begin{enumerate}
+    \item Reads the instruction from the memory address pointed to by the Program Counter (PC).
+    \item Decodes the instruction: "This is a LOAD instruction; load from address 100 into register A."
+    \item Fetches the data at address 100 (which is just a binary number).
+    \item Increments the PC to point to the next instruction.
+    \item Repeats for the ADD instruction at the next address.
+\end{enumerate}
+
+The critical insight: the instruction at address 50 is a binary pattern. The number at address 100 is also a binary pattern. The CPU treats them differently based on \textit{when} they are read---first as an instruction (during the fetch-decode-execute cycle), then as data (when performing the addition). The memory itself does not distinguish between program and data; only the control unit does.
+
+\subsection{The Invention of the Subroutine (The First Library)}
+
+Along with David Wheeler and Stanley Gill, Wilkes introduced the concept of \textbf{program libraries}.
+
+The intuition was this: if a particular sequence of instructions is used frequently (like a "square root" calculation), we should store that sequence in a dedicated part of memory. When we need it, we don't rewrite it; we "jump" to its address, execute it, and then "jump back" to where we left off.
+
+This was the first implementation of the \textbf{Subroutine}.
+
+Technically, this required a new operation: the \textit{return address}. The computer had to remember where it came from so it could return to the main program after the library function finished. This is the fundamental mechanism that allows every modern language to have functions, methods, and APIs.
+
+
+\section{Tools and Systems}
+Wilkes' contributions produced foundational computing tools:
+
+\textbf{EDSAC (1949).} The first practical stored-program computer. Wilkes built it at Cambridge using mercury delay lines for memory.
+
+\textbf{The EDSAC Subroutine Library.} Wilkes pioneered the concept of reusable code: a library of pre-written, tested subroutines that programmers could link into their programs. This was the ancestor of every modern standard library.
+
+\textbf{Microprogramming.} Wilkes developed the idea of implementing machine instructions as sequences of micro-operations stored in control memory. This technique became standard in CISC processors.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1973_bachman]{1973\_bachman}} --- Bachman's data models build on Wilkes's EDSAC storage innovations
+    \item \textbf{\hyperref[chap:1983_ritchie_thompson]{1983\_ritchie\_thompson}} --- UNIX file systems are descendants of Wilkes's stored-program architecture
+\end{itemize}
+
+\section{Impact Today}
+
+The legacy of Maurice Wilkes is the "Library" culture of modern software. Every time you run \texttt{npm install}, \texttt{pip install}, or \texttt{import pandas}, you are utilizing the intuition that code is a reusable asset.
+
+\subsection{The von Neumann Bottleneck}
+
+The stored-program architecture is so successful that it is the only one we use. However, it created what we now call the "von Neumann Bottleneck." Because instructions and data share the same bus (the "wire" between memory and CPU), the CPU often spends most of its time just waiting for data to arrive. Modern techniques like "L1/L2 Caches" are all attempts to solve a problem created by the very architecture Wilkes helped pioneer.
+
+\subsection{From Subroutines to Microservices}
+
+The leap from a "subroutine in memory" to a "REST API in the cloud" is a straight line. The intuition is the same: \textit{Don't implement the logic yourself; call a specialized service that already knows how to do it}. The "Library" has expanded from a few addresses in a mercury tube to a global network of shared code.
+
+\subsection{Modern Software Engineering}
+
+The entire field of software engineering---version control, package management, continuous integration---is built on Wilkes's insight that code is an asset to be managed, reused, and shared. When you use \texttt{git clone} to pull a library from GitHub, you are using a mechanism whose conceptual ancestor is the EDSAC subroutine library.
+
+
+\paragraph{What Wilkes Got Wrong.}
+
+\textbf{Microprogramming tied software to hardware.} Wilkes's microprogramming concept---storing control signals in writable control memory---was elegant but created a deep coupling between software and specific hardware implementations. As processors evolved, microcoded CISC architectures became a performance bottleneck compared to hardwired RISC designs that moved complexity into compilers. The VAX, a quintessential microprogrammed architecture, was ultimately overtaken by simpler RISC processors.
+
+\textbf{Underestimating the software crisis.} Wilkes's Turing Award Lecture described computing progress as slower than expected, yet he did not anticipate the scale of the software engineering crisis that would emerge in the 1970s and 1980s. His focus on hardware and low-level control left insufficient room for the abstraction, modularity, and formal methods that would prove essential to managing software complexity.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{wilkes1998}
+Wilkes, M.\ V.\ (1998). Computers then and now. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{wilkes1951}
+Wilkes, M.\ V., Wheeler, D.\ J., \& Gill, S.\ (1951). \textit{The Preparation of Programs for an Electronic Digital Computer}. Addison-Wesley.
+
+\bibitem{wilkes1969}
+Wilkes, M.\ V.\ (1969). \textit{Time-Sharing Computer Systems} (2nd ed.). Elsevier.
+
+\bibitem{tanenbaum2006}
+Tanenbaum, A.\ S.\ (2006). \textit{Structured Computer Organization} (5th ed.). Pearson Prentice Hall.
+
+\bibitem{stern1981}
+Stern, N.\ (1981). \textit{The Sourcebook on Minicomputers}. Digital Press.
+
+\bibitem{campbell1987}
+Campbell, J.\ (Ed.). (1987). \textit{The origins of the microcomputer}. Springer-Verlag.
+
+\bibitem{vonneumann1945}
+von Neumann, J.\ (1945). First draft of a report on the EDVAC. \textit{IEEE Annals of the History of Computing}, 22(1), 27--39.
+
+\end{thebibliography}
+
+\section{Turing Award Lecture: ``Computers Then and Now''}
+
+Wilkes reminisced about the early development of stored-program computers, drawing on his experience building EDSAC at Cambridge. He described how progress was slower than expected and how the practical challenges of engineering reliable computers were underestimated. He traced the evolution from early experimental machines to the emerging computer industry, reflecting on the transition from laboratory curiosity to commercial reality. He offered candid observations about the gap between theoretical promises and engineering achievements.
+\section{Exercises}
+
+To develop the "Wilkes Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The "Hard-Wired" Logic Challenge:} Imagine you have a set of 10 light switches. You want to create a "program" where if switch 1 is on, switch 2 must turn off. You can only use physical wires and a few basic gates (AND, OR, NOT). Now, imagine you want to change the rule to "if switch 1 and 3 are on, switch 4 must turn on." Describe the physical effort required to make this change. How does this compare to changing a line of code in a \texttt{.py} file?
+    \item \textbf{The "Manual Subroutine" Exercise:} Write a short program in Python that performs three different mathematical operations (e.g., squaring a number, doubling it, and adding ten). Now, do it \textit{without} using functions or methods. Every time you need to square a number, you must write out the full multiplication logic. Notice how the "noise" of the repeated code obscures the "signal" of the actual algorithm. This is the problem Wilkes solved.
+    \item \textbf{The Stored-Program Simulation:} On a sheet of paper, create a grid of 20 memory cells. Put instructions in cells 0--9 and data in cells 10--19. Simulate the fetch-decode-execute cycle by hand for 5 instructions. What happens when the PC contains the same address as a data cell? This demonstrates why the stored-program concept is both powerful (self-modifying code) and dangerous (buffer overflows).
+    \item \textbf{The Library Design Problem:} You are building a library for "String Manipulation." List five operations that are so common that they should be "stored" in a library for everyone to use. For each one, define the "interface": what does the user provide, and what does the library return? You are now acting as a 1940s-era library designer for the EDSAC.
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+Maurice Wilkes viewed the computer not as a scientific curiosity, but as a tool for productivity. He was one of the first to realize that the most valuable part of a computer system is not the hardware---which becomes obsolete every few years---but the \textit{software libraries}, which accumulate value over time.
+
+He shifted the focus from the "machine" to the "method." By treating programs as reusable data, he taught us that the goal of an engineer is not to solve a problem once, but to create a \textit{mechanism for solving that problem forever}.
+
+Wilkes' stored-program concept is one of the most durable insights in computing---every general-purpose computer today still implements the von Neumann architecture. The subroutine library he pioneered evolved into package ecosystems like npm and PyPI, though the fundamental mechanism (jump to address, execute, return) remains unchanged \textit{in situ}. Modern challenges like the von Neumann bottleneck (CPU-memory speed mismatch) are consequences of the architecture's very success; approaches like near-memory computing and cache hierarchies are attempts to mitigate the problem Wilkes' model created. For an undergraduate, this history reveals that foundational ideas---reusable function calls, the instruction pointer---are not natural laws but design choices that still shape every line of code they write.
+
+
+\subsection{Try This: Build Your Own Computer}
+Replicate Wilkes' EDSAC accumulator concept in software. Write a Python class \texttt{Accumulator} that supports \texttt{load(address)}, \texttt{add(address)}, \texttt{store(address)}, and \texttt{execute(instruction)}. Store data in a dictionary acting as memory. Write a short program (stored in your memory dictionary) that adds two numbers and stores the result. Verify that your accumulator executes it correctly.
+
+\index{EDSAC}
+\index{microprogramming}
+\index{subroutine library}
+
+\section{Open Questions}
+
+The von Neumann bottleneck that Wilkes' architecture created is now the dominant constraint on performance, and no complete solution has been found. Near-memory computing, processing-in-memory (PIM), and non-von Neumann architectures (neuromorphic chips, dataflow engines) are active research frontiers attempting to break the CPU-memory speed mismatch. An undergraduate could explore this by writing a simple simulator that measures how much time a program spends waiting for memory versus computing, then designing a cache hierarchy to mitigate it.

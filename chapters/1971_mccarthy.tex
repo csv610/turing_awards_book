@@ -1,0 +1,192 @@
+\chapter{1971: John McCarthy}
+\index{McCarthy, John}
+\label{chap:1971_mccarthy}
+
+\begin{quote}
+\textbf{ACM Turing Award Citation.} Dr. McCarthy's lecture ``The Present State of Research on Artificial Intelligence'' is a topic that covers the area in which he has achieved considerable recognition for his work.
+\end{quote}
+
+\section{The Problem}
+
+Most people think of a programming language as a set of instructions for a computer: "Do this, then do that, then loop here." This is the \textit{imperative} intuition. It treats the computer like a chef following a recipe.
+
+John McCarthy had a different intuition. He believed that a program should not be a set of instructions, but a \textbf{set of logical assertions}.
+
+McCarthy's core insight was that \textbf{computation is the process of simplifying a logical expression}. Instead of telling the computer \textit{how} to calculate a result, we should tell the computer \textit{what the result is}, and let the computer use the laws of logic to derive it.
+
+For the undergraduate student, the intuition here is the shift from \textit{Algorithm as a Sequence} to \textit{Algorithm as a Description}. This is the foundation of "Declarative Programming." When you write a SQL query or a Regex pattern, you are using McCarthy's intuition: you describe the "what," and the system figures out the "how."
+
+\section{Before}
+
+Before McCarthy, programming was dominated by the "Fortran mindset." To solve a problem, you had to visualize the exact sequence of state changes in the CPU.
+
+The naive approach looked like this:
+\begin{itemize}
+    \item \textbf{State Management:} You had to keep track of the "current state" of every variable in your head. "At step 5, $X$ is 10; at step 6, it becomes 11."
+    \item \textbf{Linear Thinking:} If you wanted to solve a recursive problem (like traversing a tree), you had to manually manage a "stack" of addresses in memory to remember where you had been.
+    \item \textbf{Rigid Control Flow:} You used \texttt{GOTO} statements to jump around the code. This created "spaghetti code," where the logic of the program was buried in a tangle of jumps.
+\end{itemize}
+
+The "naive" intuition was that the programmer's job was to be a \textit{micro-manager of the CPU}. This made it nearly impossible to express high-level concepts like "find all elements that satisfy this condition" without writing dozens of lines of tedious loop-and-index logic.
+
+\section{The Breakthrough}
+
+\paragraph{The Observation.}
+In the late 1950s, programming languages were designed around the machine's execution model: a sequence of state-changing instructions executed step by step. Every task---even one as natural as ``traverse a tree''---had to be decomposed into manual loops, explicit index variables, and tangled GOTO jumps, forcing the programmer to think like the CPU rather than like a mathematician. McCarthy noticed something his contemporaries overlooked: the problems AI needed to solve---symbolic reasoning, natural language parsing, logical inference---were \emph{not numerical} at all, and the step-by-step imperative model was a poor fit for expressing them. He observed that if both data and programs could be represented as \emph{lists}---symbolic structures that could examine and modify themselves---then recursion, not iteration, was the natural way to express computation, and code could be treated as data to be manipulated by other code. This observation was the key to the breakthrough because it provided a language in which AI programs could be written the way mathematicians \emph{think}: as self-referential definitions evaluated by logical rules, an insight that gave birth to Lisp, garbage collection, and the entire tradition of symbolic AI.
+
+McCarthy's "Aha!" moment was the creation of \textbf{Lisp} (LISt Processing). He realized that if he treated everything---both data and code---as a \textbf{List}, he could create a language that could manipulate its own structure.
+
+This led to three revolutionary leaps:
+
+\subsection{The Leap to Recursion}
+
+McCarthy popularized the use of \textbf{recursion} as the primary way to solve problems. Instead of using a loop to process a list, he defined the process as: "The result for this list is the result for the first element, plus the result for the \textit{rest of the list}."
+
+Consider calculating the length of a list. In an imperative language you would write:
+\begin{verbatim}
+len = 0
+for each element in list:
+    len = len + 1
+\end{verbatim}
+
+In McCarthy's recursive style, you write:
+\begin{verbatim}
+length(empty)  = 0
+length(list)   = 1 + length(rest of list)
+\end{verbatim}
+
+The second definition is not a sequence of steps---it is a \textit{logical statement}. It says: "The length of a list is one plus the length of the shorter list you get by removing the first element." The computer finds the answer by repeatedly applying this logical rule until it reaches the empty case.
+
+\subsection{The Leap to Homoiconicity (Code as Data)}
+
+In Lisp, a program is literally a list of lists. For example, the Lisp expression \texttt{(+ 1 2)} is a list containing the symbol \texttt{+} and the numbers 1 and 2. This means a Lisp program can write another Lisp program, or even modify itself while it is running. This is called \textbf{homoiconicity}.
+
+The intuition: If code is just data, then the "compiler" is just a function that takes a list and returns a more efficient list. This blurs the line between "programming" and "meta-programming"---writing code that writes code.
+
+\subsection{The Leap to Garbage Collection}
+
+Because Lisp created and destroyed thousands of small lists every second, managing memory manually (via \texttt{malloc} and \texttt{free}) became an impossible nightmare. McCarthy's solution was \textbf{Garbage Collection (GC)}.
+
+The intuition: The programmer should not be responsible for "cleaning up" memory. Instead, the system should periodically scan memory and reclaim any data that is no longer reachable. The algorithm is simple: start from a set of "root" references (global variables, the call stack), follow every pointer, and mark each piece of memory you reach. Anything not reached is garbage.
+
+\section{How It Works}
+
+\subsection{The $\lambda$-Calculus Connection}
+
+Lisp is essentially a practical implementation of the $\lambda$-calculus, a system developed by Alonzo Church. The core idea is the \textit{anonymous function} ($\lambda$-function).
+
+In $\lambda$-calculus, everything is a function. The expression $\lambda x. x + 1$ means "a function that takes $x$ and returns $x + 1$." McCarthy realized that by using this model, he could create a language that was mathematically pure---no hidden state, no implicit side effects, just functions transforming inputs into outputs.
+
+\subsection{Symbolic vs. Numeric Computation}
+
+Most languages of the time were "numeric"---they were designed to crunch numbers. McCarthy designed Lisp for \textbf{symbolic computation}.
+
+A symbol in Lisp is not a number; it is a name. This allows for the creation of "association lists" (ALists), where you can map a symbol (e.g., \texttt{Apple}) to a property (e.g., \texttt{Red}). This is the technical ancestor of the "Dictionary" (Hash Map) used in almost every modern language.
+
+\subsection{The "Eval" Loop}
+
+The most critical function in Lisp is \texttt{(eval)}. \texttt{(eval)} takes a list of symbols and "executes" it. Because \texttt{(eval)} exists, Lisp programs can generate new code on the fly and then execute it. This is the basis for "Macros"---the ability to define new language constructs within the language itself.
+
+For example, if your language lacks a \texttt{while} loop, you can write a macro that transforms a \texttt{while} expression into the underlying recursive function calls. You are not just programming \textit{in} the language; you are programming \textit{on} the language.
+
+
+\section{Tools and Systems}
+McCarthy's tools transformed both AI and programming:
+
+\textbf{LISP (1958).} The first functional programming language, introducing recursion, garbage collection, and programs-as-data (homoiconicity).
+
+\textbf{The Lisp Interpreter.} McCarthy wrote the first LISP interpreter in LISP itself---the first demonstration of metacircular evaluation.
+
+\textbf{The Advice Taker (1959).} The first design for a knowledge-based AI system, the intellectual ancestor of expert systems.
+\subsection{See Also}
+The following chapters explore related ideas:
+\begin{itemize}
+    \item \textbf{\hyperref[chap:1978_floyd]{1978\_floyd}} --- Floyd's semantics formalize the programs McCarthy described
+    \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's axiomatic semantics formalize McCarthy's proof techniques
+\end{itemize}
+
+\section{Impact Today}
+
+You might not know Lisp, but you use McCarthy's intuitions every day.
+
+\subsection{The "Hidden" Lisp in Your Code}
+
+Every time you use a \textbf{lambda function} in Python (\texttt{lambda x: x*x}) or a \textbf{map/filter/reduce} operation in JavaScript, you are using a direct descendant of McCarthy's $\lambda$-calculus. The idea that functions can be passed as arguments to other functions (higher-order functions) originated with Lisp.
+
+\subsection{Automatic Memory Management}
+
+If you've ever wondered why you don't have to manually delete objects in Java, C\#, or Go, the answer is McCarthy. The "Garbage Collector" is one of the most complex pieces of software in existence, but its \textit{intuition} is simple: "If I can't find a way to get to this piece of data, it must be trash." Every major language runtime (the JVM, the V8 engine, the Go runtime) includes a garbage collector that traces its lineage to McCarthy's original implementation.
+
+\subsection{The Declarative Web}
+
+The shift toward "declarative" UI frameworks (like React) is a return to the McCarthy intuition. In React, you don't tell the browser to "remove the button and add a text field"; you describe the \textit{state} of the UI, and the framework "evaluates" that state to update the screen.
+
+
+\section{Turing Award Lecture: ``Generality in Artificial Intelligence''}
+
+McCarthy explored why AI programs suffer from a lack of generality, noting that small program modifications often require complete rewrites starting with data structures. He discussed the challenge of representing common sense knowledge and reasoning about partial information. He proposed circumscription as a formal method for default reasoning. He admitted the problem of generality in AI was overambitious for a single lecture but argued it remained the central unsolved challenge for artificial intelligence.
+\section{Exercises}
+
+To develop the "McCarthy Intuition," try these exercises:
+
+\begin{enumerate}
+    \item \textbf{The Recursion Rewrite:} Take a simple \texttt{for} loop that sums the numbers from 1 to 100. Now, try to write it as a recursive function: \texttt{Sum(N) = N + Sum(N-1)}. Notice how the recursive version describes \textit{what} the sum is, while the loop describes \textit{how} to add them. Which one feels more like a mathematical definition? Which one is easier to prove correct?
+    \item \textbf{The "Code as Data" Puzzle:} Imagine a language where you can treat a function as a variable. Write a pseudo-code function \texttt{ApplyTwice(function, value)} that takes another function as an argument and applies it to the value twice. For example, if the function is \texttt{Square}, \texttt{ApplyTwice(Square, 3)} should return 81. This is the heart of "Higher-Order Functions."
+    \item \textbf{The GC Simulation:} Imagine your computer's memory is a grid of boxes. Some boxes have "pointers" (arrows) to other boxes. You start at the "Root" box. Any box you can reach by following arrows is "Alive." Any box that cannot be reached is "Trash." Draw a small network of 5 boxes with a few arrows. Now, remove one arrow. Which boxes just became "Trash"?
+    \item \textbf{The Macro Exercise:} Think of a language feature you wish your favorite language had (e.g., a "safe division" operator that returns \texttt{null} instead of crashing on division by zero). Describe how you would implement this as a macro. What would the macro transform the input code into?
+\end{enumerate}
+
+\paragraph{Philosophical Context.}
+
+John McCarthy believed that if we could create a language that perfectly mirrored the way humans reason, we could solve any intellectual problem. He didn't see Lisp as just a "tool for AI," but as a way to explore the limits of thought itself.
+
+He challenged the idea that computers were just "fast calculators." To McCarthy, a computer was a "symbol processor"---a machine that could manipulate meanings, reason about logic, and discover new truths. His legacy is the reminder that the most powerful part of a computer is not its clock speed, but the expressive power of the language we use to communicate with it.
+
+McCarthy's insight that computation can be modeled as the evaluation of logical expressions was fundamentally correct and has been absorbed into every modern language. Recursion as a control structure, garbage collection as automatic memory management, and first-class functions (lambdas, closures) are now standard in Python, JavaScript, Go, and Rust. Homoiconicity (code as data) lives on in macros (Elixir, Rust) and metaprogramming capabilities across modern ecosystems. For an undergraduate, McCarthy's legacy is visible every time they use a \texttt{lambda} or trust the runtime to reclaim memory---ideas that seemed radical in 1960 are now invisible conveniences.
+
+
+\subsection{Try This: Implement a Lisp Interpreter}
+Write a minimal Lisp interpreter in Python that supports: atom, car, cdr, cons, eq, cond, and lambda expressions. Start with the 9 primitive functions McCarthy defined in his 1960 paper. Test it by evaluating \texttt{(car (cdr (quote (a b c))))} and \texttt{((lambda (x) (cons x (quote ()))) (quote a))}.
+
+\paragraph{What McCarthy Got Wrong.}
+
+\textbf{Lisp was too slow for production use.} McCarthy's Lisp was elegant and powerful, but its dynamic typing and garbage collection made it orders of magnitude slower than Fortran for numerical computation. This limited Lisp's adoption to AI research and prevented it from becoming a general-purpose language for decades.
+
+\textbf{The ``frame problem'' was harder than McCarthy anticipated.} McCarthy's 1969 paper ``Programs with Common Sense'' proposed a solution to the frame problem (how to represent what does \textit{not} change when an action occurs). The problem turned out to be much harder than McCarthy's proposal addressed, and it remains a central challenge in AI.
+
+\textbf{Symbolic AI dominated too long.} McCarthy's vision of AI as symbolic reasoning---manipulating logical formulas and knowledge bases---dominated the field for thirty years and delayed the development of statistical and neural approaches. The ``AI winters'' of the 1970s and 1990s were partly caused by the limitations of the symbolic paradigm McCarthy championed.
+
+\subsection{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{mccarthy1960}
+McCarthy, J.\ (1960). Recursive functions of symbolic expressions and their computation by machine, Part I. \textit{Communications of the ACM}, 3(4), 184--195.
+
+\bibitem{mccarthy1987}
+McCarthy, J.\ (1987). Generality in artificial intelligence. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{mccarthy1969}
+McCarthy, J.\ (1969). Programs with common sense. In \textit{Proceedings of the Third International Joint Conference on Artificial Intelligence}, 409--418.
+
+\bibitem{abelson1985}
+Abelson, H., \& Sussman, G.\ J.\ (1985). \textit{Structure and Interpretation of Computer Programs}. MIT Press.
+
+\bibitem{steele1984}
+Steele, G.\ L.\ (1984). \textit{Common Lisp: The Language} (1st ed.). Digital Press.
+
+\bibitem{norvig2023}
+Norvig, P.\ (2023). \textit{Paradigms of Artificial Intelligence Programming}. Morgan Kaufmann.
+
+\bibitem{church1941}
+Church, A.\ (1941). \textit{The Calculi of Lambda-Conversion}. Princeton University Press.
+
+\end{thebibliography}
+
+\index{LISP}
+\index{time-sharing}
+\index{formal verification}
+
+\section{Open Questions}
+
+McCarthy's dream of a language for symbolic AI---manipulating logical expressions rather than numbers---remains tantalizingly incomplete. The integration of symbolic reasoning with neural networks (neurosymbolic AI) is an active frontier, aiming to combine the pattern-matching power of deep learning with the rigorous, interpretable logic of McCarthy's vision. An undergraduate could build a tiny Lisp interpreter in Python, implementing \texttt{eval}, garbage collection, and a simple macro system to see firsthand how code-as-data works.
