@@ -12,7 +12,7 @@ Imagine two millionaires who want to know who is richer. They are standing on a 
 
 Andrew Yao proved that the intuitive answer is wrong. His core intuition was that \textbf{two parties can jointly compute any function of their private inputs, learning only the output and nothing else}. This is "Secure Multi-Party Computation" (MPC).
 
-For the undergraduate student, the intuition is this: \textbf{Privacy is not an obstacle to computation; it is an additional constraint that can be satisfied with the right protocol}. Yao taught us that we can build systems that compute on data without ever seeing the data itself.
+The relevant observation is: \textbf{Privacy is not an obstacle to computation; it is an additional constraint that can be satisfied with the right protocol}. Yao established that one can build systems that compute on data without ever seeing the data itself.
 
 \section{Before}
 
@@ -32,9 +32,9 @@ The naive intuition was that computation inherently requires access to the data.
 \section{The Breakthrough}
 
 \paragraph{The Observation.}
-Cryptographers and computer scientists widely believed that to compute on data, you must see the data — a trusted third party was the only way to compute across private inputs. Yao, studying communication complexity and pseudorandomness, noticed a crack in this assumption: if a Boolean circuit could be evaluated using encrypted wire labels, then two parties could step through a computation without ever exchanging their raw inputs. The key insight was that the circuit's structure is public; only the truth values of the wires need to be hidden. This observation gave birth to garbled circuits and the entire field of secure multi-party computation.
+Cryptographers and computer scientists widely believed that to compute on data, one must see the data — a trusted third party was the only way to compute across private inputs. Yao, studying communication complexity and pseudorandomness, noticed a crack in this assumption: if a Boolean circuit could be evaluated using encrypted wire labels, then two parties could step through a computation without ever exchanging their raw inputs. The key insight was that the circuit's structure is public; only the truth values of the wires need to be hidden. This observation gave birth to garbled circuits and the entire field of secure multi-party computation.
 
-Yao's "Aha!" moment was the invention of \textbf{Garbled Circuits}, a technique that allows two parties to evaluate a Boolean circuit without either party learning the other's inputs.
+Yao's key insight was the invention of \textbf{Garbled Circuits}, a technique that allows two parties to evaluate a Boolean circuit without either party learning the other's inputs.
 
 The protocol works as follows:
 \begin{enumerate}
@@ -131,7 +131,7 @@ Yao surveyed the connections between computational complexity, cryptography, and
 To develop the "Yao Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Shared Secret:} Design a scheme where you split a secret number into three "shares" such that any two shares can reconstruct the secret, but a single share reveals nothing. This is the intuition behind secret sharing (Shamir's scheme), which is used in Yao's protocols.
+    \item \textbf{The Shared Secret:} Design a scheme where one splits a secret number into three "shares" such that any two shares can reconstruct the secret, but a single share reveals nothing. This is the intuition behind secret sharing (Shamir's scheme), which is used in Yao's protocols.
     \item \textbf{The Millionaires' Problem by Hand:} With a friend, simulate the garbled circuit protocol for $x = 4$ and $y = 7$ on paper. Draw the comparison circuit (about 10 gates). Assign random "keys" to each wire. Simulate Bob's evaluation. Notice that Bob never sees the actual wire values---only encrypted keys.
     \item \textbf{The Communication Lower Bound:} Consider the problem where Alice has a set of numbers, Bob has another set, and they want to know if there is any overlap. How many bits must they exchange? Prove a lower bound. Compare it to the trivial solution (Alice sends her entire set). How does Yao's approach change the tradeoff?
     \item \textbf{The Oblivious Transfer Simulation:} Design a physical protocol using envelopes and paper for Oblivious Transfer. Alice puts two keys in two envelopes, one labeled "0" and one labeled "1." Bob takes the envelope corresponding to his bit. How does this prevent Alice from learning which envelope Bob took? What prevents Bob from opening both envelopes?
@@ -139,11 +139,11 @@ To develop the "Yao Intuition," try these exercises:
 
 \paragraph{Philosophical Context.}
 
-Andrew Yao's work challenges a fundamental assumption: that to compute on data, you must see it. His protocols show that computation and privacy are not in conflict---they can coexist.
+Andrew Yao's work challenges a fundamental assumption: that to compute on data, one must see it. His protocols show that computation and privacy are not in conflict---they can coexist.
 
-In a world of increasing data breaches, surveillance, and corporate data hoarding, Yao's insights point toward a different future: one where organizations can collaborate on data without concentrating it. He showed that the "trusted third party" is not a necessary evil; it is a design choice we can transcend with mathematics.
+In a world of increasing data breaches, surveillance, and corporate data hoarding, Yao's insights point toward a different future: one where organizations can collaborate on data without concentrating it. He showed that the "trusted third party" is not a necessary evil; it is a design choice one can transcend with mathematics.
 
-His legacy is the idea that privacy is not a barrier to computation, but a property we can engineer into our systems from the ground up.
+His legacy is the idea that privacy is not a barrier to computation, but a property one can engineer into our systems from the ground up.
 
 Yao's garbled circuits were theoretically correct and remain a foundational building block of modern cryptography. The core protocol has been extended with more efficient variants (e.g., the ``free-XOR'' optimization, half-gates) and applied in production systems for privacy-preserving analytics. Modern developments like fully homomorphic encryption (FHE) go beyond Yao's two-party model to compute on encrypted data without any interaction, though at far higher cost. For an undergraduate student, Yao's work demonstrates that \textbf{seemingly impossible problems can yield to careful mathematical reasoning}, and that privacy and utility are not a zero-sum tradeoff.
 
@@ -157,4 +157,4 @@ Implement Yao's principle of simulation: compare a deterministic algorithm to a 
 
 \section{Open Questions}
 
-The most pressing open questions in secure computation center on efficiency: can MPC protocols be made fast enough for real-time applications like private web search or video analytics? The current research frontier focuses on lowering the overhead of generic MPC through techniques like function secret sharing, interactive proofs, and fully homomorphic encryption---though each approach imposes different tradeoffs in communication, computation, and trust assumptions. A related challenge is post-quantum secure computation: most existing MPC protocols rely on cryptographic primitives that would be broken by a large-scale quantum computer. An undergraduate researcher could contribute by implementing a small garbled-circuit protocol from scratch (e.g., for the millionaires' problem), measuring its performance, and then applying one known optimization---such as the ``free-XOR'' trick or half-gates---to observe the concrete speedup. This hands-on project would reveal the gap between the beautiful theory Yao gave us and the engineering required to make it practical.
+The most pressing open questions in secure computation center on efficiency: can MPC protocols be made fast enough for real-time applications like private web search or video analytics? The current research frontier focuses on lowering the overhead of generic MPC through techniques like function secret sharing, interactive proofs, and fully homomorphic encryption---though each approach imposes different tradeoffs in communication, computation, and trust assumptions. A related challenge is post-quantum secure computation: most existing MPC protocols rely on cryptographic primitives that would be broken by a large-scale quantum computer. An undergraduate researcher could contribute by implementing a small garbled-circuit protocol from scratch (e.g., for the millionaires' problem), measuring its performance, and then applying one known optimization---such as the ``free-XOR'' trick or half-gates---to observe the concrete speedup. This hands-on project would reveal the gap between the beautiful theory Yao gave one and the engineering required to make it practical.

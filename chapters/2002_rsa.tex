@@ -20,7 +20,7 @@ Rivest, Shamir, and Adleman showed that one does. Their RSA algorithm, published
 
 \section{Before}
 
-Before public-key cryptography, all practical encryption systems were \textbf{symmetric}: the same key used to encrypt was also used to decrypt. This created a chicken-and-egg problem: to communicate securely, you first needed to communicate securely to share the key.
+Before public-key cryptography, all practical encryption systems were \textbf{symmetric}: the same key used to encrypt was also used to decrypt. This created a chicken-and-egg problem: to communicate securely, one first needed to communicate securely to share the key.
 
 The standard solutions all had fatal limitations:
 
@@ -28,7 +28,7 @@ The standard solutions all had fatal limitations:
 
 \textbf{Trusted third parties.} Kerberos, developed at MIT in the 1980s, used a central ``key distribution center'' that issued temporary session keys. This worked within a single organization but required a trusted server for every pair of communicating parties. Two strangers on the internet could not use Kerberos without first agreeing on a trusted server.
 
-\textbf{The key distribution bottleneck.} Even within a single organization, managing keys was a nightmare. A company with 1,000 employees needed $\binom{1000}{2} = 499{,}500$ unique pairwise keys. Every new employee required 999 new keys. Every departure required 999 key revocations. The administrative overhead grew quadratically.
+\textbf{The key distribution bottleneck.} Even within a single organization, managing keys was a difficult process. A company with 1,000 employees needed $\binom{1000}{2} = 499{,}500$ unique pairwise keys. Every new employee required 999 new keys. Every departure required 999 key revocations. The administrative overhead grew quadratically.
 
 The state of the art in 1976 was best illustrated by the experience of MIT's Project Athena, which was trying to build a secure network for 10,000 users. The team estimated that key distribution alone---the logistics of generating, distributing, storing, and revoking keys---would consume more resources than the actual computing. The key distribution problem was not a minor inconvenience; it was the central bottleneck that prevented secure communication from scaling.
 
@@ -48,7 +48,7 @@ This asymmetry is not merely a practical observation---it is a conjecture that h
 
 \paragraph{The Construction.}
 
-The RSA algorithm uses this asymmetry, combined with Euler's theorem from number theory, to create a \textbf{trapdoor one-way function}: a function that is easy to compute but hard to invert \textit{unless you know a secret} (the ``trapdoor'').
+The RSA algorithm uses this asymmetry, combined with Euler's theorem from number theory, to create a \textbf{trapdoor one-way function}: a function that is easy to compute but hard to invert \textit{unless one knows a secret} (the ``trapdoor'').
 
 Here is the construction:
 
@@ -178,7 +178,7 @@ The key size growth is driven by improvements in factoring algorithms and comput
 
 \subsection{HTTPS and TLS}
 
-Every time you visit a website with HTTPS, RSA (or its elliptic-curve variant) is involved in establishing the secure connection. The process works as follows:
+Every time one visits a website with HTTPS, RSA (or its elliptic-curve variant) is involved in establishing the secure connection. The process works as follows:
 \begin{enumerate}
     \item The server sends its X.509 certificate, containing its RSA public key, signed by a Certificate Authority.
     \item The browser verifies the certificate's signature using the CA's public key.
@@ -191,11 +191,11 @@ Over 80\% of web traffic is now encrypted, thanks to the foundations laid by RSA
 
 \subsection{Code Signing and Software Distribution}
 
-When you install an update on your phone or computer, the update is signed with the developer's private key (using RSA or ECDSA). Your device verifies the signature using the developer's public key. This prevents an attacker from distributing malicious code disguised as a legitimate update.
+When one install an update on your phone or computer, the update is signed with the developer's private key (using RSA or ECDSA). Your device verifies the signature using the developer's public key. This prevents an attacker from distributing malicious code disguised as a legitimate update.
 
 \subsection{Cryptocurrencies and Blockchain}
 
-Cryptocurrencies use digital signatures (a direct application of RSA's asymmetric model, typically with elliptic-curve variants) to authorize transactions. When you sign a Bitcoin transaction, you are using the same asymmetric principle that Rivest, Shamir, and Adleman introduced.
+Cryptocurrencies use digital signatures (a direct application of RSA's asymmetric model, typically with elliptic-curve variants) to authorize transactions. When one sign a Bitcoin transaction, one is using the same asymmetric principle that Rivest, Shamir, and Adleman introduced.
 
 \subsection{The Post-Quantum Challenge}
 
@@ -219,7 +219,7 @@ The lecture was partly a detective story. Rivest described how he had spent mont
 \section{Exercises}
 
 \begin{enumerate}
-    \item \textbf{The Small-Scale RSA.} Take $p = 5$ and $q = 11$. Compute $n = 55$, $\phi(n) = 40$. Choose $e = 3$ (coprime to 40). Compute $d = 27$ (since $3 \times 27 = 81 = 2 \times 40 + 1$). Encrypt $M = 13$: $C = 13^3 \bmod 55 = 2197 \bmod 55 = 52$. Decrypt: $M = 52^{27} \bmod 55 = 13$. You have just implemented RSA.
+    \item \textbf{The Small-Scale RSA.} Take $p = 5$ and $q = 11$. Compute $n = 55$, $\phi(n) = 40$. Choose $e = 3$ (coprime to 40). Compute $d = 27$ (since $3 \times 27 = 81 = 2 \times 40 + 1$). Encrypt $M = 13$: $C = 13^3 \bmod 55 = 2197 \bmod 55 = 52$. Decrypt: $M = 52^{27} \bmod 55 = 13$. One has just implemented RSA.
 
     \item \textbf{The Factoring Challenge.} Time how long it takes to factor numbers of increasing size using Python's \texttt{sympy.factorint}: 10 digits, 20 digits, 50 digits. The time grows rapidly. Extrapolate: factoring a 617-digit (2048-bit) RSA modulus would take longer than the age of the universe on current hardware.
 
@@ -265,4 +265,4 @@ Implement RSA encryption in Python without any cryptography libraries. Use \text
 
 \section{Open Questions}
 
-The elephant in the room is quantum computing: Shor's algorithm factors integers in polynomial time, which would completely break RSA, so the community is racing to standardize and deploy post-quantum public-key cryptography based on lattices, codes, or isogenies. Beyond quantum threats, open questions remain about side-channel attacks---can we build implementations that leak zero information through timing, power, or electromagnetic emissions? The research frontier also includes ``tight security reductions'': many real-world RSA-based protocols lack proofs that match their concrete parameters, meaning we may be using oversized keys out of an abundance of caution. An undergraduate could contribute by implementing a small RSA key-generation and encryption system in Python, then mounting a timing attack on a naive modular exponentiation---and finally implementing constant-time exponentiation to see how hard it is to plug the leak. This exercise connects the beautiful mathematics of RSA to the gritty reality that the ``hardness of factoring'' assumption is only as strong as its least careful implementation.
+The elephant in the room is quantum computing: Shor's algorithm factors integers in polynomial time, which would completely break RSA, so the community is racing to standardize and deploy post-quantum public-key cryptography based on lattices, codes, or isogenies. Beyond quantum threats, open questions remain about side-channel attacks---can one builds implementations that leak zero information through timing, power, or electromagnetic emissions? The research frontier also includes ``tight security reductions'': many real-world RSA-based protocols lack proofs that match their concrete parameters, meaning one may be using oversized keys out of an abundance of caution. An undergraduate could contribute by implementing a small RSA key-generation and encryption system in Python, then mounting a timing attack on a naive modular exponentiation---and finally implementing constant-time exponentiation to see how hard it is to plug the leak. This exercise connects the beautiful mathematics of RSA to the gritty reality that the ``hardness of factoring'' assumption is only as strong as its least careful implementation.

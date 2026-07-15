@@ -11,24 +11,24 @@
 
 Many computer scientists fall into two camps: the theorists who prove theorems about abstract machines, and the practitioners who build compilers and databases. Alfred Aho and Jeffrey Ullman rejected this divide. Their core intuition was that \textbf{the deepest theory produces the most practical tools}.
 
-The theory of formal languages and automata is not an ivory-tower exercise. It tells you exactly how to build a parser. The theory of relational algebra is not abstract mathematics; it tells you exactly how to optimize a SQL query. For Aho and Ullman, understanding the theory \textit{is} the practical skill.
+The theory of formal languages and automata is not an ivory-tower exercise. It tells one exactly how to build a parser. The theory of relational algebra is not abstract mathematics; it tells one exactly how to optimize a SQL query. For Aho and Ullman, understanding the theory \textit{is} the practical skill.
 
-For the undergraduate student, the intuition is this: \textbf{The theory you learn in your "hard" CS courses is power}. Aho and Ullman taught us that the mathematical foundations of computing---automata, formal languages, graph algorithms, data structures---are not obstacles to be endured on the way to "real" programming. They are the tools that make real programming possible.
+The key intuition is: \textbf{The theory one learns in your "hard" CS courses is power}. Aho and Ullman demonstrated that the mathematical foundations of computing---automata, formal languages, graph algorithms, data structures---are not obstacles to be endured on the way to "real" programming. They are the tools that make real programming possible.
 
 \section{Before}
 
 Before Aho and Ullman systematized the teaching of compiler construction, learning to build a compiler was an oral tradition.
 
-In the 1960s, if you wanted to build a compiler:
+In the 1960s, if one wanted to build a compiler:
 \begin{itemize}
-    \item You read the source code of an existing compiler and tried to understand how it worked.
+    \item The reader the source code of an existing compiler and tried to understand how it worked.
     \item You apprenticed under someone who had built one before.
-    \item You learned by trial and error, with no theoretical framework to guide you.
+    \item One learned by trial and error, with no theoretical framework to guide you.
 \end{itemize}
 
 The process was slow, error-prone, and the results were often fragile. Every compiler was a unique artifact, built with bespoke techniques that could not be easily applied to the next project.
 
-The naive intuition was that compiler construction was a "black art"---something you learned through experience, not from a book. Aho and Ullman showed that the process could be analyzed, systematized, and taught.
+The naive intuition was that compiler construction was a "black art"---something one learned through experience, not from a book. Aho and Ullman showed that the process could be analyzed, systematized, and taught.
 
 \section{The Breakthrough}
 
@@ -104,7 +104,7 @@ The tools \texttt{lex} (a lexical analyzer generator) and \texttt{yacc} (a parse
 
 \subsection{Modern Compiler Infrastructure}
 
-LLVM and GCC, the dominant compiler frameworks, follow the phase structure the Dragon Book established. When you compile a C++ program, it passes through lexical analysis, syntax analysis, optimization, and code generation---exactly as Aho and Ullman described.
+LLVM and GCC, the dominant compiler frameworks, follow the phase structure the Dragon Book established. When one compile a C++ program, it passes through lexical analysis, syntax analysis, optimization, and code generation---exactly as Aho and Ullman described.
 
 
 \paragraph{What Aho and Ullman Got Wrong.}
@@ -151,7 +151,7 @@ Alfred Aho and Jeffrey Ullman performed a great service to computer science: the
 
 This act of crystallization is one of the most important contributions a scientist can make. It transforms a field from a craft---learned through apprenticeship---into a science---learned through systematic study. Aho and Ullman built the textbooks that built the computer science profession.
 
-The compiler techniques systematized by Aho and Ullman---finite automata for lexical analysis, context-free grammars for parsing, and the phase structure of compilation---have held up completely and remain the standard approach taught worldwide. Modern developments include \textbf{LLVM}, which replaced the monolithic compiler with a modular, retargetable infrastructure, and \textbf{just-in-time compilation} used in Java and JavaScript engines for adaptive optimization. For an undergraduate, Aho and Ullman's greatest lesson is that theory and practice are deeply intertwined: the automata theory you learn in class directly translates into the tools (lex, yacc, ANTLR) used to build real compilers. This fusion of mathematical rigor with practical engineering is the hallmark of their monumental contribution.
+The compiler techniques systematized by Aho and Ullman---finite automata for lexical analysis, context-free grammars for parsing, and the phase structure of compilation---have held up completely and remain the standard approach taught worldwide. Modern developments include \textbf{LLVM}, which replaced the monolithic compiler with a modular, retargetable infrastructure, and \textbf{just-in-time compilation} used in Java and JavaScript engines for adaptive optimization. For an undergraduate, Aho and Ullman's greatest lesson is that theory and practice are deeply intertwined: the automata theory one learns in class directly translates into the tools (lex, yacc, ANTLR) used to build real compilers. This fusion of mathematical rigor with practical engineering is the hallmark of their monumental contribution.
 
 
 \subsection{Try This: Type Inference}

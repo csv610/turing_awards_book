@@ -12,13 +12,13 @@ In the early 1970s, connecting computers was a niche activity for researchers. T
 
 His core intuition was that \textbf{a network's value comes from the connections between devices, not from the devices themselves}. A computer alone is useful. Two connected computers are more than twice as useful. A thousand connected computers are exponentially more valuable than a thousand isolated ones. This became known as Metcalfe's Law: the value of a network is proportional to the square of the number of its users ($V \propto n^2$).
 
-For the undergraduate student, the intuition is this: \textbf{Build systems that enable connections}. Metcalfe taught us that the most important feature of any technology is not its individual capabilities but its ability to connect to other technologies.
+The important point is: \textbf{Build systems that enable connections}. Metcalfe demonstrated that the most important feature of any technology is not its individual capabilities but its ability to connect to other technologies.
 
 \section{Before}
 
 Before Ethernet, connecting multiple computers in the same building was expensive and complex.
 
-The standard approach was a "star network": each computer was connected to a central switch or mainframe via a dedicated cable. For $N$ computers, you needed $N$ cables and a switch with $N$ ports. If you wanted redundancy, you needed multiple switches and more cables. The cost grew linearly with the number of connections, but the complexity grew faster.
+The standard approach was a "star network": each computer was connected to a central switch or mainframe via a dedicated cable. For $N$ computers, one needed $N$ cables and a switch with $N$ ports. If one wanted redundancy, one needed multiple switches and more cables. The cost grew linearly with the number of connections, but the complexity grew faster.
 
 A more flexible alternative was "token ring": a single cable formed a loop through all computers. But token ring was fragile---if one computer failed or the cable was broken at any point, the entire network went down.
 
@@ -129,8 +129,8 @@ To develop the "Metcalfe Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The Collision Simulation:} Simulate five computers sharing an Ethernet segment. Each computer generates a packet at a random time. If two packets collide, both wait a random time before retransmitting. Measure the throughput as a function of load. At what load does the network saturate?
-    \item \textbf{The Network Effect Analysis:} Pick a social network or platform you use. List its features. Which features become more valuable as more people join? Which features are independent of network size? Quantify the "value per user" as a function of the total user base.
-    \item \textbf{The Switch vs. Hub Experiment:} If you have access to a network switch and a network hub (or can simulate them), measure the throughput of a network under load with each device. Explain the difference in terms of collision domains and full-duplex capability.
+    \item \textbf{The Network Effect Analysis:} Pick a social network or platform one uses. List its features. Which features become more valuable as more people join? Which features are independent of network size? Quantify the "value per user" as a function of the total user base.
+    \item \textbf{The Switch vs. Hub Experiment:} If one has access to a network switch and a network hub (or can simulate them), measure the throughput of a network under load with each device. Explain the difference in terms of collision domains and full-duplex capability.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}

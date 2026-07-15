@@ -12,7 +12,7 @@ In the early days of programming languages, a language was whatever the compiler
 
 Naur understood that a language specification is a contract between the language designer, the compiler writer, and the programmer. If the contract is ambiguous, everyone suffers. The compiler writer does not know what to implement. The programmer does not know what to expect. The language fragmentizes into incompatible dialects.
 
-For the undergraduate student, the intuition is this: \textbf{Precision in specification is not pedantry; it is the foundation of reliable software}. Naur taught us that writing a clear, formal definition of a system is as important as writing the system itself.
+The essential insight is: \textbf{Precision in specification is not pedantry; it is the foundation of reliable software}. Naur established that writing a clear, formal definition of a system is as important as writing the system itself.
 
 \section{Before}
 
@@ -110,7 +110,7 @@ The Unicode standard, which defines the encoding of every character used in huma
 
 \paragraph{What Naur Got Wrong.}
 
-\textbf{``Programming as theory building'' was too philosophical.} Naur's insight that programming involves building a mental theory of the problem domain was profound but difficult to operationalize. Without concrete methods for capturing, transferring, or verifying these theories, the idea remained more philosophical than practical. Software engineering needed more actionable frameworks---like design patterns, test-driven development, and agile methodologies---to manage the theory-building process.
+\textbf{``Programming as theory building'' was too philosophical.} Naur's insight that programming involves building a mental theory of the problem domain was significant but difficult to operationalize. Without concrete methods for capturing, transferring, or verifying these theories, the idea remained more philosophical than practical. Software engineering needed more actionable frameworks---like design patterns, test-driven development, and agile methodologies---to manage the theory-building process.
 
 \textbf{BNF captured syntax but not semantics.} Naur's work on formal language specifications focused heavily on syntax via BNF grammars, but the harder problem of specifying semantics---what programs actually \textit{do}---remained largely unaddressed. The ALGOL 60 report's semantic gaps led to divergent implementations across compilers, demonstrating that syntactic precision alone was insufficient for true language portability.
 
@@ -142,13 +142,13 @@ To develop the "Naur Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The BNF Exercise:} Write a BNF grammar for a simple language that only supports arithmetic with addition and multiplication, using parentheses for grouping. Generate a valid expression from your grammar. Then try to write an expression that your grammar does not accept.
-    \item \textbf{The Ambiguity Hunt:} Look at the specification of a language you know (e.g., Python's documentation for the \texttt{with} statement). Is there any ambiguity? Can you think of a program that would be valid under one interpretation and invalid under another?
+    \item \textbf{The Ambiguity Hunt:} Look at the specification of a language one knows (e.g., Python's documentation for the \texttt{with} statement). Is there any ambiguity? Can one thinks of a program that would be valid under one interpretation and invalid under another?
     \item \textbf{The Feature Creep Analysis:} Pick a language that has added many features over time (like C++). Compare the size of its original specification to the current one. What features account for the growth? How does this relate to Naur's observation about complexity?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-Peter Naur was a philosopher of programming as much as a practitioner. He believed that the act of writing a precise specification is a form of thinking---it forces you to confront and resolve ambiguities that would otherwise remain hidden.
+Peter Naur was a philosopher of programming as much as a practitioner. He believed that the act of writing a precise specification is a form of thinking---it forces one to confront and resolve ambiguities that would otherwise remain hidden.
 
 He also warned against the "intuitive" approach to programming language design, where features are added based on what "feels right" without formal analysis. He showed that without a formal specification, a language is not a language at all---it is just a collection of compiler quirks. His insistence on precision, formality, and completeness elevated programming language design from a craft to an engineering discipline.
 

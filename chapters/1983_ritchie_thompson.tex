@@ -9,9 +9,9 @@
 
 \section{The Problem}
 
-In the 1970s, every new computer required its own operating system written from scratch in assembly language. If you bought an IBM mainframe, you got IBM's operating system---written in IBM assembly, tied to IBM's instruction set, usable only on IBM hardware. If you bought a DEC minicomputer, you started over. The process of writing a new operating system took years, required specialized hardware expertise, and produced software that was obsolete the moment the hardware changed.
+In the 1970s, every new computer required its own operating system written from scratch in assembly language. If one bought an IBM mainframe, one got IBM's operating system---written in IBM assembly, tied to IBM's instruction set, usable only on IBM hardware. If one bought a DEC minicomputer, you started over. The process of writing a new operating system took years, required specialized hardware expertise, and produced software that was obsolete the moment the hardware changed.
 
-The specific challenge Dennis Ritchie and Ken Thompson confronted was: \textbf{Can you write an operating system in a language that compiles to any machine?} If the OS is written in a high-level language rather than assembly, you can move it to a new computer by simply recompiling it. The installed base of software---compilers, editors, utilities---comes along for free.
+The specific challenge Dennis Ritchie and Ken Thompson confronted was: \textbf{Can one writes an operating system in a language that compiles to any machine?} If the OS is written in a high-level language rather than assembly, one can move it to a new computer by simply recompiling it. The installed base of software---compilers, editors, utilities---comes along for free.
 
 Their answer was UNIX, written in the C programming language. C was high-level enough to express complex logic concisely, yet low-level enough to manipulate memory, manage interrupts, and control hardware directly. UNIX and C were developed together at Bell Labs in the early 1970s, each enabling the other. The 1983 Turing Award recognized this contribution, which launched the era of portable operating systems and made UNIX the foundation of modern computing.
 
@@ -25,7 +25,7 @@ Before UNIX, operating systems were monolithic, hardware-specific, and non-porta
 
 \textbf{Monolithic design.} Operating systems of the era were enormous, undifferentiated masses of code. Multics, the most ambitious OS project of the 1960s, contained hundreds of thousands of lines of assembly. No single person could understand the whole system. Bugs in one subsystem could crash unrelated parts of the system with no obvious connection.
 
-\textbf{No tools for building tools.} The compiler, assembler, linker, and editor were all written in assembly and tied to the same machine. You could not use a compiler from one machine to build software on another. Every machine was an island.
+\textbf{No tools for building tools.} The compiler, assembler, linker, and editor were all written in assembly and tied to the same machine. One could not use a compiler from one machine to build software on another. Every machine was an island.
 
 \section{The Breakthrough: C and UNIX}
 
@@ -37,7 +37,7 @@ Dennis Ritchie created C from its predecessor B (itself descended from BCPL) by 
 
 \textbf{Types and structures.} C introduced \texttt{int}, \texttt{char}, \texttt{float}, \texttt{double}, and the ability to group variables into structures. This allowed programmers to model complex data---file descriptors, process control blocks, directory entries---as structured records rather than raw byte arrays.
 
-\textbf{Pointers and address arithmetic.} C allowed programmers to take the address of any variable, dereference it, and perform arithmetic on pointers. This is what made C suitable for systems programming: you can access memory at arbitrary addresses, manipulate hardware registers, and implement data structures like linked lists and hash tables directly in memory.
+\textbf{Pointers and address arithmetic.} C allowed programmers to take the address of any variable, dereference it, and perform arithmetic on pointers. This is what made C suitable for systems programming: one can access memory at arbitrary addresses, manipulate hardware registers, and implement data structures like linked lists and hash tables directly in memory.
 
 \textbf{The compilation model.} C compiled to efficient machine code with no runtime overhead. There was no garbage collector, no virtual machine, no runtime type checking. A C program was almost as fast as hand-written assembly, but infinitely more portable: the same source code compiled on a PDP-11, a VAX, a Motorola 68000, or an Intel x86.
 
@@ -138,13 +138,13 @@ The following chapters explore related ideas:
 \end{itemize}
 \section{Turing Award Lecture: ``Reflections on Software Research'' / ``Reflections on Trusting Trust''}
 
-Ritchie reflected on the environment at Bell Labs that enabled the creation of UNIX, asking whether such circumstances could be reproduced. He described how a small, dedicated team with freedom to innovate produced a system that influenced a generation of programmers. Thompson presented a profound thought experiment about software trust, demonstrating that a compiler can be modified to insert backdoors into programs it compiles, including future versions of itself. He showed that no amount of source code inspection can guarantee a program is free of Trojan horses if the compiler itself is compromised, arguing that ultimately one must trust the people who wrote the software.
+Ritchie reflected on the environment at Bell Labs that enabled the creation of UNIX, asking whether such circumstances could be reproduced. He described how a small, dedicated team with freedom to innovate produced a system that influenced a generation of programmers. Thompson presented a significant thought experiment about software trust, demonstrating that a compiler can be modified to insert backdoors into programs it compiles, including future versions of itself. He showed that no amount of source code inspection can guarantee a program is free of Trojan horses if the compiler itself is compromised, arguing that ultimately one must trust the people who wrote the software.
 \section{Exercises}
 
 \begin{enumerate}
     \item \textbf{The Pipe Composition.} On a terminal, write a pipeline that finds the 10 most frequent words in a text file using only \texttt{cat}, \texttt{tr}, \texttt{sort}, \texttt{uniq}, and \texttt{head}. For example: \texttt{cat file.txt | tr -s ' ' '$\backslash$n' | sort | uniq -c | sort -rn | head -10}. This teaches the power of composition over monolithic programs.
 
-    \item \textbf{The ``Everything is a File'' Experiment.} Run \texttt{cat /dev/urandom | head -c 100 | xxd | head}. What do you see? Now run \texttt{cat /dev/null > test.txt}. What happened? These are not real files---they are kernel interfaces that behave like files. How does this uniform interface simplify your mental model?
+    \item \textbf{The ``Everything is a File'' Experiment.} Run \texttt{cat /dev/urandom | head -c 100 | xxd | head}. What do one observes? Now run \texttt{cat /dev/null > test.txt}. What happened? These are not real files---they are kernel interfaces that behave like files. How does this uniform interface simplify your mental model?
 
     \item \textbf{The Fork Challenge.} Write a small C program that calls \texttt{fork()} and prints ``Hello from parent'' or ``Hello from child'' depending on the return value. What happens to variables modified after \texttt{fork()}---do both processes see the change? Why?
 
@@ -157,7 +157,7 @@ Ritchie reflected on the environment at Bell Labs that enabled the creation of U
 
 \textbf{UNIX security was an afterthought.} The original UNIX had no password system, no file permissions, and no access control. Anyone with an account could read any file. The \texttt{/etc/passwd} file was world-readable by design. Security was added later, piecemeal, and the early UNIX culture of ``trust everyone'' created vulnerabilities that persist today (setuid bugs, privilege escalation, buffer overflows in C).
 
-\textbf{C's unsafe memory model.} The C language, designed by Ritchie for the PDP-11, has no bounds checking, no garbage collection, and no type safety. Buffer overflows, dangling pointers, and use-after-free bugs have been the source of critical vulnerabilities for forty years. The mantra ``C gives you enough rope to hang yourself'' is a confession that the language trades safety for control. Modern languages (Rust, Go, Swift) have shown that memory safety can be achieved without sacrificing performance.
+\textbf{C's unsafe memory model.} The C language, designed by Ritchie for the PDP-11, has no bounds checking, no garbage collection, and no type safety. Buffer overflows, dangling pointers, and use-after-free bugs have been the source of critical vulnerabilities for forty years. The mantra ``C gives one enough rope to hang yourself'' is a confession that the language trades safety for control. Modern languages (Rust, Go, Swift) have shown that memory safety can be achieved without sacrificing performance.
 
 \textbf{UNIX's monoculture problem.} UNIX became so dominant that its design decisions---hierarchical file systems, text streams, process model---became the default for all operating systems, including those (like Windows) where different models might have been better. The success of UNIX stifled exploration of alternative OS designs.
 
@@ -204,6 +204,6 @@ UNIX's design, perfected in 1973, faces new challenges in the era of cloud compu
 
 \textbf{The Process Model.} The fork/exec model copies the entire address space, which is wasteful for modern processes with large heaps. Linux's \texttt{clone()} and Windows's \texttt{CreateProcess()} provide more efficient alternatives, but the fundamental abstraction remains.
 
-\textbf{Memory Safety.} C's pointer arithmetic allows programs to access arbitrary memory, enabling both powerful systems programming and devastating security vulnerabilities (buffer overflows, use-after-free). Rust's ownership model provides memory safety without garbage collection, representing an evolution of C's systems programming philosophy.
+\textbf{Memory Safety.} C's pointer arithmetic allows programs to access arbitrary memory, enabling both powerful systems programming and serious security vulnerabilities (buffer overflows, use-after-free). Rust's ownership model provides memory safety without garbage collection, representing an evolution of C's systems programming philosophy.
 
 \textbf{Heterogeneous Hardware.} Modern systems contain CPUs, GPUs, TPUs, and specialized accelerators. The UNIX model assumes a single CPU with a unified address space. Programming heterogeneous hardware requires new abstractions that go beyond the process model.

@@ -10,9 +10,9 @@
 
 Early AI systems were built on the logic of "yes" and "no." If a patient has a fever AND a cough, then they might have the flu. But the real world is not that clean. A patient might have a fever and a cough without having the flu. A patient might have the flu without a cough. Judea Pearl realized that \textbf{intelligence requires reasoning with probabilities, not certainties}.
 
-His core intuition was that \textbf{the human mind naturally reasons in terms of probabilities, and we can model this mathematically}. When a doctor says "there is a 70\% chance of flu," they are not being imprecise---they are being accurate about the inherent uncertainty of the situation.
+His core intuition was that \textbf{the human mind naturally reasons in terms of probabilities, and one can model this mathematically}. When a doctor says "there is a 70\% chance of flu," they are not being imprecise---they are being accurate about the inherent uncertainty of the situation.
 
-For the undergraduate student, the intuition is this: \textbf{Uncertainty is not a sign of ignorance; it is a precise description of knowledge}. Pearl taught us that probabilistic reasoning is not a "softer" version of logic; it is a more expressive language for describing what we know and what we do not.
+The essential insight is: \textbf{Uncertainty is not a sign of ignorance; it is a precise description of knowledge}. Pearl demonstrated that probabilistic reasoning is not a "softer" version of logic; it is a more expressive language for describing what one knows and what one does not.
 
 \section{Before}
 
@@ -37,7 +37,7 @@ The naive intuition was that knowledge is a collection of certain facts and dete
 \paragraph{The Observation.}
 AI systems in the 1970s and 1980s used rule-based expert systems or first-order logic, which could only represent certain or deterministic knowledge. Pearl noticed that human reasoning in domains like medicine and engineering was fundamentally probabilistic — a doctor says ``70\% chance of flu'' not out of imprecision but because the world is inherently uncertain — yet there was no formal framework for combining probability with the structured, graphical reasoning that AI systems needed. He saw that probability theory needed a graph-based representation where nodes represent variables and edges represent causal or correlational dependencies, enabling efficient inference even in complex domains with many interacting factors.
 
-Pearl's "Aha!" moment was the invention of \textbf{Bayesian Networks} (also called belief networks or probabilistic graphical models).
+Pearl's key insight was the invention of \textbf{Bayesian Networks} (also called belief networks or probabilistic graphical models).
 
 A Bayesian network is a directed acyclic graph where:
 \begin{itemize}
@@ -103,7 +103,7 @@ The following chapters explore related ideas:
 
 \subsection{Do-Calculus in Data Science}
 
-Pearl's do-calculus is used in epidemiology to estimate the effect of treatments from observational data. When randomized trials are impossible (you cannot force people to smoke), the do-calculus provides formulas for computing causal effects from observational data.
+Pearl's do-calculus is used in epidemiology to estimate the effect of treatments from observational data. When randomized trials are impossible (one cannot force people to smoke), the do-calculus provides formulas for computing causal effects from observational data.
 
 \subsection{Fairness in AI}
 
@@ -131,7 +131,7 @@ To develop the "Pearl Intuition," try these exercises:
 
 Judea Pearl has argued that the human brain is fundamentally a Bayesian inference engine. We constantly update our beliefs based on new evidence, combine information from multiple sources, and reason about cause and effect.
 
-Whether or not this is literally true, his framework has transformed how we build intelligent systems. It has given us a principled way to handle uncertainty, combine prior knowledge with data, and---most profoundly---reason about what would happen if we changed the world. For Pearl, that is the essence of intelligence: not just predicting the future, but understanding how our actions shape it.
+Whether or not this is literally true, his framework has transformed how one builds intelligent systems. It has given one a principled way to handle uncertainty, combine prior knowledge with data, and---most profoundly---reason about what would happen if one changed the world. For Pearl, that is the essence of intelligence: not just predicting the future, but understanding how one's actions shape it.
 
 Pearl's Bayesian networks and causal inference framework have been thoroughly validated---his do-calculus is now standard in epidemiology, social science, and economics for estimating causal effects from observational data. Modern developments include \textbf{causal representation learning}, where deep neural networks discover causal structure from high-dimensional data, and scalable \textbf{causal discovery} algorithms that handle thousands of variables. For an undergraduate, Pearl's work provides the essential ability to distinguish correlation from causation in a world awash with data and spurious patterns. Understanding that data speaks but causation requires intervention---as formalized by the $do(\cdot)$ operator---is a critical intellectual defense against misleading claims.
 

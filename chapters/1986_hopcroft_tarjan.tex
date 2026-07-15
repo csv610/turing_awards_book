@@ -9,11 +9,11 @@
 
 \section{The Problem}
 
-A graph is just a collection of nodes and edges. But beneath that simple surface, every graph has a hidden skeleton---a structure that determines how efficiently we can traverse it, partition it, or search it. John Hopcroft and Robert Tarjan developed the tools to reveal that skeleton.
+A graph is just a collection of nodes and edges. But beneath that simple surface, every graph has a hidden skeleton---a structure that determines how efficiently one can traverse it, partition it, or search it. John Hopcroft and Robert Tarjan developed the tools to reveal that skeleton.
 
 Their core intuition was that \textbf{the structure of a graph is not random; it can be discovered algorithmically}. A graph that looks like a tangled mess to the naked eye might have a simple, hierarchical structure that an algorithm can uncover and exploit.
 
-For the undergraduate student, the intuition is this: \textbf{When you understand the structure of a problem, you can solve it exponentially faster}. Hopcroft and Tarjan taught us that the most efficient algorithms are not the result of clever tricks, but of deep structural understanding.
+The important point is: \textbf{When one understand the structure of a problem, one can solve it exponentially faster}. Hopcroft and Tarjan showed that the most efficient algorithms are not the result of clever tricks, but of deep structural understanding.
 
 \section{Before}
 
@@ -23,7 +23,7 @@ Consider the problem of determining whether a graph is "planar" (can be drawn on
 
 Similarly, finding "strongly connected components" (groups of nodes that can all reach each other) was done by running a full search from every node, a process that was $\mathcal{O}(V \times E)$ and impractical for large graphs.
 
-The naive intuition was that each graph was a unique snowball, and you had to examine it exhaustively to learn its properties. Hopcroft and Tarjan showed that graphs could be analyzed systematically, with algorithms that reveal structure in linear time.
+The naive intuition was that each graph was a unique snowball, and one had to examine it exhaustively to learn its properties. Hopcroft and Tarjan showed that graphs could be analyzed systematically, with algorithms that reveal structure in linear time.
 
 \section{The Breakthrough}
 
@@ -40,7 +40,7 @@ When DFS explores a graph, it builds a "DFS tree" that records the order of disc
     \item \textbf{The discovery and finish times} of each node create a "parenthesis structure" that reveals how the graph is nested.
 \end{itemize}
 
-Tarjan realized that by augmenting DFS with a single additional piece of information---the "lowlink" value, which tracks the earliest-visited node reachable through back edges---we could solve problems that previously required exhaustive search.
+Tarjan realized that by augmenting DFS with a single additional piece of information---the "lowlink" value, which tracks the earliest-visited node reachable through back edges---one could solve problems that previously required exhaustive search.
 
 \section{How It Works}
 
@@ -89,7 +89,7 @@ The following chapters explore related ideas:
 
 \subsection{Social Network Analysis}
 
-Tarjan's SCC algorithm is used to find communities in social networks. If you want to find groups of people who are all mutually connected (a clique-like structure), SCC analysis is the basis. It powers features like "people you may know."
+Tarjan's SCC algorithm is used to find communities in social networks. If one requires to find groups of people who are all mutually connected (a clique-like structure), SCC analysis is the basis. It powers features like "people one may know."
 
 \subsection{Web Crawling and PageRank}
 
@@ -117,7 +117,7 @@ To develop the "Hopcroft-Tarjan Intuition," try these exercises:
 
 Hopcroft and Tarjan belonged to a generation of algorithm designers who believed that the best algorithm is one whose runtime grows linearly with the input size. They were willing to invest immense intellectual effort to shave orders of complexity---from $\mathcal{O}(N^2)$ to $\mathcal{O}(N \log N)$ to $\mathcal{O}(N)$.
 
-Their work reminds us that the difference between a quadratic algorithm and a linear one is not a constant factor; it is the difference between a program that scales to millions of inputs and one that grinds to a halt. In the era of big data, the structural insights they pioneered have never been more relevant.
+Their work reminds one that the difference between a quadratic algorithm and a linear one is not a constant factor; it is the difference between a program that scales to millions of inputs and one that grinds to a halt. In the era of big data, the structural insights they pioneered have never been more relevant.
 
 Hopcroft and Tarjan's algorithms remain correct and optimal---Tarjan's strongly-connected-components algorithm and the Hopcroft--Tarjan planarity test still achieve the best possible asymptotic complexity. Modern developments such as \textbf{network science} (community detection in social graphs), \textbf{compiler intermediate representations} (use-def chains, dominator trees), and \textbf{graph databases} (Neo4j, ArangoDB) all apply their DFS-based structural techniques at enormous scale. For an undergraduate, the lesson is that the best algorithms come from understanding the deep structure of a problem, not from clever tricks---a principle that transfers directly to data-intensive work in any subfield of computing.
 

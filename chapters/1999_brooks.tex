@@ -8,15 +8,15 @@
 
 \section{The Problem}
 
-When we think about software engineering, we tend to focus on the technical: programming languages, algorithms, architectures, testing frameworks. Fred Brooks realized that the hardest problems in software are not technical at all. His core intuition was that \textbf{software engineering is primarily a human endeavor, and human limitations are the fundamental constraint on productivity}.
+When one thinks about software engineering, one tends to focus on the technical: programming languages, algorithms, architectures, testing frameworks. Fred Brooks realized that the hardest problems in software are not technical at all. His core intuition was that \textbf{software engineering is primarily a human endeavor, and human limitations are the fundamental constraint on productivity}.
 
 Brooks understood that code is ultimately written by people, for people. The number of lines a programmer can produce in a day is limited not by typing speed, but by the capacity of the human mind to hold complex, interlocking abstractions. Adding more people to a project does not linearly increase productivity, because the communication overhead grows quadratically with the team size.
 
-For the undergraduate student, the intuition is this: \textbf{The most important skill in software engineering is not writing code; it is communicating with other humans}. Brooks taught us that the success of a software project depends more on the quality of its communication structures than on the quality of its code.
+The important point is: \textbf{The most important skill in software engineering is not writing code; it is communicating with other humans}. Brooks demonstrated that the success of a software project depends more on the quality of its communication structures than on the quality of its code.
 
 \section{Before}
 
-In the 1960s, the dominant management model for software projects was borrowed from manufacturing. If you needed to produce 10,000 cars a month, and each worker could produce 100 cars, you hired 100 workers. Many managers applied the same logic to software.
+In the 1960s, the dominant management model for software projects was borrowed from manufacturing. If one needed to produce 10,000 cars a month, and each worker could produce 100 cars, one hired 100 workers. Many managers applied the same logic to software.
 
 The result was the "Mythical Man-Month" fallacy: if a project is behind schedule, add more programmers. This seems intuitive---more workers should get more work done.
 
@@ -40,7 +40,7 @@ The reasons are fundamental:
     \item \textbf{Training overhead:} Existing developers must spend time ramping up new team members, reducing their own productivity.
     \item \textbf{Communication complexity:} The number of communication paths in a team of $N$ people is $N(N-1)/2$. Adding people increases this quadratically.
     \item \textbf{Task indivisibility:} Many software tasks cannot be parallelized. If it takes one woman 9 months to make a baby, nine women cannot make a baby in one month.
-    \item \textbf{Sequential constraints:} Some tasks must be done in order---you cannot start coding before the design is complete, and you cannot test before the code is written.
+    \item \textbf{Sequential constraints:} Some tasks must be done in order---one cannot start coding before the design is complete, and one cannot test before the code is written.
 \end{itemize}
 
 \section{How It Works}
@@ -92,7 +92,7 @@ The Agile movement explicitly addresses Brooks's insights. Its emphasis on small
 
 \subsection{The Myth of the 10x Developer}
 
-Brooks's work explains why the "10x developer" phenomenon exists but is often misunderstood. Individual productivity varies enormously, but scaling a team by adding average developers cannot compensate for a lack of conceptual integrity. One brilliant architect with a clear vision is worth more than ten mediocre programmers pulling in different directions.
+Brooks's work explains why the "10x developer" phenomenon exists but is often misunderstood. Individual productivity varies enormously, but scaling a team by adding average developers cannot compensate for a lack of conceptual integrity. One skilled architect with a clear vision is worth more than ten mediocre programmers pulling in different directions.
 
 \subsection{Remote Work and Communication}
 
@@ -108,15 +108,15 @@ To develop the "Brooks Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The Communication Count:} In a team of 6 people, how many pairwise communication channels exist? In a team of 12? Now imagine a team of 50 (the typical software team at a large company). What does this imply about the effectiveness of "all-hands" meetings?
-    \item \textbf{The Man-Month Calculation:} A project is estimated at 12 person-months of work, and you have 3 months. How many people do you need? Now assume that communication overhead takes 20\% of each person's time for the first 2 people, plus an additional 5\% for each additional person. Recalculate.
-    \item \textbf{The Cathedral Exercise:} Pick a complex software system you know well (e.g., the Linux kernel, Google Chrome, or a video game engine). Identify one design decision that gives it "conceptual integrity." What would a "committee-designed" version of that feature look like?
+    \item \textbf{The Man-Month Calculation:} A project is estimated at 12 person-months of work, and one has 3 months. How many people do one needs? Now assume that communication overhead takes 20\% of each person's time for the first 2 people, plus an additional 5\% for each additional person. Recalculate.
+    \item \textbf{The Cathedral Exercise:} Pick a complex software system one knows well (e.g., the Linux kernel, Google Chrome, or a video game engine). Identify one design decision that gives it "conceptual integrity." What would a "committee-designed" version of that feature look like?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 Fred Brooks is unusual among Turing Award winners in that his most famous contribution is not a technical algorithm or system, but a book about the \textit{human} aspects of software. He recognized that software engineering is a fundamentally human activity, constrained by the limits of human cognition and communication.
 
-His insights serve as a check on technological hubris. No matter how sophisticated our tools become, we still face the essential challenges: understanding complex problems, communicating our ideas to others, and building systems that are simple enough for a single human mind to grasp. Brooks teaches us that the most important software engineering skill is not cleverness, but clarity---of thought, of design, and of communication.
+His insights serve as a check on technological hubris. No matter how sophisticated our tools become, one still face the essential challenges: understanding complex problems, communicating our ideas to others, and building systems that are simple enough for a single human mind to grasp. Brooks teaches one that the most important software engineering skill is not cleverness, but clarity---of thought, of design, and of communication.
 
 Brooks's Law and the ``No Silver Bullet'' thesis have held up remarkably well over decades of industry practice. Agile methodologies, DevOps, and microservices represent sincere attempts to mitigate the communication overhead Brooks identified, but they have not repealed the fundamental economics --- adding people to a late project still makes it later, and no single technology has produced the order-of-magnitude productivity leap that Brooks famously doubted. \textbf{Conceptual integrity, his second major contribution, has become even more critical in the age of microservices}, where dozens of teams must maintain a coherent system design across service boundaries. For an undergraduate, Brooks is a humbling and essential corrective: software engineering is primarily a \textit{human} discipline, and the hardest problems are not about compilers or frameworks but about communication, cognition, and organizational design.
 

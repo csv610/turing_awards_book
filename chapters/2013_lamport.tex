@@ -8,11 +8,11 @@
 
 \section{The Problem}
 
-In a single computer, time is simple. Events happen one after another, and the clock always ticks forward. In a distributed system---multiple computers connected by a network---time becomes a deep mystery. There is no global clock. Two computers can disagree on what time it is. A message can arrive before it was sent, depending on which clock you look at.
+In a single computer, time is simple. Events happen one after another, and the clock always ticks forward. In a distributed system---multiple computers connected by a network---time becomes a deep mystery. There is no global clock. Two computers can disagree on what time it is. A message can arrive before it was sent, depending on which clock one looks at.
 
-Leslie Lamport's core intuition was that \textbf{the most important property of time in a distributed system is not the absolute time, but the ordering of events}. We do not need to know that event A happened at 3:01 PM and event B at 3:02 PM. We only need to know that A happened before B.
+Leslie Lamport's core intuition was that \textbf{the most important property of time in a distributed system is not the absolute time, but the ordering of events}. One does not need to know that event A happened at 3:01 PM and event B at 3:02 PM. We only need to know that A happened before B.
 
-For the undergraduate student, the intuition is this: \textbf{In a distributed system, you cannot rely on time as an absolute---you must build ordering from the messages themselves}. Lamport taught us that the "happened-before" relation is the foundation of all distributed coordination.
+The important point is: \textbf{In a distributed system, one cannot rely on time as an absolute---one must build ordering from the messages themselves}. Lamport showed that the "happened-before" relation is the foundation of all distributed coordination.
 
 \section{Before}
 
@@ -29,7 +29,7 @@ The naive intuition was that time synchronization is good enough. Lamport showed
 \paragraph{The Observation.}
 Distributed systems in the 1970s assumed that physical clocks could be synchronized well enough to order events across machines. Lamport noticed that this assumption was fundamentally flawed: clock drift, network delays, and the lack of a global clock meant that physical timestamps could produce paradoxical orderings. He realized that what mattered was not absolute time but the logical ordering of events — that a system could define ``happened-before'' purely from the messages exchanged between processes, without any reference to physical clocks at all.
 
-Lamport introduced a simple but profound concept: \textbf{the "happened-before" relation ($\rightarrow$)}.
+Lamport introduced a simple but significant concept: \textbf{the "happened-before" relation ($\rightarrow$)}.
 
 In a distributed system:
 \begin{itemize}
@@ -71,7 +71,7 @@ TLA+ allows engineers to:
     \item Run model checking to verify that the model satisfies the properties.
 \end{itemize}
 
-Lamport famously argued that TLA+ should be used \textit{before} writing code. "If you are coding without having first written a specification, you don't know what you are building."
+Lamport famously argued that TLA+ should be used \textit{before} writing code. "If one is coding without having first written a specification, one does not know what one is building."
 
 
 \section{Tools and Systems}
@@ -121,7 +121,7 @@ To develop the "Lamport Intuition," try these exercises:
 
 Leslie Lamport has spent his career bringing order to chaos. Distributed systems are inherently chaotic---messages are lost, computers crash, networks partition. Lamport's contribution was to show that within this chaos, there is a logical structure. The happened-before relation, logical clocks, and consensus algorithms impose a kind of mathematics on the seemingly unpredictable.
 
-He once said, "A distributed system is one in which the failure of a computer you didn't even know existed can render your own computer unusable." His work made these systems predictable, provable, and reliable. In a world where every major application is a distributed system, Lamport's order is the invisible infrastructure that keeps everything running.
+He once said, "A distributed system is one in which the failure of a computer one did not even know existed can render your own computer unusable." His work made these systems predictable, provable, and reliable. In a world where every major application is a distributed system, Lamport's order is the invisible infrastructure that keeps everything running.
 
 Lamport's logical clocks and the happened-before relation are unquestionably correct and remain the foundation of distributed systems theory. Paxos, initially seen as impractically complex, has been re-implemented in simplified forms---\textbf{Raft}, \textbf{Zab}, and \textbf{Viewstamped Replication}---that power the world's largest cloud databases. Modern developments include \textbf{Byzantine fault-tolerant consensus} for blockchain systems and \textbf{CRDTs} (Conflict-free Replicated Data Types) for decentralized collaboration. For an undergraduate, Lamport's work reveals the deep principle that distributed algorithms must rely on logical ordering from communication, not physical time---a lesson that applies whether building a global cloud database or a simple multiplayer game.
 

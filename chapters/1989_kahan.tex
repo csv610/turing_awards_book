@@ -12,7 +12,7 @@ Most programmers assume that when they write \texttt{0.1 + 0.2}, the computer wi
 
 Computers represent numbers using a finite number of bits. This means they cannot represent most real numbers exactly. They round them. And the rounding errors, when they accumulate, can cause a space rocket to miss its target, a bridge to collapse, or a bank to lose millions.
 
-For the undergraduate student, the intuition is this: \textbf{When you are working with real numbers on a computer, every single operation is approximate}. Kahan taught us that numerical computation is not about avoiding errors---that is impossible---but about controlling them so they do not matter.
+The important point is: \textbf{When one is working with real numbers on a computer, every single operation is approximate}. Kahan showed that numerical computation is not about avoiding errors---that is impossible---but about controlling them so they do not matter.
 
 \section{Before}
 
@@ -39,7 +39,7 @@ The naive intuition was that "the computer is always right." If the answer was w
 \paragraph{The Observation.}
 Programmers in the 1970s assumed that floating-point arithmetic was a solved problem---numbers were numbers, and the hardware handled the details transparently. Kahan noticed that each manufacturer made different ad-hoc choices about rounding, overflow, and precision, causing the same program to produce silently wrong results on different machines, and that this inconsistency was a hidden source of numerical disasters in everything from banking to rocketry. This observation---that the absence of a universal arithmetic contract was corrupting computation at its foundation---drove him to champion IEEE 754, the standard that governs every floating-point operation today.
 
-Kahan's "Aha!" moment was the realization that \textbf{floating-point arithmetic needs a universal contract}. Every manufacturer was making ad-hoc decisions about rounding, precision, and exception handling. The result was that programs written for one machine would produce different results on another---and sometimes crash on one but not the other.
+Kahan's key insight was the realization that \textbf{floating-point arithmetic needs a universal contract}. Every manufacturer was making ad-hoc decisions about rounding, precision, and exception handling. The result was that programs written for one machine would produce different results on another---and sometimes crash on one but not the other.
 
 Kahan led the effort to create the \textbf{IEEE 754} standard for floating-point arithmetic. The standard specifies:
 \begin{itemize}
@@ -56,7 +56,7 @@ Kahan led the effort to create the \textbf{IEEE 754} standard for floating-point
 A double-precision (64-bit) number has three parts:
 \begin{itemize}
     \item \textbf{1 bit for the sign:} 0 for positive, 1 for negative.
-    \item \textbf{11 bits for the exponent:} Biased by 1023, so we can represent exponents from $2^{-1022}$ to $2^{1023}$.
+    \item \textbf{11 bits for the exponent:} Biased by 1023, so one can represent exponents from $2^{-1022}$ to $2^{1023}$.
     \item \textbf{52 bits for the mantissa (significand):} The fractional part, with an implied leading 1.
 \end{itemize}
 
@@ -77,7 +77,7 @@ function kahan_sum(values):
     return sum
 \end{verbatim}
 
-The intuition is that we keep track of the "lost bits" in the compensation term $c$ and add them back in the next iteration. For a naive sum of $N$ numbers, the error grows as $\mathcal{O}(N \epsilon)$. With Kahan summation, the error is $\mathcal{O}(\epsilon)$---independent of $N$.
+The intuition is that one keeps track of the "lost bits" in the compensation term $c$ and add them back in the next iteration. For a naive sum of $N$ numbers, the error grows as $\mathcal{O}(N \epsilon)$. With Kahan summation, the error is $\mathcal{O}(\epsilon)$---independent of $N$.
 
 \subsection{Catastrophic Cancellation}
 
@@ -110,7 +110,7 @@ The following chapters explore related ideas:
 
 \subsection{Every CPU Speaks IEEE 754}
 
-Intel, AMD, ARM, and Apple Silicon all implement IEEE 754. Every time you write \texttt{double x = 0.1;} in C, Java, Python, or JavaScript, you are using Kahan's standard. It is one of the most ubiquitous---and invisible---standards in computing.
+Intel, AMD, ARM, and Apple Silicon all implement IEEE 754. Every time one writes \texttt{double x = 0.1;} in C, Java, Python, or JavaScript, one is using Kahan's standard. It is one of the most ubiquitous---and invisible---standards in computing.
 
 \subsection{Machine Learning and Numerical Stability}
 
@@ -147,14 +147,14 @@ To develop the "Kahan Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{The Summation Experiment:} Write a loop that adds \texttt{1.0} to a sum one million times. Then write a loop that adds \texttt{0.000001} one million times. Why is the first result exact and the second one potentially wrong? (Hint: think about how the exponent changes as the sum grows.)
     \item \textbf{The Catastrophic Cancellation Hunt:} Write a function to compute $\sqrt{x+1} - \sqrt{x}$ for large $x$ (say, $x = 10^{15}$). The naive computation suffers from catastrophic cancellation. Rewrite it to compute $\frac{1}{\sqrt{x+1} + \sqrt{x}}$ instead. Compare the results.
-    \item \textbf{The NaN Trace:} Write a program that produces a NaN (e.g., \texttt{0.0 / 0.0}). Determine what happens when you use that NaN in further computations. Does your language propagate NaN silently? Raise an exception? This is governed by the IEEE 754 exception handling model.
+    \item \textbf{The NaN Trace:} Write a program that produces a NaN (e.g., \texttt{0.0 / 0.0}). Determine what happens when one uses that NaN in further computations. Does your language propagate NaN silently? Raise an exception? This is governed by the IEEE 754 exception handling model.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 William Kahan spent his career fighting for precision in an inherently imprecise medium. He understood that floating-point errors are not academic curiosities---they cause real-world failures: rockets that explode, bridges that vibrate themselves apart, medical devices that deliver the wrong dose.
 
-He famously argued that computer scientists have a moral obligation to understand the numerical behavior of their programs. When you write software that controls a physical system, ignorance is not an excuse. His legacy is the IEEE 754 standard, but his deeper contribution is the attitude that computational mathematics demands care, rigor, and humility.
+He famously argued that computer scientists have a moral obligation to understand the numerical behavior of their programs. When one writes software that controls a physical system, ignorance is not an excuse. His legacy is the IEEE 754 standard, but his deeper contribution is the attitude that computational mathematics demands care, rigor, and humility.
 
 IEEE 754 is one of the most successful standards in computing history---it has never been superseded, and every CPU from x86 to ARM to RISC-V implements it faithfully. Modern developments such as \textbf{bfloat16} and \textbf{FP8} formats for deep learning training, \textbf{arbitrary-precision libraries} (MPFR, GNU MP), and \textbf{verified numerical algorithms} (used in aerospace and autonomous vehicles) extend Kahan's principles to new domains. For an undergraduate, Kahan's work matters because floating-point errors are not an abstract curiosity---they can crash rockets, misdiagnose patients, and bankrupt trading firms---and understanding them is a mark of professional maturity.
 

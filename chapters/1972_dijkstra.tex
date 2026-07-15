@@ -10,7 +10,7 @@
 
 In the 1960s, software was becoming critical infrastructure. Airlines ran their reservations on it. Banks ran their ledgers on it. The telephone network ran on it. And every one of these systems was tested by running it and hoping it did not crash. No one could \textit{prove} that a program was correct---not because the math was too hard, but because no one had developed the conceptual tools to even ask the question.
 
-The specific challenge Dijkstra confronted was this: \textbf{How do you know a program does what you think it does?} The answer in 1965 was: you run it a thousand times, and if it does not crash, you ship it. This was not merely unsatisfying---it was dangerous. The IBM OS/360 operating system, one of the largest software projects of the era, shipped with thousands of known bugs, and its developers estimated that for every bug found in testing, another lurked undetected.
+The specific challenge Dijkstra confronted was this: \textbf{How do one knows a program does what one thinks it does?} The answer in 1965 was: one runs it a thousand times, and if it does not crash, one ships it. This was not merely unsatisfying---it was dangerous. The IBM OS/360 operating system, one of the largest software projects of the era, shipped with thousands of known bugs, and its developers estimated that for every bug found in testing, another lurked undetected.
 
 Dijkstra's contribution was to transform this engineering problem into a mathematical one. He showed that program correctness could be established through rigorous reasoning, not just empirical testing. The tools he built---assertions, structured programming, semaphores---made this reasoning possible. The 1972 Turing Award recognized this body of work, which changed the foundations of how software is designed, verified, and taught.
 
@@ -18,17 +18,17 @@ Dijkstra's contribution was to transform this engineering problem into a mathema
 
 Before Dijkstra, programming was an act of improvisation.
 
-The primary control-flow mechanism was the \texttt{GOTO} statement: an unconditional jump from one line of code to another. Every language of the era---FORTRAN, COBOL, assembly---made \texttt{GOTO} the default. If you wanted a loop, you jumped backward. If you wanted a conditional, you jumped over a block. If you wanted a subroutine, you jumped to its address and jumped back when done.
+The primary control-flow mechanism was the \texttt{GOTO} statement: an unconditional jump from one line of code to another. Every language of the era---FORTRAN, COBOL, assembly---made \texttt{GOTO} the default. If one wanted a loop, one jumped backward. If one wanted a conditional, one jumped over a block. If one wanted a subroutine, one jumped to its address and jumped back when done.
 
-The consequences were devastating:
+The consequences were serious:
 
-\textbf{Hidden state.} When execution jumped from line 10 to line 500, the programmer had no way to know what invariants held at line 500. Had a certain variable been initialized? Had a certain condition been checked? The target of the jump had no metadata about its preconditions. Every jump was a leap into the dark.
+\textbf{Hidden state.} When execution jumped from line 10 to line 500, the programmer had no way to know what invariants held at line 500. Had a certain variable been initialized? Had a certain condition been checked? The target of the jump had no metadata about its preconditions. Every jump was an exercise in uncertainty.
 
 \textbf{Butterfly effects.} Changing a single \texttt{GOTO} at the top of a 10,000-line program could alter the execution path for every subsequent statement, causing crashes in completely unrelated code. Programmers spent more time tracing execution paths through tangled jumps than writing new logic.
 
-\textbf{Unverifiability.} Because the execution path could be anything, it was logically impossible to reason about a program's behavior. You could not say ``At this point, variable $X$ is positive'' because you could not determine how execution reached that point. Program verification was not just difficult---it was conceptually incoherent under unstructured control flow.
+\textbf{Unverifiability.} Because the execution path could be anything, it was logically impossible to reason about a program's behavior. One could not say ``At this point, variable $X$ is positive'' because one could not determine how execution reached that point. Program verification was not just difficult---it was conceptually incoherent under unstructured control flow.
 
-The state of the art in program testing was equally primitive. The most sophisticated approach was ``stress testing'': running the program on many inputs and hoping for the best. IBM's OS/360 team famously discovered that fixing one bug often introduced another---a phenomenon Fred Brooks would later call ``the tragedy of the commons'' in software development. Dijkstra himself observed that testing could show the presence of bugs but never their absence, a insight that would become the foundation of formal verification. The ``debugging'' methodology was: run the program, observe a failure, add a print statement near the suspected location, run again, narrow down the cause, apply a fix, and hope the fix did not introduce a new bug. This cycle could take weeks for a single defect, and there was no way to know when you were done. Testing could show the presence of bugs but never their absence.
+The state of the art in program testing was equally primitive. The most sophisticated approach was ``stress testing'': running the program on many inputs and hoping for the best. IBM's OS/360 team famously discovered that fixing one bug often introduced another---a phenomenon Fred Brooks would later call ``the tragedy of the commons'' in software development. Dijkstra himself observed that testing could show the presence of bugs but never their absence, a insight that would become the foundation of formal verification. The ``debugging'' methodology was: run the program, observe a failure, add a print statement near the suspected location, run again, narrow down the cause, apply a fix, and hope the fix did not introduce a new bug. This cycle could take weeks for a single defect, and there was no way to know when one were done. Testing could show the presence of bugs but never their absence.
 
 \section{The Breakthrough: Structured Programming and Program Verification}
 
@@ -50,9 +50,9 @@ while (i < n) {
 {post: sum = a[0]+...+a[n-1]}
 \end{verbatim}
 
-The invariant \texttt{\{inv: sum = a[0]+...+a[i-1] and 0 <= i <= n\}} is a claim that holds before the loop, at every iteration, and after the loop. By proving the invariant is preserved by the loop body, we prove the postcondition without ever running the program.
+The invariant \texttt{\{inv: sum = a[0]+...+a[i-1] and 0 <= i <= n\}} is a claim that holds before the loop, at every iteration, and after the loop. By proving the invariant is preserved by the loop body, one proves the postcondition without ever running the program.
 
-This was Dijkstra's foundational move: by embedding logical claims into the code, we transform the verification problem from ``test every input'' to ``prove the logic.''
+This was Dijkstra's foundational move: by embedding logical claims into the code, the approach transforms the verification problem from ``test every input'' to ``prove the logic.''
 
 \paragraph{Step 2: The Elimination of GOTO.}
 
@@ -64,7 +64,7 @@ With \texttt{GOTO}, this decomposition is impossible. A jump can enter a block f
 
 \paragraph{Step 3: The Structured Program Theorem.}
 
-B{\"o}hm and Jacopini proved in 1966 that any flowchart can be rewritten using only sequence, selection, and iteration---without \texttt{GOTO}. Dijkstra's contribution was to show that this was not just a theoretical curiosity but a practical necessity. He demonstrated that structured programs are not merely equivalent in power to unstructured ones; they are \textit{verifiable} in a way that unstructured programs are not. The restriction is not a limitation but a liberation: by giving up the ability to jump anywhere, you gain the ability to prove anything.
+B{\"o}hm and Jacopini proved in 1966 that any flowchart can be rewritten using only sequence, selection, and iteration---without \texttt{GOTO}. Dijkstra's contribution was to show that this was not just a theoretical curiosity but a practical necessity. He demonstrated that structured programs are not merely equivalent in power to unstructured ones; they are \textit{verifiable} in a way that unstructured programs are not. The restriction is not a limitation but a liberation: by giving up the ability to jump anywhere, one gains the ability to prove anything.
 
 \section{How It Works}
 
@@ -134,7 +134,7 @@ The following chapters explore related ideas:
 \end{itemize}
 \section{Turing Award Lecture: ``The Humble Programmer''}
 
-Dijkstra argued that the competent programmer approaches tasks with full humility, aware of the strictly limited size of their own skull. He traced how the complexity of software systems grew enormously and insisted that programming must become a rigorous discipline. He advocated for structured programming and argued against clever tricks that sacrifice clarity. He emphasized that the tools and languages we use profoundly shape our thinking, and that mathematical elegance is not a luxury but essential for managing complexity.
+Dijkstra argued that the competent programmer approaches tasks with full humility, aware of the strictly limited size of their own skull. He traced how the complexity of software systems grew enormously and insisted that programming must become a rigorous discipline. He advocated for structured programming and argued against clever tricks that sacrifice clarity. He emphasized that the tools and languages the field uses profoundly shape our thinking, and that mathematical elegance is not a luxury but essential for managing complexity.
 \section{Exercises}
 
 \begin{enumerate}
@@ -204,6 +204,6 @@ Dijkstra's program verification dream remains only partially realized. Complete 
 
 \textbf{Scaling verification to millions of lines.} Tools like Dafny, F*, and the CompCert verified compiler push the boundaries, but the annotation burden remains high. Can machine learning assist in generating proofs or suggesting invariants?
 
-\textbf{Verifying machine learning systems.} Neural networks are fundamentally different from the discrete, deterministic programs Dijkstra's methods were designed for. How do you verify that a neural network will not make a catastrophic error? This is an active research area combining formal methods with probabilistic reasoning.
+\textbf{Verifying machine learning systems.} Neural networks are fundamentally different from the discrete, deterministic programs Dijkstra's methods were designed for. How does one verify that a neural network will not make a catastrophic error? This is an active research area combining formal methods with probabilistic reasoning.
 
 \textbf{Concurrent and distributed verification.} The rise of cloud computing means that the most critical systems are distributed across thousands of machines. TLA+ and model checking provide tools for reasoning about these systems, but the state spaces are enormous. Abstraction and compositional verification---reasoning about parts independently---remain open challenges.

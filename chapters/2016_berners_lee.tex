@@ -8,7 +8,7 @@
 
 \section{The Problem}
 
-By 1989, the internet connected thousands of computers across universities, research labs, and military installations. But the information on those computers was disconnected. A physicist at CERN had a paper on one server. A colleague at MIT had related data on another. A third researcher at the Max Planck Institute had the software to analyze the data on a third. To share information, you had to know the exact server address, use the correct protocol (FTP, Gopher, or WAIS), download files manually, and piece together related documents by hand.
+By 1989, the internet connected thousands of computers across universities, research labs, and military installations. But the information on those computers was disconnected. A physicist at CERN had a paper on one server. A colleague at MIT had related data on another. A third researcher at the Max Planck Institute had the software to analyze the data on a third. To share information, one had to know the exact server address, use the correct protocol (FTP, Gopher, or WAIS), download files manually, and piece together related documents by hand.
 
 The specific challenge Tim Berners-Lee confronted was: \textbf{How do you create a universal, linked information space where any document on any computer can reference any other document with a single click?} The answer had to work across different operating systems, different networks, and different institutions. It had to be simple enough for a single person to implement, yet powerful enough to scale to millions of users.
 
@@ -18,9 +18,9 @@ Berners-Lee's answer was the World Wide Web: three interlocking technologies---U
 
 Before the web, sharing information online required navigating a fragmented landscape of incompatible protocols:
 
-\textbf{FTP (File Transfer Protocol).} To share a file, you uploaded it to an FTP server and told people the exact address: \texttt{ftp://somehost.edu/pub/papers/physics.pdf}. They needed an FTP client to download it. If the file referenced another file, you had to provide a separate address for that too. There was no way to embed a link inside a document.
+\textbf{FTP (File Transfer Protocol).} To share a file, you uploaded it to an FTP server and told people the exact address: \texttt{ftp://somehost.edu/pub/papers/physics.pdf}. They needed an FTP client to download it. If the file referenced another file, one had to provide a separate address for that too. There was no way to embed a link inside a document.
 
-\textbf{Gopher.} Gopher organized information into hierarchical menus---a directory structure you navigated by selecting numbered items. It was more user-friendly than FTP but still did not support inline links. You could not write a sentence like ``See the paper by Smith (1988)'' and make ``Smith (1988)'' clickable.
+\textbf{Gopher.} Gopher organized information into hierarchical menus---a directory structure you navigated by selecting numbered items. It was more user-friendly than FTP but still did not support inline links. One could not write a sentence like ``See the paper by Smith (1988)'' and make ``Smith (1988)'' clickable.
 
 \textbf{WAIS (Wide Area Information Server).} WAIS provided full-text search across distributed databases. It was powerful but complex to use, and results were returned as lists of documents with relevance scores---no inline references, no visual formatting.
 
@@ -72,7 +72,7 @@ HTML's design was deliberately simple: plain text with angle-bracket tags. Anyon
 
 \paragraph{The Request-Response Cycle.}
 
-When you click a link in a web browser, the following happens:
+When one click a link in a web browser, the following happens:
 
 \begin{enumerate}
     \item The browser parses the URL to extract the protocol, server, and path.
@@ -145,7 +145,7 @@ Berners-Lee described the invention of the World Wide Web at CERN, explaining ho
 
     \item \textbf{The HTTP Inspection.} Open your browser's developer tools, go to the Network tab, and reload a page. Examine the HTTP request headers (User-Agent, Accept, Cookie) and the response headers (Content-Type, Cache-Control, Set-Cookie). How do these headers enable features like caching, authentication, and content negotiation?
 
-    \item \textbf{Build a Static Site.} Write three HTML pages with links between them. Host them using Python's built-in HTTP server (\texttt{python -m http.server}). Navigate between them in a browser. How does the URL change as you click links? What happens when you press ``Back''?
+    \item \textbf{Build a Static Site.} Write three HTML pages with links between them. Host them using Python's built-in HTTP server (\texttt{python -m http.server}). Navigate between them in a browser. How does the URL change as you click links? What happens when one press ``Back''?
 
     \item \textbf{The Open Standards Experiment.} Compare the web to a proprietary system (e.g., an app store). What happens when a proprietary platform shuts down? What happens when a web standard is abandoned? Why does openness matter for longevity?
 \item \textbf{Research Project:} Build a simple static website generator that converts Markdown to HTML with links, images, and a table of contents. Deploy it on GitHub Pages.

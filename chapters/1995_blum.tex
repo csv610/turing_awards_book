@@ -8,17 +8,17 @@
 
 \section{The Problem}
 
-Typically, computer scientists view hard problems as obstacles. If a problem is NP-complete, we avoid it, approximate it, or live with exponential time. Manuel Blum turned this thinking on its head: \textbf{What if we deliberately use hard problems as the foundation of security?}
+Typically, computer scientists view hard problems as obstacles. If a problem is NP-complete, one avoids it, approximate it, or live with exponential time. Manuel Blum turned this thinking on its head: \textbf{What if one deliberately use hard problems as the foundation of security?}
 
-His core intuition was that \textbf{computational hardness is a resource, not a liability}. If a problem is provably hard to solve, we can build cryptographic systems that are provably secure. The hardness of factoring large numbers, for example, is not a bug in the universe---it is the basis on which the entire edifice of internet security rests.
+His core intuition was that \textbf{computational hardness is a resource, not a liability}. If a problem is provably hard to solve, one can build cryptographic systems that are provably secure. The hardness of factoring large numbers, for example, is not a bug in the universe---it is the basis on which the entire edifice of internet security rests.
 
-For the undergraduate student, the intuition is this: \textbf{The things that make computation difficult are the same things that keep our data safe}. Blum taught us that complexity theory is not an abstract mathematical exercise; it is the engineering discipline of security.
+The key intuition is: \textbf{The things that make computation difficult are the same things that keep our data safe}. Blum showed that complexity theory is not an abstract mathematical exercise; it is the engineering discipline of security.
 
 \section{Before}
 
 Before the application of complexity theory to cryptography, security was a guessing game.
 
-If you wanted to send a secret message in the 1960s, you might:
+If one wanted to send a secret message in the 1960s, one might:
 \begin{itemize}
     \item Use a simple substitution cipher (like Caesar's cipher, where A $\to$ D, B $\to$ E, etc.).
     \item Use a "codebook" that maps common words to numeric codes.
@@ -45,7 +45,7 @@ The BBS generator works as follows:
     \item The output is the least significant bit of each $x_i$.
 \end{enumerate}
 
-The security proof states: if you can predict the next bit of the BBS generator, you can factor $M$. Since factoring is believed to be hard (no polynomial-time algorithm exists), predicting the output is also hard. The security is \textit{reducible} to a well-studied computational problem.
+The security proof states: if one can predict the next bit of the BBS generator, one can factor $M$. Since factoring is believed to be hard (no polynomial-time algorithm exists), predicting the output is also hard. The security is \textit{reducible} to a well-studied computational problem.
 
 This is a fundamentally different kind of security: it does not depend on hiding the algorithm. The BBS algorithm is public. The only secret is the factorization of $M$. Anyone can verify that the algorithm is secure---but only someone who knows $p$ and $q$ can generate the sequence.
 
@@ -107,7 +107,7 @@ As quantum computers threaten to break factoring-based cryptography, Blum's appr
 
 \paragraph{What Blum Got Wrong.}
 
-\textbf{Abstract complexity theory was too theoretical for practitioners.} Blum's abstract complexity theory, including the speedup theorem, showed that for every algorithm there exists a measure under which it can be arbitrarily improved. While mathematically profound, this result was largely irrelevant to practitioners who needed to solve real problems with real hardware. The gap between abstract complexity and practical algorithm design remained wide.
+\textbf{Abstract complexity theory was too theoretical for practitioners.} Blum's abstract complexity theory, including the speedup theorem, showed that for every algorithm there exists a measure under which it can be arbitrarily improved. While mathematically significant, this result was largely irrelevant to practitioners who needed to solve real problems with real hardware. The gap between abstract complexity and practical algorithm design remained wide.
 
 \textbf{Provable security was an ideal, not a reality.} Blum championed provable security reductions---showing that breaking a cryptosystem is as hard as solving a known hard problem. But in practice, most deployed cryptography relies on heuristic security assumptions (e.g., ``nobody has broken RSA yet'') rather than rigorous reductions. The gap between theoretical provability and practical trustworthiness in cryptography has never been fully closed.
 
@@ -130,7 +130,7 @@ Blum reflected on Alan Turing's foundational contributions and their continuing 
 To develop the "Blum Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Reduction Proof:} Show that if you can multiply two matrices, you can also multiply a matrix by a vector. Now show the reverse: given an algorithm for matrix-vector multiplication, how would you multiply two matrices? This is a simple example of a reducibility argument.
+    \item \textbf{The Reduction Proof:} Show that if one can multiply two matrices, one can also multiply a matrix by a vector. Now show the reverse: given an algorithm for matrix-vector multiplication, how would you multiply two matrices? This is a simple example of a reducibility argument.
     \item \textbf{The CAPTCHA Design:} Design a CAPTCHA that uses a problem that is easy for humans but hard for computers. Why is your problem hard for computers? Is there a complexity class that captures the difficulty?
     \item \textbf{The Randomness Test:} Use Blum Blum Shub (or any PRNG) to generate a sequence of bits. Run a statistical test (like the frequency test or the runs test) on the output. How does it compare to a truly random sequence? What does this tell you about the quality of pseudorandomness?
 \end{enumerate}
@@ -139,7 +139,7 @@ To develop the "Blum Intuition," try these exercises:
 
 Manuel Blum represents a tradition in computer science that values mathematical proof above all else. While many security systems are "secure in practice" (no one has broken them yet), Blum insisted on "provably secure" (no one can break them within reasonable computational bounds).
 
-His career is a demonstration that theoretical computer science---the study of what is computable and how efficiently---is not an ivory-tower pursuit. It is the foundation of the trust we place in the digital systems that manage our money, our communications, and our identities. The hardness that Blum studied is, paradoxically, the soft cushion that protects us.
+His career is a demonstration that theoretical computer science---the study of what is computable and how efficiently---is not an ivory-tower pursuit. It is the foundation of the trust one places in the digital systems that manage our money, our communications, and our identities. The hardness that Blum studied is, paradoxically, the soft cushion that protects one.
 
 Blum's approach of building systems with \textbf{provable security reductions} has been the gold standard for cryptography ever since --- RSA, Diffie-Hellman, and elliptic-curve cryptography all follow the same paradigm of ``security reducible to a hard problem.'' The CAPTCHA he co-invented is now a ubiquitous defense against automated abuse, though modern deep learning has begun to erode the human--machine gap it relies on. \textbf{His greatest legacy for undergraduates is the idea that computational hardness is not a nuisance but a resource} --- the very difficulty of factoring, discrete log, or lattice problems is what keeps our data safe. As quantum computing threatens classical hardness assumptions, Blum's framework also teaches us what it means to seek new hardness foundations, such as lattice-based and code-based cryptography.
 
@@ -153,4 +153,4 @@ Implement Blum's ``card shuffling'' protocol in Python. Alice has a permutation 
 
 \section{Open Questions}
 
-The arrival of quantum computing threatens to collapse the hardness assumptions underlying RSA and elliptic-curve cryptography --- \textbf{post-quantum cryptography} is the urgent open problem of the decade. Beyond that, the holy grail is \textbf{program obfuscation}: can we make a program that is ``provably hard to understand'' while remaining executable? The research frontier is building cryptographic primitives from lattice problems (Learning With Errors) and code-based problems (McEliece). An undergraduate can implement the Blum Blum Shub generator in Python, empirically verify that its output passes standard randomness tests, and then study the reduction proof that connects prediction to factoring --- learning what ``provable security'' actually feels like.
+The arrival of quantum computing threatens to collapse the hardness assumptions underlying RSA and elliptic-curve cryptography --- \textbf{post-quantum cryptography} is the urgent open problem of the decade. Beyond that, the holy grail is \textbf{program obfuscation}: can one makes a program that is ``provably hard to understand'' while remaining executable? The research frontier is building cryptographic primitives from lattice problems (Learning With Errors) and code-based problems (McEliece). An undergraduate can implement the Blum Blum Shub generator in Python, empirically verify that its output passes standard randomness tests, and then study the reduction proof that connects prediction to factoring --- learning what ``provable security'' actually feels like.

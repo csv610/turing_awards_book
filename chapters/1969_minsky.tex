@@ -8,23 +8,23 @@
 
 \section{The Problem}
 
-In the early days of Artificial Intelligence, the prevailing dream was the "General Problem Solver"---a single, monolithic algorithm that could solve any logical puzzle if given the right rules. The intuition was that intelligence is like a giant master-key: find the right logical formula, and you can unlock any problem.
+In the early days of Artificial Intelligence, the prevailing dream was the "General Problem Solver"---a single, monolithic algorithm that could solve any logical puzzle if given the right rules. The intuition was that intelligence is like a giant master-key: find the right logical formula, and one can unlock any problem.
 
 Marvin Minsky's core intuition was a radical departure from this. He realized that intelligence is not a single, unified process, but rather a \textbf{society of mindless agents}.
 
-Minsky proposed that what we experience as "consciousness" or "intelligence" is actually the result of thousands of tiny, specialized processes---each of which is remarkably simple and knows nothing about the "big picture"---working together. One agent might be specialized in "detecting a red edge"; another in "recognizing a circular shape." Neither agent "knows" what a red ball is, but when they communicate and coordinate, the high-level result is the perception of a red ball.
+Minsky proposed that what one experiences as "consciousness" or "intelligence" is actually the result of thousands of tiny, specialized processes---each of which is remarkably simple and knows nothing about the "big picture"---working together. One agent might be specialized in "detecting a red edge"; another in "recognizing a circular shape." Neither agent "knows" what a red ball is, but when they communicate and coordinate, the high-level result is the perception of a red ball.
 
-For the undergraduate student, the intuition here is a shift from \textit{Monolithic Logic} to \textit{Modular Emergence}. Minsky taught us that complexity does not require a complex designer; it requires a set of simple, interacting components. This is the fundamental insight that underpins everything from the architecture of the human brain to the design of modern microservices and neural networks.
+For the undergraduate student, the intuition here is a shift from \textit{Monolithic Logic} to \textit{Modular Emergence}. Minsky argued that complexity does not require a complex designer; it requires a set of simple, interacting components. This is the fundamental insight that underpins everything from the architecture of the human brain to the design of modern microservices and neural networks.
 
 \section{Before}
 
-To understand Minsky's leap, we must look at the "naive" view of AI in the 1950s, often called "Good Old Fashioned AI" (GOFAI).
+To understand Minsky's leap, one must look at the "naive" view of AI in the 1950s, often called "Good Old Fashioned AI" (GOFAI).
 
-The naive intuition was that intelligence equals \textbf{Syllogistic Logic}. If you can provide a computer with a set of premises (e.g., "All men are mortal," "Socrates is a man"), the computer can use a fixed set of logical rules to derive a conclusion ("Socrates is mortal").
+The naive intuition was that intelligence equals \textbf{Syllogistic Logic}. If one can provide a computer with a set of premises (e.g., "All men are mortal," "Socrates is a man"), the computer can use a fixed set of logical rules to derive a conclusion ("Socrates is mortal").
 
 The limitations of this approach were severe:
 \begin{itemize}
-    \item \textbf{The Combinatorial Explosion:} In the real world, the number of "premises" is infinite. If you try to map every possible rule for "how to drive a car," the search space becomes so vast that the computer freezes.
+    \item \textbf{The Combinatorial Explosion:} In the real world, the number of "premises" is infinite. If one tries to map every possible rule for "how to drive a car," the search space becomes so vast that the computer freezes.
     \item \textbf{The Brittleness Problem:} Logic machines are binary. If a single premise is slightly wrong or missing, the entire system collapses. There is no "intuition" or "best guess."
     \item \textbf{The Symbol Grounding Problem:} The machine can manipulate the symbol "Apple," but it has no idea what an apple \textit{is}. It is merely shuffling tokens according to rules.
 \end{itemize}
@@ -36,9 +36,9 @@ The naive approach treated the mind as a giant textbook of rules. Minsky realize
 \paragraph{The Observation.}
 In the 1960s, the dominant AI paradigm---Good Old Fashioned AI---tried to capture intelligence in a single, monolithic set of logical rules, assuming that reason alone could scale to the real world. Every researcher focused on building bigger rule engines and more powerful inference machines. Minsky noticed something no one else was paying attention to: human cognition does not start from scratch each time it encounters a situation. Instead, people activate pre-built \emph{mental templates}---schemata filled with default expectations---and only attend to what \emph{deviates} from the template. He saw that a child walking into a birthday party does not logically deduce the presence of cake, candles, and singing; the child simply loads a ``Birthday Party'' frame and checks for surprises. This observation was the key to the breakthrough because it shifted AI's central challenge from \emph{inference} to \emph{representation}---from asking ``What rules can I derive?'' to asking ``How should knowledge be \emph{organized} so that the right defaults are always ready?''---a question that ultimately led to the modular, layered architectures of modern AI.
 
-Minsky's "Aha!" moment was the realization that human intelligence relies on \textbf{Frames}.
+Minsky's essential insight was the realization that human intelligence relies on \textbf{Frames}.
 
-A "frame" is a mental shortcut. When you hear the word "Birthday Party," you don't start from zero and logically deduce that there will likely be a cake, people, and music. Instead, you activate a "Birthday Party Frame"---a pre-structured set of expectations. You only notice the things that \textit{deviate} from the frame (e.g., "Wait, there is no cake!").
+A "frame" is a mental shortcut. When one hear the word "Birthday Party," one does not start from zero and logically deduce that there will likely be a cake, people, and music. Instead, one activates a "Birthday Party Frame"---a pre-structured set of expectations. You only notice the things that \textit{deviate} from the frame (e.g., "Wait, there is no cake!").
 
 This was a massive conceptual leap because it shifted the focus of AI from \textit{inference} (deriving new facts) to \textit{representation} (organizing existing knowledge).
 
@@ -94,7 +94,7 @@ The following chapters explore related ideas:
 
 \section{Impact Today}
 
-Though we now use "Deep Learning" instead of "Frames," Minsky's intuition is everywhere in modern AI.
+Though one now use "Deep Learning" instead of "Frames," Minsky's intuition is everywhere in modern AI.
 
 \subsection{Transformer Architecture}
 
@@ -117,10 +117,10 @@ Minsky warned that excessive preoccupation with formalism was impeding computer 
 To develop the "Minsky Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The "Frame" Mapping:} Think of a common human activity (e.g., "Going to a Doctor's Appointment"). List the "default slots" in your mental frame for this activity. Now, imagine a "glitch" in the frame: you arrive at the doctor's office, but the doctor is a robot and the waiting room is underwater. Which "slots" are violated? How does your brain handle the contradiction?
+    \item \textbf{The "Frame" Mapping:} Think of a common human activity (e.g., "Going to a Doctor's Appointment"). List the "default slots" in your mental frame for this activity. Now, imagine a "glitch" in the frame: one arrives at the doctor's office, but the doctor is a robot and the waiting room is underwater. Which "slots" are violated? How does your brain handle the contradiction?
     \item \textbf{The "Mindless Agent" Design:} Design a simple robot that can navigate a maze. Instead of writing one big "Maze-Solving Algorithm," design five "Mindless Agents" (e.g., "Avoid Wall Agent," "Follow Right Wall Agent," "Detect Exit Agent"). Create a "Supervisor" that decides which agent gets control based on the current sensor data.
-    \item \textbf{The XOR Challenge:} Draw a 2D graph with four points: (0,0) and (1,1) as "False," and (0,1) and (1,0) as "True." Try to draw a \textit{single straight line} that separates the True points from the False points. You will find it's impossible. Now, draw \textit{two} lines. This is the "Aha!" moment that explains why we need "hidden layers" in neural networks.
-    \item \textbf{The K-Line Simulation:} Think of a skill you have learned (e.g., riding a bicycle). What are the "agents" involved? How does practice strengthen the "K-Lines" between them? What happens when you try to ride a different bicycle? This is Minsky's model of learning.
+    \item \textbf{The XOR Challenge:} Draw a 2D graph with four points: (0,0) and (1,1) as "False," and (0,1) and (1,0) as "True." Try to draw a \textit{single straight line} that separates the True points from the False points. One will find it's impossible. Now, draw \textit{two} lines. This is the key insight that explains why one needs "hidden layers" in neural networks.
+    \item \textbf{The K-Line Simulation:} Think of a skill one has learned (e.g., riding a bicycle). What are the "agents" involved? How does practice strengthen the "K-Lines" between them? What happens when one tries to ride a different bicycle? This is Minsky's model of learning.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
@@ -129,7 +129,7 @@ Marvin Minsky viewed intelligence not as a destination, but as a process of "con
 
 He famously resisted the idea that there was a "secret formula" for intelligence. Instead, he saw the mind as a messy, redundant, and beautifully inefficient system. His legacy is the reminder that in the pursuit of AI, the most valuable thing is not a perfect proof, but a working model that reveals a new way of thinking.
 
-Minsky's critique of single-layer perceptrons was mathematically correct, but his pessimistic conclusions about neural networks---which contributed to the first AI Winter---have been decisively superseded by multi-layer architectures. Ironically, the "Society of Mind" idea---intelligence emerging from many simple agents---is now the dominant paradigm: transformer models use multi-head attention with many specialized sub-networks, and Mixture-of-Experts architectures route queries to specialized modules exactly as Minsky envisioned. For an undergraduate, Minsky's story is a cautionary tale about mistaking a technical limitation (single-layer networks cannot solve XOR) for a fundamental impossibility---a reminder that "impossible" often means "we haven't found the right architecture yet."
+Minsky's critique of single-layer perceptrons was mathematically correct, but his pessimistic conclusions about neural networks---which contributed to the first AI Winter---have been decisively superseded by multi-layer architectures. Ironically, the "Society of Mind" idea---intelligence emerging from many simple agents---is now the dominant paradigm: transformer models use multi-head attention with many specialized sub-networks, and Mixture-of-Experts architectures route queries to specialized modules exactly as Minsky envisioned. For an undergraduate, Minsky's story is a cautionary tale about mistaking a technical limitation (single-layer networks cannot solve XOR) for a fundamental impossibility---a reminder that "impossible" often means "we have not found the right architecture yet."
 
 
 \paragraph{What Minsky Got Wrong.}

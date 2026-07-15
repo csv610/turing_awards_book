@@ -12,7 +12,7 @@ Many algorithms use randomness. Randomized algorithms can be simpler, faster, or
 
 His core intuition was that \textbf{randomness can be "derandomized"---any efficient randomized algorithm can be simulated by an efficient deterministic algorithm}. If this is true, then randomness is not a fundamental resource like time or space; it is a computational crutch that can be eliminated with the right mathematical tools.
 
-For the undergraduate student, the intuition is this: \textbf{What appears random is often a reflection of deep structure}. Wigderson taught us that the boundary between randomness and determinism is not a wall but a frontier of mathematical understanding.
+The essential insight is: \textbf{What appears random is often a reflection of deep structure}. Wigderson observed that the boundary between randomness and determinism is not a wall but a frontier of mathematical understanding.
 
 \section{Before}
 
@@ -20,7 +20,7 @@ For decades, algorithms were classified as either "deterministic" (always the sa
 
 A classic example is primality testing. In 1975, the Miller-Rabin test could determine if a number is prime with high probability using randomness. The test was fast (polynomial time) but could technically make a mistake. The deterministic test (AKS, discovered in 2002) was slower. The conventional wisdom was that randomness provided a speedup that could never be matched by deterministic algorithms.
 
-The naive intuition was that randomness is a genuine resource: it gives you capabilities that deterministic computation cannot match. Wigderson and his collaborators showed that this intuition is likely wrong.
+The naive intuition was that randomness is a genuine resource: it gives one capabilities that deterministic computation cannot match. Wigderson and his collaborators showed that this intuition is likely wrong.
 
 \section{The Breakthrough}
 
@@ -31,26 +31,26 @@ Wigderson's key result, with Noam Nisan and others, was the "Hardness vs. Random
 
 \begin{itemize}
     \item A "pseudorandom generator" (PRG) is a deterministic algorithm that takes a short, truly random seed and produces a longer string that "looks random" to any efficient observer.
-    \item If we can construct a PRG that fools all efficient algorithms, we can replace the randomness in any randomized algorithm with the output of the PRG, making the algorithm deterministic.
+    \item If one can construct a PRG that fools all efficient algorithms, one can replace the randomness in any randomized algorithm with the output of the PRG, making the algorithm deterministic.
     \item The existence of such a PRG depends on the existence of "hard" functions---functions that no efficient algorithm can compute.
     \item Therefore: \textbf{If hard functions exist, randomness is not necessary for efficient computation}.
 \end{itemize}
 
-This is a remarkable connection: the question "Is randomness necessary?" reduces to the question "Are there computationally hard problems?"
+This is a notable connection: the question "Is randomness necessary?" reduces to the question "Are there computationally hard problems?"
 
 \section{How It Works}
 
 \subsection{How a Pseudorandom Generator Works}
 
-To understand derandomization, we need a concrete picture of a PRG. A PRG is a deterministic function $G: \{0,1\}^k \to \{0,1\}^m$ that takes a short seed of $k$ truly random bits and produces $m \gg k$ bits that "fool" any efficient statistical test.
+To understand derandomization, one needs a concrete picture of a PRG. A PRG is a deterministic function $G: \{0,1\}^k \to \{0,1\}^m$ that takes a short seed of $k$ truly random bits and produces $m \gg k$ bits that "fool" any efficient statistical test.
 
-The simplest intuition: imagine a randomized algorithm that flips 1,000 coins. A PRG with a 20-bit seed expands those 20 bits into 1,000 bits that behave indistinguishably from true coin flips for any observer running in polynomial time. If we try all $2^{20} \approx 1$ million possible seeds deterministically, we can simulate the randomized algorithm without any true randomness. The derandomized algorithm runs $2^{20}$ times slower, but if $2^{20}$ is still polynomial, the derandomization succeeds.
+The simplest intuition: imagine a randomized algorithm that flips 1,000 coins. A PRG with a 20-bit seed expands those 20 bits into 1,000 bits that behave indistinguishably from true coin flips for any observer running in polynomial time. If one tries all $2^{20} \approx 1$ million possible seeds deterministically, one can simulate the randomized algorithm without any true randomness. The derandomized algorithm runs $2^{20}$ times slower, but if $2^{20}$ is still polynomial, the derandomization succeeds.
 
 The foundational question is: for which settings of $k$ and $m$ can we construct PRGs? Wigderson's work shows that PRGs exist exactly when hard functions exist, connecting the practical question of randomness to the deepest questions in complexity theory.
 
 \subsection{Expander Graphs}
 
-Wigderson made seminal contributions to the theory of expander graphs. An expander is a graph that is sparse (has few edges) but highly connected (any subset of vertices has many edges to the rest of the graph). Expanders have remarkable properties:
+Wigderson made seminal contributions to the theory of expander graphs. An expander is a graph that is sparse (has few edges) but highly connected (any subset of vertices has many edges to the rest of the graph). Expanders have notable properties:
 
 \begin{itemize}
     \item \textbf{Random walk mixing:} A random walk on an expander converges to the uniform distribution exponentially fast. This makes expanders ideal for pseudorandom generation.
@@ -94,13 +94,13 @@ The following chapters explore related ideas:
 
 \subsection{Cryptography}
 
-Pseudorandom generators are the foundation of cryptographic key generation. When your computer generates a "random" encryption key, it uses a PRG seeded with a small amount of true entropy from hardware sources. Wigderson's theory tells us that the security of this process depends on the hardness of certain computational problems.
+Pseudorandom generators are the foundation of cryptographic key generation. When your computer generates a "random" encryption key, it uses a PRG seeded with a small amount of true entropy from hardware sources. Wigderson's theory tells one that the security of this process depends on the hardness of certain computational problems.
 
 \subsection{The P vs. BPP Question}
 
 The class BPP (bounded-error probabilistic polynomial time) contains problems solvable by efficient randomized algorithms. The strong form of Wigderson's result suggests that P = BPP---every problem solvable with randomness is solvable without it. This would mean that randomness is a "free" resource: it does not expand the boundaries of efficient computation.
 
-To internalize this: BPP is the class of problems you can solve if you have a coin to flip. P is the class you can solve without one. Most researchers believe P = BPP, meaning coins do not expand your computational universe---they only make your algorithms simpler. This is one of the few cases in complexity theory where there is a near-consensus despite the lack of a proof.
+To internalize this: BPP is the class of problems one can solve if one has a coin to flip. P is the class one can solve without one. Most researchers believe P = BPP, meaning coins do not expand your computational universe---they only make your algorithms simpler. This is one of the few cases in complexity theory where there is a near-consensus despite the lack of a proof.
 
 \subsection{Network Science}
 
@@ -142,19 +142,19 @@ To develop the "Wigderson Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{The Expander Construction:} Construct a simple expander graph: take a cycle on $n$ vertices and add random matching edges between vertices. Measure the expansion: for a subset of $n/4$ vertices, how many edges leave the subset? How does this compare to a simple cycle (no extra edges)?
     \item \textbf{The Random Walk Experiment:} Perform a random walk on an expander graph and on a cycle. Starting from the same vertex, walk 100 steps and record the ending vertex. Repeat 1000 times. On which graph is the distribution of ending vertices closer to uniform? How many steps does each graph need to reach near-uniformity?
-    \item \textbf{The Derandomization Exercise:} Take a randomized algorithm (like the Miller-Rabin primality test) and identify where randomness is used. What would you need to replace it with a deterministic approach? What "hardness assumption" would be required? If you used a PRG with a 50-bit seed, how many times would you need to run the algorithm to achieve deterministic guarantees?
-    \item \textbf{The PRG Simulation:} Suppose you have a PRG that expands a $k$-bit seed to $2k$ bits, and you use it to derandomize an algorithm that uses $2k$ random bits. The derandomized algorithm tries all $2^k$ seeds. If the original algorithm ran in $\mathcal{O}(n)$ time, what is the running time of the derandomized version? Is it still polynomial? When does this approach become impractical?
+    \item \textbf{The Derandomization Exercise:} Take a randomized algorithm (like the Miller-Rabin primality test) and identify where randomness is used. What would one needs to replace it with a deterministic approach? What "hardness assumption" would be required? If you used a PRG with a 50-bit seed, how many times would one needs to run the algorithm to achieve deterministic guarantees?
+    \item \textbf{The PRG Simulation:} Suppose one has a PRG that expands a $k$-bit seed to $2k$ bits, and one uses it to derandomize an algorithm that uses $2k$ random bits. The derandomized algorithm tries all $2^k$ seeds. If the original algorithm ran in $\mathcal{O}(n)$ time, what is the running time of the derandomized version? Is it still polynomial? When does this approach become impractical?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 Avi Wigderson's work reveals a beautiful truth about the universe of computation: what appears random is often structured. The properties of expander graphs, pseudorandom generators, and derandomization all show that deep mathematical structure underlies phenomena that seem chaotic.
 
-His results are a reminder that computation is not magic---it is mathematics. The apparent power of randomness is just a manifestation of mathematical structures we did not yet understand. As we uncover more of these structures, the boundary between what is "random" and what is "deterministic" continues to dissolve, revealing a universe that is richer and more orderly than we imagined.
+His results are a reminder that computation is not magic---it is mathematics. The apparent power of randomness is just a manifestation of mathematical structures we did not yet understand. As one uncovers more of these structures, the boundary between what is "random" and what is "deterministic" continues to dissolve, revealing a universe that is richer and more orderly than one imagined.
 
-Wigderson's work also carries an important lesson about mathematical progress: sometimes the deepest insights come from asking whether something we take for granted (like the necessity of randomness) is actually true. By questioning the obvious, he opened an entirely new branch of complexity theory and connected it to cryptography, network theory, and combinatorics.
+Wigderson's work also carries an important lesson about mathematical progress: sometimes the deepest insights come from asking whether something one takes for granted (like the necessity of randomness) is actually true. By questioning the obvious, he opened an entirely new branch of complexity theory and connected it to cryptography, network theory, and combinatorics.
 
-Wigderson's hardness-vs.-randomness framework has held up as a cornerstone of complexity theory, and the consensus belief that P = BPP (randomness does not add computational power) has only strengthened with new pseudorandom generator constructions. Modern developments include \textbf{explicit expander graph constructions} used in error-correcting codes and network design, and derandomization techniques applied to \textbf{cryptography} and \textbf{property testing}. For an undergraduate, Wigderson's work offers a profound insight: what appears random often has deep mathematical structure, and the boundary between randomness and determinism is a rich frontier of research. Understanding this connection is essential for appreciating the foundations of cryptography, algorithm design, and complexity theory.
+Wigderson's hardness-vs.-randomness framework has held up as a cornerstone of complexity theory, and the consensus belief that P = BPP (randomness does not add computational power) has only strengthened with new pseudorandom generator constructions. Modern developments include \textbf{explicit expander graph constructions} used in error-correcting codes and network design, and derandomization techniques applied to \textbf{cryptography} and \textbf{property testing}. For an undergraduate, Wigderson's work offers a significant insight: what appears random often has deep mathematical structure, and the boundary between randomness and determinism is a rich frontier of research. Understanding this connection is essential for appreciating the foundations of cryptography, algorithm design, and complexity theory.
 
 
 \subsection{Try This: PCP Theorem Exploration}

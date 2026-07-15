@@ -60,14 +60,14 @@ Consider \textbf{Selection Sort}:
     \item Repeat until the array is sorted.
 \end{enumerate}
 
-How many comparisons does this require? In the first pass, we scan all $N$ elements to find the minimum---that is $N-1$ comparisons. In the second pass, $N-2$. In the third, $N-3$. And so on.
+How many comparisons does this require? In the first pass, one scans all $N$ elements to find the minimum---that is $N-1$ comparisons. In the second pass, $N-2$. In the third, $N-3$. And so on.
 
 The total number of comparisons is:
 \[
 (N-1) + (N-2) + (N-3) + \cdots + 1 = \sum_{i=1}^{N-1} i = \frac{(N-1)N}{2} = \frac{N^2 - N}{2}
 \]
 
-In Big O notation, we drop the leading constant ($\frac{1}{2}$) and the lower-order term ($-N$), giving $\mathcal{O}(N^2)$. This tells us that if you double the input size, the running time roughly quadruples---regardless of the machine.
+In Big O notation, one drops the leading constant ($\frac{1}{2}$) and the lower-order term ($-N$), giving $\mathcal{O}(N^2)$. This tells one that if you double the input size, the running time roughly quadruples---regardless of the machine.
 
 \subsection{Binary Search: The Power of $\log N$}
 
@@ -82,7 +82,7 @@ Now consider searching a sorted array for a target value.
     \item If equal, you found it.
 \end{itemize}
 
-Each comparison eliminates half the remaining elements. Starting with $N$ elements, after one comparison you have $N/2$, after two you have $N/4$, after $k$ you have $N/2^k$. The search ends when $N/2^k \leq 1$, which happens at $k = \lceil \log_2 N \rceil$.
+Each comparison eliminates half the remaining elements. Starting with $N$ elements, after one comparison one has $N/2$, after two one has $N/4$, after $k$ one has $N/2^k$. The search ends when $N/2^k \leq 1$, which happens at $k = \lceil \log_2 N \rceil$.
 
 For 1 billion items, binary search needs at most $\lceil \log_2 10^9 \rceil = 30$ comparisons. That is not 30 times faster than linear search---it is 33 million times faster. And this advantage \textit{grows} as the input grows. No hardware improvement can close this gap. A supercomputer running linear search on 10 billion items will be slower than a pocket calculator running binary search.
 
@@ -111,7 +111,7 @@ Insertion sort is the algorithm Knuth analyzed most exhaustively. Here is how it
 
 Total: 6 comparisons, 4 shifts. In the worst case (reverse-sorted input), every element must be compared to and shifted past every previously sorted element, giving $\sum_{i=1}^{N-1} i = \frac{N(N-1)}{2}$ comparisons, or $\mathcal{O}(N^2)$. In the best case (already sorted), it takes only $N-1$ comparisons and 0 shifts: $\mathcal{O}(N)$.
 
-This kind of \textit{average-case analysis}---computing the expected cost over all possible inputs---was Knuth's particular genius. He did not just analyze worst cases; he computed exact average costs for algorithms over random permutations, producing formulas that allowed engineers to predict real-world performance with startling accuracy.
+This kind of \textit{average-case analysis}---computing the expected cost over all possible inputs---was Knuth's particular specialty. He did not just analyze worst cases; he computed exact average costs for algorithms over random permutations, producing formulas that allowed engineers to predict real-world performance with startling accuracy.
 
 \subsection{Knuth's Other Contributions}
 
@@ -135,7 +135,7 @@ Beyond algorithm analysis, Knuth made several other foundational contributions:
 
 \subsection{The Big O Interview}
 
-If you have ever been asked ``What is the time complexity of this algorithm?'' in a job interview, you are living in Donald Knuth's world. The vocabulary of Big O---$\mathcal{O}(N)$, $\mathcal{O}(N \log N)$, $\mathcal{O}(N^2)$---is the universal language for discussing algorithm efficiency. It is taught in every introductory algorithms course, used in every technical interview, and referenced in every systems design discussion. This vocabulary did not exist before Knuth.
+If one has ever been asked ``What is the time complexity of this algorithm?'' in a job interview, one is living in Donald Knuth's world. The vocabulary of Big O---$\mathcal{O}(N)$, $\mathcal{O}(N \log N)$, $\mathcal{O}(N^2)$---is the universal language for discussing algorithm efficiency. It is taught in every introductory algorithms course, used in every technical interview, and referenced in every systems design discussion. This vocabulary did not exist before Knuth.
 
 \subsection{The Standard Library}
 
@@ -143,7 +143,7 @@ Modern programming languages ship with optimized standard libraries. Python's \t
 
 \subsection{The Scaling Wall in Practice}
 
-In the era of big data, Knuth's growth-rate analysis is the difference between a program that finishes and one that does not. When you are processing 1 terabyte of data:
+In the era of big data, Knuth's growth-rate analysis is the difference between a program that finishes and one that does not. When one is processing 1 terabyte of data:
 \begin{itemize}
     \item An $\mathcal{O}(N \log N)$ algorithm (like mergesort) processes it in minutes.
     \item An $\mathcal{O}(N^2)$ algorithm (like selection sort) would take longer than the age of the universe.
@@ -153,7 +153,7 @@ This is not a theoretical concern. Machine learning pipelines that process billi
 
 \subsection{The Documentation Standard}
 
-Knuth's insistence on exhaustive documentation---his books are famously detailed, often spending hundreds of pages on a single algorithm---established the expectation that computer science should be documented with the rigor of mathematics. Modern API documentation, formal specifications, and even well-written README files are descendants of Knuth's conviction that if you cannot explain exactly how an algorithm works, you do not actually understand it.
+Knuth's insistence on exhaustive documentation---his books are famously detailed, often spending hundreds of pages on a single algorithm---established the expectation that computer science should be documented with the rigor of mathematics. Modern API documentation, formal specifications, and even well-written README files are descendants of Knuth's conviction that if one cannot explain exactly how an algorithm works, one does not actually understand it.
 
 \subsection{See Also}
 The following chapters explore related ideas:

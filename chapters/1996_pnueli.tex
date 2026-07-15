@@ -10,9 +10,9 @@
 
 Standard mathematical logic deals with static truths: "2 + 2 = 4" is true, and it is always true. But computer programs are dynamic---they change over time. A program starts in one state, executes instructions, and transitions through a sequence of states. Amir Pnueli asked: \textbf{How do we reason about systems that evolve?}
 
-His core intuition was that \textbf{we need a logic that explicitly includes time}. Not just "this is true," but "this will eventually become true" and "this will never be true" and "this has always been true since the system started."
+His core intuition was that \textbf{one needs a logic that explicitly includes time}. Not just "this is true," but "this will eventually become true" and "this will never be true" and "this has always been true since the system started."
 
-For the undergraduate student, the intuition is this: \textbf{In concurrent and reactive systems, the order of events matters as much as the events themselves}. Pnueli taught us that proving a system correct means proving properties of its behavior over time, not just properties of its final state.
+The essential insight is: \textbf{In concurrent and reactive systems, the order of events matters as much as the events themselves}. Pnueli argued that proving a system correct means proving properties of its behavior over time, not just properties of its final state.
 
 \section{Before}
 
@@ -20,7 +20,7 @@ Before Pnueli's temporal logic, verifying the behavior of concurrent systems was
 
 Consider a simple "mutual exclusion" protocol, where two threads share a resource and must ensure they do not use it simultaneously. The programmer writes the code, adds some locks, and tests it with two threads. It works. Then they test it with ten threads. It works. But is it correct? Could there be a sequence of events---a particular interleaving of thread executions---that leads to a crash?
 
-The problem is that concurrent systems have an astronomical number of possible interleavings. Testing can only cover a tiny fraction. The naive intuition was that if you tested enough scenarios and saw no crashes, your system was probably correct. Pnueli showed that "probably correct" is not a standard we should accept.
+The problem is that concurrent systems have an astronomical number of possible interleavings. Testing can only cover a tiny fraction. The naive intuition was that if one tested enough scenarios and saw no crashes, your system was probably correct. Pnueli showed that "probably correct" is not a standard one should accept.
 
 \section{The Breakthrough}
 
@@ -38,7 +38,7 @@ Temporal Logic extends standard propositional logic with four key operators:
     \item $P \ \mathcal{U}\ Q$ ("P Until Q"): P is true until Q becomes true.
 \end{itemize}
 
-With these operators, we can express the properties we care about in concurrent systems:
+With these operators, one can express the properties one cares about in concurrent systems:
 \begin{itemize}
     \item \textbf{Safety:} $\Box \lnot (critical_i \land critical_j)$ --- "It is never the case that two threads are in their critical sections simultaneously."
     \item \textbf{Liveness:} $\Box (requested \rightarrow \Diamond served)$ --- "Every request is eventually served."
@@ -130,18 +130,18 @@ Pnueli argued that formal verification of software and hardware systems will bec
 To develop the "Pnueli Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Temporal Translation:} Take the following English specifications and translate them into temporal logic: (a) "The elevator will never move with the door open." (b) "Every time you press the call button, an elevator will eventually arrive." (c) "The traffic light is never green in both directions simultaneously."
+    \item \textbf{The Temporal Translation:} Take the following English specifications and translate them into temporal logic: (a) "The elevator will never move with the door open." (b) "Every time one presses the call button, an elevator will eventually arrive." (c) "The traffic light is never green in both directions simultaneously."
     \item \textbf{The Counterexample Walkthrough:} Consider two threads sharing a resource, each following a "lock-then-use-then-unlock" pattern. Describe an interleaving that leads to both threads being in the critical section simultaneously. What temporal property does this violate?
     \item \textbf{The Fairness Assumption:} If a scheduler starves a thread (never gives it CPU time), then the thread's "eventually" properties will not hold. Formulate a fairness assumption in temporal logic that prevents this. What happens to the system's guarantees if the fairness assumption does not hold?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-Amir Pnueli added time to logic. This was a profound conceptual leap. Before him, logicians and computer scientists thought of correctness as a property of a single state or a static relationship. Pnueli showed that the time dimension---the sequence of states that a system passes through---is essential to understanding correctness.
+Amir Pnueli added time to logic. This was a significant conceptual leap. Before him, logicians and computer scientists thought of correctness as a property of a single state or a static relationship. Pnueli showed that the time dimension---the sequence of states that a system passes through---is essential to understanding correctness.
 
-His work is the foundation of our ability to build reliable concurrent, distributed, and reactive systems. In a world where every computer is a parallel, event-driven, always-on device, Pnueli's temporal logic is the lens through which we understand correctness.
+His work is the foundation of our ability to build reliable concurrent, distributed, and reactive systems. In a world where every computer is a parallel, event-driven, always-on device, Pnueli's temporal logic is the lens through which one understands correctness.
 
-Temporal logic and model checking have held up as the \textit{de facto} standard for verifying concurrent and reactive systems --- Intel, AMD, ARM, and Amazon all use industrial model checkers rooted in Pnueli's framework. \textbf{The state-explosion problem remains the central challenge}, but symbolic methods (BDDs), SAT-based bounded model checking, and compositional reasoning have extended the reach of verification dramatically. For an undergraduate, Pnueli's work is the best argument for studying formal logic: temporal logic turns hand-waving about ``safety'' and ``liveness'' into precise, checkable specifications, and model checking gives you the satisfying experience of proving a concurrent program correct rather than just testing it.
+Temporal logic and model checking have held up as the \textit{de facto} standard for verifying concurrent and reactive systems --- Intel, AMD, ARM, and Amazon all use industrial model checkers rooted in Pnueli's framework. \textbf{The state-explosion problem remains the central challenge}, but symbolic methods (BDDs), SAT-based bounded model checking, and compositional reasoning have extended the reach of verification dramatically. For an undergraduate, Pnueli's work is the best argument for studying formal logic: temporal logic turns hand-waving about ``safety'' and ``liveness'' into precise, checkable specifications, and model checking gives one the satisfying experience of proving a concurrent program correct rather than just testing it.
 
 
 \subsection{Try This: Model Checking}
@@ -153,4 +153,4 @@ Write a simple model checker in Python. Define a system as a state machine (stat
 
 \section{Open Questions}
 
-The state-explosion problem remains the central obstacle --- verifying a concurrent system with hundreds of interacting components is still exponentially hard in the worst case. The frontier has moved to \textbf{symbolic and statistical verification}: using SAT solvers, binary decision diagrams, or Monte Carlo sampling to scale to industrial-size systems. A second frontier is \textbf{verification of learning-enabled systems}: how do you prove that a neural-network controller for a drone satisfies temporal safety properties? An undergraduate can get started by implementing a simple explicit-state model checker for a tiny concurrent language (e.g., two processes with locks), generating counterexample traces, and observing state explosion firsthand as the number of processes grows.
+The state-explosion problem remains the central obstacle --- verifying a concurrent system with hundreds of interacting components is still exponentially hard in the worst case. The frontier has moved to \textbf{symbolic and statistical verification}: using SAT solvers, binary decision diagrams, or Monte Carlo sampling to scale to industrial-size systems. A second frontier is \textbf{verification of learning-enabled systems}: how do one proves that a neural-network controller for a drone satisfies temporal safety properties? An undergraduate can get started by implementing a simple explicit-state model checker for a tiny concurrent language (e.g., two processes with locks), generating counterexample traces, and observing state explosion firsthand as the number of processes grows.

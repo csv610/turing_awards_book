@@ -10,7 +10,7 @@
 
 In 1969, a programmer at a large insurance company wanted to answer a simple question: ``How many policyholders in California have more than two claims in the past year?'' The answer required a program that took three weeks to write. The program navigated a hierarchical database structure, following pointers from one record to the next, checking dates and claim counts. When the VP of Marketing asked a slightly different question---``How many of those policyholders are over 65?''---the programmer needed three more weeks, because the new query required a different navigation path through the data structure. The data was the same; the question was different; but the program was useless for the new question because the program \textit{was} the query.
 
-The problem Edgar Codd confronted was this: \textbf{In existing database systems, the way you retrieved data was inseparable from the way the data was stored}. If you organized data as a tree (hierarchy), you could answer tree-shaped questions efficiently but not network-shaped ones. If you organized it as a network of pointers, you could answer some questions but had to redesign the structure---and rewrite every program---when the questions changed. Every new question potentially required a new program, a new traversal path, a new physical organization. The ``logical'' structure of the data (what it means) and the ``physical'' structure (where the bytes are on disk) were fused together. Changing one meant changing the other.
+The problem Edgar Codd confronted was this: \textbf{In existing database systems, the way you retrieved data was inseparable from the way the data was stored}. If one organized data as a tree (hierarchy), one could answer tree-shaped questions efficiently but not network-shaped ones. If one organized it as a network of pointers, one could answer some questions but had to redesign the structure---and rewrite every program---when the questions changed. Every new question potentially required a new program, a new traversal path, a new physical organization. The ``logical'' structure of the data (what it means) and the ``physical'' structure (where the bytes are on disk) were fused together. Changing one meant changing the other.
 
 Codd's contribution was to break this coupling. He showed that data could be organized as mathematical \textit{relations} (tables), that queries could be expressed as \textit{relational algebra} (operations on tables), and that the physical storage could be optimized independently by the system. The 1981 Turing Award recognized the relational model and its practical offspring, SQL, which together became the foundation of all modern data management.
 
@@ -18,11 +18,11 @@ Codd's contribution was to break this coupling. He showed that data could be org
 
 Before Codd, the two dominant database models were the \textbf{hierarchical model} (IMS, developed by IBM in 1966) and the \textbf{network model} (CODASYL, standardized in 1969).
 
-In the hierarchical model, data was organized as a tree of records connected by parent-child relationships. An employee record was a child of a department record, which was a child of a division record. To find all employees in a department, you started at the department and followed child pointers to the employees. To find all departments with more than 50 employees, you had to traverse the entire tree---because the tree was organized for the first question (employees-in-a-department) not the second (departments-by-size).
+In the hierarchical model, data was organized as a tree of records connected by parent-child relationships. An employee record was a child of a department record, which was a child of a division record. To find all employees in a department, you started at the department and followed child pointers to the employees. To find all departments with more than 50 employees, one had to traverse the entire tree---because the tree was organized for the first question (employees-in-a-department) not the second (departments-by-size).
 
 In the network model, records could have multiple parents, forming a directed graph. This was more flexible than a tree, but the flexibility came at a cost: the programmer had to navigate the graph explicitly, following pointers from record to record. The CODASYL ``find'' and ``get'' operations were essentially assembly-language instructions for traversing a linked structure.
 
-Both models shared a fatal flaw: \textbf{the program had to know the physical structure of the data}. If you moved a record from one disk page to another, every program that referenced it might break. If you added an index to speed up a query, every program that used the old traversal path still had to use the old path---the new index was a separate structure with its own access methods.
+Both models shared a fatal flaw: \textbf{the program had to know the physical structure of the data}. If you moved a record from one disk page to another, every program that referenced it might break. If one added an index to speed up a query, every program that used the old traversal path still had to use the old path---the new index was a separate structure with its own access methods.
 
 The consequences were severe:
 
@@ -32,7 +32,7 @@ The consequences were severe:
 
 \textbf{Data redundancy and inconsistency.} Because each program defined its own view of the data, the same information was often stored in multiple places---the payroll system had one copy of employee addresses, the benefits system had another, the badge system had a third. When an employee moved, someone had to update all three copies. If they missed one, the data became inconsistent.
 
-\textbf{Concurrency nightmares.} The pointer-based structures were extremely difficult to maintain under concurrent access. Two programs updating the same linked list simultaneously could corrupt the structure, and there was no clean way to recover.
+\textbf{Concurrency challenges.} The pointer-based structures were extremely difficult to maintain under concurrent access. Two programs updating the same linked list simultaneously could corrupt the structure, and there was no clean way to recover.
 
 The state of the art in 1970 was best illustrated by the experience of application programmers at large organizations. A programmer writing a report for a hospital information system might spend weeks learning the physical structure of the database---which records pointed where, which fields were offsets from which base addresses, which pointers followed which chains---before writing a single line of report logic. The structure was the program; the program was the structure.
 
@@ -62,7 +62,7 @@ Queries in the relational model are expressed as operations on relations. The fu
     \item \textbf{Union ($\cup$), Difference ($-$), Cartesian Product ($\times$):} Set operations on relations.
 \end{itemize}
 
-The key insight: these operations produce \textit{new relations} from existing ones. The output of a selection is a relation. The output of a join is a relation. You can chain operations: ``Join EMPLOYEE with DEPARTMENT, then select where Location = 'New York', then project Name and Salary.'' Each step is a clean, well-defined operation on a table.
+The key insight: these operations produce \textit{new relations} from existing ones. The output of a selection is a relation. The output of a join is a relation. One can chain operations: ``Join EMPLOYEE with DEPARTMENT, then select where Location = 'New York', then project Name and Salary.'' Each step is a clean, well-defined operation on a table.
 
 \subsection{The Query Optimizer}
 
@@ -87,17 +87,17 @@ The query optimizer has several choices:
 
 The optimizer chooses the cheapest plan based on table statistics (row counts, index availability, data distribution). The user never knows which plan was chosen. \textit{The same query, written identically, can execute 1000 times faster depending on the optimizer's choice.}
 
-This is the decoupling Codd envisioned: the physical execution plan is separate from the logical query. You can add an index, reorganize the data, or migrate to a different storage engine, and the query---the user's declaration of intent---stays the same.
+This is the decoupling Codd envisioned: the physical execution plan is separate from the logical query. One can add an index, reorganize the data, or migrate to a different storage engine, and the query---the user's declaration of intent---stays the same.
 
 \subsection{Normalization: Eliminating Redundancy}
 
-Codd identified a systematic problem with naive table design: \textbf{update anomalies}. If you store employee names, department names, and department budgets in a single table:
+Codd identified a systematic problem with naive table design: \textbf{update anomalies}. If one stores employee names, department names, and department budgets in a single table:
 
 \begin{verbatim}
 (EmpID, Name, DeptName, Location, Budget)
 \end{verbatim}
 
-then every employee in Engineering repeats the same \texttt{DeptName}, \texttt{Location}, and \texttt{Budget}. If Engineering moves to Building C, you must update every employee record. If you miss one, the database is inconsistent.
+then every employee in Engineering repeats the same \texttt{DeptName}, \texttt{Location}, and \texttt{Budget}. If Engineering moves to Building C, one must update every employee record. If one misses one, the database is inconsistent.
 
 Codd's solution was \textbf{normalization}: decomposing tables so that each fact is stored in exactly one place. The normal forms form a hierarchy:
 
@@ -116,7 +116,7 @@ DEPARTMENT(DeptID, DeptName, Location, Budget)
 
 Each fact---department name, location, budget---is stored once, in the DEPARTMENT table. The EMPLOYEE table references it by \texttt{DeptID} (a foreign key). If Engineering moves, you update one row in DEPARTMENT, not thousands in EMPLOYEE.
 
-The intuition is simple: \textbf{each fact should be stored exactly once}. If you find yourself writing the same piece of data in multiple rows, you have a design that will eventually produce inconsistencies.
+The intuition is simple: \textbf{each fact should be stored exactly once}. If one finds yourself writing the same piece of data in multiple rows, one has a design that will eventually produce inconsistencies.
 
 \section{How It Works}
 
@@ -190,7 +190,7 @@ No commercial database satisfies all 12 rules perfectly, but they serve as an as
 
 \textbf{The Relational Model (1970).} Codd's foundational paper ``A Relational Model of Data for Large Shared Data Banks'' introduced the concept of representing all data as relations (tables) and querying them with relational algebra and calculus.
 
-\textbf{SQL.} Originally called SEQUEL (Structured English Query Language), designed by Donald Chamberlin and Raymond Boyce at IBM in 1974 as an implementation of Codd's relational model. It became the standard language for relational databases. SQL is declarative: you say what you want, not how to get it.
+\textbf{SQL.} Originally called SEQUEL (Structured English Query Language), designed by Donald Chamberlin and Raymond Boyce at IBM in 1974 as an implementation of Codd's relational model. It became the standard language for relational databases. SQL is declarative: one says what one requires, not how to get it.
 
 \textbf{System/R (1974--1979).} IBM's prototype relational database management system, developed at the San Jose Research Laboratory. System/R demonstrated that the relational model could be implemented efficiently and became the basis for IBM's commercial SQL products.
 
@@ -204,7 +204,7 @@ No commercial database satisfies all 12 rules perfectly, but they serve as an as
 
 PostgreSQL, MySQL, SQLite, Oracle, and SQL Server all implement Codd's relational model. Every web application---from Instagram to Amazon to your university's course registration system---stores its core data in relational tables. The relational model is the most widely deployed data model in history.
 
-SQLite, the world's most widely deployed database (it runs on every smartphone, every browser, and millions of embedded devices), is a pure relational engine. When you open a browser tab, SQLite retrieves your bookmarks from a relational table. When you send a text message on an iPhone, the message log is stored in SQLite. Codd's model runs, silently, everywhere.
+SQLite, the world's most widely deployed database (it runs on every smartphone, every browser, and millions of embedded devices), is a pure relational engine. When one open a browser tab, SQLite retrieves your bookmarks from a relational table. When one send a text message on an iPhone, the message log is stored in SQLite. Codd's model runs, silently, everywhere.
 
 \subsection{The NoSQL Counterpoint}
 
@@ -235,7 +235,7 @@ Codd argued that relational database management provides a single technology fou
 \section{Exercises}
 
 \begin{enumerate}
-    \item \textbf{The Denormalized Mess.} Create a single-table database to track students, courses, and grades. What data do you repeat? What happens when a student changes their name? What happens when a course is canceled? Identify the ``anomalies''---insertion anomalies (you can't record a course without students), update anomalies (changing a course name requires updating many rows), and deletion anomalies (deleting the last student in a course loses the course information).
+    \item \textbf{The Denormalized Mess.} Create a single-table database to track students, courses, and grades. What data do you repeat? What happens when a student changes their name? What happens when a course is canceled? Identify the ``anomalies''---insertion anomalies (one can't record a course without students), update anomalies (changing a course name requires updating many rows), and deletion anomalies (deleting the last student in a course loses the course information).
 
     \item \textbf{The Normalization Exercise.} Take your messy table and decompose it into three tables: \texttt{students}, \texttt{courses}, \texttt{enrollments}. Verify that each is in 3NF. How does this change the update process?
 
@@ -288,7 +288,7 @@ Codd famously struggled to convince IBM to take his ideas seriously. The company
 Codd's relational model was fundamentally correct and has proven remarkably durable---relational databases remain the dominant data storage paradigm fifty years later. Modern developments such as NewSQL databases (CockroachDB, Google Spanner), cloud-native data warehouses (Snowflake, BigQuery), and query engines (Apache Spark, Presto) all build directly on Codd's relational algebra, often while hiding its complexity behind SQL. For an undergraduate, Codd's separation of logical and physical organization is a career-long lesson: design your data model around the meaning of the data, not the mechanics of storage, and the system can optimize the rest.
 
 \subsection{Try This: Normalization Workshop}
-Create a denormalized database in SQLite tracking students, courses, grades, and professors. Identify all anomalies: what happens when you delete a student? When a professor changes name? Now normalize it to 3NF by decomposing into separate tables. Verify that all queries still work. Measure the performance difference between the denormalized and normalized versions on a query that joins three tables.
+Create a denormalized database in SQLite tracking students, courses, grades, and professors. Identify all anomalies: what happens when one delete a student? When a professor changes name? Now normalize it to 3NF by decomposing into separate tables. Verify that all queries still work. Measure the performance difference between the denormalized and normalized versions on a query that joins three tables.
 
 \index{relational model}
 \index{SQL}

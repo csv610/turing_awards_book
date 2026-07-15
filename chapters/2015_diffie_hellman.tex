@@ -11,7 +11,7 @@
 
 In 1975, Whitfield Diffie was a 31-year-old self-taught cryptographer who had dropped out of MIT to study under John McCarthy. He was obsessed with a question that no one in the cryptographic establishment considered solvable: how can two strangers, communicating over an open channel where anyone can listen, agree on a shared secret?
 
-The cryptographic establishment---composed mainly of government agencies like the NSA---considered this question not just unsolved but fundamentally misguided. The axiom of cryptography was: you must share a secret before you can communicate secretly. This was not merely conventional wisdom; it was the mathematical foundation of every known encryption system. One-time pads, DES, Enigma---all required a pre-shared key. The idea that strangers could establish security without a prior meeting was, to the establishment, a logical impossibility.
+The cryptographic establishment---composed mainly of government agencies like the NSA---considered this question not just unsolved but fundamentally misguided. The axiom of cryptography was: one must share a secret before one can communicate secretly. This was not merely conventional wisdom; it was the mathematical foundation of every known encryption system. One-time pads, DES, Enigma---all required a pre-shared key. The idea that strangers could establish security without a prior meeting was, to the establishment, a logical impossibility.
 
 The problem Diffie and Hellman confronted was this: \textbf{The key distribution problem was not just a practical inconvenience---it was a fundamental barrier to the scaling of secure communication}. As long as sharing a secret required a physical meeting, secure communication between strangers was impossible. This limitation meant that the internet (which was then a research network connecting a few hundred sites) could never become a platform for commerce, banking, or personal communication. Every transaction would require a trusted intermediary.
 
@@ -25,7 +25,7 @@ This assumption created a fundamental paradox: \textbf{to communicate securely, 
 
 The standard solutions all had fatal limitations:
 
-\textbf{Physical key distribution.} Intelligence agencies used diplomatic couriers, dead drops, and one-time pads to distribute keys. This worked for espionage---the Soviet ``Sputnik'' satellite used a key written on a stamp in a Swiss magazine---but it did not scale to commercial communication. You cannot send a courier to every person who wants to visit your website.
+\textbf{Physical key distribution.} Intelligence agencies used diplomatic couriers, dead drops, and one-time pads to distribute keys. This worked for espionage---the Soviet ``Sputnik'' satellite used a key written on a stamp in a Swiss magazine---but it did not scale to commercial communication. One cannot send a courier to every person who wants to visit your website.
 
 \textbf{Trusted intermediaries.} A central authority could generate and distribute keys to all parties. Kerberos (1988) implemented this for network authentication. But the trusted intermediary is a single point of failure and a target for compromise. If the NSA controls the key distribution center, they control all communication. Moreover, two strangers cannot use a trusted intermediary unless they both trust it---and they cannot establish that trust without already having a secure channel.
 
@@ -103,7 +103,7 @@ Alice and Bob independently computed the same shared secret $K = 2$. An eavesdro
 
 The key to Diffie-Hellman's practicality is that modular exponentiation can be done efficiently using \textbf{repeated squaring}.
 
-To compute $g^a \bmod p$, we do not multiply $g$ by itself $a$ times. Instead:
+To compute $g^a \bmod p$, one does not multiply $g$ by itself $a$ times. Instead:
 \begin{itemize}
     \item If $a$ is even: $g^a = (g^{a/2})^2 \bmod p$.
     \item If $a$ is odd: $g^a = g \times g^{a-1} \bmod p$, where $a-1$ is even.
@@ -217,7 +217,7 @@ The lecture was also a defense of academic freedom. Diffie described the NSA's a
 
     \item \textbf{The Fast Exponentiation Algorithm.} Compute $3^{100} \bmod 7$ using the naive method (multiply 3 by itself 100 times, reducing mod 7 at each step). Now use repeated squaring as described above. How many multiplications did each method take?
 
-    \item \textbf{The Public Key Thought Experiment.} Imagine you are living in 1975 and just read Diffie and Hellman's paper. You believe in their idea but have no practical implementation. How would you convince a bank to adopt this technology for their inter-bank transfers? What arguments would you make? What objections would you face?
+    \item \textbf{The Public Key Thought Experiment.} Imagine one is living in 1975 and just read Diffie and Hellman's paper. You believe in their idea but have no practical implementation. How would you convince a bank to adopt this technology for their inter-bank transfers? What arguments would one makes? What objections would you face?
 \end{enumerate}
 
 \paragraph{What Diffie and Hellman Got Wrong.}
@@ -253,11 +253,11 @@ NIST, ``Post-Quantum Cryptography Standardization,'' 2024. Available at \url{htt
 
 Diffie and Hellman's 1976 paper, ``New Directions in Cryptography,'' was a radical departure. At the time, cryptography was a classified field dominated by government agencies. The idea that two academics could invent a fundamentally new approach to encryption---and publish it openly---was itself a revolutionary act.
 
-They argued that ``we stand today on the brink of a revolution in cryptography.'' They were right. Their work opened the door to the internet as we know it: a global network where strangers can conduct business, share information, and communicate privately, all secured by the mathematical properties of prime numbers and modular arithmetic.
+They argued that ``one stands today on the brink of a revolution in cryptography.'' They were right. Their work opened the door to the internet as one knows it: a global network where strangers can conduct business, share information, and communicate privately, all secured by the mathematical properties of prime numbers and modular arithmetic.
 
 Their legacy is not just an algorithm, but a philosophy: that security should be based on open mathematics, not on secrecy; that the best way to protect communication is to publish your methods for all to see and scrutinize; and that the ability of strangers to establish trust is the foundation of a free and open digital society.
 
-The Diffie-Hellman key exchange remains a cornerstone of internet security---the underlying discrete logarithm problem is still hard for well-chosen parameters, though the rise of quantum computing threatens its long-term viability via Shor's algorithm. Modern developments include Elliptic Curve Diffie-Hellman (ECDH), which provides equivalent security with smaller keys, and post-quantum cryptography, which seeks replacement mechanisms resistant to quantum attacks. For an undergraduate, Diffie-Hellman demonstrates the profound idea that strangers can establish secure communication using only public mathematics---a concept that made e-commerce, online banking, and secure email possible. Understanding this protocol is essential for grasping both the power and the fragility of our digital infrastructure in the coming quantum era.
+The Diffie-Hellman key exchange remains a cornerstone of internet security---the underlying discrete logarithm problem is still hard for well-chosen parameters, though the rise of quantum computing threatens its long-term viability via Shor's algorithm. Modern developments include Elliptic Curve Diffie-Hellman (ECDH), which provides equivalent security with smaller keys, and post-quantum cryptography, which seeks replacement mechanisms resistant to quantum attacks. For an undergraduate, Diffie-Hellman demonstrates the significant idea that strangers can establish secure communication using only public mathematics---a concept that made e-commerce, online banking, and secure email possible. Understanding this protocol is essential for grasping both the power and the fragility of our digital infrastructure in the coming quantum era.
 
 \subsection{Try This: Diffie-Hellman in Python}
 Implement the Diffie-Hellman key exchange in Python. Use \texttt{sympy.ntheory.residues\_modular} for modular exponentiation. Alice and Bob each generate a secret, exchange public values, and compute a shared secret. Verify they match. Now simulate a man-in-the-middle attack: Eve intercepts and replaces the public values. How does adding digital signatures prevent this?

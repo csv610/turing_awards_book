@@ -8,11 +8,11 @@
 
 \section{The Problem}
 
-In most programming languages, you must declare the type of every variable. "This is an integer," "this is a string," "this function returns a boolean." The compiler checks that you have used types consistently. This is safe, but it is also tedious. Robin Milner asked: \textbf{What if the compiler could figure out the types for you?}
+In most programming languages, one must declare the type of every variable. "This is an integer," "this is a string," "this function returns a boolean." The compiler checks that one has used types consistently. This is safe, but it is also tedious. Robin Milner asked: \textbf{What if the compiler could figure out the types for you?}
 
-His core intuition was that \textbf{type information is implicit in how you use a value}. If you write \texttt{x + 1}, the compiler knows that \texttt{x} must be a number, because \texttt{+} is a numeric operation. If you write \texttt{len(x)}, and \texttt{len} expects a string, then \texttt{x} must be a string. The types are deducible from context.
+His core intuition was that \textbf{type information is implicit in how one uses a value}. If one writes \texttt{x + 1}, the compiler knows that \texttt{x} must be a number, because \texttt{+} is a numeric operation. If one writes \texttt{len(x)}, and \texttt{len} expects a string, then \texttt{x} must be a string. The types are deducible from context.
 
-For the undergraduate student, the intuition is this: \textbf{The best type system is one that catches your mistakes without asking you to repeat yourself}. Milner taught us that type inference gives us the safety of static typing without the burden of explicit type annotations.
+The key intuition is: \textbf{The best type system is one that catches your mistakes without asking you to repeat yourself}. Milner demonstrated that type inference gives us the safety of static typing without the burden of explicit type annotations.
 
 \section{Before}
 
@@ -29,7 +29,7 @@ begin
 end;
 \end{verbatim}
 
-The programmer had to write \texttt{integer} three times. This is repetitive, but more importantly, it creates a maintenance burden: if you later decide to use \texttt{longint} instead, you must change every declaration.
+The programmer had to write \texttt{integer} three times. This is repetitive, but more importantly, it creates a maintenance burden: if one later decide to use \texttt{longint} instead, one must change every declaration.
 
 The naive intuition was that types are annotations that the programmer must provide, and the compiler's job is to check them. Milner realized that types are actually constraints that the code already satisfies---the compiler can discover them by solving a system of equations.
 
@@ -38,7 +38,7 @@ The naive intuition was that types are annotations that the programmer must prov
 \paragraph{The Observation.}
 Most language designers in the 1970s believed that type safety required the programmer to spell out every type annotation---the compiler could check types but never discover them on its own. Milner noticed that the types of all expressions are implicitly determined by how values are used, and that a system of equations generated from the code could be solved automatically to infer the most general type. This observation---that expressiveness and safety are not opposites but can coexist through inference---enabled ML and every modern typed language that followed.
 
-Milner's "Aha!" moment was the formalization of an algorithm that \textbf{infers the most general type of every expression without any explicit type declarations}.
+Milner's critical observation was the formalization of an algorithm that \textbf{infers the most general type of every expression without any explicit type declarations}.
 
 The algorithm works in two phases:
 
@@ -97,7 +97,7 @@ The following chapters explore related ideas:
 
 \subsection{Haskell, Rust, and Swift}
 
-Haskell, Rust, and Swift all use variants of Hindley-Milner type inference. In Rust, you write \texttt{let x = vec![1, 2, 3];} without specifying \texttt{x}'s type---the compiler infers \texttt{Vec<i32>}. In Swift, you write \texttt{var x = "hello"} and the compiler infers \texttt{String}.
+Haskell, Rust, and Swift all use variants of Hindley-Milner type inference. In Rust, one writes \texttt{let x = vec![1, 2, 3];} without specifying \texttt{x}'s type---the compiler infers \texttt{Vec<i32>}. In Swift, one writes \texttt{var x = "hello"} and the compiler infers \texttt{String}.
 
 \subsection{TypeScript}
 
@@ -127,7 +127,7 @@ Robin Milner once described his goal as creating a language where "well-typed pr
 
 But Milner also understood the tension between expressiveness and safety. A type system that is too restrictive prevents useful programs from compiling. A type system that is too loose lets bugs through. The Hindley-Milner system strikes a beautiful balance: it catches many errors automatically while being flexible enough to express almost any program. This balance is Milner's enduring gift to the practice of programming.
 
-Hindley-Milner type inference was correct and has held up remarkably well --- it is the engine behind the type systems of Haskell, Rust, Swift, and OCaml, and it heavily influenced TypeScript's local inference. Milner's $\pi$-calculus, an extension of CCS, proved equally fruitful: it is the standard formalism for reasoning about mobile and dynamic communication channels, used everywhere from protocol verification to biological modeling. For an undergraduate, Milner's work demonstrates that \textbf{the most elegant solutions are often the most durable} --- a type system that infers what you mean is not a luxury but a productivity multiplier, and a calculus of communicating processes is the right lens for understanding distributed and concurrent systems.
+Hindley-Milner type inference was correct and has held up remarkably well --- it is the engine behind the type systems of Haskell, Rust, Swift, and OCaml, and it heavily influenced TypeScript's local inference. Milner's $\pi$-calculus, an extension of CCS, proved equally fruitful: it is the standard formalism for reasoning about mobile and dynamic communication channels, used everywhere from protocol verification to biological modeling. For an undergraduate, Milner's work demonstrates that \textbf{the most elegant solutions are often the most durable} --- a type system that infers what one means is not a luxury but a productivity multiplier, and a calculus of communicating processes is the right lens for understanding distributed and concurrent systems.
 
 
 \subsection{Try This: Process Algebra}
@@ -157,4 +157,4 @@ Implement the \texttt{CCS} process algebra in Python. Define processes as classe
 
 \section{Open Questions}
 
-The great unfinished project of type inference is \textbf{dependent types and gradual typing}: can we infer specifications (not just plain types) while retaining the flexibility of dynamic languages? The research frontier extends Milner's $\pi$-calculus into \textbf{session types}, which prescribe communication protocols as types --- a program that violates the protocol simply fails to type-check. An undergraduate can contribute by implementing a Hindley-Milner inference engine for a tiny functional language (a weekend project with enormous pedagogical payoff) or by modeling a real-world protocol in the $\pi$-calculus and checking its liveness properties.
+The great unfinished project of type inference is \textbf{dependent types and gradual typing}: can one infers specifications (not just plain types) while retaining the flexibility of dynamic languages? The research frontier extends Milner's $\pi$-calculus into \textbf{session types}, which prescribe communication protocols as types --- a program that violates the protocol simply fails to type-check. An undergraduate can contribute by implementing a Hindley-Milner inference engine for a tiny functional language (a weekend project with enormous pedagogical payoff) or by modeling a real-world protocol in the $\pi$-calculus and checking its liveness properties.

@@ -12,20 +12,20 @@ By the 1970s, computer architects had built increasingly powerful machines---vec
 
 A supercomputer might have a theoretical peak of 1 petaflop ($10^{15}$ floating-point operations per second), but if the software cannot keep the processors fed with data, the actual performance might be 1\% of peak. Dongarra focused on building libraries that deliver the theoretical performance in practice.
 
-For the undergraduate student, the intuition is this: \textbf{The speed of your program depends on how well it uses the hardware's memory hierarchy}. Dongarra taught us that cache misses, not CPU speed, are the primary determinant of performance on modern hardware.
+The relevant observation is: \textbf{The speed of your program depends on how well it uses the hardware's memory hierarchy}. Dongarra established that cache misses, not CPU speed, are the primary determinant of performance on modern hardware.
 
 \section{Before}
 
 Before standardized numerical libraries, every scientist who needed to solve a linear algebra problem wrote their own code.
 
-Imagine you are a climate scientist in 1978. Your model requires solving a system of 10,000 linear equations. You must:
+Imagine one is a climate scientist in 1978. Your model requires solving a system of 10,000 linear equations. One must:
 \begin{enumerate}
     \item Write a Gaussian elimination routine.
     \item Implement pivoting for numerical stability.
     \item Handle the data layout to minimize memory access.
     \item Debug the code on your specific machine.
     \item Optimize for the specific Fortran compiler version.
-    \item Repeat the entire process when you move to a new machine.
+    \item Repeat the entire process when one move to a new machine.
 \end{enumerate}
 
 Every scientist in every field was rewriting the same algorithms. Most implementations were buggy, slow, and non-portable. The naive intuition was that numerical software is a "write once and discard" activity---each project starts from scratch.
@@ -69,7 +69,7 @@ Matrix multiplication $C = A \times B$ is the canonical example. The naive tripl
 
 \subsection{The Impact on Machine Learning}
 
-Modern machine learning frameworks (PyTorch, TensorFlow, JAX) use Dongarra's libraries under the hood. When you call \texttt{torch.mm(a, b)} for matrix multiplication, the actual computation is performed by a BLAS library (often Intel MKL or NVIDIA cuBLAS) that embodies Dongarra's optimization techniques.
+Modern machine learning frameworks (PyTorch, TensorFlow, JAX) use Dongarra's libraries under the hood. When one call \texttt{torch.mm(a, b)} for matrix multiplication, the actual computation is performed by a BLAS library (often Intel MKL or NVIDIA cuBLAS) that embodies Dongarra's optimization techniques.
 
 
 \section{Tools and Systems}
@@ -104,7 +104,7 @@ Dongarra made his libraries freely available. This was a deliberate choice, driv
 
 \paragraph{What Dongarra Got Wrong.}
 
-\textbf{LAPACK/BLAS required expert tuning.} Dongarra's standardized libraries achieved remarkable performance, but extracting that performance required expert knowledge of the underlying hardware. Porting BLAS-optimized code to new architectures---especially GPUs and specialized accelerators---was a significant undertaking. The assumption that a single library could serve all platforms proved optimistic as hardware diversified.
+\textbf{LAPACK/BLAS required expert tuning.} Dongarra's standardized libraries achieved notable performance, but extracting that performance required expert knowledge of the underlying hardware. Porting BLAS-optimized code to new architectures---especially GPUs and specialized accelerators---was a significant undertaking. The assumption that a single library could serve all platforms proved optimistic as hardware diversified.
 
 \textbf{The standardization approach was too rigid.} Dongarra's BLAS standardization created a stable interface but made it difficult to innovate on the API. New operations like batched linear algebra, mixed-precision computation, and sparse-dense hybrids did not fit neatly into the BLAS framework. The standard's rigidity forced researchers to work around it rather than through it, slowing adoption of new computational patterns.
 
@@ -136,8 +136,8 @@ To develop the "Dongarra Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The Cache Miss Experiment:} Write a program that multiplies two 1000x1000 matrices using a naive triple loop. Measure the time. Now rewrite the multiplication using a blocked algorithm (block size 64 or 128). Measure the time again. Explain the difference.
-    \item \textbf{The BLAS Comparison:} Use Python with NumPy to multiply two matrices. Compare the time with a naive Python triple loop. NumPy uses BLAS under the hood. What speedup do you observe? Where does it come from?
-    \item \textbf{The LINPACK Benchmark:} Run the LINPACK benchmark (or the HPL benchmark) on your own computer. Compare the measured performance to the theoretical peak. What fraction of peak do you achieve? What limits the performance?
+    \item \textbf{The BLAS Comparison:} Use Python with NumPy to multiply two matrices. Compare the time with a naive Python triple loop. NumPy uses BLAS under the hood. What speedup do one observes? Where does it come from?
+    \item \textbf{The LINPACK Benchmark:} Run the LINPACK benchmark (or the HPL benchmark) on your own computer. Compare the measured performance to the theoretical peak. What fraction of peak do one achieves? What limits the performance?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}

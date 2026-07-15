@@ -7,25 +7,25 @@
 \end{quote}
 
 \section{The Problem}
-When we first encounter the history of computing, we often think of it as a struggle with hardware. In the early 1960s, "programming" was largely seen as a specialized form of electrical engineering. To program a computer was to understand its circuitry, its memory registers, and its specific, idiosyncratic instruction set. If you wanted to change the behavior of a program, you were often fighting the machine.
+When one first encounters the history of computing, one often think of it as a struggle with hardware. In the early 1960s, "programming" was largely seen as a specialized form of electrical engineering. To program a computer was to understand its circuitry, its memory registers, and its specific, idiosyncratic instruction set. If one wanted to change the behavior of a program, one was often fighting the machine.
 
 Alan Perlis approached computing from a fundamentally different angle. His core intuition was that \textbf{the machine is a detail; the language is the essence}.
 
-Perlis realized that if we spend 90\% of our cognitive energy managing the machine's constraints (like memory addresses and register allocation), we only have 10\% left to solve the actual problem. He proposed a radical shift: what if we created a layer of abstraction—a "language"—that allowed us to express the \textit{logic} of a solution without worrying about the \textit{mechanics} of the hardware?
+Perlis realized that if one spends 90\% of one's cognitive energy managing the machine's constraints (like memory addresses and register allocation), one only has 10\% left to solve the actual problem. He proposed a radical shift: what if one creates a layer of abstraction—a "language"—that allowed one to express the \textit{logic} of a solution without worrying about the \textit{mechanics} of the hardware?
 
-For the undergraduate student, the intuition here is simple but profound: \textbf{Programming is not the act of telling a machine what to do; it is the act of structuring a problem so that a machine can solve it}. Perlis didn't just want to make computers easier to use; he wanted to turn programming into a rigorous, intellectual discipline—an art form governed by rules of elegance and clarity.
+For the undergraduate student, the intuition here is simple but significant: \textbf{Programming is not the act of telling a machine what to do; it is the act of structuring a problem so that a machine can solve it}. Perlis didn't just want to make computers easier to use; he wanted to turn programming into a rigorous, intellectual discipline—an art form governed by rules of elegance and clarity.
 
 \section{Before}
-To understand the leap Perlis made, we must first inhabit the world of the "naive" programmer of the 1950s.
+To understand the leap Perlis made, one must first inhabit the world of the "naive" programmer of the 1950s.
 
-Imagine you are writing a program to calculate a complex mathematical series. In the ad hoc era, your process would look like this:
+Imagine one is writing a program to calculate a complex mathematical series. In the ad hoc era, your process would look like this:
 \begin{enumerate}
-    \item \textbf{Manual Memory Mapping:} You would physically write down a map of the computer's memory. "Variable $X$ will live in address 0042. Variable $Y$ will live in 0043."
-    \item \textbf{Opcode Manipulation:} You would write instructions in assembly or raw machine code. To add two numbers, you wouldn't write \texttt{sum = x + y}; you would write \texttt{LOAD 0042}, \texttt{ADD 0043}, \texttt{STORE 0044}.
-    \item \textbf{Rigid Coupling:} Your code is perfectly tuned to one specific machine. If the manufacturer releases a new CPU with a different register layout, your program is useless. You must rewrite the entire thing from scratch.
+    \item \textbf{Manual Memory Mapping:} One would physically write down a map of the computer's memory. "Variable $X$ will live in address 0042. Variable $Y$ will live in 0043."
+    \item \textbf{Opcode Manipulation:} One would write instructions in assembly or raw machine code. To add two numbers, one would not write \texttt{sum = x + y}; one would write \texttt{LOAD 0042}, \texttt{ADD 0043}, \texttt{STORE 0044}.
+    \item \textbf{Rigid Coupling:} Your code is perfectly tuned to one specific machine. If the manufacturer releases a new CPU with a different register layout, your program is useless. One must rewrite the entire thing from scratch.
 \end{enumerate}
 
-In this environment, "programming techniques" were essentially "hacks." If a program was slow, you didn't optimize the algorithm; you tweaked the memory addresses. If the program crashed, you spent hours tracing electricity through a circuit board.
+In this environment, "programming techniques" were essentially "hacks." If a program was slow, one did not optimize the algorithm; one tweaked the memory addresses. If the program crashed, one spent hours tracing electricity through a circuit board.
 
 The "naive" intuition was that the programmer's job was to be a \textit{translator}—translating a human idea into the specific, stubborn language of a specific piece of silicon. The cost of this approach was a total lack of portability, an extreme susceptibility to "off-by-one" errors, and a mental load that made complex software nearly impossible to build.
 
@@ -34,7 +34,7 @@ The "naive" intuition was that the programmer's job was to be a \textit{translat
 \paragraph{The Observation.}
 In the early 1960s, every programmer saw their job as translating human ideas into machine code by hand---a painstaking, error-prone craft that rewarded hardware expertise above all else. Perlis noticed something invisible to his peers: the translation itself was a \emph{repetitive, rule-governed process} that could be automated. He saw that if a human could follow formal rules to convert algebraic expressions into opcodes, a program could follow those same rules---and do so without the fatigue, inconsistency, and limited patience of a person. This observation was the key to the breakthrough because it meant the compiler was not just a convenience but a new \emph{discipline}: by capturing the rules of translation in software, Perlis simultaneously freed programmers from hardware details, made programming languages first-class objects of study, and opened the door to the layered abstraction that underpins all modern computing.
 
-Perlis's "Aha!" moment came when he realized that the translation from human logic to machine code didn't have to be done by a human. It could be done by another program.
+Perlis's critical observation came when he realized that the translation from human logic to machine code didn't have to be done by a human. It could be done by another program.
 
 This is the birth of the \textbf{Compiler}.
 
@@ -45,13 +45,13 @@ Consider the intuition of a "variable." In the naive approach, a variable is a p
 This shift did three things:
 \begin{itemize}
     \item \textbf{Decoupled Logic from Hardware:} For the first time, the \textit{algorithm} became independent of the \textit{architecture}.
-    \item \textbf{Enabled Rigor:} Once we had a formal language, we could begin to study the properties of that language. We could ask, "Is this language expressive enough to describe any computable function?" or "Can we prove that a program written in this language will always terminate?"
+    \item \textbf{Enabled Rigor:} Once one had a formal language, one could begin to study the properties of that language. One could ask, "Is this language expressive enough to describe any computable function?" or "Can one proves that a program written in this language will always terminate?"
     \item \textbf{Democraticized Computing:} By removing the need to be a hardware expert, Perlis opened the door for mathematicians, physicists, and linguists to become programmers.
 \end{itemize}
 
 \section{How It Works}
 
-To truly appreciate Perlis's contribution, we must look at the technical challenge of building a compiler. A compiler is not a simple "find and replace" tool; it is a complex pipeline of transformations.
+To truly appreciate Perlis's contribution, one must look at the technical challenge of building a compiler. A compiler is not a simple "find and replace" tool; it is a complex pipeline of transformations.
 
 \subsection{The Translation Pipeline}
 The intuition behind a compiler is to move from a "high-altitude" view of the code to a "low-altitude" view through a series of stages:
@@ -99,10 +99,10 @@ The following chapters explore related ideas:
 \end{itemize}
 
 \section{Impact Today}
-Every modern developer is a beneficiary of Alan Perlis's vision. When you write a line of Python code, you are operating at an altitude of abstraction that would have seemed like magic in 1960.
+Every modern developer is a beneficiary of Alan Perlis's vision. When one writes a line of Python code, one is operating at an altitude of abstraction that would have seemed like magic in 1960.
 
 \subsection{The Developer Experience (DX)}
-Today we talk about "Developer Experience"—the idea that the tools we use should reduce "cognitive friction." Perlis was the first to champion this. When you use an IDE that tells you a variable is the wrong type before you even run the code, you are using the "rigor" that Perlis insisted upon.
+Today one talks about "Developer Experience"—the idea that the tools the field uses should reduce "cognitive friction." Perlis was the first to champion this. When one uses an IDE that tells one a variable is the wrong type before one even runs the code, one is using the "rigor" that Perlis insisted upon.
 
 \subsection{Virtual Machines and Bytecode}
 The "Intermediate Representation" (IR) mentioned earlier is the direct ancestor of the \textbf{Java Virtual Machine (JVM)} and the \textbf{Python Bytecode}. Java doesn't compile to a specific CPU; it compiles to a "virtual" CPU. This allows a Java program to run on any device with a JVM. This is the ultimate realization of Perlis's dream: a complete decoupling of the intellectual work of programming from the physical constraints of the hardware.
@@ -110,7 +110,7 @@ The "Intermediate Representation" (IR) mentioned earlier is the direct ancestor 
 
 \paragraph{What Perlis Got Wrong.}
 
-\textbf{APL's barrier to adoption.} Perlis championed programming language design as the key to software progress, and his enthusiasm for Iverson's APL was representative of this belief. APL's power was real---its array-oriented, concise syntax enabled brilliant one-liners for mathematical problems---but its reliance on a special character set requiring custom keyboards made it inaccessible to mainstream programmers. The lesson is that a language's expressiveness matters little if its barrier to entry is too high.
+\textbf{APL's barrier to adoption.} Perlis championed programming language design as the key to software progress, and his enthusiasm for Iverson's APL was representative of this belief. APL's power was real---its array-oriented, concise syntax enabled notable one-liners for mathematical problems---but its reliance on a special character set requiring custom keyboards made it inaccessible to mainstream programmers. The lesson is that a language's expressiveness matters little if its barrier to entry is too high.
 
 \textbf{Overestimating language design's role in software engineering.} Perlis's epigrams and vision assumed that better languages would fundamentally solve software's complexity crisis. In practice, software engineering's hardest problems---requirements, maintenance, team coordination---proved largely orthogonal to language design. The explosion of successful languages with very different paradigms (C, Python, JavaScript) suggests that adoption depends more on ecosystems and timing than on theoretical elegance.
 
@@ -149,7 +149,7 @@ Perlis reflected on the emerging discipline of programming and its relationship 
 To develop the "Perlis Intuition," try the following exercises:
 
 \begin{enumerate}
-    \item \textbf{The "Manual Memory" Challenge:} Try to write a simple program that swaps two integers, but you are not allowed to use variables. You may only use a theoretical "memory grid" and a set of instructions like \texttt{MOVE [address] TO [address]}. Notice how quickly you lose track of the \textit{intent} of the program as you focus on the \textit{location} of the data.
+    \item \textbf{The "Manual Memory" Challenge:} Try to write a simple program that swaps two integers, but one is not allowed to use variables. One may only use a theoretical "memory grid" and a set of instructions like \texttt{MOVE [address] TO [address]}. Notice how quickly one loses track of the \textit{intent} of the program as one focuses on the \textit{location} of the data.
     \item \textbf{The Abstraction Analysis:} Take a lapping-simple task, like "finding the maximum value in a list." Write it in Python. Then, use a tool to see the assembly code the Python interpreter generates. Identify one "abstraction" in the Python code that is completely invisible in the assembly. How does that abstraction help you as a human, and what is the "cost" the machine pays to maintain it?
     \item \textbf{The Language Designer's Paradox:} Design a tiny language that can only do one thing: calculate the area of shapes. Decide whether your language should be "declarative" (the user says \texttt{circle radius=5}) or "imperative" (the user says \texttt{set r=5, multiply r by r, multiply by 3.14}). Which one is more "rigorous"? Which one is more "efficient"?
 \end{enumerate}
@@ -157,11 +157,11 @@ To develop the "Perlis Intuition," try the following exercises:
 \paragraph{Philosophical Context.}
 Alan Perlis often spoke about the beauty of programming. To him, a program was not just a tool; it was a mathematical proof. He believed that the constraints of a language—the rules about types, syntax, and structure—were not burdens, but guides.
 
-He famously noted that "Programming is the art of telling another human being what one wishes the computer to do." This is a profound insight. Code is not for the machine; the machine only cares about the binary. Code is for the \textit{human} who must maintain it, debug it, and evolve it.
+He famously noted that "Programming is the art of telling another human being what one wishes the computer to do." This is a significant insight. Code is not for the machine; the machine only cares about the binary. Code is for the \textit{human} who must maintain it, debug it, and evolve it.
 
-By championing the rigor of compiler construction, Perlis taught us that the highest form of programming is not the one that is "clever" or "tricky," but the one that is so clear and structured that it becomes a transparent window into the problem it is solving.
+By championing the rigor of compiler construction, Perlis observed that the highest form of programming is not the one that is "clever" or "tricky," but the one that is so clear and structured that it becomes a transparent window into the problem it is solving.
 
-Perlis' insight that abstraction layers decouple human logic from hardware mechanics has been validated by every generation of computing since. The compiler pipeline he pioneered---lexing, parsing, intermediate representation, code generation---remains the backbone of every modern language toolchain, from Rust's LLVM backend to V8's Just-In-Time compilation. The industry's shift toward domain-specific languages and infrastructure-as-code tools like Terraform extends his vision that \textbf{language is the essence}. For an undergraduate today, understanding Perlis explains why we invest so heavily in language design: the right abstraction doesn't just make coding easier---it makes new kinds of software \textit{possible}.
+Perlis' insight that abstraction layers decouple human logic from hardware mechanics has been validated by every generation of computing since. The compiler pipeline he pioneered---lexing, parsing, intermediate representation, code generation---remains the backbone of every modern language toolchain, from Rust's LLVM backend to V8's Just-In-Time compilation. The industry's shift toward domain-specific languages and infrastructure-as-code tools like Terraform extends his vision that \textbf{language is the essence}. For an undergraduate today, understanding Perlis explains why one invests so heavily in language design: the right abstraction doesn't just make coding easier---it makes new kinds of software \textit{possible}.
 
 
 \subsection{Try This: Build a Simple Compiler}

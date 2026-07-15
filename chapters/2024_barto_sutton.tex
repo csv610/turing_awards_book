@@ -13,20 +13,20 @@ Most machine learning is "supervised": the algorithm is given labeled examples a
 
 Their core intuition was that \textbf{the most fundamental form of learning is learning from the consequences of actions}. An agent takes an action, the environment responds with a reward (positive or negative), and the agent updates its behavior to maximize future reward. This is "reinforcement learning" (RL).
 
-For the undergraduate student, the intuition is this: \textbf{Intelligence is not about knowing the right answer; it is about discovering it through interaction}. Barto and Sutton taught us that the ability to learn from experience---rather than from examples---is the key to autonomous intelligence.
+The essential insight is: \textbf{Intelligence is not about knowing the right answer; it is about discovering it through interaction}. Barto and Sutton demonstrated that the ability to learn from experience---rather than from examples---is the key to autonomous intelligence.
 
 \section{Before}
 
 Before reinforcement learning, building an autonomous agent required programming every behavior explicitly.
 
-Imagine you want to build a robot that navigates a maze. The naive approach:
+Imagine one requires to build a robot that navigates a maze. The naive approach:
 \begin{itemize}
     \item Map the maze manually.
     \item Compute the optimal path offline.
     \item Program the robot to follow that path.
 \end{itemize}
 
-If the maze changes---a wall is moved, a new obstacle appears---you must remap and reprogram. The robot has no ability to adapt to its environment.
+If the maze changes---a wall is moved, a new obstacle appears---one must remap and reprogram. The robot has no ability to adapt to its environment.
 
 Similarly, early game-playing AI was programmed with explicit strategies: "If the opponent moves to position X, respond with move Y." These strategies were brittle, requiring expert knowledge for each new game.
 
@@ -143,7 +143,7 @@ V. Mnih et al., ``Human-Level Control through Deep Reinforcement Learning,'' \te
 
 \section{Turing Award Lecture: ``Reinforcement Learning: An Introduction''}
 
-Barto and Sutton described the development of reinforcement learning as a formal framework for learning from interaction with an environment. They traced the field from its roots in animal learning psychology and dynamic programming through temporal-difference learning and policy gradient methods. They argued that the agent-environment interaction framework provides a unifying perspective on learning, planning, and control. They discussed how deep reinforcement learning combines neural networks with RL principles to achieve remarkable results.
+Barto and Sutton described the development of reinforcement learning as a formal framework for learning from interaction with an environment. They traced the field from its roots in animal learning psychology and dynamic programming through temporal-difference learning and policy gradient methods. They argued that the agent-environment interaction framework provides a unifying perspective on learning, planning, and control. They discussed how deep reinforcement learning combines neural networks with RL principles to achieve notable results.
 \section{Exercises}
 
 To develop the "Barto-Sutton Intuition," try these exercises:
@@ -151,12 +151,12 @@ To develop the "Barto-Sutton Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{The Grid World:} Implement a simple grid world with a goal state (reward +1) and a trap state (reward -1). Use Q-learning to find the optimal policy. Observe how the agent's behavior changes over time from random exploration to goal-directed navigation.
     \item \textbf{The Exploration Tradeoff:} In your grid world, vary the exploration rate $\epsilon$ from 0 to 1. How does the learning speed change? How does the final policy quality change? Find the optimal $\epsilon$.
-    \item \textbf{The Reward Design Problem:} Design a reward function for teaching a simulated robot to walk. If you give a positive reward for forward movement, the robot might learn to flop forward. If you add a penalty for falling, it might learn to stand still. How do you design rewards that produce the desired behavior?
+    \item \textbf{The Reward Design Problem:} Design a reward function for teaching a simulated robot to walk. If one gives a positive reward for forward movement, the robot might learn to flop forward. If one adds a penalty for falling, it might learn to stand still. How do one designs rewards that produce the desired behavior?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-Barto and Sutton's work is built on a philosophical commitment: that intelligence is not something you can program directly, but something that emerges from interaction with the environment. The right framework for intelligence is not "if-then" rules but a learning system that improves through experience.
+Barto and Sutton's work is built on a philosophical commitment: that intelligence is not something one can program directly, but something that emerges from interaction with the environment. The right framework for intelligence is not "if-then" rules but a learning system that improves through experience.
 
 This view has deep roots in psychology and neuroscience. The TD learning algorithm is closely related to the "Rescorla-Wagner" model of animal learning, and the role of dopamine in the brain is thought to encode the TD error signal.
 

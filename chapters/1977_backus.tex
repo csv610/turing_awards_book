@@ -3,18 +3,18 @@
 \label{chap:1977_backus}
 
 \begin{quote}
-\textbf{ACM Turing Award Citation.} For profound, influential, and lasting contributions to the design of practical high-level programming systems, notably through his work on FORTRAN, and for seminal publication of formal procedures for the specification of programming languages.
+\textbf{ACM Turing Award Citation.} For significant, influential, and lasting contributions to the design of practical high-level programming systems, notably through his work on FORTRAN, and for seminal publication of formal procedures for the specification of programming languages.
 \end{quote}
 
 \section{The Problem}
 
-In the earliest days of computing, if you wanted to tell a computer to calculate a mathematical formula, you had to speak the machine's language. You had to think in terms of "load this value from address 0x04 into register A." You were essentially writing a map of the CPU's internals.
+In the earliest days of computing, if one wanted to tell a computer to calculate a mathematical formula, one had to speak the machine's language. One had to think in terms of "load this value from address 0x04 into register A." You were essentially writing a map of the CPU's internals.
 
 John Backus had a radical intuition: \textbf{The programmer should not have to know how the machine works to tell it what to do}.
 
-He realized that there is a profound gap between "Mathematical Truth" (a formula) and "Machine Execution" (a sequence of binary switches). His core insight was that we could build a "bridge"---a high-level language---that allowed humans to express logic in a way that looks like mathematics, while a specialized program (the compiler) handles the messy translation into machine code.
+He realized that there is a significant gap between "Mathematical Truth" (a formula) and "Machine Execution" (a sequence of binary switches). His core insight was that one could build a "bridge"---a high-level language---that allowed humans to express logic in a way that looks like mathematics, while a specialized program (the compiler) handles the messy translation into machine code.
 
-For the undergraduate student, the intuition here is the birth of \textbf{High-Level Programming}. Backus taught us that the primary goal of a language is to reduce the "cognitive distance" between a human's idea and the machine's execution. Every time you write \texttt{x = y + z} instead of three lines of assembly, you are walking across the bridge Backus built.
+For the undergraduate student, the intuition here is the birth of \textbf{High-Level Programming}. Backus argued that the primary goal of a language is to reduce the "cognitive distance" between a human's idea and the machine's execution. Every time one writes \texttt{x = y + z} instead of three lines of assembly, one is walking across the bridge Backus built.
 
 \section{Before}
 
@@ -22,8 +22,8 @@ Before FORTRAN, the world lived in the "Assembly Era."
 
 The naive approach to scientific computing looked like this:
 \begin{itemize}
-    \item \textbf{Hardware Dependency:} If you wrote a program for the IBM 704, it would not run on an IBM 705. You had to rewrite the entire program for every new machine.
-    \item \textbf{Manual Optimization:} To make a program fast, you had to manually manage the "registers"---the tiny, ultra-fast memory slots inside the CPU. If you forgot to move a value into a register at exactly the right moment, the program slowed down by a factor of ten.
+    \item \textbf{Hardware Dependency:} If one wrote a program for the IBM 704, it would not run on an IBM 705. One had to rewrite the entire program for every new machine.
+    \item \textbf{Manual Optimization:} To make a program fast, one had to manually manage the "registers"---the tiny, ultra-fast memory slots inside the CPU. If one forgot to move a value into a register at exactly the right moment, the program slowed down by a factor of ten.
     \item \textbf{The "Typo" Catastrophe:} A single mistake in a memory address (writing \texttt{0042} instead of \texttt{0043}) wouldn't just cause a bug; it would cause the computer to overwrite its own instructions, leading to a total system crash.
 \end{itemize}
 
@@ -34,14 +34,14 @@ The "naive" intuition was that the programmer must be an expert in the \textit{p
 \paragraph{The Observation.}
 In the 1950s, every programmer accepted assembly language as the inevitable interface to the machine — to program was to think in registers, memory addresses, and instruction codes. Backus noticed that this entire mindset was a self-imposed bottleneck: the computer itself could do the tedious work of register allocation and instruction selection if someone built the right translator. Others had dismissed automatic programming as hopelessly inefficient, assuming that human-written assembly would always outperform a compiler. Backus observed that a compiler with a global view of the program could find optimizations — like eliminating redundant subexpressions and keeping frequently used values in registers — that a human writing one instruction at a time would never see. This insight transformed the compiler from a mere convenience into an intelligence amplifier, making FORTRAN the first language that liberated programmers from the machine.
 
-The "Aha!" moment for Backus was the creation of \textbf{FORTRAN} (Formula Translation). He didn't just create a language; he created the first \textit{optimizing compiler}.
+The key insight for Backus was the creation of \textbf{FORTRAN} (Formula Translation). He didn't just create a language; he created the first \textit{optimizing compiler}.
 
 The conceptual leap was that the compiler could be "smarter" than the programmer. Backus realized that if the compiler had a global view of the program's structure, it could find optimizations (like removing redundant calculations) that a human doing manual assembly would never see.
 
 This transformed the act of programming in three ways:
 \begin{enumerate}
     \item \textbf{Mathematical Notation:} For the first time, a scientist could write \texttt{S = SQRT(X**2 + Y**2)}, and the computer would "understand" the formula.
-    \item \textbf{Portability:} The program became a universal asset. You could move the FORTRAN code to a different machine, and you only had to change the \textit{compiler}, not the \textit{code}.
+    \item \textbf{Portability:} The program became a universal asset. One could move the FORTRAN code to a different machine, and one only had to change the \textit{compiler}, not the \textit{code}.
     \item \textbf{The Death of the Address:} The programmer no longer dealt with "Address 0042." They dealt with "Variable X." The compiler handled the memory mapping, eliminating an entire class of "typo" bugs.
 \end{enumerate}
 
@@ -51,7 +51,7 @@ This transformed the act of programming in three ways:
 
 Backus, along with Peter Naur, developed \textbf{BNF}, a formal notation for describing the "syntax" of a language.
 
-The intuition behind BNF is that a language is a set of \textit{recursive definitions}. Instead of writing a 500-page manual explaining "how to write an if-statement," you write a set of rules:
+The intuition behind BNF is that a language is a set of \textit{recursive definitions}. Instead of writing a 500-page manual explaining "how to write an if-statement," one writes a set of rules:
 \begin{verbatim}
 <assignment> ::= <variable> "=" <expression>
 <expression>  ::= <term> | <expression> "+" <term>
@@ -92,7 +92,7 @@ Backus's early compilers had to be "efficient" because memory was incredibly exp
 
 
 \section{Tools and Systems}
-Backus' tools shaped how we build software:
+Backus' tools shaped how one builds software:
 
 \textbf{FORTRAN (1957).} The first high-level programming language with an optimizing compiler.
 
@@ -105,15 +105,15 @@ Today's software ecosystem is built on the bridge Backus created.
 
 \subsection{The High-Level Luxury}
 
-Modern developers use languages like TypeScript or Swift, which are "High-Level" to an extreme. We take for granted that we don't know if our variable is in a register, the L1 cache, or the RAM. This "luxury of ignorance" is the direct result of Backus's intuition: the hardware is a detail; the logic is the essence.
+Modern developers use languages like TypeScript or Swift, which are "High-Level" to an extreme. We take for granted that one does not know if our variable is in a register, the L1 cache, or the RAM. This "luxury of ignorance" is the direct result of Backus's intuition: the hardware is a detail; the logic is the essence.
 
 \subsection{Domain Specific Languages (DSLs)}
 
-When you write a "Gradle" script, a "CSS" file, or a "SQL" query, you are using a specialized language. The concept of a "Domain Specific Language"---a language tailored to a specific task---started with FORTRAN (a language for "Formula Translation").
+When one writes a "Gradle" script, a "CSS" file, or a "SQL" query, one is using a specialized language. The concept of a "Domain Specific Language"---a language tailored to a specific task---started with FORTRAN (a language for "Formula Translation").
 
 \subsection{The "Grammar" of APIs}
 
-Even the way we design APIs today---defining "endpoints" and "schemas"---is a form of BNF. We are defining the "syntax" of how two computers should talk to each other. Backus's insistence on formal specification is why the modern internet can scale; we have a shared, unambiguous grammar for the exchange of data.
+Even the way one designs APIs today---defining "endpoints" and "schemas"---is a form of BNF. One is defining the "syntax" of how two computers should talk to each other. Backus's insistence on formal specification is why the modern internet can scale; one has a shared, unambiguous grammar for the exchange of data.
 
 
 
@@ -125,15 +125,15 @@ The following chapters explore related ideas:
 \end{itemize}
 \section{Turing Award Lecture: ``Can Programming Be Liberated from the von Neumann Style? A Functional Style and its Algebra of Programs''}
 
-Backus argued that conventional programming languages are 'fat and weak' due to their word-at-a-time von Neumann inheritance and tight coupling of semantics to state transitions. He proposed functional programming as an alternative, using combining forms to build programs from existing ones. He introduced an algebra of programs whose variables range over programs and whose operations are combining forms, enabling program transformation through algebraic laws. He contended that this approach could fundamentally change how we think about and write software.
+Backus argued that conventional programming languages are 'fat and weak' due to their word-at-a-time von Neumann inheritance and tight coupling of semantics to state transitions. He proposed functional programming as an alternative, using combining forms to build programs from existing ones. He introduced an algebra of programs whose variables range over programs and whose operations are combining forms, enabling program transformation through algebraic laws. He contended that this approach could fundamentally change how one thinks about and write software.
 \section{Exercises}
 
 To develop the "Backus Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The "Assembly" Simulation:} Try to write a set of "Instructions" to make a sandwich, but you cannot use high-level concepts. You can only use "Move [Item] from [Location A] to [Location B]." Notice how much "noise" is added. Now, write it in a "High-Level" style: "Make a peanut butter and jelly sandwich." Which one is easier to communicate? Which one is more "precise"?
+    \item \textbf{The "Assembly" Simulation:} Try to write a set of "Instructions" to make a sandwich, but one cannot use high-level concepts. One can only use "Move [Item] from [Location A] to [Location B]." Notice how much "noise" is added. Now, write it in a "High-Level" style: "Make a peanut butter and jelly sandwich." Which one is easier to communicate? Which one is more "precise"?
     \item \textbf{The BNF Puzzle:} Write a BNF grammar for a simple "Math Language" that only allows addition and multiplication of numbers. How do you ensure that multiplication happens before addition? (Hint: Your \texttt{<expression>} rule should call a \texttt{<term>} rule, and your \texttt{<term>} rule should call a \texttt{<factor>} rule.)
-    \item \textbf{The "Optimization" Hunt:} Write a loop that calculates the same value five times. Now, imagine you are the compiler. How would you "rewrite" this code to be faster without changing the result? This is the essence of common subexpression elimination.
+    \item \textbf{The "Optimization" Hunt:} Write a loop that calculates the same value five times. Now, imagine one is the compiler. How would you "rewrite" this code to be faster without changing the result? This is the essence of common subexpression elimination.
     \item \textbf{The Parse Tree Exercise:} Write the expression \texttt{3 + 4 * 5 - 2} and draw its parse tree. Now write \texttt{(3 + 4) * (5 - 2)} and draw its parse tree. Notice how the parentheses change the structure of the tree and therefore the order of computation.
 \end{enumerate}
 
@@ -141,7 +141,7 @@ To develop the "Backus Intuition," try these exercises:
 
 John Backus was a man of extreme precision. He believed that ambiguity is the enemy of progress. To him, a language that was "mostly understood" was a failure.
 
-He championed the idea that formal specifications are not "boring" or "restrictive"---they are the only way to achieve true interoperability. By removing the "human element" (the guesswork) from the process of compiler construction, he freed the human element in the process of problem solving. His legacy is the reminder that the more rigid we make our tools, the more freedom we have to be creative with our ideas.
+He championed the idea that formal specifications are not "boring" or "restrictive"---they are the only way to achieve true interoperability. By removing the "human element" (the guesswork) from the process of compiler construction, he freed the human element in the process of problem solving. His legacy is the reminder that the more rigid one makes our tools, the more freedom one has to be creative with our ideas.
 
 Backus' core idea---that humans should express logic in familiar notation while a compiler handles machine details---was triumphantly correct and enabled the entire software industry. FORTRAN is still in active use in high-performance computing, and BNF-derived grammars remain the standard way to define every programming language's syntax. The optimizing compiler techniques Backus pioneered (common subexpression elimination, register allocation) are still at the heart of LLVM and GCC. For an undergraduate, Backus' contribution is so completely absorbed into the fabric of computing that it is nearly invisible---every high-level language, every linter, every IDE autocomplete feature stands on the bridge he built from formula to machine code.
 

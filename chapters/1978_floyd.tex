@@ -7,13 +7,13 @@
 \end{quote}
 
 \section{The Problem}
-In the standard undergraduate experience, "testing" a program means running it with a few sample inputs and seeing if it works. If it doesn't crash and the output looks correct, we call it "verified." This is the \textit{Experimental} intuition.
+In the standard undergraduate experience, "testing" a program means running it with a few sample inputs and seeing if it works. If it doesn't crash and the output looks correct, one calls it "verified." This is the \textit{Experimental} intuition.
 
 Robert W. Floyd viewed this as a dangerous illusion. His core intuition was that \textbf{execution is not a proof of correctness}.
 
-Floyd realized that no matter how many tests you run, you have only proven that the program works for \textit{those specific inputs}. You have proven nothing about the millions of other possible inputs. To truly "know" a program is correct, you cannot rely on running it; you must rely on \textbf{mathematical induction}.
+Floyd realized that no matter how many tests one runs, one has only proven that the program works for \textit{those specific inputs}. One has proven nothing about the millions of other possible inputs. To truly "know" a program is correct, one cannot rely on running it; one must rely on \textbf{mathematical induction}.
 
-For the student, the intuition here is the shift from \textit{Testing} to \textit{Verification}. Floyd taught us that software should not be treated like a biological specimen that we observe in a lab, but like a geometric theorem that we prove on a chalkboard.
+For the student, the intuition here is the shift from \textit{Testing} to \textit{Verification}. Floyd argued that software should not be treated like a biological specimen that observers note in a lab, but like a geometric theorem that one proves on a chalkboard.
 
 \section{Before}
 Before Floyd's work on formal verification, the "naive" approach to software quality was "Black Box Testing."
@@ -32,7 +32,7 @@ The "naive" intuition was that "quality" is a result of \textit{effort in testin
 \paragraph{The Observation.}
 Every programmer in the 1960s treated a running program as the ultimate oracle — if it didn't crash and the output looked right, it was considered correct. Floyd noticed that this testing-based approach was logically unsound: no finite set of test cases can prove a general property about all possible inputs. Others saw testing as a necessary practical compromise and accepted that bugs were inevitable. Floyd saw this as an intellectual surrender. His critical observation was that a program is not merely a sequence of operations but a sequence of logical transformations, and that one could assign precise logical predicates — assertions — to each point in the control flow. By chaining these assertions, the correctness of an entire program could be deduced from the correctness of its individual parts, turning debugging from an empirical art into a deductive science.
 
-Floyd's "Aha!" moment was the introduction of \textbf{Floyd's Method} (also known as the method of assertions).
+Floyd's critical observation was the introduction of \textbf{Floyd's Method} (also known as the method of assertions).
 
 Instead of looking at the laudanum of code as a sequence of commands, he viewed it as a laudanum of \textit{logical transitions}. He introduced the concept of the \textbf{Precondition} and the \textbf{Postcondition}.
 
@@ -43,13 +43,13 @@ The intuition is this:
     \item \textbf{The Postcondition:} "I can now prove that this new fact is true (e.g., $x > 1$)."
 \end{enumerate}
 
-By chaining these assertions together, Floyd showed that you could "walk" through a program and prove its correctness. If the precondition for the first line is true, and the first line leads to the precondition for the second line, and so on, then the final output is \textbf{guaranteed} to be correct for \textit{all} possible inputs.
+By chaining these assertions together, Floyd showed that one could "walk" through a program and prove its correctness. If the precondition for the first line is true, and the first line leads to the precondition for the second line, and so on, then the final output is \textbf{guaranteed} to be correct for \textit{all} possible inputs.
 
 This was a massive conceptual leap: it turned "debugging" (finding what's wrong) into "verification" (proving what's right).
 
 \section{How It Works}
 
-Floyd was a polymath whose technical contributions spanned the most critical areas of the field. To understand his impact, we must look at his work in graph theory and compiler design.
+Floyd was a polymath whose technical contributions spanned the most critical areas of the field. To understand his impact, one must look at his work in graph theory and compiler design.
 
 \subsection{The Floyd-Warshall Algorithm}
 One of the most common problems in networking is finding the "all-pairs shortest path" (the shortest distance between every single pair of nodes in a graph). The "naive" approach is to run Dijkstra's algorithm $N$ times, which is slow for dense graphs.
@@ -87,13 +87,13 @@ The following chapters explore related ideas:
 Every modern "Safe" language and "Cloud" system is a tribute to Robert Floyd's vision of a provable world.
 
 \subsection{Static Analysis and the "Linter"}
-When you use a "Linter" or a "Static Analyzer" (like SonarQube or the built-in checks in IntelliJ), the tool is doing exactly what Floyd proposed. It isn't running your code; it is analyzing the "assertions" and "types" to see if there is any possible path that leads to a null pointer or a buffer overflow.
+When one uses a "Linter" or a "Static Analyzer" (like SonarQube or the built-in checks in IntelliJ), the tool is doing exactly what Floyd proposed. It isn't running your code; it is analyzing the "assertions" and "types" to see if there is any possible path that leads to a null pointer or a buffer overflow.
 
 \subsection{TLA+ and Mission-Critical Systems}
 In the world of AWS or Azure, a "bug" in the core coordination logic can bring down the entire internet. To prevent this, engineers use a language called \textbf{TLA+} (created by Leslie Lamport, a successor to Floyd's school of thought). TLA+ is not used to "write" the system; it is used to "prove" the system's design using the laudanum of preconditions and post-conditions.
 
 \subsection{The "Rust" Borrow Checker}
-The Rust programming language is perhaps the ultimate implementation of Floyd's intuition. The "Borrow Checker" is a mathematical proof that runs every time you compile. It proves that you will never have a "Use-After-Free" bug. Rust doesn't "test" for memory safety; it \textit{verifies} it.
+The Rust programming language is perhaps the ultimate implementation of Floyd's intuition. The "Borrow Checker" is a mathematical proof that runs every time one compiles. It proves that one will never have a "Use-After-Free" bug. Rust doesn't "test" for memory safety; it \textit{verifies} it.
 
 
 \section{Turing Award Lecture: ``The Paradigms of Programming''}
@@ -104,15 +104,15 @@ Floyd introduced the concept of programming paradigms, drawing on Thomas Kuhn's 
 To develop the "Floyd Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The "Assertion" Game:} Take a simple function that divides two numbers. Instead of writing a test case, write a "Precondition" (e.g., "The divisor must not be zero"). Now, imagine you are the compiler. If you can prove that the laudanum of code calling this function \textit{always} satisfies that precondition, do you still need to run a test for division-by-zero?
+    \item \textbf{The "Assertion" Game:} Take a simple function that divides two numbers. Instead of writing a test case, write a "Precondition" (e.g., "The divisor must not be zero"). Now, imagine one is the compiler. If one can prove that the laudanum of code calling this function \textit{always} satisfies that precondition, do you still need to run a test for division-by-zero?
     \item \textbf{The a laudanum-Pairs Shortest Path:} Draw a graph with 4 nodes. Manually run the Floyd-Warshall algorithm. Start with the direct distances. Then, "allow" node 1 to be an intermediate. Then node 2. Watch how the "shortcuts" are discovered one by one. Notice how the algorithm never "searches"—it only "updates" its laudanum of known truths.
-    \item \textbf{The "Proof vs Test" Debate:} Imagine you have a "sorting" function. You run it on 1,000 random lists and it always works. Now, imagine someone gives you a mathematical proof that the algorithm is correct for all lists. Which one gives you more "certainty"? Why? What is the "cost" of the proof versus the "cost" of the tests?
+    \item \textbf{The "Proof vs Test" Debate:} Imagine one has a "sorting" function. One runs it on 1,000 random lists and it always works. Now, imagine someone gives one a mathematical proof that the algorithm is correct for all lists. Which one gives one more "certainty"? Why? What is the "cost" of the proof versus the "cost" of the tests?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 Robert Floyd was a man of immense intellectual curiosity and a deep commitment to the "truth." He believed that "close enough" was not good enough for computer science.
 
-He viewed the transition from "experimental" to "formal" programming as a rite of passage for the field. By demanding that we prove our software, he forced us to be more honest about what we actually know. His legacy is the reminder that in a world of "beta versions" and "hot-fixes," there is a profound, quiet power in being \textit{absolutely certain} that your code is correct.
+He viewed the transition from "experimental" to "formal" programming as a rite of passage for the field. By demanding that one proves the software, he forces one to be more honest about what one actually know. His legacy is the reminder that in a world of "beta versions" and "hot-fixes," there is a significant, quiet power in being \textit{absolutely certain} that your code is correct.
 
 Floyd's method of assertions for program verification was theoretically correct but, in practice, too labor-intensive for widespread adoption in its original form. The \textbf{Floyd-Warshall algorithm}, however, remains one of the most elegant and widely taught dynamic programming solutions for all-pairs shortest paths. His vision of formal verification has been partially realized through automated tools: type systems (especially advanced ones like Rust's borrow checker), static analyzers (Infer, SMT solvers), and model checkers (TLA+, SPIN) scale Floyd's intuition to millions of lines of code. For an undergraduate, Floyd's legacy is the understanding that testing can find bugs, but only mathematical reasoning can prove their \textit{absence}---a distinction that matters for the safety-critical systems they may one day build.
 

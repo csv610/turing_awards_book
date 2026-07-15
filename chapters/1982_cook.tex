@@ -3,7 +3,7 @@
 \label{chap:1982_cook}
 
 \begin{quote}
-\textbf{ACM Turing Award Citation.} For his advancement of our understanding of the complexity of computation in a significant and profound way. His seminal paper, ``The Complexity of Theorem Proving Procedures,'' presented at the 1971 ACM SIGACT Symposium on the Theory of Computing, laid the foundations for the theory of NP-Completeness.
+\textbf{ACM Turing Award Citation.} For his advancement of our understanding of the complexity of computation in a significant and substantive way. His seminal paper, ``The Complexity of Theorem Proving Procedures,'' presented at the 1971 ACM SIGACT Symposium on the Theory of Computing, laid the foundations for the theory of NP-Completeness.
 \end{quote}
 
 \section{The Problem}
@@ -66,7 +66,7 @@ The theorem transforms a vague intuition (``these problems seem hard'') into a p
 
 \paragraph{The Asymmetry of the Result.}
 
-Cook's theorem has a remarkable asymmetry. It is easy to show that SAT is in NP: given an assignment, you can verify it in polynomial time. The hard part is showing that SAT is NP-hard---that every NP problem reduces to it. This asymmetry (easy verification, hard construction) mirrors the P vs NP question itself.
+Cook's theorem has a notable asymmetry. It is easy to show that SAT is in NP: given an assignment, one can verify it in polynomial time. The hard part is showing that SAT is NP-hard---that every NP problem reduces to it. This asymmetry (easy verification, hard construction) mirrors the P vs NP question itself.
 
 \section{How It Works}
 
@@ -95,7 +95,7 @@ Cook's theoretical work spawned practical tools that are used daily by engineers
 
 \textbf{SMT Solvers.} Satisfiability Modulo Theories (SMT) solvers like Z3 extend SAT with theories of arithmetic, arrays, bitvectors, and strings. They are used for program verification (Dafny, F*), symbolic execution (KLEE), and automated reasoning. An SMT solver can determine whether a program has a bug by encoding the program and its specification as a logical formula and checking satisfiability.
 
-\textbf{SAT-based Verification.} Intel, AMD, and other chip manufacturers use SAT solvers to verify that their processor designs are correct. The design is encoded as a formula that is satisfiable iff the design has a bug. A SAT solver that returns ``unsatisfiable'' proves the design is correct. This application uses Cook's theorem in reverse: instead of reducing an NP problem to SAT, we reduce a verification problem to SAT and let the solver determine correctness.
+\textbf{SAT-based Verification.} Intel, AMD, and other chip manufacturers use SAT solvers to verify that their processor designs are correct. The design is encoded as a formula that is satisfiable iff the design has a bug. A SAT solver that returns ``unsatisfiable'' proves the design is correct. This application uses Cook's theorem in reverse: instead of reducing an NP problem to SAT, one reduces a verification problem to SAT and let the solver determine correctness.
 
 \textbf{Constraint Programming.} Systems like Google's OR-Tools encode optimization problems as constraint satisfaction problems and solve them using SAT-inspired techniques. Scheduling, routing, and resource allocation---the classic NP-hard problems---are solved in practice by these tools for instances that arise in industry.
 
@@ -107,7 +107,7 @@ Cook's work defines the landscape of computational complexity:
 
 \textbf{Cryptography.} Modern public-key cryptography (RSA, elliptic curve, Diffie-Hellman) depends on the assumption that certain problems are hard. If $P = NP$, these systems would be broken instantly. Cook's work provides the theoretical foundation for understanding \textit{why} cryptography works and \textit{when} it might fail.
 
-\textbf{Approximation Algorithms.} For many NP-hard problems, we cannot find the exact optimal solution in polynomial time, but we can find solutions that are provably close to optimal. The theory of NP-completeness, built on Cook's foundation, tells us which problems admit good approximations and which do not. For example, the Traveling Salesperson Problem with triangle inequality admits a 1.5-approximation, but without triangle inequality, no polynomial-time approximation within any constant factor is possible (unless $P = NP$).
+\textbf{Approximation Algorithms.} For many NP-hard problems, one cannot find the exact optimal solution in polynomial time, but one can find solutions that are provably close to optimal. The theory of NP-completeness, built on Cook's foundation, tells one which problems admit good approximations and which do not. For example, the Traveling Salesperson Problem with triangle inequality admits a 1.5-approximation, but without triangle inequality, no polynomial-time approximation within any constant factor is possible (unless $P = NP$).
 
 \textbf{Parameterized Complexity.} The theory of fixed-parameter tractability (Downey and Fellows) classifies problems not just by input size but by structural parameters. A problem that is NP-hard in general may be tractable when restricted to instances with small treewidth, bounded tree-depth, or other structural properties. This framework, built on Cook's foundation, guides the design of algorithms for real-world instances.
 
@@ -162,13 +162,13 @@ Cook presented a historical overview of computational complexity, emphasizing th
 \section{Exercises}
 
 \begin{enumerate}
-    \item \textbf{The NP Verification Game.} Consider the Hamiltonian Cycle problem: given a graph, find a cycle that visits every vertex exactly once. Verify a proposed solution in $O(n)$ time. Now try to find the solution by brute force: how many permutations must you check? This illustrates the asymmetry between NP verification and NP search.
+    \item \textbf{The NP Verification Game.} Consider the Hamiltonian Cycle problem: given a graph, find a cycle that visits every vertex exactly once. Verify a proposed solution in $O(n)$ time. Now try to find the solution by brute force: how many permutations must one checks? This illustrates the asymmetry between NP verification and NP search.
 
     \item \textbf{Reduction Practice.} Show that the 3-SAT problem (SAT where each clause has exactly 3 literals) is NP-complete by reducing from SAT. Given a SAT instance with clauses of arbitrary length, construct an equivalent 3-SAT instance with at most 3 literals per clause. Hint: a clause $(x_1 \lor x_2 \lor \cdots \lor x_k)$ can be replaced by $(x_1 \lor x_2 \lor z_1) \land (\lnot z_1 \lor x_3 \lor z_2) \land \cdots$
 
-    \item \textbf{The SAT Solver Experiment.} Download MiniSat (a simple open-source SAT solver). Encode a small scheduling problem (3 people, 3 time slots, each person has constraints) as a SAT formula. Solve it with MiniSat. How does the runtime scale when you increase to 10 people? 20?
+    \item \textbf{The SAT Solver Experiment.} Download MiniSat (a simple open-source SAT solver). Encode a small scheduling problem (3 people, 3 time slots, each person has constraints) as a SAT formula. Solve it with MiniSat. How does the runtime scale when one increase to 10 people? 20?
 
-    \item \textbf{The NP-Hardness Argument.} Suppose you discover that your company's scheduling problem is NP-complete. What practical implications does this have? Should you (a) try harder to find an exact algorithm, (b) use a heuristic, (c) use an approximation algorithm, or (d) restrict the problem to small instances? Justify your answer.
+    \item \textbf{The NP-Hardness Argument.} Suppose one discovers that your company's scheduling problem is NP-complete. What practical implications does this have? Should you (a) try harder to find an exact algorithm, (b) use a heuristic, (c) use an approximation algorithm, or (d) restrict the problem to small instances? Justify your answer.
 \item \textbf{Research Project:} Implement a SAT solver (DPLL or CDCL algorithm) and test it on random 3-SAT instances near the phase transition. Measure how runtime scales with problem size.
 
 \item \textbf{Open-Source Contribution:} Contribute to an existing SAT solver like MiniSat or CaDiCaL. Document your findings in a technical report.

@@ -11,15 +11,15 @@
 
 In the 1960s, programming was organized around actions: first do this, then do that, then do the other thing. This "procedural" model works well for simple, linear tasks, but it breaks down when programs become large and complex. Ole-Johan Dahl and Kristen Nygaard had a different vision: \textbf{what if programs were organized around the entities they model?}
 
-Their core intuition was that \textbf{the structure of a program should mirror the structure of the problem domain}. If you are simulating a factory, your program should have "Machine" objects, "Worker" objects, and "Product" objects, each with their own behaviors and relationships. The program becomes a model of the world, not a script of actions.
+Their core intuition was that \textbf{the structure of a program should mirror the structure of the problem domain}. If one is simulating a factory, your program should have "Machine" objects, "Worker" objects, and "Product" objects, each with their own behaviors and relationships. The program becomes a model of the world, not a script of actions.
 
-For the undergraduate student, the intuition is this: \textbf{Organize your code around the things in your problem, not the steps in your process}. Dahl and Nygaard taught us that this alignment between code and concepts is the key to managing complexity in large systems.
+The relevant observation is: \textbf{Organize your code around the things in your problem, not the steps in your process}. Dahl and Nygaard established that this alignment between code and concepts is the key to managing complexity in large systems.
 
 \section{Before}
 
 Before object-oriented programming, large programs were structured as monolithic procedures with global data.
 
-Imagine you are building a simulation of a shipping port. Ships arrive, dock, unload cargo, load new cargo, and depart. The procedural approach looks like:
+Imagine one is building a simulation of a shipping port. Ships arrive, dock, unload cargo, load new cargo, and depart. The procedural approach looks like:
 \begin{verbatim}
 MAIN PROGRAM:
     Initialize ship table, cargo table, dock table.
@@ -43,7 +43,7 @@ SUBROUTINE DOCK(ship_id, dock_id):
     RETURN.
 \end{verbatim}
 
-The problem is that the data (ship table, dock table, cargo table) is separate from the procedures that operate on it. If you add a new type of ship (e.g., a tanker that needs special handling), you must modify all the procedures. The data and the code drift apart, and bugs multiply.
+The problem is that the data (ship table, dock table, cargo table) is separate from the procedures that operate on it. If one adds a new type of ship (e.g., a tanker that needs special handling), one must modify all the procedures. The data and the code drift apart, and bugs multiply.
 
 \section{The Breakthrough}
 
@@ -76,14 +76,14 @@ The key innovations were:
 \begin{itemize}
     \item \textbf{Encapsulation:} The Ship class contains both the data (id, capacity) and the procedures (Arrive, Dock). Other code interacts with a Ship object through its defined interface, not by directly manipulating its data.
     \item \textbf{Inheritance:} A "Tanker" class can \textit{inherit} from "Ship" and add specialized behavior, without duplicating the common code.
-    \item \textbf{Instantiation:} You can create multiple "Ship" objects, each with its own state, from a single class definition.
+    \item \textbf{Instantiation:} One can create multiple "Ship" objects, each with its own state, from a single class definition.
 \end{itemize}
 
 \section{How It Works}
 
 \subsection{Classes as Types}
 
-Simula treated classes as types. If you declared a variable as \texttt{REF(Ship)}, it could only hold references to Ship objects (or objects of subclasses of Ship). This was the first time programming languages had a type system that matched the domain model.
+Simula treated classes as types. If one declared a variable as \texttt{REF(Ship)}, it could only hold references to Ship objects (or objects of subclasses of Ship). This was the first time programming languages had a type system that matched the domain model.
 
 \subsection{The Simulation Engine}
 
@@ -113,7 +113,7 @@ The following chapters explore related ideas:
 
 \subsection{Java, C++, Python, and C\#}
 
-Every major language used in industry today--except for a few functional holdouts--embraces the object-oriented paradigm that Simula pioneered. When you write \texttt{class Car extends Vehicle} in Java, you are using inheritance exactly as Dahl and Nygaard defined it.
+Every major language used in industry today--except for a few functional holdouts--embraces the object-oriented paradigm that Simula pioneered. When one writes \texttt{class Car extends Vehicle} in Java, one is using inheritance exactly as Dahl and Nygaard defined it.
 
 \subsection{Design Patterns}
 
@@ -134,14 +134,14 @@ To develop the "Dahl and Nygaard Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{The Domain Model:} Take a real-world system (e.g., a university registration system). Identify the "objects" in the system (students, courses, professors, classrooms). What data does each object hold? What behaviors does each have? Draw a class diagram showing the relationships.
     \item \textbf{The Inheritance Hierarchy:} Design a class hierarchy for shapes (Circle, Square, Triangle, Rectangle). What common properties go in the base class? Which properties are specific to each subclass? How does inheritance reduce code duplication?
-    \item \textbf{The Encapsulation Audit:} Look at a piece of code you have written recently. Identify places where you accessed the internal data of another object directly. How would you redesign it to use methods instead? What does this buy you in terms of maintainability?
+    \item \textbf{The Encapsulation Audit:} Look at a piece of code one has written recently. Identify places where one accessed the internal data of another object directly. How would one redesign it to use methods instead? What does this buy you in terms of maintainability?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-Dahl and Nygaard were Norwegians working on simulation of physical systems, and their thinking was deeply influenced by the idea that a computer program is a \textit{model} of reality. When you simulate a factory, you are not just writing code---you are building a representation of the world that can be studied, experimented with, and understood.
+Dahl and Nygaard were Norwegians working on simulation of physical systems, and their thinking was deeply influenced by the idea that a computer program is a \textit{model} of reality. When one simulate a factory, one is not just writing code---one is building a representation of the world that can be studied, experimented with, and understood.
 
-This philosophy extends beyond simulation. Every program is a model of some aspect of the world: a banking system models financial transactions, a social network models human relationships, a game models a fictional universe. By organizing code around the objects in that model, Dahl and Nygaard showed that we can build software that is easier to understand, easier to change, and easier to reason about---because the structure of the code already reflects the structure of the problem.
+This philosophy extends beyond simulation. Every program is a model of some aspect of the world: a banking system models financial transactions, a social network models human relationships, a game models a fictional universe. By organizing code around the objects in that model, Dahl and Nygaard showed that one can build software that is easier to understand, easier to change, and easier to reason about---because the structure of the code already reflects the structure of the problem.
 
 The core ideas of Dahl and Nygaard---classes, inheritance, encapsulation---have been overwhelmingly validated; they are the organizing principle for most industrial software today. However, strict class-based inheritance has been partly superseded by composition-based approaches (``prefer composition over inheritance'') and by languages that embrace functional paradigms alongside objects. Modern developments like Rust's ownership model and Go's interfaces show that the field is evolving toward more flexible type systems. For an undergraduate student, the lesson is that \textbf{organizing code around the concepts in your problem domain is timeless}, even as the specific mechanisms evolve.
 
@@ -175,4 +175,4 @@ Reimplement Simula's class/object model in Python. Create a \texttt{SimObject} b
 
 \section{Open Questions}
 
-Despite the universal adoption of object-oriented ideas, fundamental questions remain about how to combine OOP with immutable data and effect systems---witness the tension between Rust's ownership model and classical inheritance. The research frontier is exploring ``algebraic effects,'' which generalize message passing while decoupling what a program does from how that behavior is implemented, and gradual typing systems that bridge dynamic and static OOP. A long-standing open problem is whether we can design a type system that supports both deep composition hierarchies \textit{and} safe, predictable parallel execution. An undergraduate researcher could explore this by building a small interpreter in Python or OCaml that adds one novel feature---say, first-class classes or a simple effect handler---to a minimal OOP language, and analyzing how it changes the programming model. Such a project directly traces back to the questions Dahl and Nygaard first posed with Simula: what is the \textit{right} unit of modularity?
+Despite the universal adoption of object-oriented ideas, fundamental questions remain about how to combine OOP with immutable data and effect systems---witness the tension between Rust's ownership model and classical inheritance. The research frontier is exploring ``algebraic effects,'' which generalize message passing while decoupling what a program does from how that behavior is implemented, and gradual typing systems that bridge dynamic and static OOP. A long-standing open problem is whether one can design a type system that supports both deep composition hierarchies \textit{and} safe, predictable parallel execution. An undergraduate researcher could explore this by building a small interpreter in Python or OCaml that adds one novel feature---say, first-class classes or a simple effect handler---to a minimal OOP language, and analyzing how it changes the programming model. Such a project directly traces back to the questions Dahl and Nygaard first posed with Simula: what is the \textit{right} unit of modularity?

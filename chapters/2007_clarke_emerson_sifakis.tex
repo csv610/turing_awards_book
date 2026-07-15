@@ -14,13 +14,13 @@ For most of computing history, the only way to gain confidence in a system was t
 
 Their core intuition was that \textbf{many important systems have a finite number of states, and those states can be explored exhaustively by an algorithm}. If the system has $N$ Boolean variables, it has $2^N$ states---but clever data structures (like Binary Decision Diagrams) can often represent this state space compactly, and the model checking algorithm can traverse it efficiently.
 
-For the undergraduate student, the intuition is this: \textbf{For critical systems, "tested" is not the same as "correct."} Clarke, Emerson, and Sifakis taught us that model checking can provide a mathematical guarantee that a system satisfies its specification for all possible inputs and behaviors.
+The key intuition is: \textbf{For critical systems, "tested" is not the same as "correct."} Clarke, Emerson, and Sifakis argued that model checking can provide a mathematical guarantee that a system satisfies its specification for all possible inputs and behaviors.
 
 \section{Before}
 
 Before model checking, verifying the correctness of hardware or software designs was a manual, labor-intensive process.
 
-Imagine you are designing a new microprocessor. The design has hundreds of thousands of interacting components---logic gates, registers, buses, caches. Before fabrication, you want to be confident that the design is bug-free.
+Imagine one is designing a new microprocessor. The design has hundreds of thousands of interacting components---logic gates, registers, buses, caches. Before fabrication, one requires to be confident that the design is bug-free.
 
 The naive approach:
 \begin{itemize}
@@ -47,7 +47,7 @@ Clarke, Emerson, and Sifakis independently developed the idea of Model Checking.
     \item If the formula is false, the model checker produces a "counterexample"---an actual execution path that violates the specification.
 \end{enumerate}
 
-The counterexample is crucial. Unlike a mathematical proof, which tells you "the system is correct" or "the proof is flawed," a model checker gives you a concrete trace you can examine and debug.
+The counterexample is crucial. Unlike a mathematical proof, which tells one "the system is correct" or "the proof is flawed," a model checker gives one a concrete trace one can examine and debug.
 
 \section{How It Works}
 
@@ -139,15 +139,15 @@ To develop the "Model Checking Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The State Space Enumeration:} Consider a simple system with two Boolean variables, $A$ and $B$, and the transition rule: "At each step, flip a random variable." How many states does this system have? Draw the state graph. How many paths of length 3 exist from the state $(A=0, B=0)$?
-    \item \textbf{The Counterexample Walkthrough:} Write a simple concurrent program in a language you know (like a bank transfer with two threads). Create a scenario where a race condition can occur. Trace the exact sequence of thread interleavings that leads to the bug. This is the counterexample a model checker would produce.
+    \item \textbf{The Counterexample Walkthrough:} Write a simple concurrent program in a language one knows (like a bank transfer with two threads). Create a scenario where a race condition can occur. Trace the exact sequence of thread interleavings that leads to the bug. This is the counterexample a model checker would produce.
     \item \textbf{The Temporal Logic Translation:} Write the following properties in temporal logic: (a) "The system will never enter a deadlock." (b) "Every request for a resource is eventually granted." (c) "Between any two requests from the same process, there is at least one grant."
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-The deepest philosophical implication of model checking is that it provides a different kind of certainty. When a system passes simulation, you have evidence that it works for the cases you tested. When it passes model checking, you have a proof that it works for all cases.
+The deepest philosophical implication of model checking is that it provides a different kind of certainty. When a system passes simulation, one has evidence that it works for the cases one tested. When it passes model checking, one has a proof that it works for all cases.
 
-This shift---from evidence to proof---is transformative for safety-critical systems. It means we can build systems that are not just "likely correct" but "provably correct." Clarke, Emerson, and Sifakis gave us the tools to make this kind of guarantee practical for real-world systems.
+This shift---from evidence to proof---is transformative for safety-critical systems. It means one can build systems that are not just "likely correct" but "provably correct." Clarke, Emerson, and Sifakis gave one the tools to make this kind of guarantee practical for real-world systems.
 
 Their work embodies a belief that computing can and should be held to the highest standards of rigor. In a world increasingly run by software---from pacemakers to aircraft to financial markets---that belief is the foundation of our safety and trust.
 

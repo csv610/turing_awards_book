@@ -8,24 +8,24 @@
 
 \section{The Problem}
 
-In the early days of computing, the relationship was one-to-one: one computer, one job, one user. You submitted your punched cards, waited hours for the result, and hoped the machine was available when you needed it. Fernando Corbató asked: \textbf{What if a computer could serve many people at once, with each person feeling like they had the machine to themselves?}
+In the early days of computing, the relationship was one-to-one: one computer, one job, one user. You submitted your punched cards, waited hours for the result, and hoped the machine was available when one needed it. Fernando Corbató asked: \textbf{What if a computer could serve many people at once, with each person feeling like they had the machine to themselves?}
 
 His core intuition was that \textbf{the CPU is fast enough to fool humans}. A single instruction takes microseconds, but a human typing takes milliseconds. Between keystrokes, the CPU can do millions of operations for other users. By rapidly switching between users, the computer creates the illusion that each user has their own dedicated machine.
 
-For the undergraduate student, the intuition is this: \textbf{Concurrency is not just about efficiency; it is about interactivity}. Corbató taught us that by sharing a computer among many users, we could transform computing from a batch-oriented, arms-length activity into a responsive, collaborative medium.
+The relevant observation is: \textbf{Concurrency is not just about efficiency; it is about interactivity}. Corbató observed that by sharing a computer among many users, one could transform computing from a batch-oriented, arms-length activity into a responsive, collaborative medium.
 
 \section{Before}
 
-Before time-sharing, using a computer was a ritual of patience.
+Before time-sharing, using a computer was a lengthy process.
 
-Imagine you are a graduate student in 1959. You have written a program to simulate a physical system. To run it:
+Imagine one is a graduate student in 1959. One has written a program to simulate a physical system. To run it:
 \begin{enumerate}
-    \item \textbf{Write the code:} You write your FORTRAN program on a coding sheet.
+    \item \textbf{Write the code:} One writes your FORTRAN program on a coding sheet.
     \item \textbf{Keypunch:} A keypunch operator transcribes your coding sheet onto punched cards. If they make a mistake, your program will fail.
-    \item \textbf{Submit:} You take your stack of cards to the computer center and hand them to the operator.
-    \item \textbf{Wait:} Your job joins a queue. Depending on demand, you wait hours or overnight.
+    \item \textbf{Submit:} One takes your stack of cards to the computer center and hand them to the operator.
+    \item \textbf{Wait:} Your job joins a queue. Depending on demand, one waits hours or overnight.
     \item \textbf{Collect:} You pick up your output---a printed listing and possibly a stack of paper with results.
-    \item \textbf{Debug:} If there is an error, you fix it on the coding sheet and repeat the entire cycle.
+    \item \textbf{Debug:} If there is an error, one fixes it on the coding sheet and repeat the entire cycle.
 \end{enumerate}
 
 A single typo could cost a full day. This environment discouraged exploration and penalized experimentation. The naive intuition was that computers were too expensive to be "wasted" on interactive use---every CPU cycle had to be maximally utilized, even if that meant inconveniencing the humans.
@@ -35,7 +35,7 @@ A single typo could cost a full day. This environment discouraged exploration an
 \paragraph{The Observation.}
 The prevailing wisdom held that a computer was too expensive to waste on idle time between keystrokes---every CPU cycle should be filled with productive work, which meant batch processing. Corbató noticed that the gap between a CPU's speed and a human's speed was so vast that a single machine could serve dozens of interactive users simultaneously through rapid time-slicing, with no user perceiving the delay. This observation---that interactive responsiveness was more valuable than raw utilization---launched the time-sharing revolution and transformed the computer from a batch calculator into a collaborative tool.
 
-Corbató's "Aha!" moment was the design of a system where \textbf{the CPU gives each user a small "time slice" in rapid rotation}.
+Corbató's key insight was the design of a system where \textbf{the CPU gives each user a small "time slice" in rapid rotation}.
 
 The core mechanism is simple:
 \begin{enumerate}
@@ -101,18 +101,18 @@ Corbató's vision of computing as a "utility"---available on demand, metered by 
 
 \subsection{Process Scheduling in Modern OSes}
 
-Every time you have 20 browser tabs open while running a video call and a compiler, your operating system is using Corbató's time-slicing technique. The Linux Completely Fair Scheduler (CFS) and the Windows NT scheduler are direct descendants of the scheduling algorithms Corbató developed for CTSS.
+Every time one has 20 browser tabs open while running a video call and a compiler, your operating system is using Corbató's time-slicing technique. The Linux Completely Fair Scheduler (CFS) and the Windows NT scheduler are direct descendants of the scheduling algorithms Corbató developed for CTSS.
 
 \subsection{The Terminal and The Shell}
 
-The interactive command-line interface---the shell---is a Corbató invention. Before time-sharing, there was no "prompt" where you typed commands and got responses. The shell is the user interface of the time-shared computer, and it remains one of the most powerful tools in computing.
+The interactive command-line interface---the shell---is a Corbató invention. Before time-sharing, there was no "prompt" where one typed commands and got responses. The shell is the user interface of the time-shared computer, and it remains one of the most powerful tools in computing.
 
 
 \paragraph{What Corbató Got Wrong.}
 
 \textbf{Time-sharing introduced security vulnerabilities.} Corbató's shared-resource model---multiple users on one machine---created entirely new attack surfaces. Shared memory, shared file systems, and shared CPU time meant that one user could potentially access another user's data or disrupt the system. The security challenges of time-sharing proved far harder than Corbató anticipated, and many of the access control mechanisms he developed were eventually superseded by hardware-enforced isolation.
 
-\textbf{Multics was overly ambitious and slow to deploy.} Corbató's Multics project, while technically brilliant, took nearly a decade to reach production status and consumed enormous resources. The ``better is the enemy of good'' problem afflicted Multics: its ambition for security, reliability, and modularity resulted in a system too complex and expensive for widespread adoption. UNIX, which borrowed Multics ideas but kept them simple, succeeded where Multics did not.
+\textbf{Multics was overly ambitious and slow to deploy.} Corbató's Multics project, while technically significant, took nearly a decade to reach production status and consumed enormous resources. The ``better is the enemy of good'' problem afflicted Multics: its ambition for security, reliability, and modularity resulted in a system too complex and expensive for widespread adoption. UNIX, which borrowed Multics ideas but kept them simple, succeeded where Multics did not.
 
 \subsection{References}
 \begin{thebibliography}{9}
@@ -132,16 +132,16 @@ Corbató reflected on the inevitability of system failures and what can be learn
 To develop the "Corbató Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Context Switch Experiment:} Write two programs. One does a CPU-intensive calculation (e.g., computing prime numbers). The other sleeps for 5 ms between each calculation. Run them simultaneously on a single CPU (you can limit affinity on most OSes). Measure how many primes each can compute in 10 seconds. How does the sleeping program affect the throughput of the compute-bound one?
+    \item \textbf{The Context Switch Experiment:} Write two programs. One does a CPU-intensive calculation (e.g., computing prime numbers). The other sleeps for 5 ms between each calculation. Run them simultaneously on a single CPU (one can limit affinity on most OSes). Measure how many primes each can compute in 10 seconds. How does the sleeping program affect the throughput of the compute-bound one?
     \item \textbf{The Response Time Test:} Open a terminal and run a program that goes into an infinite loop (\texttt{while true; do true; done}). Does your system become unresponsive? If not, why not? If so, what does this tell you about the priority of the scheduler?
-    \item \textbf{The Multics Thought Experiment:} Imagine designing a "utility computing" system for a university in 1965. What features would you need? How would you bill users? How would you prevent one user from crashing the whole system? Compare your answers to the features of modern cloud platforms.
+    \item \textbf{The Multics Thought Experiment:} Imagine designing a "utility computing" system for a university in 1965. What features would one needs? How would you bill users? How would you prevent one user from crashing the whole system? Compare your answers to the features of modern cloud platforms.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 Fernando Corbató believed that computing was too important to be reserved for a privileged few. His vision of time-sharing was democratic: it brought computing power to hundreds of users, not just the select few who had access to the machine room.
 
-He understood that interactivity changes the way people think. When you can experiment, try things out, and see results immediately, you learn faster and think more creatively. Time-sharing turned the computer from a calculator into a laboratory for the mind. This vision---of computing as an interactive, collaborative, shared medium---is the foundation upon which the modern digital world is built.
+He understood that interactivity changes the way people think. When one can experiment, try things out, and see results immediately, one learns faster and think more creatively. Time-sharing turned the computer from a calculator into a laboratory for the mind. This vision---of computing as an interactive, collaborative, shared medium---is the foundation upon which the modern digital world is built.
 
 Corbató's core insight---that a single CPU can be shared among many users via rapid time-slicing---was entirely correct and remains the foundation of every modern operating system. His ideas have been extended far beyond mainframes: \textbf{virtualization} gives each \textit{guest OS} the illusion of owning the hardware, \textbf{containers} (cgroups, namespaces) share a single kernel among isolated user spaces, and \textbf{cloud computing} meters CPU, memory, and storage as a utility --- exactly the Multics vision at planetary scale. For an undergraduate today, understanding time-sharing is the gateway to reasoning about concurrency, scheduling, and resource abstraction, which are the core challenges of every modern distributed system.
 

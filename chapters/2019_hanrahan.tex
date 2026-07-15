@@ -10,7 +10,7 @@
 
 A photograph is a record of light: photons emitted by a source, bouncing off surfaces, and entering a camera. The process is governed by the laws of physics. Pat Hanrahan's core intuition was that \textbf{computer graphics should simulate this physical process directly}. Instead of using ad-hoc tricks to make images look plausible, renderers should solve the equations of light transport to produce images that are physically accurate.
 
-For the undergraduate student, the intuition is this: \textbf{The most beautiful images are the most physically accurate ones}. Hanrahan showed that by taking the physics of light seriously---modeling emission, reflection, refraction, and absorption---computers could create images indistinguishable from photographs.
+The important point is: \textbf{The most beautiful images are the most physically accurate ones}. Hanrahan showed that by taking the physics of light seriously---modeling emission, reflection, refraction, and absorption---computers could create images indistinguishable from photographs.
 
 \section{Before}
 
@@ -36,7 +36,7 @@ L_o(x, \omega_o) = L_e(x, \omega_o) + \int_{\Omega} f_r(x, \omega_i, \omega_o) \
 
 In plain terms:
 \begin{itemize}
-    \item $L_o$: the outgoing light (what we see).
+    \item $L_o$: the outgoing light (what it is evident).
     \item $L_e$: light emitted by the surface itself (for light sources).
     \item $f_r$: the bidirectional reflectance distribution function (BRDF), which describes how the surface reflects light from each incoming direction to each outgoing direction.
     \item $L_i$: incoming light from direction $\omega_i$.
@@ -117,13 +117,13 @@ Hanrahan described the development of physically based rendering techniques that
 
 \begin{enumerate}
     \item \textbf{The Path Trace by Hand:} Draw a simple scene: a light source, a red cube, and a blue sphere. Trace one camera ray through a pixel: it hits the cube, bounces toward the sphere, bounces toward the light. What color is the pixel? Now trace a path where the ray hits the sphere first, then the cube, then the light. How does the color differ?
-    \item \textbf{The BRDF Experiment:} Hold a piece of paper flat (matte surface) and tilt it under a light. The brightness changes with angle---this is the $(\omega_i \cdot n)$ term. Now hold a polished metal surface (specular) and tilt it. The reflection changes completely. How would you model both behaviors with a single BRDF function?
+    \item \textbf{The BRDF Experiment:} Hold a piece of paper flat (matte surface) and tilt it under a light. The brightness changes with angle---this is the $(\omega_i \cdot n)$ term. Now hold a polished metal surface (specular) and tilt it. The reflection changes completely. How would one model both behaviors with a single BRDF function?
     \item \textbf{The Monte Carlo Noise:} Render a scene with 10 paths per pixel (noisy) and 1000 paths per pixel (clean). What causes the noise? How does importance sampling reduce it?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-Hanrahan came to computer graphics from physics, and his approach reflects that background: find the physical law, translate it into an equation, and solve it computationally. This is the opposite of the ``hack until it looks good'' approach that dominated early graphics. The lesson is that fidelity to physical reality is not a constraint on creativity but a foundation for it---the most visually stunning images are those that respect the physics of light.
+Hanrahan came to computer graphics from physics, and his approach reflects that background: find the physical law, translate it into an equation, and solve it computationally. This is the opposite of the ``hack until it looks good'' approach that dominated early graphics. The lesson is that fidelity to physical reality is not a constraint on creativity but a foundation for it---the most visually notable images are those that respect the physics of light.
 
 Physically based rendering is now the universal standard for visual effects, animation, and increasingly for real-time graphics. Hanrahan's work on the \textbf{Reyes rendering architecture} (the basis of Pixar's RenderMan) combined with path tracing to create a practical production pipeline. Modern developments include \textbf{real-time ray tracing} (RTX hardware), \textbf{denoising} (using AI to clean up low-sample-count renders), and \textbf{neural radiance fields} (NeRF), which learn a scene's light field directly from photographs. For an undergraduate, Hanrahan's contributions demonstrate that a deep understanding of physics can produce algorithms of extraordinary beauty and practical impact.
 

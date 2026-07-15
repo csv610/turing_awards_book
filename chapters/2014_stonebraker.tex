@@ -12,7 +12,7 @@ For decades, the database industry operated on the assumption that a single data
 
 A bank transaction and a scientific analysis query are not just "different sizes" of the same problem. They have different access patterns, different concurrency requirements, and different data layouts. Trying to serve both with a single "universal" database inevitably compromises both.
 
-For the undergraduate student, the intuition is this: \textbf{The best data system is the one designed for your specific workload}. Stonebraker taught us that there is no perfect database---only databases that are well-suited to particular use cases.
+The essential insight is: \textbf{The best data system is the one designed for your specific workload}. Stonebraker argued that there is no perfect database---only databases that are well-suited to particular use cases.
 
 \section{Before}
 
@@ -41,7 +41,7 @@ Row 2: [Bob, 102, 82000, Sales]
 Row 3: [Carol, 103, 68000, Engineering]
 \end{verbatim}
 
-To compute the average salary, you must read all three rows, including the name, department, and ID columns you do not need.
+To compute the average salary, one must read all three rows, including the name, department, and ID columns one does not need.
 
 In a column-oriented database:
 \begin{verbatim}
@@ -50,9 +50,9 @@ Column "salary": [75000, 82000, 68000]
 Column "dept": [Engineering, Sales, Engineering]
 \end{verbatim}
 
-To compute the average salary, you only read the salary column. This provides several advantages:
+To compute the average salary, one only read the salary column. This provides several advantages:
 \begin{itemize}
-    \item \textbf{Reduced I/O:} You only read the data you need.
+    \item \textbf{Reduced I/O:} You only read the data one needs.
     \item \textbf{Better compression:} Column values tend to repeat (many "Engineering" entries), enabling run-length encoding and dictionary compression.
     \item \textbf{SIMD-friendly:} Dense columnar arrays can be scanned with vectorized CPU instructions.
 \end{itemize}

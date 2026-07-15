@@ -8,11 +8,11 @@
 
 \section{The Problem}
 
-Most programmers think of a program as a sequence of instructions. You write line 1, then line 2, then line 3, and if you execute them in order, you get a result. Tony Hoare saw something different: he saw a program as a \textbf{mathematical argument}.
+Most programmers think of a program as a sequence of instructions. One writes line 1, then line 2, then line 3, and if you execute them in order, one gets a result. Tony Hoare saw something different: he saw a program as a \textbf{mathematical argument}.
 
-His core intuition was deceptively simple: \textbf{Every program statement transforms a logical claim about the state of the computer}. If you know something is true before a statement runs (the precondition), and the statement is correct, then you know something different is true after it runs (the postcondition). Programming, in this view, is the act of constructing a chain of logical guarantees.
+His core intuition was deceptively simple: \textbf{Every program statement transforms a logical claim about the state of the computer}. If one knows something is true before a statement runs (the precondition), and the statement is correct, then one knows something different is true after it runs (the postcondition). Programming, in this view, is the act of constructing a chain of logical guarantees.
 
-For the undergraduate student, the intuition is this: \textbf{You do not need to run a program to know it is correct---you can prove it, just like a theorem}. Hoare taught us that the best way to avoid bugs is not to test more, but to think more rigorously about what each line of code actually promises.
+The key intuition is: \textbf{One does not need to run a program to know it is correct---one can prove it, just like a theorem}. Hoare established that the best way to avoid bugs is not to test more, but to think more rigorously about what each line of code actually promises.
 
 \section{Before}
 
@@ -31,14 +31,14 @@ In the naive approach:
     \item \textbf{The "Run and Pray" Method:} The programmer tests a few examples---\texttt{divide(10, 2) = 5}, \texttt{divide(9, 3) = 3}---and declares the function "working." But what about \texttt{divide(1, 0.0001)}? Or \texttt{divide(0, 0)}?
 \end{itemize}
 
-The naive intuition was that correctness is verified by observation---you run the code and see if it produces the right answers. Hoare understood that observation can never be exhaustive. The only way to be certain is to reason about the code itself.
+The naive intuition was that correctness is verified by observation---one runs the code and see if it produces the right answers. Hoare understood that observation can never be exhaustive. The only way to be certain is to reason about the code itself.
 
 \section{The Breakthrough}
 
 \paragraph{The Observation.}
-Programmers in the 1960s treated correctness as a property discovered through testing — you run the code, examine the outputs, and build confidence incrementally. Hoare noticed that this empirical approach was logically incoherent: if a program is a sequence of precise operations, its behavior on a given input is fully determined, and therefore its correctness is a matter of deduction, not observation. Others had written informal comments alongside code, but these were treated as documentation rather than proof. Hoare's critical observation was that a simple triple of precondition, command, and postcondition could serve as the atomic unit of a compositional correctness argument: once each triple is proved independently, the triples can be chained together to prove the whole program. This composability transformed program verification from a monolithic impossibility into a tractable mathematical discipline.
+Programmers in the 1960s treated correctness as a property discovered through testing — one runs the code, examine the outputs, and build confidence incrementally. Hoare noticed that this empirical approach was logically incoherent: if a program is a sequence of precise operations, its behavior on a given input is fully determined, and therefore its correctness is a matter of deduction, not observation. Others had written informal comments alongside code, but these were treated as documentation rather than proof. Hoare's critical observation was that a simple triple of precondition, command, and postcondition could serve as the atomic unit of a compositional correctness argument: once each triple is proved independently, the triples can be chained together to prove the whole program. This composability transformed program verification from a monolithic impossibility into a tractable mathematical discipline.
 
-Hoare's "Aha!" moment was the formalization of a simple logical structure: the \textbf{Hoare Triple}.
+Hoare's key insight was the formalization of a simple logical structure: the \textbf{Hoare Triple}.
 
 A Hoare triple is written as:
 \[
@@ -52,12 +52,12 @@ Where:
     \item $Q$ is the \textbf{postcondition}---a logical statement that will be true after $C$ executes, provided $P$ was true before.
 \end{itemize}
 
-Consider the assignment \texttt{x := x + 1}. If we assert that before the assignment, $x = 5$, we can prove that after it, $x = 6$. In Hoare's notation:
+Consider the assignment \texttt{x := x + 1}. If one asserts that before the assignment, $x = 5$, one can prove that after it, $x = 6$. In Hoare's notation:
 \[
 \{x = 5\}\; x := x + 1\; \{x = 6\}
 \]
 
-This seems trivial. But the power emerges when we compose these triples. If we can prove that each statement in a 10,000-line program satisfies its triple, we have proved the entire program correct. This is the birth of \textbf{axiomatic semantics}.
+This seems trivial. But the power emerges when one composes these triples. If one can prove that each statement in a 10,000-line program satisfies its triple, one has proved the entire program correct. This is the birth of \textbf{axiomatic semantics}.
 
 \section{How It Works}
 
@@ -69,11 +69,11 @@ Hoare developed a set of inference rules that allowed programmers to reason abou
 \begin{itemize}
     \item \textbf{Assignment:} The axiom for \texttt{x := E} is straightforward: if $Q$ holds after replacing $x$ with $E$, then $Q$ holds after the assignment.
     \item \textbf{Composition:} If $\{P\} C_1 \{R\}$ and $\{R\} C_2 \{Q\}$, then $\{P\} C_1; C_2 \{Q\}$. The postcondition of the first becomes the precondition of the second.
-    \item \textbf{Conditionals:} For \texttt{if B then C1 else C2}, we need $\{P \land B\} C_1 \{Q\}$ and $\{P \land \lnot B\} C_2 \{Q\}$.
+    \item \textbf{Conditionals:} For \texttt{if B then C1 else C2}, one needs $\{P \land B\} C_1 \{Q\}$ and $\{P \land \lnot B\} C_2 \{Q\}$.
     \item \textbf{Loop Invariants:} The most challenging---a loop requires an \textit{invariant}, a condition that holds before each iteration and after the loop terminates.
 \end{itemize}
 
-\subsection{QuickSort: The Pragmatic Masterpiece}
+\subsection{QuickSort: A Pragmatic Achievement}
 
 Hoare invented QuickSort in 1960 while working on a machine translation project. He needed to sort words efficiently, and he realized that the standard approach (merge sort) required too much memory.
 
@@ -130,13 +130,13 @@ To develop the "Hoare Intuition," try these exercises:
 
 Tony Hoare once said, "There are two ways of constructing a software design: one way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies."
 
-This captures his philosophy perfectly. He believed that complexity is the enemy of correctness. By creating a mathematical framework for reasoning about programs, he gave us a way to resist the temptation of complexity. His legacy is the quiet confidence that comes from knowing, rather than hoping, that your code is right.
+This captures his philosophy perfectly. He believed that complexity is the enemy of correctness. By creating a mathematical framework for reasoning about programs, he gave one a way to resist the temptation of complexity. His legacy is the quiet confidence that comes from knowing, rather than hoping, that your code is right.
 
-Hoare's logical framework for program correctness is mathematically sound and has held up completely---every formal verification tool in use today is a descendant of his Hoare triples. Modern developments such as \textbf{separation logic} (Reynolds and O'Hearn), \textbf{interactive theorem provers} (Coq, Isabelle), and \textbf{automated verifiers} (Dafny, Why3) directly extend Hoare's original axioms to handle shared-memory concurrency, heap-allocated data, and real-world programming languages. For an undergraduate, Hoare's insight matters because it transforms programming from a craft of trial-and-error into a discipline of logical reasoning---the same skill that makes you effective with modern tools like Rust's borrow checker or TypeScript's type system.
+Hoare's logical framework for program correctness is mathematically sound and has held up completely---every formal verification tool in use today is a descendant of his Hoare triples. Modern developments such as \textbf{separation logic} (Reynolds and O'Hearn), \textbf{interactive theorem provers} (Coq, Isabelle), and \textbf{automated verifiers} (Dafny, Why3) directly extend Hoare's original axioms to handle shared-memory concurrency, heap-allocated data, and real-world programming languages. For an undergraduate, Hoare's insight matters because it transforms programming from a craft of trial-and-error into a discipline of logical reasoning---the same skill that makes one effective with modern tools like Rust's borrow checker or TypeScript's type system.
 
 
 \subsection{Try This: Hoare Logic Proof}
-Prove the correctness of a binary search implementation using Hoare logic. Write down the precondition, postcondition, and loop invariant. For each iteration of the loop, compute the weakest precondition of the loop body and show that it implies the invariant. If your proof breaks, you have found a bug in the algorithm---this is how formal verification catches errors.
+Prove the correctness of a binary search implementation using Hoare logic. Write down the precondition, postcondition, and loop invariant. For each iteration of the loop, compute the weakest precondition of the loop body and show that it implies the invariant. If your proof breaks, one has found a bug in the algorithm---this is how formal verification catches errors.
 
 \paragraph{What Hoare Got Wrong.}
 

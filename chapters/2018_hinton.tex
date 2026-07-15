@@ -8,9 +8,9 @@
 
 \section{The Problem}
 
-Neural networks had been a promising idea since the 1940s, but by the 1980s they were widely considered a dead end. The problem was specific and devastating: \textbf{No one knew how to train a network with more than one or two layers of weights.}
+Neural networks had been a promising idea since the 1940s, but by the 1980s they were widely considered a dead end. The problem was specific and serious: \textbf{No one knew how to train a network with more than one or two layers of weights.}
 
-A single-layer network (the Perceptron) could learn simple patterns, but it could not learn XOR---the most basic nonlinear function. The natural solution was to add hidden layers between input and output, creating a deeper network that could represent more complex functions. But adding layers created a new problem: \textbf{credit assignment}. When the network made an error at the output, how do you determine which weight in which layer is responsible? The error at the output is the result of millions of weights interacting through nonlinear functions. Without a way to assign blame to individual weights, you cannot update them. Without updating weights, you cannot learn.
+A single-layer network (the Perceptron) could learn simple patterns, but it could not learn XOR---the most basic nonlinear function. The natural solution was to add hidden layers between input and output, creating a deeper network that could represent more complex functions. But adding layers created a new problem: \textbf{credit assignment}. When the network made an error at the output, how do one determines which weight in which layer is responsible? The error at the output is the result of millions of weights interacting through nonlinear functions. Without a way to assign blame to individual weights, one cannot update them. Without updating weights, one cannot learn.
 
 This was the problem Geoffrey Hinton solved. His breakthrough was backpropagation---an algorithm that computes the gradient of the error with respect to every weight in the network, layer by layer, from output to input. Every weight receives a precisely proportional update: weights that contributed more to the error receive larger corrections. This algorithm is the foundation of all modern deep learning. The 2018 Turing Award (shared with Yann LeCun and Yoshua Bengio) recognized this contribution, which transformed artificial intelligence from a field of hand-crafted rules into one of learned representations.
 
@@ -34,7 +34,7 @@ Minsky and Papert's 1969 book \textit{Perceptrons} formalized this limitation. T
 
 \paragraph{The Credit Assignment Problem.}
 
-Consider a network with two hidden layers. The output layer computes an error. To update the weights in the first hidden layer, you need to know how a change in those weights affects the output. But the output is separated from those weights by two layers of nonlinear transformations. The chain rule of calculus tells you how to compute this derivative, but it requires knowing the derivatives of the activation functions at each layer, and the weights connecting the layers. No practical algorithm existed for computing these derivatives efficiently across many layers.
+Consider a network with two hidden layers. The output layer computes an error. To update the weights in the first hidden layer, one needs to know how a change in those weights affects the output. But the output is separated from those weights by two layers of nonlinear transformations. The chain rule of calculus tells one how to compute this derivative, but it requires knowing the derivatives of the activation functions at each layer, and the weights connecting the layers. No practical algorithm existed for computing these derivatives efficiently across many layers.
 
 Researchers tried workarounds. Some used evolutionary algorithms (randomly perturbing weights and keeping improvements). Some used hand-coded features (extracting relevant information manually, then feeding it to a single-layer classifier). Some abandoned neural networks entirely and pursued symbolic AI---expert systems, logic programming, knowledge bases. The ``AI winter'' of the 1970s and 1980s was partly caused by the failure of neural networks to scale. Hinton was one of a small group of researchers who kept working on neural networks when the rest of the field had moved on. None of these approaches could learn the hierarchical representations that deep networks were designed to capture.
 
@@ -58,7 +58,7 @@ where $t$ is the target.
 
 \paragraph{The Backward Pass (Backpropagation).}
 
-To compute $\frac{\partial E}{\partial W^{(l)}}$ for any layer $l$, we apply the chain rule backward from the output:
+To compute $\frac{\partial E}{\partial W^{(l)}}$ for any layer $l$, one applies the chain rule backward from the output:
 
 \textbf{Step 1: Compute the output error signal.}
 \[
@@ -155,7 +155,7 @@ Hinton described the development of deep neural networks and backpropagation, tr
     \item \textbf{The XOR Solution.} XOR is not linearly separable, so a single-layer Perceptron cannot learn it. Build a two-layer network (one hidden neuron with ReLU, one output neuron with sigmoid) and train it with backpropagation on the four XOR inputs. Trace the weight updates: how does the hidden layer learn to transform the inputs so that the output layer can separate them?
 \item \textbf{Research Project:} Train a small neural network (2-3 hidden layers) on MNIST using only NumPy (no PyTorch/TensorFlow). Implement backpropagation from scratch. Compare your training time with a PyTorch implementation.
 
-\item \textbf{Open-Source Contribution:} Reproduce a result from a recent deep learning paper using the author's published code. Document any discrepancies you find.
+\item \textbf{Open-Source Contribution:} Reproduce a result from a recent deep learning paper using the author's published code. Document any discrepancies one finds.
 
 \end{enumerate}
 
@@ -205,4 +205,4 @@ Backpropagation remains the dominant training algorithm, but several fundamental
 
 \textbf{Sample efficiency.} Backpropagation requires thousands of labeled examples to learn a new concept. Humans learn from one or two. Closing this gap---achieving ``few-shot learning''---is a major open challenge.
 
-\textbf{Verifiability.} Can we prove properties of networks trained with backpropagation? Formal verification of neural networks is an emerging field, but scaling it to production-size models remains unsolved.
+\textbf{Verifiability.} Can one proves properties of networks trained with backpropagation? Formal verification of neural networks is an emerging field, but scaling it to production-size models remains unsolved.

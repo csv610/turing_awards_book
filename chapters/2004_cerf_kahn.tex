@@ -9,21 +9,21 @@
 
 \section{The Problem}
 
-In the 1970s, there were many computer networks---ARPANET, ALOHAnet, SATNET, packet radio networks---but they could not talk to each other. Each network had its own protocols, its own addressing scheme, and its own internal rules. Vint Cerf and Bob Kahn asked: \textbf{Can we design a common language that allows all these networks to interconnect?}
+In the 1970s, there were many computer networks---ARPANET, ALOHAnet, SATNET, packet radio networks---but they could not talk to each other. Each network had its own protocols, its own addressing scheme, and its own internal rules. Vint Cerf and Bob Kahn asked: \textbf{Can one designs a common language that allows all these networks to interconnect?}
 
 Their core intuition was that \textbf{the interconnection protocol should be simple and "best-effort," with reliability pushed to the edges of the network}. Instead of building intelligence into the network itself (as the telephone network did), they designed a system where the network only forwards packets, and the end computers handle error correction, ordering, and retransmission.
 
-For the undergraduate student, the intuition is this: \textbf{Sometimes the best way to build a system is to make the core simple and the edges smart}. Cerf and Kahn taught us that a minimalist design can achieve maximum flexibility and scalability.
+The key intuition is: \textbf{Sometimes the best way to build a system is to make the core simple and the edges smart}. Cerf and Kahn demonstrated that a minimalist design can achieve maximum flexibility and scalability.
 
 \section{Before}
 
 Before TCP/IP, connecting two different networks required a custom gateway that translated between their protocols.
 
-Imagine you are a researcher at a university in 1973. Your computer is on the ARPANET. A colleague at another university is on a different experimental network (say, a packet radio network). To exchange data:
+Imagine one is a researcher at a university in 1973. Your computer is on the ARPANET. A colleague at another university is on a different experimental network (say, a packet radio network). To exchange data:
 \begin{itemize}
-    \item You must know the details of both networks.
+    \item One must know the details of both networks.
     \item A specially built "gateway" must translate between the ARPANET protocol and the radio network protocol.
-    \item If you want to connect to a third network, you need another gateway.
+    \item If one requires to connect to a third network, one needs another gateway.
     \item If either network changes its internal protocol, all the gateways must be updated.
 \end{itemize}
 
@@ -32,7 +32,7 @@ The naive intuition was that each network was fundamentally unique and required 
 \section{The Breakthrough}
 
 \paragraph{The Observation.}
-Network designers in the 1970s built each network with custom protocols tailored to its specific hardware, connecting incompatible networks through fragile per-pair gateways that had to be rewritten every time a network changed. Cerf and Kahn, working with the diverse ARPANET, ALOHAnet, and packet radio networks, noticed that reliable delivery did not need to be implemented inside the network at all. They observed that if packets were simply forwarded hop by hop on a best-effort basis, and the endpoints themselves handled retransmission, reordering, and error correction, then any network technology could interoperate through a single thin protocol layer. This was the insight that gave us the "narrow waist" of IP and the end-to-end principle that made the internet scalable.
+Network designers in the 1970s built each network with custom protocols tailored to its specific hardware, connecting incompatible networks through fragile per-pair gateways that had to be rewritten every time a network changed. Cerf and Kahn, working with the diverse ARPANET, ALOHAnet, and packet radio networks, noticed that reliable delivery did not need to be implemented inside the network at all. They observed that if packets were simply forwarded hop by hop on a best-effort basis, and the endpoints themselves handled retransmission, reordering, and error correction, then any network technology could interoperate through a single thin protocol layer. This was the insight that gave one the "narrow waist" of IP and the end-to-end principle that made the internet scalable.
 
 Cerf and Kahn designed the TCP/IP protocol suite. The key insight was to split the problem into two layers:
 

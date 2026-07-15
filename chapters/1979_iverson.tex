@@ -8,24 +8,24 @@
 
 \section{The Problem}
 
-Most programmers assume that a programming language is just a way to tell the computer what to do. If it works, the language is "good enough." Kenneth Iverson flipped this assumption entirely. His core intuition was that \textbf{the notation we use to describe a problem is itself a tool for solving it}.
+Most programmers assume that a programming language is just a way to tell the computer what to do. If it works, the language is "good enough." Kenneth Iverson flipped this assumption entirely. His core intuition was that \textbf{the notation the field uses to describe a problem is itself a tool for solving it}.
 
-Iverson argued that a concise, expressive notation does not just \textit{represent} an idea---it \textit{amplifies} the thinker's ability to manipulate that idea. A clunky notation forces you to fight the syntax; a powerful notation lets you see patterns, transformations, and relationships at a glance.
+Iverson argued that a concise, expressive notation does not just \textit{represent} an idea---it \textit{amplifies} the thinker's ability to manipulate that idea. A clunky notation forces one to fight the syntax; a powerful notation lets one observes patterns, transformations, and relationships at a glance.
 
-For the undergraduate student, the intuition is this: \textbf{The effort you spend learning a good notation is repaid by the insight that notation makes possible}. Iverson taught us that programming language design is not a cosmetic concern---it is a cognitive one.
+The essential insight is: \textbf{The effort you spend learning a good notation is repaid by the insight that notation makes possible}. Iverson showed that programming language design is not a cosmetic concern---it is a cognitive one.
 
 \section{Before}
 
-To understand Iverson's leap, we must enter the world of programming in the 1960s.
+To understand Iverson's leap, one must enter the world of programming in the 1960s.
 
-Imagine you want to add two vectors $A$ and $B$ of length 100. In the standard languages of the day (FORTRAN, ALGOL), you would write:
+Imagine one requires to add two vectors $A$ and $B$ of length 100. In the standard languages of the day (FORTRAN, ALGOL), one would write:
 \begin{verbatim}
 DO 10 I = 1, 100
    C(I) = A(I) + B(I)
 10 CONTINUE
 \end{verbatim}
 
-This works, but look at what you had to do: you introduced a loop index $I$, you explicitly bounded it, you incremented it, and you accessed each element individually. Your \textit{mental energy} was spent on the mechanics of the loop, not on the mathematical operation of vector addition.
+This works, but look at what one had to do: one introduced a loop index $I$, you explicitly bounded it, you incremented it, and one accessed each element individually. Your \textit{mental energy} was spent on the mechanics of the loop, not on the mathematical operation of vector addition.
 
 The naive intuition was that computers are fundamentally sequential machines that process one element at a time, so programs should be written that way. Iverson saw this as a failure of imagination---a conflation of the \textit{machine's} limitations with the \textit{human's} potential.
 
@@ -34,7 +34,7 @@ The naive intuition was that computers are fundamentally sequential machines tha
 \paragraph{The Observation.}
 Mainstream programmers in the 1960s saw loops and index variables as the natural way to process collections of data — after all, computers execute instructions one at a time, so programs should mirror that sequential reality. Iverson noticed that this conflated the machine's limitations with the human's potential: mathematical thinking operates on entire vectors and matrices, not on individual elements with counters. Others dismissed array-level operations as mere syntactic sugar that the compiler would unroll into loops anyway. Iverson saw something deeper — that working at the array level reveals higher-order patterns such as transpositions, reductions, and inner products that are invisible in a loop-based formulation. This observation made notation itself a cognitive tool, not just a means of instructing the computer.
 
-Iverson's "Aha!" moment was the realization that \textbf{operations on whole arrays are the natural unit of mathematical thought}.
+Iverson's essential insight was the realization that \textbf{operations on whole arrays are the natural unit of mathematical thought}.
 
 Instead of writing a loop to add two vectors, he proposed:
 \begin{verbatim}
@@ -98,11 +98,11 @@ The following chapters explore related ideas:
 
 \subsection{The NumPy Philosophy}
 
-When you write in Python's NumPy library:
+When one writes in Python's NumPy library:
 \begin{verbatim}
 C = A + B  \% A and B are numpy arrays
 \end{verbatim}
-you are using Iverson's core intuition. NumPy vectorizes operations to avoid Python's slow loops, but more importantly, it allows you to think at the level of arrays rather than elements. The entire data science ecosystem---pandas, scikit-learn, TensorFlow---is built on this array-oriented foundation.
+one is using Iverson's core intuition. NumPy vectorizes operations to avoid Python's slow loops, but more importantly, it allows one to think at the level of arrays rather than elements. The entire data science ecosystem---pandas, scikit-learn, TensorFlow---is built on this array-oriented foundation.
 
 \subsection{R and MATLAB}
 
@@ -115,9 +115,9 @@ Modern "map," "filter," and "reduce" patterns in languages like Python, JavaScri
 
 \paragraph{What Iverson Got Wrong.}
 
-\textbf{APL's custom character set was a dead end.} Iverson's insistence on mathematical notation as a programming language required special keyboards and fonts that mainstream computing never adopted. While the concept of array-oriented programming was brilliant, the implementation demanded hardware and software ecosystems that were too costly for widespread adoption. Modern successors like NumPy achieved array-oriented power within ASCII-friendly syntax.
+\textbf{APL's custom character set was a dead end.} Iverson's insistence on mathematical notation as a programming language required special keyboards and fonts that mainstream computing never adopted. While the concept of array-oriented programming was notable, the implementation demanded hardware and software ecosystems that were too costly for widespread adoption. Modern successors like NumPy achieved array-oriented power within ASCII-friendly syntax.
 
-\textbf{Notation as tool-of-thought was ahead of its time.} Iverson's vision that notation should be executable and serve as a thinking tool was profound but impractical in the 1960s computing environment. The idea of interactive, exploratory computing---which APL pioneered---became transformative only decades later with Jupyter notebooks and REPL-driven development, far removed from Iverson's specific notational choices.
+\textbf{Notation as tool-of-thought was ahead of its time.} Iverson's vision that notation should be executable and serve as a thinking tool was significant but impractical in the 1960s computing environment. The idea of interactive, exploratory computing---which APL pioneered---became transformative only decades later with Jupyter notebooks and REPL-driven development, far removed from Iverson's specific notational choices.
 
 \subsection{References}
 
@@ -156,7 +156,7 @@ To develop the "Iverson Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{Explicit to Vectorized:} Write a function in Python that computes the dot product of two lists using a \texttt{for} loop. Now rewrite it using \texttt{sum(a*b for a,b in zip(x,y))} or a NumPy expression. Compare the readability and the cognitive load.
     \item \textbf{The "No Loop" Constraint:} Challenge yourself to solve a simple problem (e.g., "count how many elements in a list are greater than the average") without writing an explicit \texttt{for} or \texttt{while} loop. Use only \texttt{map}, \texttt{filter}, \texttt{reduce}, or list comprehensions. How does this change your approach?
-    \item \textbf{The Symbol Design Problem:} Design a single symbol (like Iverson's $\rho$ for reshape) for a common operation you do often (e.g., "flatten a nested list" or "swap rows and columns of a matrix"). Explain why your symbol captures the essence of the operation better than a wordy function name.
+    \item \textbf{The Symbol Design Problem:} Design a single symbol (like Iverson's $\rho$ for reshape) for a common operation one does often (e.g., "flatten a nested list" or "swap rows and columns of a matrix"). Explain why your symbol captures the essence of the operation better than a wordy function name.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
@@ -165,9 +165,9 @@ Kenneth Iverson was a mathematician at heart. He saw programming not as engineer
 
 But this power came with a cost: readability for the uninitiated. APL programmers were a kind of priesthood, fluent in a symbolic language that looked alien to everyone else. Iverson's career raises a question that is still debated today: should a programming language prioritize the \textit{expert's} ability to express complex ideas concisely, or the \textit{novice's} ability to read and understand code?
 
-His legacy is the answer he gave by his actions: the notation matters. The symbols we use determine the thoughts we can think.
+His legacy is the answer he gave by his actions: the notation matters. The symbols the field uses determine the thoughts one can think.
 
-Iverson's insight that notation shapes thought has been qualitatively validated by the success of array-oriented programming. While APL itself never achieved mainstream adoption, its intellectual descendants---NumPy, MATLAB, R, and vectorized operations in modern data science---have become indispensable. The "reduce," "scan," and "reshape" patterns Iverson encoded in single characters are now fundamental to TensorFlow, PyTorch, and JAX, where array operations on GPUs exploit exactly the parallelism he anticipated. For an undergraduate, Iverson's career demonstrates that programming language design is a cognitive science problem: the syntax you choose directly affects what problems you can even \textit{see}, let alone solve.
+Iverson's insight that notation shapes thought has been qualitatively validated by the success of array-oriented programming. While APL itself never achieved mainstream adoption, its intellectual descendants---NumPy, MATLAB, R, and vectorized operations in modern data science---have become indispensable. The "reduce," "scan," and "reshape" patterns Iverson encoded in single characters are now fundamental to TensorFlow, PyTorch, and JAX, where array operations on GPUs exploit exactly the parallelism he anticipated. For an undergraduate, Iverson's career demonstrates that programming language design is a cognitive science problem: the syntax you choose directly affects what problems one can even \textit{see}, let alone solve.
 
 
 \subsection{Try This: APL in Python}

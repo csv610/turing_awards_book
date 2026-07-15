@@ -13,7 +13,7 @@ The classic puzzle: Alice says "I know the password to the secret door." Bob say
 
 Their core intuition was that \textbf{proofs can be interactive, probabilistic, and zero-knowledge}. A proof does not have to be a static document of logical deduction. It can be a conversation with challenge-response rounds, where the verifier becomes arbitrarily confident through repeated interaction, and the prover reveals nothing beyond the truth of the statement.
 
-For the undergraduate student, the intuition is this: \textbf{Randomness and interaction fundamentally change what it means to "prove" something}. Goldwasser and Micali taught us that secure systems can be built on the principle of "zero knowledge"---convincing someone of a fact without leaking any information.
+The essential insight is: \textbf{Randomness and interaction fundamentally change what it means to "prove" something}. Goldwasser and Micali showed that secure systems can be built on the principle of "zero knowledge"---convincing someone of a fact without leaking any information.
 
 \section{Before}
 
@@ -28,7 +28,7 @@ The naive intuition was that verification requires access to the information bei
 \section{The Breakthrough}
 
 \paragraph{The Observation.}
-For centuries, the only way to prove knowledge of a secret was to reveal the secret itself — you cannot prove you know a password without showing it. Goldwasser and Micali noticed that the very structure of traditional proofs was unnecessarily restrictive: a proof need not be a static document but could be an interactive, probabilistic conversation where the verifier asks challenges and the prover responds. They saw that in this interactive setting, a prover could convince a verifier of a statement's truth with arbitrarily high probability while revealing zero information beyond the statement itself — turning the centuries-old assumption that verification requires revelation on its head.
+For centuries, the only way to prove knowledge of a secret was to reveal the secret itself — one cannot prove one knows a password without showing it. Goldwasser and Micali noticed that the very structure of traditional proofs was unnecessarily restrictive: a proof need not be a static document but could be an interactive, probabilistic conversation where the verifier asks challenges and the prover responds. They saw that in this interactive setting, a prover could convince a verifier of a statement's truth with arbitrarily high probability while revealing zero information beyond the statement itself — turning the centuries-old assumption that verification requires revelation on its head.
 
 A zero-knowledge proof (ZKP) is an interactive protocol between a prover $P$ and a verifier $V$ that satisfies three properties:
 
@@ -117,7 +117,7 @@ Zero-knowledge proofs allow users to authenticate to a service without revealing
 
 \subsection{Verifiable Computation}
 
-A client can delegate a complex computation to an untrusted server and receive a zero-knowledge proof that the computation was performed correctly. This is the foundation of "verifiable cloud computing": you can rent compute time from a cloud provider and verify the result without re-executing the computation.
+A client can delegate a complex computation to an untrusted server and receive a zero-knowledge proof that the computation was performed correctly. This is the foundation of "verifiable cloud computing": one can rent compute time from a cloud provider and verify the result without re-executing the computation.
 
 
 \section{Turing Award Lecture: ``Probabilistic Encryption''}
@@ -128,9 +128,9 @@ Goldwasser and Micali described their work on provably secure encryption, showin
 To develop the "Goldwasser-Micali Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Zero-Knowledge Protocol Design:} Design a zero-knowledge protocol for proving that you know a solution to a Sudoku puzzle without revealing the solution. (Hint: you can permute the rows, columns, and numbers of the solution without changing its validity.) How many rounds would you need to reduce the cheating probability to below $1/1000$?
+    \item \textbf{The Zero-Knowledge Protocol Design:} Design a zero-knowledge protocol for proving that one knows a solution to a Sudoku puzzle without revealing the solution. (Hint: one can permute the rows, columns, and numbers of the solution without changing its validity.) How many rounds would one needs to reduce the cheating probability to below $1/1000$?
     \item \textbf{The Graph Isomorphism Simulation:} In the graph isomorphism protocol, suppose the prover does not know $\pi$ but tries to cheat by guessing the challenge. Walk through both cases: the prover guesses $b=0$ and prepares $H = \sigma(G_0)$, or guesses $b=1$ and prepares $H = \sigma(G_1)$. In each case, what happens when the verifier asks the wrong challenge? What is the exact probability of successful cheating per round?
-    \item \textbf{The Challenge-Response Protocol:} Implement a simple challenge-response protocol where a server proves it knows a secret key by correctly decrypting a random challenge. Is this zero-knowledge? What information might be leaked? How would you modify it to achieve zero-knowledge?
+    \item \textbf{The Challenge-Response Protocol:} Implement a simple challenge-response protocol where a server proves it knows a secret key by correctly decrypting a random challenge. Is this zero-knowledge? What information might be leaked? How would one modify it to achieve zero-knowledge?
     \item \textbf{The Soundness vs. Zero-Knowledge Tradeoff:} In the cave protocol, what happens if Bob can see which path Alice originally entered? Does the protocol remain zero-knowledge? What about soundness? This exercise reveals why the physical analogy breaks down in important ways.
 \end{enumerate}
 
@@ -138,9 +138,9 @@ To develop the "Goldwasser-Micali Intuition," try these exercises:
 
 Goldwasser and Micali fundamentally changed our understanding of what a proof is. Before their work, a proof was a static object---a sequence of logical deductions written on paper. After their work, a proof became a dynamic process---a conversation between a prover and a verifier, where randomness and interaction provide guarantees that static proofs cannot match.
 
-This insight has revolutionized cryptography, complexity theory, and distributed systems. It has enabled technologies---from privacy-preserving blockchains to verifiable cloud computing---that were science fiction a few decades ago. Goldwasser and Micali showed that the deepest secrets can be verified without being revealed, changing forever what we mean by "truth" and "trust" in a digital world.
+This insight has revolutionized cryptography, complexity theory, and distributed systems. It has enabled technologies---from privacy-preserving blockchains to verifiable cloud computing---that were science fiction a few decades ago. Goldwasser and Micali showed that the deepest secrets can be verified without being revealed, changing forever what one means by "truth" and "trust" in a digital world.
 
-The zero-knowledge proof framework is logically sound and has been dramatically extended---interactive proofs were later shown to characterize PSPACE, and the concept has been refined into practical, non-interactive systems. Modern developments include \textbf{zk-SNARKs} and \textbf{zk-STARKs}, which make zero-knowledge proofs succinct enough for production use in blockchain scalability, private transactions, and verifiable computation. For an undergraduate, zero-knowledge proofs demonstrate one of the most counterintuitive truths in computer science: that you can convince someone of a fact's truth without revealing any information beyond that fact. This insight is foundational for understanding modern privacy-preserving technologies and the future of digital trust.
+The zero-knowledge proof framework is logically sound and has been dramatically extended---interactive proofs were later shown to characterize PSPACE, and the concept has been refined into practical, non-interactive systems. Modern developments include \textbf{zk-SNARKs} and \textbf{zk-STARKs}, which make zero-knowledge proofs succinct enough for production use in blockchain scalability, private transactions, and verifiable computation. For an undergraduate, zero-knowledge proofs demonstrate one of the most counterintuitive truths in computer science: that one can convince someone of a fact's truth without revealing any information beyond that fact. This insight is foundational for understanding modern privacy-preserving technologies and the future of digital trust.
 
 
 \subsection{Try This: Zero-Knowledge Proof}

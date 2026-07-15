@@ -9,11 +9,11 @@
 
 \section{The Problem}
 
-For the first decades of computing, computer architecture was driven by intuition and tradition. Designers added instructions because they seemed useful, increased clock speeds because faster was better, and built memory systems based on what was available. John Hennessy and David Patterson asked: \textbf{What if we designed processors based on measured data rather than intuition?}
+For the first decades of computing, computer architecture was driven by intuition and tradition. Designers added instructions because they seemed useful, increased clock speeds because faster was better, and built memory systems based on what was available. John Hennessy and David Patterson asked: \textbf{What if one designs processors based on measured data rather than intuition?}
 
 Their core intuition was that \textbf{quantitative analysis should drive architectural decisions}. Before building a new feature, measure whether it actually improves real programs. Before optimizing a component, measure whether it is actually a bottleneck. Bring the scientific method to the design of computers.
 
-For the undergraduate student, the intuition is this: \textbf{Optimization without measurement is guesswork}. Hennessy and Patterson taught us that the only reliable way to make a computer faster is to measure where the time is actually going, and target those bottlenecks.
+The relevant observation is: \textbf{Optimization without measurement is guesswork}. Hennessy and Patterson observed that the only reliable way to make a computer faster is to measure where the time is actually going, and target those bottlenecks.
 
 \section{Before}
 
@@ -66,7 +66,7 @@ The quantitative approach showed that most programs exhibit "locality of referen
 
 \subsection{Amdahl's Law and Quantitative Thinking}
 
-Hennessy and Patterson popularized the use of Amdahl's Law in architecture: the speedup from an improvement is limited by the fraction of time the improvement is used. If you make an optimization that speeds up 50\% of the program by a factor of 10, the overall speedup is only about 1.8x. This quantitative framework prevents architects from wasting effort on optimizations that do not matter.
+Hennessy and Patterson popularized the use of Amdahl's Law in architecture: the speedup from an improvement is limited by the fraction of time the improvement is used. If one makes an optimization that speeds up 50\% of the program by a factor of 10, the overall speedup is only about 1.8x. This quantitative framework prevents architects from wasting effort on optimizations that do not matter.
 
 \subsection{Benchmarking and Standardization}
 
@@ -136,7 +136,7 @@ Hennessy and Patterson argued that the end of Dennard scaling and the rise of do
 To develop the "Hennessy-Patterson Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Amdahl's Law Calculation:} A program spends 70\% of its time in function A and 30\% in function B. You can speed up function A by a factor of 5. What is the overall speedup? Now, can you achieve a larger speedup by optimizing function B instead?
+    \item \textbf{The Amdahl's Law Calculation:} A program spends 70\% of its time in function A and 30\% in function B. One can speed up function A by a factor of 5. What is the overall speedup? Now, can one achieves a larger speedup by optimizing function B instead?
     \item \textbf{The Cache Locality Experiment:} Write a program that iterates over a large 2D array in row-major order, then in column-major order. Measure the time difference. Explain the result in terms of cache lines and spatial locality.
     \item \textbf{The RISC vs. CISC Evaluation:} Pick a complex instruction from x86 (like REP MOVSB for string copy) and a RISC alternative (a loop of simple load/store instructions). Under what conditions is the complex instruction faster? Under what conditions is it slower?
 \end{enumerate}

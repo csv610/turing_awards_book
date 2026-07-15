@@ -12,7 +12,7 @@ Many researchers focus on a single piece of the puzzle---a faster processor, a b
 
 Lampson understood that a breakthrough in one area is useless if the surrounding system cannot support it. A fast CPU needs a fast memory bus, a fast file system, a fast network, and a user interface that lets humans keep up. The system architect's job is to ensure that all these pieces work together harmoniously.
 
-For the undergraduate student, the intuition is this: \textbf{In computing, the whole is greater than the sum of its parts}. Lampson taught us that the most impactful contributions are often at the system level---designing the interfaces, protocols, and architectures that allow components to cooperate.
+The relevant observation is: \textbf{In computing, the whole is greater than the sum of its parts}. Lampson observed that the most impactful contributions are often at the system level---designing the interfaces, protocols, and architectures that allow components to cooperate.
 
 \section{Before}
 
@@ -20,9 +20,9 @@ In the 1970s, computing was highly centralized. A single mainframe served hundre
 
 The limitations of this model included:
 \begin{itemize}
-    \item \textbf{No data sharing:} If you wanted to share a file with a colleague on another machine, you had to copy it to a tape or disk and physically carry it across the building.
+    \item \textbf{No data sharing:} If one wanted to share a file with a colleague on another machine, one had to copy it to a tape or disk and physically carry it across the building.
     \item \textbf{No resource sharing:} A laser printer cost as much as a car. If your group had one, other groups could not use it.
-    \item \textbf{No remote access:} If you were at home, you could not access your files or check your email.
+    \item \textbf{No remote access:} If one was at home, one could not access your files or check your email.
 \end{itemize}
 
 The naive intuition was that computers were islands. Lampson helped create the bridge that connected them.
@@ -102,7 +102,7 @@ Almost every feature of the modern personal computer---the graphical desktop, th
 
 \subsection{Cloud Security}
 
-Lampson's work on authentication and access control is the foundation of modern cloud security. When you log into AWS using IAM roles, you are using an access matrix. When your browser checks a TLS certificate, it uses concepts from Needham-Schroeder authentication.
+Lampson's work on authentication and access control is the foundation of modern cloud security. When one log into AWS using IAM roles, one is using an access matrix. When your browser checks a TLS certificate, it uses concepts from Needham-Schroeder authentication.
 
 \subsection{Containerization and Microservices}
 
@@ -111,7 +111,7 @@ Lampson's "end-to-end argument" is being rediscovered in the age of microservice
 
 \paragraph{What Lampson Got Wrong.}
 
-\textbf{The Xerox Alto was too expensive for personal computing.} Lampson's architectural vision for the Alto---bitmapped display, mouse, Ethernet, laser printer---was technically brilliant, but the system cost roughly \$32,000 in 1973 (equivalent to over \$200,000 today). This made it a research workstation, not a personal computer. The PC revolution required the dramatic cost reduction that Commodore, Apple, and IBM achieved, which the Alto's expensive components could not support.
+\textbf{The Xerox Alto was too expensive for personal computing.} Lampson's architectural vision for the Alto---bitmapped display, mouse, Ethernet, laser printer---was technically significant, but the system cost roughly \$32,000 in 1973 (equivalent to over \$200,000 today). This made it a research workstation, not a personal computer. The PC revolution required the dramatic cost reduction that Commodore, Apple, and IBM achieved, which the Alto's expensive components could not support.
 
 \textbf{End-to-end argument was misapplied.} Lampson's end-to-end argument---that functions should be implemented at the endpoints, not in the network---was designed for reliability and simplicity. However, it was sometimes used to justify placing too much complexity in applications and too little in infrastructure, leading to fragile systems. The modern move toward smart networks (CDNs, service meshes, load balancers) suggests that the pure end-to-end position is too extreme for many real-world requirements.
 
@@ -135,7 +135,7 @@ To develop the "Lampson Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The System Diagram:} Pick a modern web application (e.g., Gmail). Draw a diagram of the system: client, network, servers, databases, caches, load balancers. For each component, ask: "What happens if this component fails?" How does the system handle it? This is the systems-thinking mindset.
-    \item \textbf{The End-to-End Exercise:} Consider a file transfer protocol. Should you check for corruption (checksums) at every hop, or only at the source and destination? Under what conditions does one approach outperform the other? How does this connect to Lampson's end-to-end argument?
+    \item \textbf{The End-to-End Exercise:} Consider a file transfer protocol. Should one checks for corruption (checksums) at every hop, or only at the source and destination? Under what conditions does one approach outperform the other? How does this connect to Lampson's end-to-end argument?
     \item \textbf{The Access Matrix:} Design an access control system for a university. What are the subjects (students, professors, admins)? What are the objects (grades, course materials, enrollment lists)? What permissions does each subject have? Does your matrix capture all the relevant policies? What happens when a student becomes a TA---how do you update the matrix?
     \item \textbf{The Authentication Protocol Design:} Design a simple authentication protocol where a server proves its identity to a client without revealing the server's private key. What role does a trusted third party (certificate authority) play? This is the essence of the TLS handshake.
 \end{enumerate}
@@ -146,7 +146,7 @@ Butler Lampson is not the inventor of a single technology that bears his name. H
 
 He famously said, "Every program has two purposes: one is to do what it is supposed to do, and the other is to serve as a building block for larger programs." This captures his philosophy: build systems that are useful today and extensible tomorrow. The Internet, the cloud, and the web are all products of this design philosophy.
 
-Every one of Lampson's key contributions --- the end-to-end argument, the access-matrix model of authorization, the Needham-Schroeder authentication protocol, Ethernet, and the networked workstation --- has held up as foundational. The end-to-end argument is routinely rediscovered by each generation of system builders (microservices, edge computing). His access-control model is the basis for cloud IAM systems from AWS to Azure. \textbf{Lampson's enduring lesson is that systems thinking --- designing the right interfaces and composing reliable wholes from unreliable parts --- is a more durable skill than mastery of any single technology.} For an undergraduate, studying Lampson teaches you to ask not ``what does this component do?'' but ``what does this system enable?''
+Every one of Lampson's key contributions --- the end-to-end argument, the access-matrix model of authorization, the Needham-Schroeder authentication protocol, Ethernet, and the networked workstation --- has held up as foundational. The end-to-end argument is routinely rediscovered by each generation of system builders (microservices, edge computing). His access-control model is the basis for cloud IAM systems from AWS to Azure. \textbf{Lampson's enduring lesson is that systems thinking --- designing the right interfaces and composing reliable wholes from unreliable parts --- is a more durable skill than mastery of any single technology.} For an undergraduate, studying Lampson teaches one to ask not ``what does this component do?'' but ``what does this system enable?''
 
 
 \subsection{Try This: Write-Ahead Logging}

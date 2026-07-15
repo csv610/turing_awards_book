@@ -12,17 +12,17 @@ Many programming languages are designed by adding features: "Let's add lambda ex
 
 Wirth believed that the primary purpose of a programming language is not to express every possible computation, but to \textit{guide} the programmer toward clear, correct thinking. Every feature added to a language is a potential source of confusion and bugs. The best language, in his view, is the one that makes it hard to write bad code.
 
-For the undergraduate student, the intuition is this: \textbf{Constraints are not limitations---they are guardrails}. Wirth taught us that a language that restricts you from using dangerous constructs is not taking away your power; it is freeing you to focus on the logic of the problem.
+The essential insight is: \textbf{Constraints are not limitations---they are guardrails}. Wirth argued that a language that restricts you from using dangerous constructs is not taking away your power; it is freeing you to focus on the logic of the problem.
 
 \section{Before}
 
-Before Wirth's influence, the dominant languages were FORTRAN, COBOL, and assembly. These languages gave the programmer tremendous freedom---and tremendous rope to hang themselves.
+Before Wirth's influence, the dominant languages were FORTRAN, COBOL, and assembly. These languages gave the programmer extensive freedom---and extensive rope to hang themselves.
 
 Consider FORTRAN's \texttt{COMMON} block, which allowed any subroutine to read and modify any global variable:
 \begin{verbatim}
 COMMON /BANK/ BALANCE
 \end{verbatim}
-Any subroutine in the program could change \texttt{BALANCE} without warning. Calling a function might silently corrupt your data. Finding these bugs was a nightmare.
+Any subroutine in the program could change \texttt{BALANCE} without warning. Calling a function might silently corrupt your data. Finding these bugs was a difficult process.
 
 The naive intuition was that programming languages should maximize flexibility. The programmer knows what they are doing; the language should stay out of the way. Wirth saw countless bugs in his students' code and realized that this was not true---programmers need the language to enforce discipline.
 
@@ -31,11 +31,11 @@ The naive intuition was that programming languages should maximize flexibility. 
 \paragraph{The Observation.}
 Language designers in the 1960s and 1970s competed by adding features — more data types, more control structures, more syntactic flexibility — believing that programmer productivity came from maximal expressive power. Wirth noticed that this feature accretion was counterproductive: every new feature was a new way to introduce bugs, and the resulting languages were so complex that even experienced programmers made elementary mistakes. Others saw language design as a matter of capability. Wirth saw it as a matter of cognitive ergonomics — a language should fit comfortably in a programmer's head and catch errors automatically. His key observation was that strong typing, structured control flow, and the elimination of global variables were not restrictions but guardrails that guided programmers toward correct designs, turning the programming language itself into the programmer's first teacher.
 
-Wirth's "Aha!" moment was the decision to design a language explicitly for \textbf{teaching structured programming}.
+Wirth's critical observation was the decision to design a language explicitly for \textbf{teaching structured programming}.
 
 Pascal introduced, or popularized, several features that now seem obvious but were radical in 1970:
 \begin{itemize}
-    \item \textbf{Strong Typing:} Every variable has a fixed type at compile time. You cannot assign a string to an integer. If you try, the compiler rejects the program before it ever runs.
+    \item \textbf{Strong Typing:} Every variable has a fixed type at compile time. One cannot assign a string to an integer. If one tries, the compiler rejects the program before it ever runs.
     \item \textbf{Structured Control Flow:} Pascal eliminated \texttt{GOTO} entirely. All loops are \texttt{for}, \texttt{while}, or \texttt{repeat}. All conditionals are \texttt{if-then-else}.
     \item \textbf{User-Defined Data Types:} Pascal allowed programmers to create their own types---enumerations, records, subranges---so that the type system could model the problem domain directly.
     \item \textbf{Procedures as First-Class Units:} Pascal enforced the idea that code should be divided into small, named, callable procedures with explicit parameter lists---no global variables leaking through.
@@ -54,7 +54,7 @@ var
     day: DayOfMonth;
 \end{verbatim}
 
-If you try to assign \texttt{32} to a \texttt{DayOfMonth} variable, the compiler can flag this at compile time or insert a runtime check. The type system catches the logic error "you tried to use an invalid day" without any explicit validation code.
+If one tries to assign \texttt{32} to a \texttt{DayOfMonth} variable, the compiler can flag this at compile time or insert a runtime check. The type system catches the logic error "you tried to use an invalid day" without any explicit validation code.
 
 \subsection{The Record Type}
 
@@ -133,7 +133,7 @@ Niklaus Wirth spent his career swimming against the tide of complexity. While th
 
 He once said, "The belief that complex systems require armies of designers and programmers is wrong. A system that is not understood in its entirety, or at least to a significant degree of detail by a single individual, should probably not be built." His life's work is a testament to the power of simplicity, clarity, and the courage to leave features out.
 
-Wirth's core thesis---that languages should guide programmers toward correctness---has been vindicated, even though Pascal itself was largely superseded by C, Modula-2, and Oberon. Modern developments such as \textbf{Swift}'s optionals and type system, \textbf{Rust}'s ownership model and safety guarantees, and \textbf{TypeScript}'s structural typing all embody Wirth's philosophy of using the language to enforce discipline at compile time. For an undergraduate, Wirth's career is a counterweight to the "more features are better" mindset: the languages that teach you to think clearly---even if they restrict your freedom---will make you a better programmer than those that let you do anything.
+Wirth's core thesis---that languages should guide programmers toward correctness---has been vindicated, even though Pascal itself was largely superseded by C, Modula-2, and Oberon. Modern developments such as \textbf{Swift}'s optionals and type system, \textbf{Rust}'s ownership model and safety guarantees, and \textbf{TypeScript}'s structural typing all embody Wirth's philosophy of using the language to enforce discipline at compile time. For an undergraduate, Wirth's career is a counterweight to the "more features are better" mindset: the languages that teach you to think clearly---even if they restrict your freedom---will make you a better programmer than those that let one does anything.
 
 
 \subsection{Try This: Compiler a Tiny Language}

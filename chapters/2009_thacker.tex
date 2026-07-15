@@ -12,7 +12,7 @@ Most computer hardware design in the 1970s was driven by a single goal: raw perf
 
 Thacker understood that a computer that is fast but hard to use is useless. The value of a computer comes from the interaction between the human and the machine---the responsiveness of the display, the feel of the mouse, the clarity of the graphical interface. Hardware should be designed to optimize this interaction, not just to maximize theoretical throughput.
 
-For the undergraduate student, the intuition is this: \textbf{The best hardware is the hardware you barely notice}. Thacker taught us that successful system design is invisible---it disappears into the user's workflow, amplifying intent without demanding attention.
+The key intuition is: \textbf{The best hardware is the hardware you barely notice}. Thacker argued that successful system design is invisible---it disappears into the user's workflow, amplifying intent without demanding attention.
 
 \section{Before}
 
@@ -21,12 +21,12 @@ Before Thacker's work on the Xerox Alto, the typical interaction with a computer
 The experience was:
 \begin{itemize}
     \item You sat at a terminal that displayed only monochrome text, 24 rows by 80 columns.
-    \item You typed a command and waited for the mainframe to respond.
+    \item One typed a command and waited for the mainframe to respond.
     \item The screen refreshed line by line, not as a bitmap.
     \item There was no mouse, no graphics, no windows---just a cursor and text.
 \end{itemize}
 
-This environment was adequate for data entry and programming, but it was incapable of supporting the graphical, intuitive interfaces we take for granted. Drawing a picture, editing a document with WYSIWYG formatting, or viewing a photograph was impossible.
+This environment was adequate for data entry and programming, but it was incapable of supporting the graphical, intuitive interfaces one takes for granted. Drawing a picture, editing a document with WYSIWYG formatting, or viewing a photograph was impossible.
 
 The naive assumption was that the terminal was good enough. Thacker and his team at Xerox PARC rejected this assumption completely. They built a computer designed from the ground up for graphical, interactive use.
 
@@ -130,16 +130,16 @@ Thacker described his role in creating the Xerox Alto and the Ethernet local are
 To develop the "Thacker Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Interaction Audit:} For one hour, pay attention to every interaction you have with your computer. How many times do you move the mouse? Click? Type? Switch windows? What fraction of these interactions feel "instant" versus "laggy"? What is the hardware responsible for the responsive ones?
+    \item \textbf{The Interaction Audit:} For one hour, pay attention to every interaction one has with your computer. How many times do you move the mouse? Click? Type? Switch windows? What fraction of these interactions feel "instant" versus "laggy"? What is the hardware responsible for the responsive ones?
     \item \textbf{The Bit-Blit Simulation:} Draw two overlapping rectangles on graph paper. Label each cell with its coordinates. Describe the sequence of bit-blit operations needed to bring the back rectangle to the front. How many pixels must be copied?
-    \item \textbf{The Bootstrap Design:} Imagine you are designing the first personal workstation in 1973. You have limited budget, limited chip technology, and no prior art. What three hardware features are most important for creating an interactive graphical experience? How do you prioritize them?
+    \item \textbf{The Bootstrap Design:} Imagine one is designing the first personal workstation in 1973. One has limited budget, limited chip technology, and no prior art. What three hardware features are most important for creating an interactive graphical experience? How do you prioritize them?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 Charles Thacker was a "systems builder" in the purest sense---he did not invent one famous algorithm or theory, but he designed and built the machines that made the personal computing revolution possible. The Alto was not a commercial product (only about 2,000 were built), but it was the prototype that showed the world what a personal computer could be.
 
-Thacker's work reminds us that software and hardware are inseparable. The most elegant software is useless if the hardware cannot deliver it to the user. And the most powerful hardware is wasted if the software cannot harness it. The magic of the Alto was that Thacker designed the hardware and the software together, as a unified system, with the user's experience as the guiding principle.
+Thacker's work reminds one that software and hardware are inseparable. The most elegant software is useless if the hardware cannot deliver it to the user. And the most powerful hardware is wasted if the software cannot harness it. The magic of the Alto was that Thacker designed the hardware and the software together, as a unified system, with the user's experience as the guiding principle.
 
 Thacker's design decisions for the Alto---bitmapped display, mouse, GUI, Ethernet---were decisively correct and became the template for every personal computer that followed. The specific hardware implementation (microcoded bit-blit, custom processor) was superseded by commodity CPUs and GPUs, but the architectural principles survive in every modern system-on-chip. Modern developments like AR/VR headsets and touch-based tablets are still working through the implications of Thacker's human-centered hardware philosophy. For an undergraduate student, Thacker's career shows that \textbf{hardware and software must be designed together, with the user experience as the primary constraint}---a lesson that applies equally to system-on-chip design and web development.
 
@@ -153,4 +153,4 @@ Simulate a multiprocessor scheduler in Python. Create a pool of 4 ``CPUs'' and a
 
 \section{Open Questions}
 
-The fundamental challenge Thacker addressed---designing hardware around the human user---is more open than ever as computing moves beyond the desktop: how do we build AR/VR systems that feel as responsive and natural as the Alto's GUI felt in 1973? The research frontier includes neuromorphic hardware (chips designed to mimic neural computation for low-power interaction), approximate computing (trading perfect numerical accuracy for dramatic energy savings in perceptually tolerant applications), and energy-efficient architectures for always-on wearable devices. A deep open question is whether the bitmapped display + mouse paradigm that Thacker pioneered has reached its limits---or whether entirely new interaction metaphors (gaze tracking, gesture, brain-computer interfaces) can achieve the same revolutionary leap that the Alto represented over the teletype. An undergraduate could contribute by building a minimal graphics system on a microcontroller or FPGA that implements a hardware bit-blit operation (a few dozen lines of Verilog), then writing a simple game or drawing program on top of it. This directly recapitulates the hardware--software co-design that Thacker mastered.
+The fundamental challenge Thacker addressed---designing hardware around the human user---is more open than ever as computing moves beyond the desktop: how do one builds AR/VR systems that feel as responsive and natural as the Alto's GUI felt in 1973? The research frontier includes neuromorphic hardware (chips designed to mimic neural computation for low-power interaction), approximate computing (trading perfect numerical accuracy for dramatic energy savings in perceptually tolerant applications), and energy-efficient architectures for always-on wearable devices. A deep open question is whether the bitmapped display + mouse paradigm that Thacker pioneered has reached its limits---or whether entirely new interaction metaphors (gaze tracking, gesture, brain-computer interfaces) can achieve the same revolutionary leap that the Alto represented over the teletype. An undergraduate could contribute by building a minimal graphics system on a microcontroller or FPGA that implements a hardware bit-blit operation (a few dozen lines of Verilog), then writing a simple game or drawing program on top of it. This directly recapitulates the hardware--software co-design that Thacker mastered.

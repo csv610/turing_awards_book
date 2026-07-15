@@ -8,9 +8,9 @@
 
 \section{The Problem}
 
-When you look at a 3D scene on a screen, your brain interprets a flat grid of pixels as a three-dimensional world. The illusion works because each pixel represents a point on a surface at a specific distance from the viewer. Edwin Catmull's core intuition was that \textbf{the computer should track the depth of every pixel and use that information to decide what is visible, what is in shadow, and how surfaces connect}.
+When one look at a 3D scene on a screen, your brain interprets a flat grid of pixels as a three-dimensional world. The illusion works because each pixel represents a point on a surface at a specific distance from the viewer. Edwin Catmull's core intuition was that \textbf{the computer should track the depth of every pixel and use that information to decide what is visible, what is in shadow, and how surfaces connect}.
 
-For the undergraduate student, the intuition is this: \textbf{A picture is not just a grid of colors; it is a grid of surfaces with depth, texture, and orientation}. Catmull invented the fundamental algorithms that transform 3D models into the rich, realistic images we see in movies and games today.
+The relevant observation is: \textbf{A picture is not just a grid of colors; it is a grid of surfaces with depth, texture, and orientation}. Catmull invented the fundamental algorithms that transform 3D models into the rich, realistic images it is evident in movies and games today.
 
 \section{Before}
 
@@ -113,8 +113,8 @@ Catmull described how Pixar built a culture that fosters creativity and innovati
 
 \begin{enumerate}
     \item \textbf{The Z-Buffer Simulation:} Draw three overlapping triangles on graph paper. Assign each a depth value. Simulate the Z-buffer algorithm by scanning each cell and keeping the closest triangle. Compare to the painter's algorithm.
-    \item \textbf{The Texture Coordinate Puzzle:} Take a 2D grid of numbers (a simple texture) and map it onto the surface of a cylinder. Where does the texture distort? How would you fix it?
-    \item \textbf{The Subdivision by Hand:} Draw a simple square mesh (4 vertices). Apply one iteration of Catmull-Clark subdivision: add a vertex at the center of each face and each edge, then compute new vertex positions by averaging. How many vertices do you have after one iteration?
+    \item \textbf{The Texture Coordinate Puzzle:} Take a 2D grid of numbers (a simple texture) and map it onto the surface of a cylinder. Where does the texture distort? How would one fix it?
+    \item \textbf{The Subdivision by Hand:} Draw a simple square mesh (4 vertices). Apply one iteration of Catmull-Clark subdivision: add a vertex at the center of each face and each edge, then compute new vertex positions by averaging. How many vertices do one has after one iteration?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}

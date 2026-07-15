@@ -10,15 +10,15 @@
 
 Before the 1980s, "machine learning" was more art than science. Researchers tried different algorithms, tested them on data, and reported whether they worked. There was no theory to explain \textit{why} an algorithm could learn from examples, or how many examples it needed. Leslie Valiant changed this by asking: \textbf{What does it mean, mathematically, for a machine to learn?}
 
-His core intuition was that \textbf{learning is a computational problem, just like sorting or graph search}. It has well-defined inputs (training examples), outputs (a hypothesis), and resource constraints (time and number of examples). We can prove theorems about learning---upper bounds on the number of examples needed, guarantees on the accuracy of the learned hypothesis.
+His core intuition was that \textbf{learning is a computational problem, just like sorting or graph search}. It has well-defined inputs (training examples), outputs (a hypothesis), and resource constraints (time and number of examples). One can prove theorems about learning---upper bounds on the number of examples needed, guarantees on the accuracy of the learned hypothesis.
 
-For the undergraduate student, the intuition is this: \textbf{A "learned" model is not magical; it is the result of a computable process with known guarantees}. Valiant taught us that the power and limits of machine learning can be understood through complexity theory.
+The relevant observation is: \textbf{A "learned" model is not magical; it is the result of a computable process with known guarantees}. Valiant observed that the power and limits of machine learning can be understood through complexity theory.
 
 \section{Before}
 
 Before Valiant's PAC learning framework, the approach to machine learning was largely empirical.
 
-Imagine you want to teach a computer to recognize handwritten digits. In the 1970s, you might:
+Imagine one requires to teach a computer to recognize handwritten digits. In the 1970s, one might:
 \begin{enumerate}
     \item Collect a dataset of handwritten digits (say, 100 examples of each digit).
     \item Try a few different algorithms: template matching, nearest neighbor, a small neural network.
@@ -26,7 +26,7 @@ Imagine you want to teach a computer to recognize handwritten digits. In the 197
     \item Pick the one with the best accuracy.
 \end{enumerate}
 
-The problem is: how do you know if 100 examples per digit is enough? What if you need 10,000? What if no algorithm in your collection can ever learn the task, regardless of how much data you give it? There was no theoretical framework to answer these questions.
+The problem is: how do one knows if 100 examples per digit is enough? What if one needs 10,000? What if no algorithm in your collection can ever learn the task, regardless of how much data one gives it? There was no theoretical framework to answer these questions.
 
 The naive intuition was that learning is a "try it and see" activity. Valiant showed that learning can be analyzed theoretically, with rigorous bounds on sample complexity and computational complexity.
 
@@ -64,7 +64,7 @@ One of Valiant's key results is that the number of examples needed for PAC learn
 m \geq \frac{1}{\epsilon} \left(4 \log_2 \frac{2}{\delta} + 8d \log_2 \frac{13}{\epsilon}\right)
 \]
 
-This tells us that learning is feasible if and only if the concept class has finite VC dimension. It is a fundamental limit: no algorithm, no matter how clever, can learn a concept class with infinite VC dimension from a finite number of examples.
+This tells one that learning is feasible if and only if the concept class has finite VC dimension. It is a fundamental limit: no algorithm, no matter how clever, can learn a concept class with infinite VC dimension from a finite number of examples.
 
 \subsection{The Counting Arguments}
 
@@ -98,7 +98,7 @@ Valiant's work on learning from labeled examples is the foundation of supervised
 
 \subsection{The Role of Theory in AI}
 
-Valiant's work reminds us that AI is not just engineering---it is a branch of theoretical computer science. The questions he raised---What can be learned? From how many examples? In how much time?---are the foundational questions of machine learning.
+Valiant's work reminds one that AI is not just engineering---it is a branch of theoretical computer science. The questions he raised---What can be learned? From how many examples? In how much time?---are the foundational questions of machine learning.
 
 
 \paragraph{What Valiant Got Wrong.}
@@ -134,16 +134,16 @@ Valiant presented his framework for understanding machine learning through the l
 To develop the "Valiant Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The VC Dimension Calculation:} Consider the concept class of "intervals on the real line" (e.g., "all numbers between 3 and 7"). What is the VC dimension? Can you find a set of points that can be shattered? What is the largest such set?
+    \item \textbf{The VC Dimension Calculation:} Consider the concept class of "intervals on the real line" (e.g., "all numbers between 3 and 7"). What is the VC dimension? Can one finds a set of points that can be shattered? What is the largest such set?
     \item \textbf{The Sample Complexity Experiment:} Train a simple classifier (like a decision tree) on a binary classification problem with varying amounts of training data. Plot the test accuracy as a function of training set size. Does the curve match the PAC learning theory prediction?
     \item \textbf{The Overfitting Demonstration:} Train a very complex model (like a deep decision tree) on a small dataset. Observe that it achieves 100\% training accuracy but poor test accuracy. Explain this in terms of VC dimension: the model has high capacity but insufficient data to constrain it.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-Leslie Valiant gave us a mathematical language for talking about learning. Before him, learning was a psychological or philosophical concept. After him, it became a computational one, with theorems, proofs, and bounds.
+Leslie Valiant gave one a mathematical language for talking about learning. Before him, learning was a psychological or philosophical concept. After him, it became a computational one, with theorems, proofs, and bounds.
 
-His work raises a profound question: is all human learning a form of PAC learning? When a child learns to recognize a dog from a few examples, are they using a process that Valiant's framework can describe? The answer is not settled, but Valiant showed that the question can be posed mathematically. He bridged the gap between the abstract world of computation and the practical world of learning from experience.
+His work raises a significant question: is all human learning a form of PAC learning? When a child learns to recognize a dog from a few examples, are they using a process that Valiant's framework can describe? The answer is not settled, but Valiant showed that the question can be posed mathematically. He bridged the gap between the abstract world of computation and the practical world of learning from experience.
 
 Valiant's PAC learning framework remains a foundational theory---its sample complexity bounds are correct, and the VC dimension is now a standard tool in statistical learning theory. However, modern deep learning challenges the PAC framework: neural networks generalize well despite having enormous VC dimensions, a paradox that remains an active research frontier. The rise of \textbf{federated learning}, \textbf{differential privacy}, and \textbf{adversarial robustness} are all analyzed through the lens Valiant created. For an undergraduate, PAC learning provides the rigorous vocabulary to understand \textit{why} learning works and, more importantly, when it might fail---essential knowledge for anyone building data-driven systems.
 

@@ -10,9 +10,9 @@
 
 In the early days of AI, the dominant approach was to build general-purpose reasoning algorithms. The hope was that a sufficiently clever search algorithm, combined with a few axioms of logic, would produce intelligent behavior. Edward Feigenbaum realized that this was wrong. His core intuition was that \textbf{the power of an AI system comes not from its reasoning algorithm, but from the breadth and depth of its knowledge}.
 
-This is the ``Knowledge Principle'': a simple program with a million facts can outperform a brilliant program with only a hundred. Intelligence is not just about how you think; it is about \textit{what you know}.
+This is the ``Knowledge Principle'': a simple program with a million facts can outperform a sophisticated program with only a hundred. Intelligence is not just about how one thinks; it is about \textit{what one knows}.
 
-For the undergraduate student, the intuition is this: \textbf{Data is the most important component of any intelligent system}. Feigenbaum taught us that before you optimize your algorithm, you should ask: ``Do I have enough knowledge about the problem domain?''
+The relevant observation is: \textbf{Data is the most important component of any intelligent system}. Feigenbaum demonstrated that before you optimize your algorithm, one should ask: ``Do I have enough knowledge about the problem domain?''
 
 \section{Before}
 
@@ -23,7 +23,7 @@ The results were disappointing. GPS could solve simple puzzles (like the Towers 
 \section{The Breakthrough}
 
 \paragraph{The Observation.}
-AI researchers of the era focused almost exclusively on designing smarter general-purpose reasoning algorithms, believing that a clever search strategy combined with a few logical axioms could solve any problem. Feigenbaum noticed that the real bottleneck was not reasoning power but domain knowledge---a simple system armed with thousands of expert facts routinely outperformed elegant algorithms with shallow knowledge. This observation---that intelligence is rooted in what you know, not just how you think---shifted AI from algorithm-centric to knowledge-centric and launched the expert systems revolution.
+AI researchers of the era focused almost exclusively on designing smarter general-purpose reasoning algorithms, believing that a clever search strategy combined with a few logical axioms could solve any problem. Feigenbaum noticed that the real bottleneck was not reasoning power but domain knowledge---a simple system armed with thousands of expert facts routinely outperformed elegant algorithms with shallow knowledge. This observation---that intelligence is rooted in what one knows, not just how one thinks---shifted AI from algorithm-centric to knowledge-centric and launched the expert systems revolution.
 
 Feigenbaum championed a new approach: \textbf{Knowledge Engineering}. Instead of building a general reasoner, he built systems that captured the knowledge of human experts in a specific domain. This knowledge was encoded as ``production rules'': IF-THEN statements that represented the expert's decision-making process.
 
@@ -60,7 +60,7 @@ The inference engine applies the rules to the facts using:
 
 \subsection{The Explanation Facility}
 
-A crucial feature was the ability to explain reasoning. A doctor could ask ``Why do you think the patient has meningitis?'' and the system would display the chain of rules it used. This transparency was essential for trust.
+A crucial feature was the ability to explain reasoning. A doctor could ask ``Why do one thinks the patient has meningitis?'' and the system would display the chain of rules it used. This transparency was essential for trust.
 
 
 \section{Tools and Systems}
@@ -111,9 +111,9 @@ Feigenbaum described how expert systems capture human expertise in machine-reada
 \section{Exercises}
 
 \begin{enumerate}
-    \item \textbf{The Expert Interview:} Pick a domain you know well (e.g., baking a cake, debugging a program). Write down 10 rules that capture your decision-making process. How many rules would you need to capture your complete expertise?
+    \item \textbf{The Expert Interview:} Pick a domain one knows well (e.g., baking a cake, debugging a program). Write down 10 rules that capture your decision-making process. How many rules would one needs to capture your complete expertise?
     \item \textbf{The Rule Chain:} Write a forward-chaining rule system that deduces a diagnosis from symptoms (fever + headache = cold vs. flu). Show the chain of rule firings.
-    \item \textbf{The Knowledge vs. Algorithm Debate:} Which would you trust more for medical diagnosis: 10,000 rules with a simple engine, or 100 rules with a brilliant algorithm? What does this tell you about the knowledge principle?
+    \item \textbf{The Knowledge vs. Algorithm Debate:} Which would you trust more for medical diagnosis: 10,000 rules with a simple engine, or 100 rules with a sophisticated algorithm? What does this tell you about the knowledge principle?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
@@ -132,4 +132,4 @@ Build a simple expert system in Python. Define rules as IF-THEN pairs with confi
 
 \section{Open Questions}
 
-Modern AI's knowledge bottleneck is different but equally challenging: how do we build systems that acquire knowledge reliably, update it when facts change, and combine statistical pattern matching with precise, interpretable reasoning? The research frontier is \textbf{neurosymbolic AI}: combining neural networks with symbolic knowledge representations. An undergraduate can explore this by building a small expert system in a domain like board-game strategy and comparing it to a neural network on the same task.
+Modern AI's knowledge bottleneck is different but equally challenging: how do one builds systems that acquire knowledge reliably, update it when facts change, and combine statistical pattern matching with precise, interpretable reasoning? The research frontier is \textbf{neurosymbolic AI}: combining neural networks with symbolic knowledge representations. An undergraduate can explore this by building a small expert system in a domain like board-game strategy and comparing it to a neural network on the same task.

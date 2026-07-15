@@ -8,11 +8,11 @@
 \end{quote}
 
 \section{The Problem}
-In the physical world, everything is deterministic. If you drop a ball, it falls. If you press a button, a light turns on. Our computers are built on this: a specific input and a specific state always produce the same output.
+In the physical world, everything is deterministic. If one drops a ball, it falls. If one presses a button, a light turns on. Our computers are built on this: a specific input and a specific state always produce the same output.
 
 Michael O. Rabin and Dana Scott introduced a "superpower" to the world of theoretical computer science: \textbf{Nondeterminism}.
 
-Their core intuition was that we can imagine a machine that is "magically" capable of making the right choice every time. A nondeterministic machine doesn't just follow one path; it can effectively "split" itself into a thousand versions, exploring every possible path simultaneously. If \textit{any} of those paths lead to a solution, the machine "finds" it.
+Their core intuition was that one can imagine a machine that is "magically" capable of making the right choice every time. A nondeterministic machine doesn't just follow one path; it can effectively "split" itself into a thousand versions, exploring every possible path simultaneously. If \textit{any} of those paths lead to a solution, the machine "finds" it.
 
 For the undergraduate student, the intuition here is the shift from \textit{Execution} to \textit{Possibility}. Rabin and Scott weren't trying to build a "magic machine" (because such a thing is physically impossible); they were using the \textit{concept} of a magic machine to measure the hardness of problems. By imagining a nondeterministic world, they were able to define the boundaries of what is efficiently computable in our deterministic world.
 
@@ -34,7 +34,7 @@ The naive view was that the complexity of a language was defined by the number o
 \paragraph{The Observation.}
 Everyone working on automata theory in the 1950s treated deterministic machines as the only meaningful model, because a real computer can only follow one path at a time. Rabin and Scott noticed that the true power of a model lies not in its physical realizability but in its mathematical expressiveness: by allowing a machine to "guess" — to split into multiple copies at each choice point — they could describe complex pattern-matching problems with breathtaking simplicity. What others saw as a cheat (imaginary machines that cannot exist) Rabin and Scott saw as a mathematical lens. Their critical observation was that this imaginary power comes at zero computational cost: any language recognized by a nondeterministic machine can also be recognized by a deterministic one, a fact that reveals nondeterminism as a tool of proof and design, not a crutch.
 
-The "Aha!" moment was the introduction of the \textbf{Nondeterministic Finite Automaton (NFA)}.
+The essential insight was the introduction of the \textbf{Nondeterministic Finite Automaton (NFA)}.
 
 In an NFA, when the machine sees a symbol, it doesn't have to move to \textit{one} state. It can move to \textit{zero, one, or many} states simultaneously.
 
@@ -44,7 +44,7 @@ This was a massive conceptual leap because:
 \begin{enumerate}
     \item \textbf{Extreme Simplification:} An NFA can represent a complex pattern using a fraction of the states a DFA would need. The "guess" does the heavy lifting.
     \item \textbf{Equivalence of Power:} Rabin and Scott proved a shocking result: \textit{NFAs are no more powerful than DFAs}. Any language that can be recognized by a "magic guessing machine" can also be recognized by a "boring deterministic machine."
-    \item \textbf{The "Powerset" Construction:} They showed that you can turn any NFA into a DFA by creating a new state for every possible \textit{subset} of NFA states.
+    \item \textbf{The "Powerset" Construction:} They showed that one can turn any NFA into a DFA by creating a new state for every possible \textit{subset} of NFA states.
 \end{enumerate}
 
 \section{How It Works}
@@ -62,7 +62,7 @@ The "nondeterminism" is in the $2^Q$. The machine is not "choosing" a path; it i
 
 \subsection{The "Subset Construction" (The Cost of Determinism)}
 If an NFA has $n$ states, the equivalent DFA could potentially have $2^n$ states. This is the "state explosion."
-The technical intuition here is: "We can trade space for certainty." We can get rid of the "magic guessing" by explicitly mapping out every possible combination of guesses. This is how regular expression engines (like the one in your browser) actually work—they convert your "nondeterministic" regex into a "deterministic" machine.
+The technical intuition here is: "One can trade space for certainty." One can get rid of the "magic guessing" by explicitly mapping out every possible combination of guesses. This is how regular expression engines (like the one in your browser) actually work—they convert your "nondeterministic" regex into a "deterministic" machine.
 
 \subsection{The Leap to NP (Nondeterministic Polynomial Time)}
 Rabin and Scott's intuition was scaled up by Stephen Cook. If an NFA is a "guessing machine" for simple patterns, what is a "guessing machine" for complex problems?
@@ -90,14 +90,14 @@ The following chapters explore related ideas:
 \end{itemize}
 
 \section{Impact Today}
-You use the Rabin-Scott intuition every time you search for a pattern in a text file.
+One uses the Rabin-Scott intuition every time one searches for a pattern in a text file.
 
 \subsection{Regular Expressions (Regex)}
-When you write a regex like \texttt{a*b(c|d)}, you are describing an NFA. The regex engine doesn't just "try" one path; it manages a set of "current possibilities." The efficiency of your regex depends entirely on how the engine converts your nondeterministic description into a deterministic execution.
+When one writes a regex like \texttt{a*b(c|d)}, one is describing an NFA. The regex engine doesn't just "try" one path; it manages a set of "current possibilities." The efficiency of your regex depends entirely on how the engine converts your nondeterministic description into a deterministic execution.
 
 \subsection{The "Hardness" of Cryptography}
 Modern security relies on the gap between \textit{finding} a solution (which is hard/NP) and \textit{verifying} a solution (which is easy/P).
-For example, finding the prime factors of a huge number is an NP problem—a nondeterministic machine could "guess" the factors instantly. But checking if the factors are correct is a P problem (just multiply them). Our bank accounts are safe because we live in a deterministic world where "guessing" takes a billion years.
+For example, finding the prime factors of a huge number is an NP problem—a nondeterministic machine could "guess" the factors instantly. But checking if the factors are correct is a P problem (just multiply them). Our bank accounts are safe because one lives in a deterministic world where "guessing" takes a billion years.
 
 
 \section{Turing Award Lecture: ``Complexity of Computations'' / ``Logic and Programming Languages''}
@@ -110,18 +110,18 @@ To develop the "Rabin-Scott Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{The "Parallel Universe" Trace:} Imagine an NFA with two states: $S_0$ (start) and $S_1$ (accept). From $S_0$, on input 'a', it can stay in $S_0$ \textit{or} move to $S_1$. Trace the input "aaa". How many "versions" of the machine exist after the first 'a'? After the second? How many versions are in the "Accept" state at the end?
     \item \textbf{The "Subset" Drawing:} Draw a tiny 2-state NFA. Now, try to draw its equivalent DFA using the "Subset Construction." If the NFA has states $\{1, 2\}$, your DFA states will be $\emptyset, \{1\}, \{2\}, \{1, 2\}$. Notice how the DFA is essentially "tracking the state of the NFA."
-    \item \textbf{The "Guessing" Game:} Imagine you are trying to find a specific page in a 1,000-page book.
+    \item \textbf{The "Guessing" Game:} Imagine one is trying to find a specific page in a 1,000-page book.
     \begin{itemize}
         \item \textbf{Deterministic strategy:} Start at page 1 and flip through every page.
         \item \textbf{Nondeterministic strategy:} "Magically" jump to the correct page instantly.
     \end{itemize}
-    Now, imagine you have a "Verifier" who can check if the page you are on is the correct one. Why is the "Guess $\to$ Verify" cycle so much more powerful than the "Search" cycle?
+    Now, imagine one has a "Verifier" who can check if the page one is on is the correct one. Why is the "Guess $\to$ Verify" cycle so much more powerful than the "Search" cycle?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
-Rabin and Scott's work is a testament to the value of "thinking the impossible." By creating a mathematical model of a machine that cannot exist, they gave us a way to measure the limits of the machines that \textit{do} exist.
+Rabin and Scott's work is a testament to the value of "thinking the impossible." By creating a mathematical model of a machine that cannot exist, they gave one a way to measure the limits of the machines that \textit{do} exist.
 
-They taught us that the most productive way to understand a constraint is to imagine a world where that constraint is gone. By studying "magic" machines, we finally understood the true nature of "real" computation.
+They argued that the most productive way to understand a constraint is to imagine a world where that constraint is gone. By studying "magic" machines, one finally understood the true nature of "real" computation.
 
 Rabin and Scott's work on nondeterministic finite automata is mathematically airtight and remains a foundational result in automata theory. The equivalence of NFAs and DFAs (via the subset construction) is a core theorem in every Theory of Computation course. The conceptual leap to nondeterminism---guessing as a model of computation---directly enabled the definition of NP and the P vs NP problem, the central open question in computer science. For an undergraduate, Rabin and Scott demonstrate that a purely theoretical idea (a machine that magically guesses correctly) has concrete engineering impact---regular expressions, pattern matching in text editors, and the hardness assumptions securing modern cryptography all trace back to their 1959 paper.
 

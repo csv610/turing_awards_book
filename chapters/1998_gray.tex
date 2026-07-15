@@ -10,15 +10,15 @@
 
 Every computer system, no matter how well-designed, will eventually fail. The hard drive will crash. The power will go out. The network will drop a packet. The software will encounter an unexpected input. Jim Gray's core intuition was that \textbf{the hallmark of a great system is not that it never fails, but that it recovers gracefully when failure happens}.
 
-Gray approached data management with the same mindset that an architect approaches a building in an earthquake zone: you cannot stop the earthquake, but you can design a building that survives it. Similarly, you cannot prevent hardware failures, but you can design a database that preserves data integrity through any failure.
+Gray approached data management with the same mindset that an architect approaches a building in an earthquake zone: one cannot stop the earthquake, but one can design a building that survives it. Similarly, one cannot prevent hardware failures, but one can design a database that preserves data integrity through any failure.
 
-For the undergraduate student, the intuition is this: \textbf{Reliability is a property of the system architecture, not the hardware}. Gray taught us that a system built from cheap, unreliable components can be made reliable through careful design, while a system built on expensive, "reliable" components can still fail if the software does not handle errors properly.
+The relevant observation is: \textbf{Reliability is a property of the system architecture, not the hardware}. Gray showed that a system built from cheap, unreliable components can be made reliable through careful design, while a system built on expensive, "reliable" components can still fail if the software does not handle errors properly.
 
 \section{Before}
 
 Before Gray systematized transaction processing, data integrity was a matter of user discipline.
 
-Imagine you are a bank teller in the 1970s, using a terminal to process a transfer of \$100 from Account A to Account B. The sequence of operations is:
+Imagine one is a bank teller in the 1970s, using a terminal to process a transfer of \$100 from Account A to Account B. The sequence of operations is:
 \begin{enumerate}
     \item Read Account A balance: \$500.
     \item Subtract \$100 from Account A: \$400.
@@ -52,7 +52,7 @@ These properties are not just a wish list---Gray showed exactly how to implement
 
 \subsection{Write-Ahead Logging (WAL)}
 
-The key to implementing atomicity and durability is Write-Ahead Logging. The principle is simple: \textbf{before you write any change to the database, you write a description of the change to a log file}.
+The key to implementing atomicity and durability is Write-Ahead Logging. The principle is simple: \textbf{before one writes any change to the database, one writes a description of the change to a log file}.
 
 The log contains a sequence of records, each describing a change: "Transaction 42 changed page 105 from value X to value Y." The log is written to stable storage (a disk that survives crashes) before the actual database page is modified.
 
@@ -98,7 +98,7 @@ The following chapters explore related ideas:
 
 \subsection{The Database Industry}
 
-Every major relational database---Oracle, PostgreSQL, MySQL, SQL Server---implements ACID transactions using the techniques Gray pioneered. When you transfer money between bank accounts on a mobile app, ACID guarantees are working invisibly to ensure the money is never lost.
+Every major relational database---Oracle, PostgreSQL, MySQL, SQL Server---implements ACID transactions using the techniques Gray pioneered. When one transfer money between bank accounts on a mobile app, ACID guarantees are working invisibly to ensure the money is never lost.
 
 \subsection{Distributed Transactions in the Cloud}
 
@@ -106,7 +106,7 @@ Modern distributed databases like Google Spanner and Amazon Aurora use extension
 
 \subsection{Beyond ACID: NoSQL and Eventual Consistency}
 
-In the 2000s, the "NoSQL" movement challenged ACID's dominance, arguing that the overhead of distributed transactions limits scalability. Systems like DynamoDB and Cassandra offer "eventual consistency" instead of strong consistency. However, Gray's insight remains: if you need data integrity, you need some form of transactional guarantee. The debate is not about whether to use transactions, but about which subset of ACID properties your application actually needs.
+In the 2000s, the "NoSQL" movement challenged ACID's dominance, arguing that the overhead of distributed transactions limits scalability. Systems like DynamoDB and Cassandra offer "eventual consistency" instead of strong consistency. However, Gray's insight remains: if one needs data integrity, one needs some form of transactional guarantee. The debate is not about whether to use transactions, but about which subset of ACID properties your application actually needs.
 
 
 \section{Turing Award Lecture: ``What Next? A Few Remaining Problems in Information Technology''}
@@ -119,16 +119,16 @@ To develop the "Gray Intuition," try these exercises:
 \begin{enumerate}
     \item \textbf{The Failure Simulation:} Write a simple bank account program that transfers money between two accounts. Introduce a random failure (crash) at any point during the transfer. How much money is lost after 1000 transfers? Now implement a write-ahead log. How does the behavior change?
     \item \textbf{The Isolation Level Design:} Consider a social media application. A user posts an update, and their followers see it in their feed. What happens if a follower sees the feed while the post is being written? Does it matter if they see a partial result? What level of isolation is acceptable here?
-    \item \textbf{The Distributed Commit Puzzle:} You have two databases on different servers. A transaction must write to both. Design a protocol that ensures either both servers apply the changes or neither does. Assume that either server can crash at any time. This is the Two-Phase Commit problem.
+    \item \textbf{The Distributed Commit Puzzle:} One has two databases on different servers. A transaction must write to both. Design a protocol that ensures either both servers apply the changes or neither does. Assume that either server can crash at any time. This is the Two-Phase Commit problem.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 Jim Gray was unique among Turing Award winners in his focus on practical, industrial-strength systems. His theories of transaction processing were developed not in isolation, but in response to real problems he encountered building production databases at IBM, Tandem, and Microsoft.
 
-He embodied the principle that a theory is only as good as the systems it enables. His work on ACID transactions, write-ahead logging, and two-phase commit is taught in every database course because it works---it has been proven correct in systems that have processed trillions of dollars in transactions. Gray's legacy is the quiet confidence that every time we make a digital payment, the system will not lose our money.
+He embodied the principle that a theory is only as good as the systems it enables. His work on ACID transactions, write-ahead logging, and two-phase commit is taught in every database course because it works---it has been proven correct in systems that have processed trillions of dollars in transactions. Gray's legacy is the quiet confidence that every time one makes a digital payment, the system will not lose our money.
 
-ACID transactions, write-ahead logging, and two-phase commit are among the most battle-tested ideas in computer science --- they have handled trillions of real-world financial transactions without fundamental revision. The NoSQL movement of the 2000s challenged ACID's universality, showing that weaker consistency models (eventual consistency, CRDTs) can achieve higher availability and throughput at the cost of stronger guarantees. \textbf{Gray's insight survives this challenge intact}: you can choose weaker consistency, but you must understand exactly which ACID properties you are surrendering and why your application can tolerate the loss. For an undergraduate, Gray's work is the best introduction to the principle that \textbf{reliability is a product of architecture, not hardware} --- a lesson that extends from databases to every fault-tolerant system you will ever build.
+ACID transactions, write-ahead logging, and two-phase commit are among the most battle-tested ideas in computer science --- they have handled trillions of real-world financial transactions without fundamental revision. The NoSQL movement of the 2000s challenged ACID's universality, showing that weaker consistency models (eventual consistency, CRDTs) can achieve higher availability and throughput at the cost of stronger guarantees. \textbf{Gray's insight survives this challenge intact}: one can choose weaker consistency, but one must understand exactly which ACID properties one is surrendering and why your application can tolerate the loss. For an undergraduate, Gray's work is the best introduction to the principle that \textbf{reliability is a product of architecture, not hardware} --- a lesson that extends from databases to every fault-tolerant system one will ever build.
 
 
 \subsection{Try This: Transaction Simulation}

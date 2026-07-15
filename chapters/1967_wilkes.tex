@@ -8,9 +8,9 @@
 
 \section{The Problem}
 
-Imagine you are a scientist in 1945. You have a "computer," but it doesn't work like the devices we know today. To "program" the machine, you don't type code into a file; you physically manipulate the hardware. You flip switches, turn dials, and plug cables into a massive board of sockets. The "program" is not a piece of text---it is the physical configuration of the wires.
+Imagine one is a scientist in 1945. One has a "computer," but it doesn't work like the devices one knows today. To "program" the machine, one does not type code into a file; you physically manipulate the hardware. You flip switches, turn dials, and plug cables into a massive board of sockets. The "program" is not a piece of text---it is the physical configuration of the wires.
 
-If you want to change the calculation from a square root to a sine wave, you don't "edit" a file. You spend three days rewiring the machine.
+If one requires to change the calculation from a square root to a sine wave, one does not "edit" a file. You spend three days rewiring the machine.
 
 Maurice Wilkes provided the conceptual leap that ended this era. His core intuition was that \textbf{the instructions for the computer should be treated exactly like the data the computer processes}.
 
@@ -20,7 +20,7 @@ For the undergraduate student, the intuition here is the realization that \textb
 
 \section{Before}
 
-To appreciate the stored-program revolution, we must understand the sheer friction of "hard-wired" computing.
+To appreciate the stored-program revolution, one must understand the sheer friction of "hard-wired" computing.
 
 In the "naive" era of early electronic computers (like the early ENIAC), the hardware was the program. The sequence of operations was determined by the physical path that the electrical signals took through the vacuum tubes and wires.
 
@@ -31,7 +31,7 @@ The limitations were catastrophic:
     \item \textbf{The "Human Bottleneck":} The speed of the computer was irrelevant if it took a week for a human to rewire it for the next task.
 \end{itemize}
 
-The intuition of the time was that a computer was a \textit{fixed-function device}. You built a "ballistics computer" to calculate artillery trajectories. If you wanted to calculate the weather, you built a "weather computer." The idea that one set of hardware could be used for any task was a conceptual barrier that seemed almost insurmountable.
+The intuition of the time was that a computer was a \textit{fixed-function device}. One built a "ballistics computer" to calculate artillery trajectories. If one wanted to calculate the weather, one built a "weather computer." The idea that one set of hardware could be used for any task was a conceptual barrier that seemed almost insurmountable.
 
 \section{The Breakthrough}
 
@@ -40,12 +40,12 @@ Before Wilkes, the prevailing practice treated a computer's memory as a place to
 
 Wilkes, while leading the development of the EDSAC (Electronic Delay Storage Automatic Calculator), realized that the memory of the computer could be used for two different things simultaneously: the \textit{numbers} (data) and the \textit{instructions} (the program).
 
-This is the "Aha!" moment: \textbf{The CPU doesn't need to know the difference between a piece of data and an instruction until the very moment it executes it}.
+This is the critical observation: \textbf{The CPU doesn't need to know the difference between a piece of data and an instruction until the very moment it executes it}.
 
 By storing the program in memory, Wilkes achieved three revolutionary outcomes:
 \begin{enumerate}
     \item \textbf{Rapid Reprogramming:} To change a program, you no longer move wires; you simply load a different sequence of bits into memory. The "setup time" dropped from days to seconds.
-    \item \textbf{Self-Modifying Code:} Because the program is just data, the program can \textit{change itself}. A loop is essentially a program that says, "Go back to the memory address where we started this sequence." This is the birth of iteration and control flow.
+    \item \textbf{Self-Modifying Code:} Because the program is just data, the program can \textit{change itself}. A loop is essentially a program that says, "Go back to the memory address where one started this sequence." This is the birth of iteration and control flow.
     \item \textbf{The Universal Machine:} The hardware becomes a generic "execution engine." The identity of the machine is now defined by the software it is currently running.
 \end{enumerate}
 
@@ -55,7 +55,7 @@ By storing the program in memory, Wilkes achieved three revolutionary outcomes:
 
 The EDSAC was one of the first practical implementations of the von Neumann architecture. Its technical brilliance lay in its use of \textit{mercury delay lines} for memory.
 
-In these systems, data was stored as acoustic waves traveling through a tube of mercury. The CPU had to "catch" the wave as it reached the end of the tube. While primitive, this allowed the machine to store both the program and the data in a single, unified space. The "instruction pointer" (a register that tracks where we are in the program) simply moved from one memory address to the next.
+In these systems, data was stored as acoustic waves traveling through a tube of mercury. The CPU had to "catch" the wave as it reached the end of the tube. While primitive, this allowed the machine to store both the program and the data in a single, unified space. The "instruction pointer" (a register that tracks where one is in the program) simply moved from one memory address to the next.
 
 \subsection{How the Stored-Program Actually Executes}
 
@@ -74,7 +74,7 @@ The critical insight: the instruction at address 50 is a binary pattern. The num
 
 Along with David Wheeler and Stanley Gill, Wilkes introduced the concept of \textbf{program libraries}.
 
-The intuition was this: if a particular sequence of instructions is used frequently (like a "square root" calculation), we should store that sequence in a dedicated part of memory. When we need it, we don't rewrite it; we "jump" to its address, execute it, and then "jump back" to where we left off.
+The intuition was this: if a particular sequence of instructions is used frequently (like a "square root" calculation), one should store that sequence in a dedicated part of memory. When one needs it, one does not rewrite it; one "jump" to its address, execute it, and then "jump back" to where one left off.
 
 This was the first implementation of the \textbf{Subroutine}.
 
@@ -98,11 +98,11 @@ The following chapters explore related ideas:
 
 \section{Impact Today}
 
-The legacy of Maurice Wilkes is the "Library" culture of modern software. Every time you run \texttt{npm install}, \texttt{pip install}, or \texttt{import pandas}, you are utilizing the intuition that code is a reusable asset.
+The legacy of Maurice Wilkes is the "Library" culture of modern software. Every time one runs \texttt{npm install}, \texttt{pip install}, or \texttt{import pandas}, one is utilizing the intuition that code is a reusable asset.
 
 \subsection{The von Neumann Bottleneck}
 
-The stored-program architecture is so successful that it is the only one we use. However, it created what we now call the "von Neumann Bottleneck." Because instructions and data share the same bus (the "wire" between memory and CPU), the CPU often spends most of its time just waiting for data to arrive. Modern techniques like "L1/L2 Caches" are all attempts to solve a problem created by the very architecture Wilkes helped pioneer.
+The stored-program architecture is so successful that it is the only one the field uses. However, it created what one now call the "von Neumann Bottleneck." Because instructions and data share the same bus (the "wire" between memory and CPU), the CPU often spends most of its time just waiting for data to arrive. Modern techniques like "L1/L2 Caches" are all attempts to solve a problem created by the very architecture Wilkes helped pioneer.
 
 \subsection{From Subroutines to Microservices}
 
@@ -110,7 +110,7 @@ The leap from a "subroutine in memory" to a "REST API in the cloud" is a straigh
 
 \subsection{Modern Software Engineering}
 
-The entire field of software engineering---version control, package management, continuous integration---is built on Wilkes's insight that code is an asset to be managed, reused, and shared. When you use \texttt{git clone} to pull a library from GitHub, you are using a mechanism whose conceptual ancestor is the EDSAC subroutine library.
+The entire field of software engineering---version control, package management, continuous integration---is built on Wilkes's insight that code is an asset to be managed, reused, and shared. When one uses \texttt{git clone} to pull a library from GitHub, one is using a mechanism whose conceptual ancestor is the EDSAC subroutine library.
 
 
 \paragraph{What Wilkes Got Wrong.}
@@ -154,17 +154,17 @@ Wilkes reminisced about the early development of stored-program computers, drawi
 To develop the "Wilkes Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The "Hard-Wired" Logic Challenge:} Imagine you have a set of 10 light switches. You want to create a "program" where if switch 1 is on, switch 2 must turn off. You can only use physical wires and a few basic gates (AND, OR, NOT). Now, imagine you want to change the rule to "if switch 1 and 3 are on, switch 4 must turn on." Describe the physical effort required to make this change. How does this compare to changing a line of code in a \texttt{.py} file?
-    \item \textbf{The "Manual Subroutine" Exercise:} Write a short program in Python that performs three different mathematical operations (e.g., squaring a number, doubling it, and adding ten). Now, do it \textit{without} using functions or methods. Every time you need to square a number, you must write out the full multiplication logic. Notice how the "noise" of the repeated code obscures the "signal" of the actual algorithm. This is the problem Wilkes solved.
+    \item \textbf{The "Hard-Wired" Logic Challenge:} Imagine one has a set of 10 light switches. The requirement is to create a "program" where if switch 1 is on, switch 2 must turn off. One can only use physical wires and a few basic gates (AND, OR, NOT). Now, imagine one requires to change the rule to "if switch 1 and 3 are on, switch 4 must turn on." Describe the physical effort required to make this change. How does this compare to changing a line of code in a \texttt{.py} file?
+    \item \textbf{The "Manual Subroutine" Exercise:} Write a short program in Python that performs three different mathematical operations (e.g., squaring a number, doubling it, and adding ten). Now, do it \textit{without} using functions or methods. Every time one needs to square a number, one must write out the full multiplication logic. Notice how the "noise" of the repeated code obscures the "signal" of the actual algorithm. This is the problem Wilkes solved.
     \item \textbf{The Stored-Program Simulation:} On a sheet of paper, create a grid of 20 memory cells. Put instructions in cells 0--9 and data in cells 10--19. Simulate the fetch-decode-execute cycle by hand for 5 instructions. What happens when the PC contains the same address as a data cell? This demonstrates why the stored-program concept is both powerful (self-modifying code) and dangerous (buffer overflows).
-    \item \textbf{The Library Design Problem:} You are building a library for "String Manipulation." List five operations that are so common that they should be "stored" in a library for everyone to use. For each one, define the "interface": what does the user provide, and what does the library return? You are now acting as a 1940s-era library designer for the EDSAC.
+    \item \textbf{The Library Design Problem:} One is building a library for "String Manipulation." List five operations that are so common that they should be "stored" in a library for everyone to use. For each one, define the "interface": what does the user provide, and what does the library return? One is now acting as a 1940s-era library designer for the EDSAC.
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
 Maurice Wilkes viewed the computer not as a scientific curiosity, but as a tool for productivity. He was one of the first to realize that the most valuable part of a computer system is not the hardware---which becomes obsolete every few years---but the \textit{software libraries}, which accumulate value over time.
 
-He shifted the focus from the "machine" to the "method." By treating programs as reusable data, he taught us that the goal of an engineer is not to solve a problem once, but to create a \textit{mechanism for solving that problem forever}.
+He shifted the focus from the "machine" to the "method." By treating programs as reusable data, he showed that the goal of an engineer is not to solve a problem once, but to create a \textit{mechanism for solving that problem forever}.
 
 Wilkes' stored-program concept is one of the most durable insights in computing---every general-purpose computer today still implements the von Neumann architecture. The subroutine library he pioneered evolved into package ecosystems like npm and PyPI, though the fundamental mechanism (jump to address, execute, return) remains unchanged \textit{in situ}. Modern challenges like the von Neumann bottleneck (CPU-memory speed mismatch) are consequences of the architecture's very success; approaches like near-memory computing and cache hierarchies are attempts to mitigate the problem Wilkes' model created. For an undergraduate, this history reveals that foundational ideas---reusable function calls, the instruction pointer---are not natural laws but design choices that still shape every line of code they write.
 

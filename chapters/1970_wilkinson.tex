@@ -8,24 +8,24 @@
 
 \section{The Problem}
 
-For most undergraduate students, a computer is a perfect calculator. If you tell it to compute $1.0 / 3.0$, it gives you a number. You assume that number is a very close approximation of the truth.
+For most undergraduate students, a computer is a perfect calculator. If one tells it to compute $1.0 / 3.0$, it gives one a number. You assume that number is a very close approximation of the truth.
 
 James H. Wilkinson discovered a terrifying reality: \textbf{In numerical computing, the "approximation" is often a lie}.
 
 Wilkinson's core intuition was that in the world of floating-point arithmetic, a tiny error at the beginning of a calculation doesn't just stay tiny---it can grow exponentially, eventually swallowing the correct answer entirely. He realized that the "truth" of a computation is not determined by the precision of the numbers, but by the \textit{stability} of the algorithm.
 
-For the student, the intuition here is the shift from \textit{Exact Arithmetic} to \textit{Error Analysis}. Wilkinson taught us that the most dangerous errors are not the ones that crash the program, but the ones that produce a perfectly formatted, highly precise answer that is completely wrong.
+For the student, the intuition here is the shift from \textit{Exact Arithmetic} to \textit{Error Analysis}. Wilkinson established that the most dangerous errors are not the ones that crash the program, but the ones that produce a perfectly formatted, highly precise answer that is completely wrong.
 
 \section{Before}
 
 Before Wilkinson's influence, the naive approach to numerical error was "just add more precision."
 
-Imagine you are calculating a large matrix inversion (a common task in physics and engineering). You notice that your answer is slightly off. The "naive" intuition is: "I'm using 32-bit floats. If I switch to 64-bit doubles, the error will disappear."
+Imagine one is calculating a large matrix inversion (a common task in physics and engineering). You notice that your answer is slightly off. The "naive" intuition is: "I'm using 32-bit floats. If I switch to 64-bit doubles, the error will disappear."
 
 This is the "More Bits" fallacy. The problem is that some algorithms are \textbf{unstable}. In an unstable algorithm, the error is not caused by the size of the "rounding" (the precision), but by the \textit{structure} of the operations.
 
 Example of the Naive Failure (Catastrophic Cancellation):
-Suppose you want to calculate $f(x) = \sqrt{x+1} - \sqrt{x}$ for a very large $x$.
+Suppose one requires to calculate $f(x) = \sqrt{x+1} - \sqrt{x}$ for a very large $x$.
 If $x = 1,000,000$, then $\sqrt{x+1}$ and $\sqrt{x}$ are almost identical. When the computer subtracts them, the most significant digits cancel each other out, leaving only the "noisy" rounding errors at the end. The result is not just "slightly off"---it is complete garbage.
 
 The naive programmer believes the computer is a "black box" that does math. Wilkinson realized the computer is a "leaky pipe" that loses information at every step.
@@ -35,19 +35,19 @@ The naive programmer believes the computer is a "black box" that does math. Wilk
 \paragraph{The Observation.}
 In the 1950s, numerical analysts who encountered inaccurate results from floating-point computation typically blamed insufficient precision or a poorly coded algorithm, and their remedy was to add more bits or rewrite the code with greater care. Wilkinson noticed something subtle that others had missed: it is often \emph{impossible to know the true answer} to a numerical problem, which means asking ``How far is my computed answer from the truth?'' is the wrong question entirely. Instead, he observed that the right question is ``For what \emph{nearby} problem is the computer's answer \emph{exactly} correct?''---a reversal that shifts attention from the unknown true answer to a measurable quantity. This observation was the key to the breakthrough because it gave engineers a rigorous, computable way to assess whether an algorithm was \emph{stable} (the perturbed problem is tiny) or \emph{unstable} (the perturbation is enormous), transforming numerical analysis from an art of guesswork into a discipline with provable guarantees---a framework that remains the backbone of every scientific computing library in use today.
 
-Wilkinson's "Aha!" moment was the invention of \textbf{Backward Error Analysis}.
+Wilkinson's essential insight was the invention of \textbf{Backward Error Analysis}.
 
 Traditional "Forward Analysis" asks: "Given the input $x$, how far is the computed result $\hat{y}$ from the true result $y$?" We write:
 \[\text{Error} = |\hat{y} - y|\]
-This is often impossible to calculate because you don't know the "true" $y$.
+This is often impossible to calculate because one does not know the "true" $y$.
 
 Wilkinson flipped the question. He asked: "What is the \textit{closest} problem to my original one that would produce the answer the computer just gave me?"
 
 In other words: The computer gave me answer $\hat{y}$. Instead of saying "the answer is wrong," Wilkinson said, "The answer $\hat{y}$ is \textit{exactly correct} for a slightly modified problem with input $x + \Delta x$."
 
-This was a massive conceptual leap. By finding $\Delta x$, we can determine if the algorithm is "stable." If $\Delta x$ is tiny (on the order of the machine's precision), the algorithm is stable. If $\Delta x$ is huge, the algorithm is unstable, and no amount of "extra bits" will save you.
+This was a massive conceptual leap. By finding $\Delta x$, one can determine if the algorithm is "stable." If $\Delta x$ is tiny (on the order of the machine's precision), the algorithm is stable. If $\Delta x$ is huge, the algorithm is unstable, and no amount of "extra bits" will save you.
 
-A concrete example: Suppose we want to compute $y = x^2$ for $x = 1.00001$. Forward analysis asks: "How far is the computer's answer from the true square?" Backward analysis asks: "For what $x + \Delta x$ is the computer's answer the exact square?" If the answer is $1.00002$, then the shift $\Delta x = 0.00001$ is tiny---the algorithm is stable. If the answer requires $x + \Delta x = 2.0$, the algorithm is catastrophically unstable.
+A concrete example: Suppose one wants to compute $y = x^2$ for $x = 1.00001$. Forward analysis asks: "How far is the computer's answer from the true square?" Backward analysis asks: "For what $x + \Delta x$ is the computer's answer the exact square?" If the answer is $1.00002$, then the shift $\Delta x = 0.00001$ is tiny---the algorithm is stable. If the answer requires $x + \Delta x = 2.0$, the algorithm is catastrophically unstable.
 
 \section{How It Works}
 
@@ -57,21 +57,21 @@ Some problems are inherently "stiff." This is called the \textbf{Condition Numbe
 
 Imagine a system of linear equations $Ax = b$. If a tiny change in $b$ causes a massive change in $x$, the matrix $A$ is "ill-conditioned."
 
-The intuition is geometric: if you have two lines that are almost parallel, the point where they intersect is extremely sensitive. Move one line by a millimeter, and the intersection point jumps by a mile. No matter how good your algorithm is, the \textit{problem itself} is unstable.
+The intuition is geometric: if one has two lines that are almost parallel, the point where they intersect is extremely sensitive. Move one line by a millimeter, and the intersection point jumps by a mile. No matter how good your algorithm is, the \textit{problem itself} is unstable.
 
-Mathematically, the condition number is $\kappa(A) = \|A\| \cdot \|A^{-1}\|$. If $\kappa(A) \approx 10^6$, you can expect to lose about 6 decimal digits of precision just from the problem's sensitivity, regardless of your algorithm.
+Mathematically, the condition number is $\kappa(A) = \|A\| \cdot \|A^{-1}\|$. If $\kappa(A) \approx 10^6$, one can expect to lose about 6 decimal digits of precision just from the problem's sensitivity, regardless of your algorithm.
 
 \subsection{The Wilkinson Matrix}
 
 Wilkinson famously designed a matrix (now called the "Wilkinson Matrix") to demonstrate this. It was a simple symmetric tridiagonal matrix, but the eigenvalues were so sensitive that even a tiny rounding error in the input would cause the output eigenvalues to shift wildly. The matrix had eigenvalues $1, 2, \dots, 20$, but perturbing the $(20,20)$ entry by $10^{-10}$ could make some eigenvalues change by $10^5$ or more.
 
-This proved that \textbf{Precision $\neq$ Accuracy}. You can have a result accurate to 15 decimal places, but if the problem is ill-conditioned, those 15 places are essentially random noise.
+This proved that \textbf{Precision $\neq$ Accuracy}. One can have a result accurate to 15 decimal places, but if the problem is ill-conditioned, those 15 places are essentially random noise.
 
 \subsection{Pivoting: The Practical Fix}
 
 One of the most important technical outcomes of this research is "Pivoting" in Gaussian Elimination.
 
-Consider solving $Ax = b$ where $A = \begin{pmatrix} 0.0001 \& 1 \\ 1 \& 1 \end{pmatrix}$. In the naive approach, you use the first element ($0.0001$) as the pivot and divide. Since $0.0001$ is tiny, the multiplier is huge: $1 / 0.0001 = 10,000$. This magnifies any rounding error in the first row by a factor of 10,000, completely corrupting the solution.
+Consider solving $Ax = b$ where $A = \begin{pmatrix} 0.0001 \& 1 \\ 1 \& 1 \end{pmatrix}$. In the naive approach, one uses the first element ($0.0001$) as the pivot and divide. Since $0.0001$ is tiny, the multiplier is huge: $1 / 0.0001 = 10,000$. This magnifies any rounding error in the first row by a factor of 10,000, completely corrupting the solution.
 
 The fix---\textbf{partial pivoting}---is to search the column for the largest element (in this case, $1$ in the second row), swap that row to the top, and use $1$ as the pivot. The divisor is now large, keeping errors under control. This simple transformation makes Gaussian Elimination numerically stable for almost all practical matrices.
 
@@ -99,7 +99,7 @@ GPS works by calculating the intersection of spheres. Because the satellites are
 
 \subsection{Deep Learning and "Vanishing Gradients"}
 
-In Deep Learning, we train networks using "Gradients" (small changes to weights). If the gradient becomes too small (the "Vanishing Gradient" problem), the multiplication of many small numbers leads to a total loss of precision---essentially "numerical underflow." The techniques used to fix this (like Batch Normalization or Residual Connections) are modern versions of Wilkinson's fight against instability.
+In Deep Learning, one trains networks using "Gradients" (small changes to weights). If the gradient becomes too small (the "Vanishing Gradient" problem), the multiplication of many small numbers leads to a total loss of precision---essentially "numerical underflow." The techniques used to fix this (like Batch Normalization or Residual Connections) are modern versions of Wilkinson's fight against instability.
 
 \subsection{Scientific Computing Libraries}
 
@@ -148,16 +148,16 @@ To develop the "Wilkinson Intuition," try these exercises:
 
 \begin{enumerate}
     \item \textbf{The Catastrophic Cancellation Demo:} Use Python: compute $1.0000000001 - 1.0$. Now compute $100000000.1 - 100000000.0$. Notice how the precision of the result changes. Why does the second subtraction feel "less trustworthy" than the first? Now compute $\sqrt{1000001} - \sqrt{1000000}$ in two ways: directly, and as $1 / (\sqrt{1000001} + \sqrt{1000000})$. Which gives a more accurate answer?
-    \item \textbf{The "Precision vs. Accuracy" Thought Experiment:} Imagine you have a clock that is accurate to the millisecond but is set to the wrong time zone. Is this clock \textit{precise}? Is it \textit{accurate}? How does this mirror the difference between "Adding more bits" and "Using a stable algorithm"?
+    \item \textbf{The "Precision vs. Accuracy" Thought Experiment:} Imagine one has a clock that is accurate to the millisecond but is set to the wrong time zone. Is this clock \textit{precise}? Is it \textit{accurate}? How does this mirror the difference between "Adding more bits" and "Using a stable algorithm"?
     \item \textbf{The Pivot Puzzle:} Solve the $2\times2$ system $\begin{pmatrix} 0.0001 \& 1 \\ 1 \& 1 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ twice: once without pivoting (using 0.0001 as pivot) and once with pivoting (swapping rows first). Use 4-digit arithmetic and compare your results to the true solution $x \approx 1.0001, y \approx 0.9999$.
-    \item \textbf{The Condition Number Experiment:} In Python/NumPy, create a Hilbert matrix $H_{ij} = 1/(i+j-1)$ of size 10. Compute its condition number with \texttt{np.linalg.cond(H)}. Try solving $Hx = b$ using Gaussian elimination. How many digits of accuracy do you lose compared to a well-conditioned matrix?
+    \item \textbf{The Condition Number Experiment:} In Python/NumPy, create a Hilbert matrix $H_{ij} = 1/(i+j-1)$ of size 10. Compute its condition number with \texttt{np.linalg.cond(H)}. Try solving $Hx = b$ using Gaussian elimination. How many digits of accuracy do one loses compared to a well-conditioned matrix?
 \end{enumerate}
 
 \paragraph{Philosophical Context.}
 
-James Wilkinson's work is a lesson in intellectual humility. He taught us that the "perfect answer" is a mathematical fiction. In the real world, every computation is an approximation.
+James Wilkinson's work is a lesson in intellectual humility. He showed that the "perfect answer" is a mathematical fiction. In the real world, every computation is an approximation.
 
-The goal of a numerical analyst is not to find the "True" answer---which is impossible---but to \textit{bound the error}. By understanding how the error flows through a system, we gain a different kind of certainty. We don't say "This is the answer"; we say "I am 99.999\% certain that the answer is within this range." This shift from absolute truth to "guaranteed bounds" is what makes scientific computing a reliable engineering discipline.
+The goal of a numerical analyst is not to find the "True" answer---which is impossible---but to \textit{bound the error}. By understanding how the error flows through a system, one gains a different kind of certainty. One does not say "This is the answer"; one says "I am 99.999\% certain that the answer is within this range." This shift from absolute truth to "guaranteed bounds" is what makes scientific computing a reliable engineering discipline.
 
 Wilkinson's backward error analysis has held up as the standard framework for numerical stability and is still taught in every scientific computing curriculum. His insight that the \textbf{condition number} of a problem---not just algorithm precision---determines accuracy is essential in modern machine learning, where ill-conditioned matrices arise in training deep networks. Libraries like LAPACK and NumPy embed his principles so thoroughly that most users never think about catastrophic cancellation or pivoting---until their GPS is off by a mile. For an undergraduate, Wilkinson teaches that trusting a computer's output requires understanding not just the \textit{operation}, but the \textit{sensitivity} of the underlying problem.
 

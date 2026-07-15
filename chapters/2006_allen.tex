@@ -12,7 +12,7 @@ Early compilers translated code one statement at a time. They could see what was
 
 Her core intuition was that \textbf{the most important optimizations come from understanding how data flows through the whole program}. Local optimizations (within a single function) are useful, but the big gains come from seeing the big picture: understanding which values are computed, where they are used, and how they move between functions.
 
-For the undergraduate student, the intuition is this: \textbf{The best optimizations are the ones that change the structure of the program, not just the details of individual instructions}. Allen taught us that a compiler with global knowledge can transform a program in ways that no human programmer would have the patience to do manually.
+The important point is: \textbf{The best optimizations are the ones that change the structure of the program, not just the details of individual instructions}. Allen observed that a compiler with global knowledge can transform a program in ways that no human programmer would have the patience to do manually.
 
 \section{Before}
 
@@ -145,7 +145,7 @@ Allen traced the development of optimizing compilers from their origins through 
 To develop the "Allen Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The Inlining Decision:} Write a small function that calls another function in a loop. Compare the performance with and without manual inlining. Now check if your compiler inlines automatically (you can examine the generated assembly). What criteria does the compiler use to decide whether to inline?
+    \item \textbf{The Inlining Decision:} Write a small function that calls another function in a loop. Compare the performance with and without manual inlining. Now check if your compiler inlines automatically (one can examine the generated assembly). What criteria does the compiler use to decide whether to inline?
     \item \textbf{The Dependence Analysis:} Write a loop that has a data dependence (a later iteration reads a value computed by an earlier iteration). Can the loop be parallelized? Why not? Sketch a transformation that would make it parallelizable.
     \item \textbf{The Data-Flow Trace:} Trace the flow of a variable through a small program with three functions. Where is the variable defined? Where is it read? Could any of the reads be eliminated because the value is not actually needed?
 \end{enumerate}
@@ -168,4 +168,4 @@ Write a simple peephole optimizer for a toy assembly language. Define a set of p
 
 \section{Open Questions}
 
-The holy grail of compiler optimization---fully automatic parallelization of arbitrary sequential code---remains unsolved more than four decades after Allen's pioneering work; current practice still depends heavily on programmer annotations (OpenMP, CUDA) to identify parallelism. The research frontier is increasingly machine-learning-guided: can we train a model to predict which optimizations will speed up a given program, replacing hand-crafted heuristics with learned policies? A related open problem is ``compiler correctness'': as optimizations grow more aggressive, how do we ensure the compiler never introduces bugs (the domain of formally verified compilers like CompCert)? An undergraduate researcher could contribute by taking a simple loop nest, implementing Allen's dependence analysis algorithm by hand, and then extending it with a simple loop transformation (e.g., loop interchange or tiling) to measure the impact on cache performance. This project directly connects the theory Allen developed to the real-world performance of modern hardware.
+The holy grail of compiler optimization---fully automatic parallelization of arbitrary sequential code---remains unsolved more than four decades after Allen's pioneering work; current practice still depends heavily on programmer annotations (OpenMP, CUDA) to identify parallelism. The research frontier is increasingly machine-learning-guided: can one train a model to predict which optimizations will speed up a given program, replacing hand-crafted heuristics with learned policies? A related open problem is ``compiler correctness'': as optimizations grow more aggressive, how do one ensures the compiler never introduces bugs (the domain of formally verified compilers like CompCert)? An undergraduate researcher could contribute by taking a simple loop nest, implementing Allen's dependence analysis algorithm by hand, and then extending it with a simple loop transformation (e.g., loop interchange or tiling) to measure the impact on cache performance. This project directly connects the theory Allen developed to the real-world performance of modern hardware.
