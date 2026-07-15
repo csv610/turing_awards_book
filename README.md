@@ -1,5 +1,7 @@
 # The Giants of Computing: A History of the Turing Award
 
+![Front Cover](frontpage.png)
+
 A comprehensive history of the ACM A.M. Turing Award — computing's highest honor — covering 66 chapters of breakthroughs from 1966 to 2025.
 
 ## About
