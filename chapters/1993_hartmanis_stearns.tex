@@ -107,22 +107,11 @@ Modern cryptography relies on the existence of one-way functions---functions tha
 The hierarchy theorems give algorithm designers a target: if one knows a problem is in TIME($n^2$), one knows there exists an algorithm that solves it in quadratic time. Your job is to find it. If the best known algorithm is $\mathcal{O}(n^5)$, the hierarchy theorem does not guarantee a better one exists---but it tells one that in principle, the problem \textit{could} be easier.
 
 
-\paragraph{What Hartmanis and Stearns Got Wrong.}
+\section{What Hartmanis and Stearns Got Wrong}
 
 \textbf{Complexity theory classified problems but didn't solve them.} The hierarchy theorems proved that some problems are strictly harder than others, but this classification did not help practitioners solve the hard problems it identified. Knowing that a problem is in TIME($n^3$) tells one nothing about the best algorithm for it. The gap between knowing a problem is hard and knowing how to handle it remained wide.
 
 \textbf{Diagonalization hit a wall.} The diagonalization technique that Hartmanis and Stearns used to prove the hierarchy theorems has proven insufficient for resolving P vs NP. The barrier results show that no known technique based on diagonalization can separate complexity classes, meaning the most celebrated result in complexity theory cannot be extended to the field's most important question. This limitation was not anticipated when the hierarchy theorems were proved.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{hartmanis1965} Hartmanis, J. \& Stearns, R.E. (1965). ``On the Computational Complexity of Algorithms.'' \textit{Transactions of the American Mathematical Society}, 117, pp. 285--306.
-\bibitem{hartmanis1993} Hartmanis, J. (1993). ``On Computational Complexity and the Nature of Computer Science.'' \textit{Communications of the ACM}, 37(11), pp. 37--43.
-\bibitem{garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
-\bibitem{arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
-\bibitem{sipser2012} Sipser, M. (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
-\bibitem{hennie1965} Hennie, F.C. \& Stearns, R.E. (1966). ``Two-Tape Simulation of Multitape Turing Machines.'' \textit{Journal of the ACM}, 13(4), pp. 533--546.
-\bibitem{papadimitriou1994} Papadimitriou, C.H. (1994). \textit{Computational Complexity}. Addison-Wesley.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``On Computational Complexity and the Nature of Computer Science''}
 
@@ -159,3 +148,14 @@ Implement two algorithms for the same problem: (1) a brute-force sorting algorit
 \section{Open Questions}
 
 The hierarchy theorems tell us that difficulty is stratified, but they do not tell us where \textit{specific} problems like factoring or graph isomorphism sit --- that is the domain of the P \textit{versus} NP question, still open after 50 years. The current frontier is \textbf{meta-complexity}: can one proves that a given problem is hard to \textit{approximate}, or that a given Boolean circuit is hard to \textit{learn}? For an undergraduate, a concrete challenge is to reproduce the Time Hierarchy Theorem in a modern setting --- for example, proving that branching programs of width $k$ are strictly weaker than branching programs of width $k+1$ --- and thereby internalize the diagonalization technique that underpins all of complexity theory.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1993_hartmanis_stearns:hartmanis1965} Hartmanis, J. \& Stearns, R.E. (1965). ``On the Computational Complexity of Algorithms.'' \textit{Transactions of the American Mathematical Society}, 117, pp. 285--306.
+\bibitem{1993_hartmanis_stearns:hartmanis1993} Hartmanis, J. (1993). ``On Computational Complexity and the Nature of Computer Science.'' \textit{Communications of the ACM}, 37(11), pp. 37--43.
+\bibitem{1993_hartmanis_stearns:garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
+\bibitem{1993_hartmanis_stearns:arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
+\bibitem{1993_hartmanis_stearns:sipser2012} Sipser, M. (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
+\bibitem{1993_hartmanis_stearns:hennie1965} Hennie, F.C. \& Stearns, R.E. (1966). ``Two-Tape Simulation of Multitape Turing Machines.'' \textit{Journal of the ACM}, 13(4), pp. 533--546.
+\bibitem{1993_hartmanis_stearns:papadimitriou1994} Papadimitriou, C.H. (1994). \textit{Computational Complexity}. Addison-Wesley.
+\end{thebibliography}
+

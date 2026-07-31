@@ -112,30 +112,11 @@ NVIDIA's CUDA platform requires programmers to explicitly express parallelism. B
 Modern JIT compilers (like those in Java and JavaScript engines) use interprocedural analysis at runtime. They profile the running program, identify hot functions, and compile them with aggressive optimizations that cross function boundaries. This is Allen's vision---global analysis applied dynamically.
 
 
-\paragraph{What Allen Got Wrong.}
+\section{What Allen Got Wrong}
 
 \textbf{Automatic parallelization was too architecture-specific.} Allen's PTRAN project and automatic parallelization techniques were designed for specific high-performance architectures of the 1980s and 1990s. As hardware diversified into GPUs, TPUs, and heterogeneous processors, the assumption that a single compiler could automatically extract parallelism for any architecture proved overly optimistic. Portable code suffered when optimization decisions were tied to specific machine characteristics.
 
 \textbf{Fully automatic parallelization remained elusive.} Despite decades of work, compilers cannot reliably parallelize arbitrary sequential code without programmer guidance. The complexity of alias analysis, loop dependencies, and interprocedural side effects made fully automatic parallelization impractical for most real-world programs. Modern practice relies on programmer-directed parallelism (OpenMP, CUDA, MPI) rather than the fully automatic approach Allen envisioned.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{allen_1970}
-F. E. Allen, ``Control Flow Analysis,'' \textit{ACM SIGPLAN Notices}, vol. 5, no. 7, pp. 1--19, 1970.
-
-\bibitem{allen_turing}
-F. E. Allen, ``The History and Future of Compilers and Compiler Optimization,'' ACM Turing Award Lecture, 2006. Available at \url{https://amturing.acm.org/bydate/2006.cfm}.
-
-\bibitem{allen_1981}
-F. E. Allen, \textit{The Technology of Computer Science}, in \textit{Compiler Optimizations}, Academic Press, 1981.
-
-\bibitem{muchnick_advanced}
-S. S. Muchnick, \textit{Advanced Compiler Design and Implementation}. Morgan Kaufmann, 1997.
-
-\bibitem{cooperEngineering}
-K. D. Cooper, L. Torczon, \textit{Engineering a Compiler}, 2nd ed. Morgan Kaufmann, 2011.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``The History and Future of Compilers and Compiler Optimization''}
 
@@ -169,3 +150,22 @@ Write a simple peephole optimizer for a toy assembly language. Define a set of p
 \section{Open Questions}
 
 The holy grail of compiler optimization---fully automatic parallelization of arbitrary sequential code---remains unsolved more than four decades after Allen's pioneering work; current practice still depends heavily on programmer annotations (OpenMP, CUDA) to identify parallelism. The research frontier is increasingly machine-learning-guided: can one train a model to predict which optimizations will speed up a given program, replacing hand-crafted heuristics with learned policies? A related open problem is ``compiler correctness'': as optimizations grow more aggressive, how do one ensures the compiler never introduces bugs (the domain of formally verified compilers like CompCert)? An undergraduate researcher could contribute by taking a simple loop nest, implementing Allen's dependence analysis algorithm by hand, and then extending it with a simple loop transformation (e.g., loop interchange or tiling) to measure the impact on cache performance. This project directly connects the theory Allen developed to the real-world performance of modern hardware.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2006_allen:allen_1970}
+F. E. Allen, ``Control Flow Analysis,'' \textit{ACM SIGPLAN Notices}, vol. 5, no. 7, pp. 1--19, 1970.
+
+\bibitem{2006_allen:allen_turing}
+F. E. Allen, ``The History and Future of Compilers and Compiler Optimization,'' ACM Turing Award Lecture, 2006. Available at \url{https://amturing.acm.org/bydate/2006.cfm}.
+
+\bibitem{2006_allen:allen_1981}
+F. E. Allen, \textit{The Technology of Computer Science}, in \textit{Compiler Optimizations}, Academic Press, 1981.
+
+\bibitem{2006_allen:muchnick_advanced}
+S. S. Muchnick, \textit{Advanced Compiler Design and Implementation}. Morgan Kaufmann, 1997.
+
+\bibitem{2006_allen:cooperEngineering}
+K. D. Cooper, L. Torczon, \textit{Engineering a Compiler}, 2nd ed. Morgan Kaufmann, 2011.
+\end{thebibliography}
+

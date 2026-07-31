@@ -107,30 +107,11 @@ To internalize this: BPP is the class of problems one can solve if one has a coi
 Expander graphs are used in the design of peer-to-peer networks, distributed hash tables (like Chord), and blockchain consensus protocols. Their properties ensure that the network remains connected and that information spreads quickly even when nodes fail.
 
 
-\paragraph{What Wigderson Got Wrong.}
+\section{What Wigderson Got Wrong}
 
 \textbf{Derandomization was too theoretical for practitioners.} Wigderson's framework showed that randomness could theoretically be eliminated from algorithms, but the derandomization techniques required knowledge of the problem's structure that was rarely available in practice. Most deployed algorithms still use random number generators because practical random number generation is fast, simple, and ``good enough'' for real-world applications.
 
 \textbf{The P = BPP conjecture may be unprovable.} Wigderson's work suggested that P = BPP---that randomness does not expand computational power. While most complexity theorists believe this, no proof exists. The conjecture has proven resistant to all known proof techniques, raising the possibility that the question of whether randomness helps is itself undecidable in certain formal frameworks. The practical impact of this open question on algorithm design remains unclear.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{nisan_wigderson}
-N. Nisan and A. Wigderson, ``Pseudorandom Generators for Space-Bounded Computation,'' \textit{Combinatorica}, vol. 12, no. 4, pp. 449--461, 1992.
-
-\bibitem{wigderson_turing}
-A. Wigderson, ``On the Power of Randomness in Computation,'' ACM Turing Award Lecture, 2023. Available at \url{https://amturing.acm.org/bydate/2023.cfm}.
-
-\bibitem{hoover_wigderson}
-R. Hoza, ``A Simpler Proof of the Nisan-Wigderson Pseudorandom Generator,'' \textit{Proceedings of the 58th Annual IEEE Symposium on Foundations of Computer Science}, 2017.
-
-\bibitem{vadhan_pseudorandom}
-S. P. Vadhan, ``Pseudorandomness,'' \textit{Foundations and Trends in Theoretical Computer Science}, vol. 7, nos. 1--3, pp. 1--336, 2012.
-
-\bibitem{aronson_complexity}
-S. Aaronson, ``P $\neq$ NP and the Computational Complexity Zoo,'' \textit{TED Talk}, 2014.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``On the Power of Randomness in Computation''}
 
@@ -168,3 +149,22 @@ Implement a simple PCP (Probabilistically Checkable Proof) verifier in Python. G
 \section{Open Questions}
 
 The central open question is whether $\mathbf{P} = \mathbf{BPP}$ can be formally proved---that is, whether randomness truly adds no computational power---which would require constructing pseudorandom generators from the weakest possible hardness assumptions. The research frontier includes \textbf{explicit constructions} of expander graphs and error-correcting codes, and understanding the role of randomness in \textbf{quantum computation}. An undergraduate could explore by implementing a simple pseudorandom generator and testing its output against statistical tests to see how well it ``fools'' a naive observer.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2023_widgerson:nisan_wigderson}
+N. Nisan and A. Wigderson, ``Pseudorandom Generators for Space-Bounded Computation,'' \textit{Combinatorica}, vol. 12, no. 4, pp. 449--461, 1992.
+
+\bibitem{2023_widgerson:wigderson_turing}
+A. Wigderson, ``On the Power of Randomness in Computation,'' ACM Turing Award Lecture, 2023. Available at \url{https://amturing.acm.org/bydate/2023.cfm}.
+
+\bibitem{2023_widgerson:hoover_wigderson}
+R. Hoza, ``A Simpler Proof of the Nisan-Wigderson Pseudorandom Generator,'' \textit{Proceedings of the 58th Annual IEEE Symposium on Foundations of Computer Science}, 2017.
+
+\bibitem{2023_widgerson:vadhan_pseudorandom}
+S. P. Vadhan, ``Pseudorandomness,'' \textit{Foundations and Trends in Theoretical Computer Science}, vol. 7, nos. 1--3, pp. 1--336, 2012.
+
+\bibitem{2023_widgerson:aronson_complexity}
+S. Aaronson, ``P $\neq$ NP and the Computational Complexity Zoo,'' \textit{TED Talk}, 2014.
+\end{thebibliography}
+

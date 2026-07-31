@@ -104,6 +104,14 @@ The problem of "Byzantine fault tolerance"---agreeing on a value even when some 
 Every distributed systems curriculum is built around Lamport's ideas. Students learn about logical clocks, the happened-before relation, and consensus protocols. These concepts are not optional; they are the essential vocabulary for talking about distributed computing.
 
 
+\section{What Lamport Got Wrong}
+
+\textbf{TLA+ adoption has been slow.} Lamport developed TLA+ (Temporal Logic of Actions) in the 1990s and has advocated for its use ever since. Despite Amazon's success with TLA+ (the AWS team found dozens of bugs using it), adoption outside of Amazon and Microsoft has been minimal. Most software engineers have never heard of TLA+. The tool is too powerful for simple systems and too laborious for large ones. Lamport's frustration with the field's refusal to adopt formal methods is palpable in his public writings.
+
+\textbf{Paxos was too hard to understand.} Lamport's Paxos consensus algorithm (1989) is elegant but notoriously difficult to explain. The paper ``The Part-Time Parliament'' was rejected by a journal because reviewers could not understand it. Lamport rewrote it as ``Paxos Made Simple'' in 2001, but the algorithm remains a barrier to entry for distributed systems. The difficulty of the exposition has limited the adoption of the underlying idea.
+
+\textbf{Logical clocks are too coarse for practice.} Lamport's logical clocks provide a partial ordering of events, but most practical systems need wall-clock time for debugging, monitoring, and coordination. The tension between logical time (which captures causality) and physical time (which captures reality) has never been fully resolved. Google's Spanner uses TrueTime (GPS-synchronized clocks) precisely because logical clocks are insufficient for global consistency.
+
 \section{Turing Award Lecture: ``The Clocks That We Need and the Time We Have''}
 
 Lamport reflected on the concepts of time and ordering in distributed systems, drawing on his foundational work on logical clocks and happened-before ordering. He argued that our intuitive notions of time are inadequate for understanding distributed computation. He introduced practical mechanisms for establishing order without relying on physical clocks. He discussed how these ideas influence the design of distributed algorithms and systems.
@@ -126,32 +134,7 @@ He once said, "A distributed system is one in which the failure of a computer on
 Lamport's logical clocks and the happened-before relation are unquestionably correct and remain the foundation of distributed systems theory. Paxos, initially seen as impractically complex, has been re-implemented in simplified forms---\textbf{Raft}, \textbf{Zab}, and \textbf{Viewstamped Replication}---that power the world's largest cloud databases. Modern developments include \textbf{Byzantine fault-tolerant consensus} for blockchain systems and \textbf{CRDTs} (Conflict-free Replicated Data Types) for decentralized collaboration. For an undergraduate, Lamport's work reveals the deep principle that distributed algorithms must rely on logical ordering from communication, not physical time---a lesson that applies whether building a global cloud database or a simple multiplayer game.
 
 
-\paragraph{What Lamport Got Wrong.}
 
-\textbf{TLA+ adoption has been slow.} Lamport developed TLA+ (Temporal Logic of Actions) in the 1990s and has advocated for its use ever since. Despite Amazon's success with TLA+ (the AWS team found dozens of bugs using it), adoption outside of Amazon and Microsoft has been minimal. Most software engineers have never heard of TLA+. The tool is too powerful for simple systems and too laborious for large ones. Lamport's frustration with the field's refusal to adopt formal methods is palpable in his public writings.
-
-\textbf{Paxos was too hard to understand.} Lamport's Paxos consensus algorithm (1989) is elegant but notoriously difficult to explain. The paper ``The Part-Time Parliament'' was rejected by a journal because reviewers could not understand it. Lamport rewrote it as ``Paxos Made Simple'' in 2001, but the algorithm remains a barrier to entry for distributed systems. The difficulty of the exposition has limited the adoption of the underlying idea.
-
-\textbf{Logical clocks are too coarse for practice.} Lamport's logical clocks provide a partial ordering of events, but most practical systems need wall-clock time for debugging, monitoring, and coordination. The tension between logical time (which captures causality) and physical time (which captures reality) has never been fully resolved. Google's Spanner uses TrueTime (GPS-synchronized clocks) precisely because logical clocks are insufficient for global consistency.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{lamport_1978}
-L. Lamport, ``Time, Clocks, and the Ordering of Events in a Distributed System,'' \textit{Communications of the ACM}, vol. 21, no. 7, pp. 558--565, 1978.
-
-\bibitem{lamport_turing}
-L. Lamport, ``The Clocks That We Need and the Time We Have,'' ACM Turing Award Lecture, 2013. Available at \url{https://amturing.acm.org/bydate/2013.cfm}.
-
-\bibitem{lamport_paxos}
-L. Lamport, ``The Part-Time Parliament,'' \textit{ACM Transactions on Computer Systems}, vol. 16, no. 2, pp. 133--169, 1998.
-
-\bibitem{lamport_tla}
-L. Lamport, \textit{Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers}. Addison-Wesley, 2002.
-
-\bibitem{coulouris_distributed}
-G. Coulouris et al., \textit{Distributed Systems: Concepts and Design}, 5th ed. Pearson, 2011.
-\end{thebibliography}
 
 \subsection{Try This: Logical Clocks}
 Implement Lamport's logical clocks in Python. Simulate 3 processes that communicate via messages. Each process maintains a counter that increments on each event and updates on each received message. Verify that if event $a$ causes event $b$, then $L(a) < L(b)$. Now implement vector clocks and show that they capture causal ordering more precisely than scalar Lamport clocks.
@@ -164,3 +147,21 @@ Implement Lamport's logical clocks in Python. Simulate 3 processes that communic
 \section{Open Questions}
 
 A critical open question is how to achieve \textbf{consensus at internet scale} with thousands of participants and adversarial conditions, as needed for blockchain systems. The research frontier includes \textbf{Byzantine fault-tolerant} consensus with optimal latency, and \textbf{formal verification} of distributed protocols using tools like TLA+ to prevent the subtle bugs that plague production systems. An undergraduate could contribute by writing TLA+ specifications for simple consensus protocols and model-checking them for safety and liveness properties.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2013_lamport:lamport_1978}
+L. Lamport, ``Time, Clocks, and the Ordering of Events in a Distributed System,'' \textit{Communications of the ACM}, vol. 21, no. 7, pp. 558--565, 1978.
+
+\bibitem{2013_lamport:lamport_turing}
+L. Lamport, ``The Clocks That We Need and the Time We Have,'' ACM Turing Award Lecture, 2013. Available at \url{https://amturing.acm.org/bydate/2013.cfm}.
+
+\bibitem{2013_lamport:lamport_paxos}
+L. Lamport, ``The Part-Time Parliament,'' \textit{ACM Transactions on Computer Systems}, vol. 16, no. 2, pp. 133--169, 1998.
+
+\bibitem{2013_lamport:lamport_tla}
+L. Lamport, \textit{Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers}. Addison-Wesley, 2002.
+
+\bibitem{2013_lamport:coulouris_distributed}
+G. Coulouris et al., \textit{Distributed Systems: Concepts and Design}, 5th ed. Pearson, 2011.
+\end{thebibliography}

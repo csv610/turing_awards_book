@@ -120,6 +120,12 @@ Zero-knowledge proofs allow users to authenticate to a service without revealing
 A client can delegate a complex computation to an untrusted server and receive a zero-knowledge proof that the computation was performed correctly. This is the foundation of "verifiable cloud computing": one can rent compute time from a cloud provider and verify the result without re-executing the computation.
 
 
+\section{What Goldwasser and Micali Got Wrong}
+
+\textbf{Zero-knowledge proofs were too slow for practice.} Goldwasser and Micali's zero-knowledge proofs were theoretically revolutionary but computationally prohibitive. The original protocols required hundreds of rounds of interaction and enormous computational overhead. Practical ZK proofs (zk-SNARKs, zk-STARKs) took decades to develop and are still slow compared to non-cryptographic computation.
+
+\textbf{The ``probabilistic'' model was confusing.} Goldwasser and Micali introduced probabilistic encryption---the idea that encrypting the same message twice should produce different ciphertexts. This was conceptually radical but confusing to practitioners who expected deterministic encryption. The probabilistic model is now standard, but the transition was painful.
+
 \section{Turing Award Lecture: ``Probabilistic Encryption''}
 
 Goldwasser and Micali described their work on provably secure encryption, showing how probabilistic techniques can achieve security that is mathematically guaranteed rather than merely assumed. They introduced the concept of semantic security and demonstrated how it could be achieved through number-theoretic constructions. They argued that cryptographic security should be based on computational complexity assumptions rather than obscurity. They traced the development of modern cryptographic theory.
@@ -146,30 +152,7 @@ The zero-knowledge proof framework is logically sound and has been dramatically 
 \subsection{Try This: Zero-Knowledge Proof}
 Implement the ``Where's Waldo'' zero-knowledge proof protocol in Python. Alice commits to Waldo's location using a cryptographic commitment. Bob challenges her to reveal either the row, the column, or the image without Waldo. Alice responds to each challenge. After 20 rounds, Bob is convinced Alice knows Waldo's location without learning where it is. Verify that Bob cannot deduce the location.
 
-\paragraph{What Goldwasser and Micali Got Wrong.}
 
-\textbf{Zero-knowledge proofs were too slow for practice.} Goldwasser and Micali's zero-knowledge proofs were theoretically revolutionary but computationally prohibitive. The original protocols required hundreds of rounds of interaction and enormous computational overhead. Practical ZK proofs (zk-SNARKs, zk-STARKs) took decades to develop and are still slow compared to non-cryptographic computation.
-
-\textbf{The ``probabilistic'' model was confusing.} Goldwasser and Micali introduced probabilistic encryption---the idea that encrypting the same message twice should produce different ciphertexts. This was conceptually radical but confusing to practitioners who expected deterministic encryption. The probabilistic model is now standard, but the transition was painful.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{goldwasser_micali_1984}
-S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' \textit{Journal of Computer and System Sciences}, vol. 28, no. 2, pp. 270--299, 1984.
-
-\bibitem{goldwasser_turing}
-S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' ACM Turing Award Lecture, 2012. Available at \url{https://amturing.acm.org/bydate/2012.cfm}.
-
-\bibitem{goldwasser_zk}
-S. Goldwasser, S. Micali, and C. Rackoff, ``The Knowledge Complexity of Interactive Proof Systems,'' \textit{SIAM Journal on Computing}, vol. 18, no. 1, pp. 186--208, 1989.
-
-\bibitem{katz_cryptography}
-J. Katz and Y. Lindell, \textit{Introduction to Modern Cryptography}, 3rd ed. CRC Press, 2021.
-
-\bibitem{stark_zk}
-E. Ben-Sasson et al., ``Scalable, Transparent, and Post-Quantum Secure Computational Integrity,'' \textit{IACR Cryptology ePrint Archive}, 2018.
-\end{thebibliography}
 
 \index{zero-knowledge proof}
 \index{probabilistic encryption}
@@ -178,3 +161,21 @@ E. Ben-Sasson et al., ``Scalable, Transparent, and Post-Quantum Secure Computati
 \section{Open Questions}
 
 A central open question is whether \textbf{succinct non-interactive zero-knowledge proofs} (zk-SNARKs) can be made post-quantum secure without sacrificing efficiency. The research frontier includes \textbf{universal and updatable} trusted setups, and \textbf{zero-knowledge machine learning} where a model's inference is verified without revealing its weights. An undergraduate could explore the concrete efficiency of different ZK proof systems or implement a simple ZK protocol to understand the tradeoffs between proof size, prover time, and verifier time.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2012_goldwasser_micali:goldwasser_micali_1984}
+S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' \textit{Journal of Computer and System Sciences}, vol. 28, no. 2, pp. 270--299, 1984.
+
+\bibitem{2012_goldwasser_micali:goldwasser_turing}
+S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' ACM Turing Award Lecture, 2012. Available at \url{https://amturing.acm.org/bydate/2012.cfm}.
+
+\bibitem{2012_goldwasser_micali:goldwasser_zk}
+S. Goldwasser, S. Micali, and C. Rackoff, ``The Knowledge Complexity of Interactive Proof Systems,'' \textit{SIAM Journal on Computing}, vol. 18, no. 1, pp. 186--208, 1989.
+
+\bibitem{2012_goldwasser_micali:katz_cryptography}
+J. Katz and Y. Lindell, \textit{Introduction to Modern Cryptography}, 3rd ed. CRC Press, 2021.
+
+\bibitem{2012_goldwasser_micali:stark_zk}
+E. Ben-Sasson et al., ``Scalable, Transparent, and Post-Quantum Secure Computational Integrity,'' \textit{IACR Cryptology ePrint Archive}, 2018.
+\end{thebibliography}

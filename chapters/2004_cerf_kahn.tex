@@ -100,6 +100,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2016_berners_lee]{2016\_berners\_lee}} --- The World Wide Web runs on TCP/IP
     \item \textbf{\hyperref[chap:2022_metcalfe]{2022\_metcalfe}} --- Ethernet provides the physical layer for internet connectivity
 \end{itemize}
+\section{What Cerf and Kahn Got Wrong}
+
+\textbf{IPv4 address exhaustion was predictable but not prevented.} Cerf and Kahn designed IPv4 with 32-bit addresses, allowing about 4.3 billion unique addresses. In 1974, this seemed more than sufficient. By the 1990s, it was clear that the address space would be exhausted. IPv6, designed with 128-bit addresses (340 undecillion addresses), was standardized in 1998 but adoption has been painfully slow. As of 2025, only about 40\% of internet traffic uses IPv6. The transition from one version of a foundational protocol to another has taken decades.
+
+\textbf{The end-to-end principle was diluted.} Cerf and Kahn's design philosophy was that intelligence should reside at the endpoints (the computers), not in the network. This principle has been steadily eroded by NATs, firewalls, load balancers, CDNs, and cloud functions---all of which place intelligence in the network core. The modern internet is much less end-to-end than Cerf and Kahn intended.
+
+\textbf{Security was not in the original design.} TCP/IP was designed for a trusted research network. Authentication, encryption, and access control were not part of the original protocol suite. IPsec (1998) and TLS (1994) were bolted on later. The internet's security model is a patch on a foundation that assumed trust---a foundational design decision that Cerf and Kahn have acknowledged was a mistake.
+
 \section{Turing Award Lecture: ``The Evolution of the Internet''}
 
 Cerf and Kahn described the development of TCP/IP protocols and the architecture that became the Internet. They traced the design from the original ARPANET project through the decision to create a universal internetworking protocol. They reflected on the engineering principles that enabled the Internet to scale from four nodes to billions. They discussed the unexpected social and economic transformations that followed from their technical design decisions.
@@ -125,32 +133,7 @@ The architectural choices Cerf and Kahn made---the end-to-end principle, best-ef
 \subsection{Try This: UDP in Python}
 Implement a simplified version of UDP packet transmission in Python using \texttt{socket}. Send numbered packets from a client to a server. Simulate packet loss (randomly drop 10\% of packets). Implement a simple acknowledgment and retransmission protocol. Measure the throughput versus the loss rate. What does Cerf and Kahn's end-to-end principle mean in this context?
 
-\paragraph{What Cerf and Kahn Got Wrong.}
 
-\textbf{IPv4 address exhaustion was predictable but not prevented.} Cerf and Kahn designed IPv4 with 32-bit addresses, allowing about 4.3 billion unique addresses. In 1974, this seemed more than sufficient. By the 1990s, it was clear that the address space would be exhausted. IPv6, designed with 128-bit addresses (340 undecillion addresses), was standardized in 1998 but adoption has been painfully slow. As of 2025, only about 40\% of internet traffic uses IPv6. The transition from one version of a foundational protocol to another has taken decades.
-
-\textbf{The end-to-end principle was diluted.} Cerf and Kahn's design philosophy was that intelligence should reside at the endpoints (the computers), not in the network. This principle has been steadily eroded by NATs, firewalls, load balancers, CDNs, and cloud functions---all of which place intelligence in the network core. The modern internet is much less end-to-end than Cerf and Kahn intended.
-
-\textbf{Security was not in the original design.} TCP/IP was designed for a trusted research network. Authentication, encryption, and access control were not part of the original protocol suite. IPsec (1998) and TLS (1994) were bolted on later. The internet's security model is a patch on a foundation that assumed trust---a foundational design decision that Cerf and Kahn have acknowledged was a mistake.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{cerf_kahn_1974}
-V. Cerf and R. Kahn, ``A Protocol for Packet Network Intercommunication,'' \textit{IEEE Transactions on Communications}, vol. 22, no. 5, pp. 637--648, 1974.
-
-\bibitem{cerf_kahn_turing}
-V. Cerf and R. Kahn, ``The Evolution of the Internet,'' ACM Turing Award Lecture, 2004. Available at \url{https://amturing.acm.org/bydate/2004.cfm}.
-
-\bibitem{tanenbaum_networks}
-A. S. Tanenbaum and D. J. Wetherall, \textit{Computer Networks}, 5th ed. Pearson, 2011.
-
-\bibitem{clark_design}
-D. D. Clark, ``The Design Philosophy of the DARPA Internet Protocols,'' \textit{ACM SIGCOMM Computer Communication Review}, vol. 18, no. 4, pp. 106--114, 1988.
-
-\bibitem{leiner_internet}
-B. M. Leiner et al., ``A Brief History of the Internet,'' \textit{ACM SIGCOMM Computer Communication Review}, vol. 39, no. 5, pp. 22--31, 2009.
-\end{thebibliography}
 
 \index{TCP/IP}
 \index{internet}
@@ -160,3 +143,21 @@ B. M. Leiner et al., ``A Brief History of the Internet,'' \textit{ACM SIGCOMM Co
 \section{Open Questions}
 
 The internet's original design deliberately omitted authentication and encryption from the core---security was left as an end-to-end concern---but this has proven inadequate for a world of phishing, ransomware, and state-level surveillance, creating an open problem: can we retrofit security into the architecture without losing the simplicity that made it successful? The research frontier includes Named Data Networking (NDN), which replaces IP's ``where'' addressing with ``what'' naming, and SCION, a path-aware architecture designed for controlled isolation and availability. Another major challenge is routing scalability: the global BGP routing table exceeds one million prefixes and grows relentlessly, threatening the stability of the core infrastructure. An undergraduate could contribute by setting up a small network simulation (using Mininet or ns-3) that implements a modest redesign---say, separating location and identity---and measuring how it affects routing-table size and convergence time. This is the same kind of architectural thinking Cerf and Kahn practiced when they designed TCP/IP.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2004_cerf_kahn:cerf_kahn_1974}
+V. Cerf and R. Kahn, ``A Protocol for Packet Network Intercommunication,'' \textit{IEEE Transactions on Communications}, vol. 22, no. 5, pp. 637--648, 1974.
+
+\bibitem{2004_cerf_kahn:cerf_kahn_turing}
+V. Cerf and R. Kahn, ``The Evolution of the Internet,'' ACM Turing Award Lecture, 2004. Available at \url{https://amturing.acm.org/bydate/2004.cfm}.
+
+\bibitem{2004_cerf_kahn:tanenbaum_networks}
+A. S. Tanenbaum and D. J. Wetherall, \textit{Computer Networks}, 5th ed. Pearson, 2011.
+
+\bibitem{2004_cerf_kahn:clark_design}
+D. D. Clark, ``The Design Philosophy of the DARPA Internet Protocols,'' \textit{ACM SIGCOMM Computer Communication Review}, vol. 18, no. 4, pp. 106--114, 1988.
+
+\bibitem{2004_cerf_kahn:leiner_internet}
+B. M. Leiner et al., ``A Brief History of the Internet,'' \textit{ACM SIGCOMM Computer Communication Review}, vol. 39, no. 5, pp. 22--31, 2009.
+\end{thebibliography}

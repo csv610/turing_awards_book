@@ -103,30 +103,11 @@ ARM processors, which dominate the mobile market, are RISC designs in the Hennes
 Hennessy and Patterson recently observed that the general-purpose RISC era is giving way to a new "golden age" of domain-specific architectures: processors designed for specific workloads (GPUs for graphics, TPUs for machine learning, DPUs for networking). This is consistent with their quantitative philosophy: when generic CPUs hit power and performance limits, architects should build specialized hardware where the bottleneck really is.
 
 
-\paragraph{What Hennessy and Patterson Got Wrong.}
+\section{What Hennessy and Patterson Got Wrong}
 
 \textbf{RISC sacrificed backward compatibility.} The RISC philosophy demanded a clean break from the complex instruction sets of CISC processors like x86, but backward compatibility turned out to be one of x86's greatest strengths. Intel and AMD achieved RISC-like performance through micro-op translation while maintaining compatibility with decades of software. RISC's theoretical superiority in the 1980s did not translate into market dominance---the x86 ecosystem's software lock-in proved more powerful than architectural elegance.
 
 \textbf{The quantitative approach was too benchmark-driven.} Hennessy and Patterson's insistence on quantitative measurement, while scientifically sound, led to an architecture community obsessed with SPEC benchmarks that did not always represent real workloads. The resulting designs optimized for benchmark performance rather than energy efficiency, programmability, or total cost of ownership---problems that only became apparent when the industry shifted to mobile and data-center computing.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{hennessy_patterson}
-J. L. Hennessy and D. A. Patterson, \textit{Computer Architecture: A Quantitative Approach}, 6th ed. Morgan Kaufmann, 2017.
-
-\bibitem{hennessy_turing}
-J. Hennessy and D. Patterson, ``A New Golden Age for Computer Architecture,'' ACM Turing Award Lecture, 2017. Available at \url{https://amturing.acm.org/bydate/2017.cfm}.
-
-\bibitem{patterson_risc}
-D. A. Patterson and D. Ditzel, ``The Case for the RISC,'' \textit{ACM SIGARCH Computer Architecture News}, vol. 8, no. 6, pp. 25--33, 1980.
-
-\bibitem{smith_cache}
-J. E. Smith, ``Sequential Machine Specification for the Optimization of Hardware Microprogramming,'' Doctoral dissertation, 1976.
-
-\bibitem{patterson_riscv}
-A. Waterman et al., ``The RISC-V Instruction Set Architecture,'' \textit{Proceedings of the First Workshop on Computer Architecture Research with RISC-V}, 2017.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``A New Golden Age for Computer Architecture''}
 
@@ -161,3 +142,22 @@ Implement two versions of a simple loop in Python: one that mimics CISC (complex
 \section{Open Questions}
 
 A central open question is how to sustain performance growth after the end of Dennard scaling and Moore's Law. The current research frontier includes \textbf{domain-specific architectures} (DPUs, TPUs, AI accelerators) and \textbf{3D chip stacking} that integrates logic and memory to overcome the memory wall. An undergraduate could contribute by using a simulator like gem5 to evaluate a proposed architectural optimization, measuring its impact on real benchmark programs.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2017_hennessy_patterson:hennessy_patterson}
+J. L. Hennessy and D. A. Patterson, \textit{Computer Architecture: A Quantitative Approach}, 6th ed. Morgan Kaufmann, 2017.
+
+\bibitem{2017_hennessy_patterson:hennessy_turing}
+J. Hennessy and D. Patterson, ``A New Golden Age for Computer Architecture,'' ACM Turing Award Lecture, 2017. Available at \url{https://amturing.acm.org/bydate/2017.cfm}.
+
+\bibitem{2017_hennessy_patterson:patterson_risc}
+D. A. Patterson and D. Ditzel, ``The Case for the RISC,'' \textit{ACM SIGARCH Computer Architecture News}, vol. 8, no. 6, pp. 25--33, 1980.
+
+\bibitem{2017_hennessy_patterson:smith_cache}
+J. E. Smith, ``Sequential Machine Specification for the Optimization of Hardware Microprogramming,'' Doctoral dissertation, 1976.
+
+\bibitem{2017_hennessy_patterson:patterson_riscv}
+A. Waterman et al., ``The RISC-V Instruction Set Architecture,'' \textit{Proceedings of the First Workshop on Computer Architecture Research with RISC-V}, 2017.
+\end{thebibliography}
+

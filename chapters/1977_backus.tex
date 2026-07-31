@@ -123,6 +123,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1979_iverson]{1979\_iverson}} --- Iverson's APL shares Backus' vision of notation as thought tool
     \item \textbf{\hyperref[chap:1991_milner]{1991\_milner}} --- ML's type system realizes Backus' vision of formal program properties
 \end{itemize}
+\section{What Backus Got Wrong}
+
+\textbf{FP never replaced imperative languages.} Backus's functional programming language FP (and its successor FL) demonstrated the power of functional programming, but they were never widely adopted. The imperative paradigm---FORTRAN, C, COBOL---was too entrenched, and functional languages (later Haskell, ML, Lisp) followed different design paths. FP influenced the \textit{idea} of functional programming but not the \textit{practice}.
+
+\textbf{The Turing Award lecture was more program than product.} Backus's Turing Award lecture, ``Can Programming Be Liberated from the von Neumann Style?'' was a manifesto for functional programming. But it was stronger on critique than on solutions. The FP language was difficult to use, poorly documented, and lacked the library ecosystem of existing languages. The gap between the elegance of the theory and the usability of the implementation was vast.
+
+\textbf{The ``function-level'' programming paradigm never caught on.} Backus argued that programming should be ``function-level''---combining programs by composing functions without naming intermediate values. This was theoretically elegant but practically cumbersome. Most functional programmers prefer ``value-level'' programming (Haskell, ML, Scala), where intermediate values are named and typed. Backus's specific vision was ahead of its time in some ways and behind it in others.
+
 \section{Turing Award Lecture: ``Can Programming Be Liberated from the von Neumann Style? A Functional Style and its Algebra of Programs''}
 
 Backus argued that conventional programming languages are 'fat and weak' due to their word-at-a-time von Neumann inheritance and tight coupling of semantics to state transitions. He proposed functional programming as an alternative, using combining forms to build programs from existing ones. He introduced an algebra of programs whose variables range over programs and whose operations are combining forms, enabling program transformation through algebraic laws. He contended that this approach could fundamentally change how one thinks about and write software.
@@ -149,40 +157,7 @@ Backus' core idea---that humans should express logic in familiar notation while 
 \subsection{Try This: Functional Programming in Python}
 Rewrite the following imperative program using only functional primitives (map, filter, reduce, lambda): \texttt{total = 0; for x in data: if x > 0: total += x*x}. Now rewrite it using Python's \texttt{sum(x**2 for x in data if x > 0)}. Discuss: which version is more readable? Which is more efficient? What does Backus mean by ``the liberation of programming from the von Neumann bottleneck''?
 
-\paragraph{What Backus Got Wrong.}
 
-\textbf{FP never replaced imperative languages.} Backus's functional programming language FP (and its successor FL) demonstrated the power of functional programming, but they were never widely adopted. The imperative paradigm---FORTRAN, C, COBOL---was too entrenched, and functional languages (later Haskell, ML, Lisp) followed different design paths. FP influenced the \textit{idea} of functional programming but not the \textit{practice}.
-
-\textbf{The Turing Award lecture was more program than product.} Backus's Turing Award lecture, ``Can Programming Be Liberated from the von Neumann Style?'' was a manifesto for functional programming. But it was stronger on critique than on solutions. The FP language was difficult to use, poorly documented, and lacked the library ecosystem of existing languages. The gap between the elegance of the theory and the usability of the implementation was vast.
-
-\textbf{The ``function-level'' programming paradigm never caught on.} Backus argued that programming should be ``function-level''---combining programs by composing functions without naming intermediate values. This was theoretically elegant but practically cumbersome. Most functional programmers prefer ``value-level'' programming (Haskell, ML, Scala), where intermediate values are named and typed. Backus's specific vision was ahead of its time in some ways and behind it in others.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{backus1978}
-Backus, J.\ (1978). Can programming be liberated from the von Neumann style? A functional style and its algebra of programs. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{backus1957}
-Backus, J.\ et al.\ (1957). The FORTRAN automatic coding system. In \textit{Proceedings of the Western Joint Computer Conference}, 188--198.
-
-\bibitem{backus1977}
-Backus, J.\ (1977). Reducibility and the FP language family. In \textit{Current Trends in Programming Methodology}, Vol.\ 1, Prentice-Hall.
-
-\bibitem{hoare1989}
-Hoare, C.\ A.\ R.\ (1989). \textit{Communicating Sequential Processes}. Prentice-Hall.
-
-\bibitem{bird1988}
-Bird, R., \& Wadler, P.\ (1988). \textit{Introduction to Functional Programming}. Prentice-Hall.
-
-\bibitem{thompson1999}
-Thompson, S.\ (1999). \textit{Haskell: The Craft of Functional Programming} (2nd ed.). Addison-Wesley.
-
-\bibitem{aurora2005}
-Peyton Jones, S.\ (Ed.). (2003). \textit{Haskell 98 Language and Libraries: The Revised Report}. Cambridge University Press.
-
-\end{thebibliography}
 
 \index{BNF}
 \index{FORTRAN}
@@ -192,3 +167,29 @@ Peyton Jones, S.\ (Ed.). (2003). \textit{Haskell 98 Language and Libraries: The 
 \section{Open Questions}
 
 Compiler verification---proving that a compiler of Backus' kind does not introduce bugs---is still a grand challenge for production languages. The research frontier includes mechanized proofs using proof assistants (Coq, Lean) and the MLIR framework for reusable compiler infrastructure. An undergraduate could write a tiny BNF grammar for arithmetic expressions, implement a recursive-descent parser, and generate three-address code---experiencing the entire Backus pipeline in a few hundred lines of Python.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1977_backus:backus1978}
+Backus, J.\ (1978). Can programming be liberated from the von Neumann style? A functional style and its algebra of programs. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1977_backus:backus1957}
+Backus, J.\ et al.\ (1957). The FORTRAN automatic coding system. In \textit{Proceedings of the Western Joint Computer Conference}, 188--198.
+
+\bibitem{1977_backus:backus1977}
+Backus, J.\ (1977). Reducibility and the FP language family. In \textit{Current Trends in Programming Methodology}, Vol.\ 1, Prentice-Hall.
+
+\bibitem{1977_backus:hoare1989}
+Hoare, C.\ A.\ R.\ (1989). \textit{Communicating Sequential Processes}. Prentice-Hall.
+
+\bibitem{1977_backus:bird1988}
+Bird, R., \& Wadler, P.\ (1988). \textit{Introduction to Functional Programming}. Prentice-Hall.
+
+\bibitem{1977_backus:thompson1999}
+Thompson, S.\ (1999). \textit{Haskell: The Craft of Functional Programming} (2nd ed.). Addison-Wesley.
+
+\bibitem{1977_backus:aurora2005}
+Peyton Jones, S.\ (Ed.). (2003). \textit{Haskell 98 Language and Libraries: The Revised Report}. Cambridge University Press.
+
+\end{thebibliography}

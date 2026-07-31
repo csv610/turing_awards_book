@@ -7,7 +7,7 @@
 \end{quote}
 
 \section{The Problem}
-When one first encounters the history of computing, one often think of it as a struggle with hardware. In the early 1960s, "programming" was largely seen as a specialized form of electrical engineering. To program a computer was to understand its circuitry, its memory registers, and its specific, idiosyncratic instruction set. If one wanted to change the behavior of a program, one was often fighting the machine.
+When one first encounters the history of computing, one often thinks of it as a struggle with hardware. In the early 1960s, "programming" was largely seen as a specialized form of electrical engineering. To program a computer was to understand its circuitry, its memory registers, and its specific, idiosyncratic instruction set. If one wanted to change the behavior of a program, one was often fighting the machine.
 
 Alan Perlis approached computing from a fundamentally different angle. His core intuition was that \textbf{the machine is a detail; the language is the essence}.
 
@@ -108,38 +108,11 @@ Today one talks about "Developer Experience"—the idea that the tools the field
 The "Intermediate Representation" (IR) mentioned earlier is the direct ancestor of the \textbf{Java Virtual Machine (JVM)} and the \textbf{Python Bytecode}. Java doesn't compile to a specific CPU; it compiles to a "virtual" CPU. This allows a Java program to run on any device with a JVM. This is the ultimate realization of Perlis's dream: a complete decoupling of the intellectual work of programming from the physical constraints of the hardware.
 
 
-\paragraph{What Perlis Got Wrong.}
+\section{What Perlis Got Wrong}
 
 \textbf{APL's barrier to adoption.} Perlis championed programming language design as the key to software progress, and his enthusiasm for Iverson's APL was representative of this belief. APL's power was real---its array-oriented, concise syntax enabled notable one-liners for mathematical problems---but its reliance on a special character set requiring custom keyboards made it inaccessible to mainstream programmers. The lesson is that a language's expressiveness matters little if its barrier to entry is too high.
 
 \textbf{Overestimating language design's role in software engineering.} Perlis's epigrams and vision assumed that better languages would fundamentally solve software's complexity crisis. In practice, software engineering's hardest problems---requirements, maintenance, team coordination---proved largely orthogonal to language design. The explosion of successful languages with very different paradigms (C, Python, JavaScript) suggests that adoption depends more on ecosystems and timing than on theoretical elegance.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{perlis1968}
-Perlis, A.\ J.\ (1968). Epigrams on programming. \textit{ACM SIGPLAN Notices}, 17(9), 7--13.
-
-\bibitem{perlis1982}
-Perlis, A.\ J.\ (1982). The synthesis of algorithmic systems. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{backus1978}
-Backus, J.\ (1978). The history of FORTRAN I, II, and III. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{iverson1962}
-Iverson, K.\ E.\ (1962). \textit{A Programming Language}. Wiley.
-
-\bibitem{knuth1997}
-Knuth, D.\ E.\ (1997). \textit{The Art of Computer Programming, Volume 1: Fundamental Algorithms} (3rd ed.). Addison-Wesley.
-
-\bibitem{mcconnel2004}
-McConnell, S.\ (2004). \textit{Code Complete} (2nd ed.). Microsoft Press.
-
-\bibitem{aho2006}
-Aho, A.\ V., Sethi, R., \& Ullman, J.\ D.\ (2006). \textit{Compilers: Principles, Techniques, and Tools} (2nd ed.). Pearson.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``The Synthesis of Algorithmic Systems''}
 
@@ -174,3 +147,30 @@ Write a program that takes a simple arithmetic expression (e.g., \texttt{2 + 3 *
 \section{Open Questions}
 
 Despite decades of progress, compiler design still confronts deep open questions. The verified compiler problem---proving that a compiler preserves the semantics of the source program---remains unsolved for production-scale languages, though tools like CompCert have succeeded for restricted subsets. The research frontier is pushing toward just-in-time compilation for dynamic languages, automatic parallelization, and compiler plugins that adapt to hardware heterogenity. An undergraduate could contribute by designing a tiny domain-specific language and building a compiler for it, learning firsthand how abstraction boundaries are chosen and enforced.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1966_perlis:perlis1968}
+Perlis, A.\ J.\ (1968). Epigrams on programming. \textit{ACM SIGPLAN Notices}, 17(9), 7--13.
+
+\bibitem{1966_perlis:perlis1982}
+Perlis, A.\ J.\ (1982). The synthesis of algorithmic systems. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1966_perlis:backus1978}
+Backus, J.\ (1978). The history of FORTRAN I, II, and III. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1966_perlis:iverson1962}
+Iverson, K.\ E.\ (1962). \textit{A Programming Language}. Wiley.
+
+\bibitem{1966_perlis:knuth1997}
+Knuth, D.\ E.\ (1997). \textit{The Art of Computer Programming, Volume 1: Fundamental Algorithms} (3rd ed.). Addison-Wesley.
+
+\bibitem{1966_perlis:mcconnel2004}
+McConnell, S.\ (2004). \textit{Code Complete} (2nd ed.). Microsoft Press.
+
+\bibitem{1966_perlis:aho2006}
+Aho, A.\ V., Sethi, R., \& Ullman, J.\ D.\ (2006). \textit{Compilers: Principles, Techniques, and Tools} (2nd ed.). Pearson.
+
+\end{thebibliography}
+

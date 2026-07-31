@@ -118,6 +118,14 @@ The modern "lakehouse" architecture (Databricks, Apache Iceberg) combines the fl
 Stonebraker was an early champion of open-source database software. PostgreSQL's open-source license and community-driven development model proved that open-source databases could match---and exceed---commercial offerings. This paved the way for the open-source database ecosystem that powers most of the internet.
 
 
+\section{What Stonebraker Got Wrong}
+
+\textbf{Ingres and Postgres did not win the market.} Stonebraker co-created Ingres (which became PostgreSQL) and later founded several database companies (Illustra, StreamBase, VoltDB). But the commercial database market is dominated by Oracle, MySQL, and SQL Server---none of which are Stonebraker's products. PostgreSQL is beloved by developers but has a small market share compared to Oracle. Technical excellence does not guarantee commercial success.
+
+\textbf{The relational model is not universal.} Stonebraker has been a vocal critic of NoSQL databases, but the reality is that many workloads---time-series data, graph data, document stores---do not fit the relational model well. Stonebraker's insistence that ``one size does not fit all'' is correct in principle but has led to a proliferation of specialized databases that create new silos and integration challenges.
+
+\textbf{``One Size Does Not Fit All'' was used to justify everything.} Stonebraker's 2005 paper argued that specialized databases outperform general-purpose ones for specific workloads. This was correct but was misinterpreted as an argument against general-purpose databases. The result has been a proliferation of niche databases (Neo4j for graphs, InfluxDB for time-series, DynamoDB for key-value) that each solve one problem well but create an ecosystem of incompatible data stores.
+
 \section{Turing Award Lecture: ``Fifty Years of Data Management and Beyond''}
 
 Stonebraker surveyed the evolution of database management from early file systems through relational databases to modern distributed data systems. He argued that the relational model's success came from its principled foundation, but that new workloads require fundamentally different approaches. He described innovations in parallel databases, stream processing, and key-value stores. He predicted that specialized data systems would increasingly replace one-size-fits-all databases.
@@ -140,32 +148,7 @@ His career is a rebuttal to the idea that academic research should stay in the i
 Stonebraker's thesis that "one size does not fit all" has been thoroughly vindicated---column-oriented storage is now standard for analytical workloads in systems like ClickHouse, Redshift, and BigQuery. Modern developments include the \textbf{lakehouse architecture} (Databricks, Apache Iceberg), which combines data lake flexibility with ACID transactions, and \textbf{HTAP} (Hybrid Transactional/Analytical Processing) systems that blur the boundary Stonebraker originally emphasized. For an undergraduate, Stonebraker's work teaches that storage layout decisions---row vs.\ column, indexing strategy, compression---have enormous performance consequences, and that the best database is the one designed for your specific workload. This architectural thinking is essential for anyone building data-intensive applications.
 
 
-\paragraph{What Stonebraker Got Wrong.}
 
-\textbf{Ingres and Postgres did not win the market.} Stonebraker co-created Ingres (which became PostgreSQL) and later founded several database companies (Illustra, StreamBase, VoltDB). But the commercial database market is dominated by Oracle, MySQL, and SQL Server---none of which are Stonebraker's products. PostgreSQL is beloved by developers but has a small market share compared to Oracle. Technical excellence does not guarantee commercial success.
-
-\textbf{The relational model is not universal.} Stonebraker has been a vocal critic of NoSQL databases, but the reality is that many workloads---time-series data, graph data, document stores---do not fit the relational model well. Stonebraker's insistence that ``one size does not fit all'' is correct in principle but has led to a proliferation of specialized databases that create new silos and integration challenges.
-
-\textbf{``One Size Does Not Fit All'' was used to justify everything.} Stonebraker's 2005 paper argued that specialized databases outperform general-purpose ones for specific workloads. This was correct but was misinterpreted as an argument against general-purpose databases. The result has been a proliferation of niche databases (Neo4j for graphs, InfluxDB for time-series, DynamoDB for key-value) that each solve one problem well but create an ecosystem of incompatible data stores.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{stonebraker_2005}
-M. Stonebraker et al., ``One Size Fits All: An Idea Whose Time Has Come and Gone,'' \textit{Proceedings of the 21st International Conference on Data Engineering}, pp. 2--11, 2005.
-
-\bibitem{stonebraker_turing}
-M. Stonebraker, ``Fifty Years of Data Management and Beyond,'' ACM Turing Award Lecture, 2014. Available at \url{https://amturing.acm.org/bydate/2014.cfm}.
-
-\bibitem{codd_1970}
-E. F. Codd, ``A Relational Model of Data for Large Shared Data Banks,'' \textit{Communications of the ACM}, vol. 13, no. 6, pp. 377--387, 1970.
-
-\bibitem{abadi_2009}
-D. J. Abadi et al., ``The Design and Implementation of Modern Column-Oriented Database Systems,'' \textit{Foundations and Trends in Databases}, vol. 5, no. 3, pp. 197--280, 2013.
-
-\bibitem{ramakrishnan_database}
-R. Ramakrishnan and J. Gehrke, \textit{Database Management Systems}, 3rd ed. McGraw-Hill, 2003.
-\end{thebibliography}
 
 \subsection{Try This: Ingres-style Query Execution}
 Implement a simple query executor that translates a SQL-like query (e.g., \texttt{SELECT name FROM employees WHERE salary > 50000}) into a sequence of relational algebra operations: scan, filter, project. Measure the performance difference between: (1) scanning the full table and filtering, (2) using a pre-built index. This is the kind of optimization Stonebraker's Ingres pioneered.
@@ -178,3 +161,21 @@ Implement a simple query executor that translates a SQL-like query (e.g., \textt
 \section{Open Questions}
 
 A major open problem is designing database systems that seamlessly handle both \textbf{transactions and analytics} (HTAP) without the performance compromises Stonebraker identified. The current research frontier includes \textbf{serverless databases} that auto-scale to zero, and \textbf{AI-powered query optimization} that learns from previous queries to improve execution plans. An undergraduate could contribute by benchmarking different storage engines---row-store vs.\ column-store vs.\ hybrid---on realistic workloads and analyzing where each approach excels.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2014_stonebraker:stonebraker_2005}
+M. Stonebraker et al., ``One Size Fits All: An Idea Whose Time Has Come and Gone,'' \textit{Proceedings of the 21st International Conference on Data Engineering}, pp. 2--11, 2005.
+
+\bibitem{2014_stonebraker:stonebraker_turing}
+M. Stonebraker, ``Fifty Years of Data Management and Beyond,'' ACM Turing Award Lecture, 2014. Available at \url{https://amturing.acm.org/bydate/2014.cfm}.
+
+\bibitem{2014_stonebraker:codd_1970}
+E. F. Codd, ``A Relational Model of Data for Large Shared Data Banks,'' \textit{Communications of the ACM}, vol. 13, no. 6, pp. 377--387, 1970.
+
+\bibitem{2014_stonebraker:abadi_2009}
+D. J. Abadi et al., ``The Design and Implementation of Modern Column-Oriented Database Systems,'' \textit{Foundations and Trends in Databases}, vol. 5, no. 3, pp. 197--280, 2013.
+
+\bibitem{2014_stonebraker:ramakrishnan_database}
+R. Ramakrishnan and J. Gehrke, \textit{Database Management Systems}, 3rd ed. McGraw-Hill, 2003.
+\end{thebibliography}

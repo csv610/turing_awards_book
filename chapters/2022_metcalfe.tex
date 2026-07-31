@@ -95,30 +95,11 @@ Metcalfe's Law---the network's value is $V \propto n^2$---has been used to expla
 Wi-Fi is essentially wireless Ethernet. It uses the same frame format, the same addressing scheme, and the same CSMA/CA (Collision Avoidance) protocol adapted for the wireless medium. Metcalfe's Ethernet standard provided the template for wireless networking.
 
 
-\paragraph{What Metcalfe Got Wrong.}
+\section{What Metcalfe Got Wrong}
 
 \textbf{Metcalfe's Law overstated network value.} Metcalfe's Law---that a network's value scales with the square of its users---is a useful heuristic but an oversimplification. Not all network connections are equally valuable; the value of connecting two users depends on what they do together, not just that they are connected. The law was used to justify inflated valuations for social networks and communication platforms that did not always deliver proportional returns.
 
 \textbf{CSMA/CD was too optimistic about cooperation.} Ethernet's collision-detection protocol assumed that all nodes would follow the rules---back off after collisions, retransmit fairly, and share the medium cooperatively. In practice, misbehaving nodes could monopolize bandwidth, and the protocol degraded badly under heavy load. Switched Ethernet, which eliminated shared-medium collisions entirely, eventually superseded the original design---admitting that the cooperative model was insufficient.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{metcalfe_1976}
-R. M. Metcalfe and D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, vol. 19, no. 7, pp. 395--404, 1976.
-
-\bibitem{metcalfe_turing}
-R. Metcalfe, ``Ethernet at 50,'' ACM Turing Award Lecture, 2022. Available at \url{https://amturing.acm.org/bydate/2022.cfm}.
-
-\bibitem{spurgeon_ethernet}
-C. Spurgeon and J. Charles, \textit{Ethernet: The Definitive Guide}, 2nd ed. O'Reilly, 2014.
-
-\bibitem{abbate_inventing}
-J. Abbate, \textit{Inventing the Internet}. MIT Press, 1999.
-
-\bibitem{metcalfe_law}
-G. Gilder, ``Metcalfe's Law and Legacy,'' \textit{Forbes ASAP}, 1993.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Ethernet at 50''}
 
@@ -154,3 +135,22 @@ Build a simple simulation of Metcalfe's Law in Python. Create a graph of $N$ nod
 \section{Open Questions}
 
 An open question is how to scale Ethernet to support \textbf{time-sensitive networking} for industrial and automotive applications where microsecond-level latency guarantees are required. The research frontier includes \textbf{in-network computing}, where programmable switches perform computation on packets as they traverse the network, and \textbf{terabit Ethernet} for data center backbones. An undergraduate could simulate network topologies to analyze the tradeoffs between switched and shared-medium designs, exploring how Metcalfe's original CSMA/CD principles apply in modern settings.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2022_metcalfe:metcalfe_1976}
+R. M. Metcalfe and D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, vol. 19, no. 7, pp. 395--404, 1976.
+
+\bibitem{2022_metcalfe:metcalfe_turing}
+R. Metcalfe, ``Ethernet at 50,'' ACM Turing Award Lecture, 2022. Available at \url{https://amturing.acm.org/bydate/2022.cfm}.
+
+\bibitem{2022_metcalfe:spurgeon_ethernet}
+C. Spurgeon and J. Charles, \textit{Ethernet: The Definitive Guide}, 2nd ed. O'Reilly, 2014.
+
+\bibitem{2022_metcalfe:abbate_inventing}
+J. Abbate, \textit{Inventing the Internet}. MIT Press, 1999.
+
+\bibitem{2022_metcalfe:metcalfe_law}
+G. Gilder, ``Metcalfe's Law and Legacy,'' \textit{Forbes ASAP}, 1993.
+\end{thebibliography}
+

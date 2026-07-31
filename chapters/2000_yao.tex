@@ -106,22 +106,11 @@ Yao's techniques are used in "federated learning" and "private inference." A hos
 Yao's work on secure computation is conceptually related to zero-knowledge proofs, where one party proves a statement (e.g., "I know the password") without revealing any information beyond the truth of the statement. These are now used in blockchain systems (zk-SNARKs, zk-STARKs) for private transactions.
 
 
-\paragraph{What Yao Got Wrong.}
+\section{What Yao Got Wrong}
 
 \textbf{Garbled circuits were too expensive for practical use.} Yao's garbled circuit protocol was theoretically elegant but required circuit size proportional to the computation, making it impractical for complex functions. Even with optimizations like free-XOR and half-gates, the communication and computation overhead remained high compared to alternative approaches like homomorphic encryption for certain applications. The theory was ahead of the hardware needed to make it practical.
 
 \textbf{Secure multi-party computation was too slow for widespread adoption.} Yao's Millionaires' Problem and related protocols demonstrated that computation could be performed on private data, but the computational cost was orders of magnitude too high for most real-world applications. It took decades of optimization---GPU acceleration, circuit optimization, better protocols---before MPC became viable for production use, and even now it is limited to specific high-value applications.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{yao1982} Yao, A.C. (1982). ``Protocols for Secure Computations.'' \textit{Proceedings of the 23rd IEEE FOCS}, pp. 160--164.
-\bibitem{yao2000} Yao, A.C. (2000). ``Computational Complexity and the Theory of Computation.'' \textit{Communications of the ACM}, 39(1), pp. 113--117.
-\bibitem{goldreich2004} Goldreich, O. (2004). \textit{Foundations of Cryptography: Volume 2}. Cambridge University Press.
-\bibitem{lindell2009} Lindell, Y. \& Pinkas, B. (2009). ``Secure Multi-Party Computation.'' \textit{Bulletin of the EATCS}, 98, pp. 132--161.
-\bibitem{yao1983} Yao, A.C. (1983). ``Separating the Polynomial-Time Hierarchy by Oracles.'' \textit{Proceedings of the 25th IEEE FOCS}, pp. 1--10.
-\bibitem{yao1977} Yao, A.C. (1977). ``Probabilistic Computations: Toward a Unified Measure of Complexity.'' \textit{Proceedings of the 18th IEEE FOCS}, pp. 222--227.
-\bibitem{shamir1979} Shamir, A. (1979). ``How to Share a Secret.'' \textit{Communications of the ACM}, 22(11), pp. 612--613.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Computational Complexity and the Theory of Computation''}
 
@@ -158,3 +147,14 @@ Implement Yao's principle of simulation: compare a deterministic algorithm to a 
 \section{Open Questions}
 
 The most pressing open questions in secure computation center on efficiency: can MPC protocols be made fast enough for real-time applications like private web search or video analytics? The current research frontier focuses on lowering the overhead of generic MPC through techniques like function secret sharing, interactive proofs, and fully homomorphic encryption---though each approach imposes different tradeoffs in communication, computation, and trust assumptions. A related challenge is post-quantum secure computation: most existing MPC protocols rely on cryptographic primitives that would be broken by a large-scale quantum computer. An undergraduate researcher could contribute by implementing a small garbled-circuit protocol from scratch (e.g., for the millionaires' problem), measuring its performance, and then applying one known optimization---such as the ``free-XOR'' trick or half-gates---to observe the concrete speedup. This hands-on project would reveal the gap between the beautiful theory Yao gave one and the engineering required to make it practical.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{2000_yao:yao1982} Yao, A.C. (1982). ``Protocols for Secure Computations.'' \textit{Proceedings of the 23rd IEEE FOCS}, pp. 160--164.
+\bibitem{2000_yao:yao2000} Yao, A.C. (2000). ``Computational Complexity and the Theory of Computation.'' \textit{Communications of the ACM}, 39(1), pp. 113--117.
+\bibitem{2000_yao:goldreich2004} Goldreich, O. (2004). \textit{Foundations of Cryptography: Volume 2}. Cambridge University Press.
+\bibitem{2000_yao:lindell2009} Lindell, Y. \& Pinkas, B. (2009). ``Secure Multi-Party Computation.'' \textit{Bulletin of the EATCS}, 98, pp. 132--161.
+\bibitem{2000_yao:yao1983} Yao, A.C. (1983). ``Separating the Polynomial-Time Hierarchy by Oracles.'' \textit{Proceedings of the 25th IEEE FOCS}, pp. 1--10.
+\bibitem{2000_yao:yao1977} Yao, A.C. (1977). ``Probabilistic Computations: Toward a Unified Measure of Complexity.'' \textit{Proceedings of the 18th IEEE FOCS}, pp. 222--227.
+\bibitem{2000_yao:shamir1979} Shamir, A. (1979). ``How to Share a Secret.'' \textit{Communications of the ACM}, 22(11), pp. 612--613.
+\end{thebibliography}
+

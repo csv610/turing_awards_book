@@ -99,38 +99,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Hinton's connectionism challenges the symbol-based view of intelligence
 \end{itemize}
 
-\paragraph{What Newell and Simon Got Wrong.}
+\section{What Newell and Simon Got Wrong}
 
 \textbf{The Physical Symbol System Hypothesis was too narrow.} Newell and Simon's central claim---that physical symbol systems have the necessary and sufficient means for general intelligent action---implicitly excluded non-symbolic approaches to intelligence. Modern deep learning demonstrates that neural networks can exhibit notable intelligent behavior (pattern recognition, language understanding, game playing) without any explicit symbol manipulation, directly challenging the hypothesis's sufficiency claim.
 
 \textbf{Heuristic search wasn't the whole story.} While search is indeed fundamental, Newell and Simon's General Problem Solver was too slow and brittle for real-world problems. The hypothesis led AI research down a path of hand-crafted rules and symbolic representations that dominated for decades but failed to scale. The success of statistical and neural methods suggests that intelligence requires more than search---it requires learning from data in ways the symbol manipulation framework did not anticipate.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{newell1976}
-Newell, A., \& Simon, H.\ A.\ (1976). Computer science as empirical inquiry: Symbols and search. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{newell1956}
-Newell, A., Shaw, J.\ C., \& Simon, H.\ A.\ (1956). The Logic Theory Machine---a complex information processing system. \textit{IRE Transactions on Information Theory}, 2(3), 61--79.
-
-\bibitem{newell1972}
-Newell, A., \& Simon, H.\ A.\ (1972). \textit{Human Problem Solving}. Prentice-Hall.
-
-\bibitem{newell1963}
-Newell, A., \& Simon, H.\ A.\ (1963). GPS, a program that simulates human thought. In \textit{Computers and Thought}, McGraw-Hill, 279--293.
-
-\bibitem{russell2021}
-Russell, S., \& Norvig, P.\ (2021). \textit{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
-
-\bibitem{nilsson2010}
-Nilsson, N.\ J.\ (2010). \textit{The Quest for Artificial Intelligence}. Cambridge University Press.
-
-\bibitem{laird1987}
-Laird, J.\ E., Newell, A., \& Rosenbloom, P.\ S.\ (1987). SOAR: An architecture for general intelligence. \textit{Artificial Intelligence}, 33(1), 1--64.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Computer Science as Empirical Inquiry: Symbols and Search''}
 
@@ -170,3 +143,30 @@ Implement a simple production system in Python. Define a set of rules (e.g., \te
 \section{Open Questions}
 
 The heuristic search paradigm Newell and Simon pioneered has been largely overtaken by deep reinforcement learning, which learns heuristics from experience rather than requiring hand-crafted ones. The open question is how to combine the sample-efficiency of structured search with the representational power of neural networks---an active frontier in areas like AlphaZero and LLM-based planning. An undergraduate could implement A* search for a sliding-tile puzzle, then replace the heuristic function with a small neural network trained to estimate distance-to-goal.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1975_newell_simon:newell1976}
+Newell, A., \& Simon, H.\ A.\ (1976). Computer science as empirical inquiry: Symbols and search. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1975_newell_simon:newell1956}
+Newell, A., Shaw, J.\ C., \& Simon, H.\ A.\ (1956). The Logic Theory Machine---a complex information processing system. \textit{IRE Transactions on Information Theory}, 2(3), 61--79.
+
+\bibitem{1975_newell_simon:newell1972}
+Newell, A., \& Simon, H.\ A.\ (1972). \textit{Human Problem Solving}. Prentice-Hall.
+
+\bibitem{1975_newell_simon:newell1963}
+Newell, A., \& Simon, H.\ A.\ (1963). GPS, a program that simulates human thought. In \textit{Computers and Thought}, McGraw-Hill, 279--293.
+
+\bibitem{1975_newell_simon:russell2021}
+Russell, S., \& Norvig, P.\ (2021). \textit{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
+
+\bibitem{1975_newell_simon:nilsson2010}
+Nilsson, N.\ J.\ (2010). \textit{The Quest for Artificial Intelligence}. Cambridge University Press.
+
+\bibitem{1975_newell_simon:laird1987}
+Laird, J.\ E., Newell, A., \& Rosenbloom, P.\ S.\ (1987). SOAR: An architecture for general intelligence. \textit{Artificial Intelligence}, 33(1), 1--64.
+
+\end{thebibliography}
+

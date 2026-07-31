@@ -228,6 +228,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2014_stonebraker]{2014\_stonebraker}} --- Stonebraker's Ingres and Postgres implement and extend Codd's model
 \end{itemize}
 
+\section{What Codd Got Wrong}
+
+\textbf{The 12 Rules were aspirational, not achievable.} Codd's 12 rules set an ideal that no system fully meets. Rule 6 (view updating) is theoretically impossible to implement in general---there are views that cannot be updated without ambiguity. Rule 12 (non-subversion) conflicts with the practical need for bulk loading and administrative access. The rules set expectations that created decades of disappointment.
+
+\textbf{The relational model is poorly suited to certain workloads.} Graph-structured data (social networks, knowledge graphs), time-series data (IoT sensors, financial tickers), and hierarchical data (JSON documents, XML) do not map cleanly to flat tables. Codd's insistence that all data be representable as relations led to awkward ``impedance mismatches''---programs that spend more time translating between object models and relational tables than doing useful work. The object-relational impedance mismatch is responsible for an entire industry of ORMs (Object-Relational Mappers), which are essentially patches for a design that was not designed for them.
+
+\textbf{Physical data independence is not free.} Codd promised that applications would be immune to changes in physical storage. In practice, performance tuning requires physical awareness: choosing indexes, partitioning data, adjusting buffer pools. The abstraction leaks, and it leaks precisely where it matters most---at scale.
+
 \section{Turing Award Lecture: ``Relational Database: A Practical Foundation for Productivity''}
 
 Codd argued that relational database management provides a single technology foundation for both end-user access to data and improved programmer productivity. He drew a sharp distinction between truly relational systems and those merely claiming the label, introducing ``relational processing capability'' as the key criterion. He explained how the relational model's structural, manipulative, and integrity aspects together address the growing demands for data access. He advocated for formal foundations to database design to ensure reliability and flexibility.
@@ -244,40 +252,7 @@ Codd argued that relational database management provides a single technology fou
     \item \textbf{The Denormalization Tradeoff.} In practice, data warehouses often denormalize tables (combine them back together) for read performance. Why might this be a good idea for analytics but a bad idea for a transactional system like banking?
 \end{enumerate}
 
-\paragraph{What Codd Got Wrong.}
 
-\textbf{The 12 Rules were aspirational, not achievable.} Codd's 12 rules set an ideal that no system fully meets. Rule 6 (view updating) is theoretically impossible to implement in general---there are views that cannot be updated without ambiguity. Rule 12 (non-subversion) conflicts with the practical need for bulk loading and administrative access. The rules set expectations that created decades of disappointment.
-
-\textbf{The relational model is poorly suited to certain workloads.} Graph-structured data (social networks, knowledge graphs), time-series data (IoT sensors, financial tickers), and hierarchical data (JSON documents, XML) do not map cleanly to flat tables. Codd's insistence that all data be representable as relations led to awkward ``impedance mismatches''---programs that spend more time translating between object models and relational tables than doing useful work. The object-relational impedance mismatch is responsible for an entire industry of ORMs (Object-Relational Mappers), which are essentially patches for a design that was not designed for them.
-
-\textbf{Physical data independence is not free.} Codd promised that applications would be immune to changes in physical storage. In practice, performance tuning requires physical awareness: choosing indexes, partitioning data, adjusting buffer pools. The abstraction leaks, and it leaks precisely where it matters most---at scale.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{codd1970}
-Codd, E.\ F.\ (1970). A relational model of data for large shared data banks. \textit{Communications of the ACM}, 13(6), 377--387.
-
-\bibitem{codd1982}
-Codd, E.\ F.\ (1982). Relational database: A practical foundation for productivity. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{codd1990}
-Codd, E.\ F.\ (1990). \textit{The Relational Model for Database Management: Version 2}. Addison-Wesley.
-
-\bibitem{date2004}
-Date, C.\ J.\ (2004). \textit{An Introduction to Database Systems} (8th ed.). Addison-Wesley.
-
-\bibitem{silberschatz2019}
-Silberschatz, A., Korth, H.\ F., \& Sudarshan, S.\ (2019). \textit{Database System Concepts} (7th ed.). McGraw-Hill.
-
-\bibitem{abiteboul1995}
-Abiteboul, S., Hull, R., \& Vianu, V.\ (1995). \textit{Foundations of Databases}. Addison-Wesley.
-
-\bibitem{date2019}
-Date, C.\ J.\ (2019). \textit{SQL and Relational Theory: How to Write Accurate SQL Code} (3rd ed.). O'Reilly Media.
-
-\end{thebibliography}
 
 \paragraph{Philosophical Context.}
 
@@ -299,3 +274,29 @@ Create a denormalized database in SQLite tracking students, courses, grades, and
 \section{Open Questions}
 
 A fundamental question remains: how can we automatically tune physical storage and indexing for arbitrary relational workloads without a human database administrator? The current research frontier involves \textbf{learned database systems} that use reinforcement learning and deep learning for query optimization, indexing (e.g., learned Bloom filters and learned indexes), and knob tuning. An undergraduate could explore whether a lightweight \texttt{scikit-learn}-style approach to workload-aware index selection can outperform traditional cost-based optimizers on standard benchmarks like TPC-H.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1981_codd:codd1970}
+Codd, E.\ F.\ (1970). A relational model of data for large shared data banks. \textit{Communications of the ACM}, 13(6), 377--387.
+
+\bibitem{1981_codd:codd1982}
+Codd, E.\ F.\ (1982). Relational database: A practical foundation for productivity. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1981_codd:codd1990}
+Codd, E.\ F.\ (1990). \textit{The Relational Model for Database Management: Version 2}. Addison-Wesley.
+
+\bibitem{1981_codd:date2004}
+Date, C.\ J.\ (2004). \textit{An Introduction to Database Systems} (8th ed.). Addison-Wesley.
+
+\bibitem{1981_codd:silberschatz2019}
+Silberschatz, A., Korth, H.\ F., \& Sudarshan, S.\ (2019). \textit{Database System Concepts} (7th ed.). McGraw-Hill.
+
+\bibitem{1981_codd:abiteboul1995}
+Abiteboul, S., Hull, R., \& Vianu, V.\ (1995). \textit{Foundations of Databases}. Addison-Wesley.
+
+\bibitem{1981_codd:date2019}
+Date, C.\ J.\ (2019). \textit{SQL and Relational Theory: How to Write Accurate SQL Code} (3rd ed.). O'Reilly Media.
+
+\end{thebibliography}

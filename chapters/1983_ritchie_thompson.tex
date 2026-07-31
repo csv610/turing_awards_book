@@ -136,6 +136,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1984_wirth]{1984\_wirth}} --- Wirth's Pascal was influenced by UNIX's clean design philosophy
     \item \textbf{\hyperref[chap:2004_cerf_kahn]{2004\_cerf\_kahn}} --- TCP/IP runs on UNIX systems built by Ritchie and Thompson
 \end{itemize}
+\section{What Ritchie and Thompson Got Wrong}
+
+\textbf{UNIX security was an afterthought.} The original UNIX had no password system, no file permissions, and no access control. Anyone with an account could read any file. The \texttt{/etc/passwd} file was world-readable by design. Security was added later, piecemeal, and the early UNIX culture of ``trust everyone'' created vulnerabilities that persist today (setuid bugs, privilege escalation, buffer overflows in C).
+
+\textbf{C's unsafe memory model.} The C language, designed by Ritchie for the PDP-11, has no bounds checking, no garbage collection, and no type safety. Buffer overflows, dangling pointers, and use-after-free bugs have been the source of critical vulnerabilities for forty years. The mantra ``C gives one enough rope to hang yourself'' is a confession that the language trades safety for control. Modern languages (Rust, Go, Swift) have shown that memory safety can be achieved without sacrificing performance.
+
+\textbf{UNIX's monoculture problem.} UNIX became so dominant that its design decisions---hierarchical file systems, text streams, process model---became the default for all operating systems, including those (like Windows) where different models might have been better. The success of UNIX stifled exploration of alternative OS designs.
+
 \section{Turing Award Lecture: ``Reflections on Software Research'' / ``Reflections on Trusting Trust''}
 
 Ritchie reflected on the environment at Bell Labs that enabled the creation of UNIX, asking whether such circumstances could be reproduced. He described how a small, dedicated team with freedom to innovate produced a system that influenced a generation of programmers. Thompson presented a significant thought experiment about software trust, demonstrating that a compiler can be modified to insert backdoors into programs it compiles, including future versions of itself. He showed that no amount of source code inspection can guarantee a program is free of Trojan horses if the compiler itself is compromised, arguing that ultimately one must trust the people who wrote the software.
@@ -153,40 +161,7 @@ Ritchie reflected on the environment at Bell Labs that enabled the creation of U
     \item \textbf{The Inode Structure.} An inode contains 12 direct pointers, one single indirect, one double indirect, and one triple indirect pointer. With 4 KB blocks and 4-byte pointers: how large a file can the direct pointers address? The single indirect? The double indirect? The triple indirect? What is the total maximum file size?
 \end{enumerate}
 
-\paragraph{What Ritchie and Thompson Got Wrong.}
 
-\textbf{UNIX security was an afterthought.} The original UNIX had no password system, no file permissions, and no access control. Anyone with an account could read any file. The \texttt{/etc/passwd} file was world-readable by design. Security was added later, piecemeal, and the early UNIX culture of ``trust everyone'' created vulnerabilities that persist today (setuid bugs, privilege escalation, buffer overflows in C).
-
-\textbf{C's unsafe memory model.} The C language, designed by Ritchie for the PDP-11, has no bounds checking, no garbage collection, and no type safety. Buffer overflows, dangling pointers, and use-after-free bugs have been the source of critical vulnerabilities for forty years. The mantra ``C gives one enough rope to hang yourself'' is a confession that the language trades safety for control. Modern languages (Rust, Go, Swift) have shown that memory safety can be achieved without sacrificing performance.
-
-\textbf{UNIX's monoculture problem.} UNIX became so dominant that its design decisions---hierarchical file systems, text streams, process model---became the default for all operating systems, including those (like Windows) where different models might have been better. The success of UNIX stifled exploration of alternative OS designs.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{ritchie1974}
-Ritchie, D.\ M., \& Thompson, K.\ (1974). The UNIX time-sharing system. \textit{Communications of the ACM}, 17(7), 365--375.
-
-\bibitem{ritchie1983}
-Ritchie, D.\ M.\ (1983). Reflections on software research. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{thompson1983}
-Thompson, K.\ (1983). Reflections on trusting trust. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{kernighan1978}
-Kernighan, B.\ W., \& Ritchie, D.\ M.\ (1978). \textit{The C Programming Language}. Prentice-Hall.
-
-\bibitem{kernighan1988}
-Kernighan, B.\ W., \& Ritchie, D.\ M.\ (1988). \textit{The C Programming Language} (2nd ed.). Prentice-Hall.
-
-\bibitem{lamport1994}
-Love, R.\ (2010). \textit{Linux Kernel Development} (2nd ed.). Addison-Wesley.
-
-\bibitem{raymond2003}
-Raymond, E.\ S.\ (2003). \textit{The Art of Unix Programming}. Addison-Wesley.
-
-\end{thebibliography}
 
 \subsection{Try This: UNIX Tools in Python}
 Reimplement three UNIX utilities in Python: \texttt{grep} (search for a pattern in files), \texttt{sort} (sort lines), and \texttt{wc} (count words/lines/characters). Now chain them: \texttt{python my\_grep.py "error" log.txt | python my\_sort.py | python my\_wc.py}. Does your pipeline work like a UNIX pipe? What does this teach you about Thompson's design philosophy?
@@ -207,3 +182,29 @@ UNIX's design, perfected in 1973, faces new challenges in the era of cloud compu
 \textbf{Memory Safety.} C's pointer arithmetic allows programs to access arbitrary memory, enabling both powerful systems programming and serious security vulnerabilities (buffer overflows, use-after-free). Rust's ownership model provides memory safety without garbage collection, representing an evolution of C's systems programming philosophy.
 
 \textbf{Heterogeneous Hardware.} Modern systems contain CPUs, GPUs, TPUs, and specialized accelerators. The UNIX model assumes a single CPU with a unified address space. Programming heterogeneous hardware requires new abstractions that go beyond the process model.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1983_ritchie_thompson:ritchie1974}
+Ritchie, D.\ M., \& Thompson, K.\ (1974). The UNIX time-sharing system. \textit{Communications of the ACM}, 17(7), 365--375.
+
+\bibitem{1983_ritchie_thompson:ritchie1983}
+Ritchie, D.\ M.\ (1983). Reflections on software research. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1983_ritchie_thompson:thompson1983}
+Thompson, K.\ (1983). Reflections on trusting trust. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1983_ritchie_thompson:kernighan1978}
+Kernighan, B.\ W., \& Ritchie, D.\ M.\ (1978). \textit{The C Programming Language}. Prentice-Hall.
+
+\bibitem{1983_ritchie_thompson:kernighan1988}
+Kernighan, B.\ W., \& Ritchie, D.\ M.\ (1988). \textit{The C Programming Language} (2nd ed.). Prentice-Hall.
+
+\bibitem{1983_ritchie_thompson:lamport1994}
+Love, R.\ (2010). \textit{Linux Kernel Development} (2nd ed.). Addison-Wesley.
+
+\bibitem{1983_ritchie_thompson:raymond2003}
+Raymond, E.\ S.\ (2003). \textit{The Art of Unix Programming}. Addison-Wesley.
+
+\end{thebibliography}

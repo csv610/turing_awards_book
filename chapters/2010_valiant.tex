@@ -101,30 +101,11 @@ Valiant's work on learning from labeled examples is the foundation of supervised
 Valiant's work reminds one that AI is not just engineering---it is a branch of theoretical computer science. The questions he raised---What can be learned? From how many examples? In how much time?---are the foundational questions of machine learning.
 
 
-\paragraph{What Valiant Got Wrong.}
+\section{What Valiant Got Wrong}
 
 \textbf{PAC learning assumed too much about data.} Valiant's PAC framework assumed that training data is independently and identically distributed (IID) from the true data distribution. In practice, real-world data is rarely IID---it has temporal correlations, distribution shifts, and adversarial structure. The sample complexity bounds derived under IID assumptions can be wildly optimistic when these assumptions are violated.
 
 \textbf{The theory didn't explain deep learning's success.} PAC learning's sample complexity bounds suggest that the hypothesis classes used by deep neural networks (with billions of parameters) should massively overfit. Yet deep networks generalize well, a phenomenon that the PAC framework cannot explain. The gap between Valiant's theory and modern deep learning practice revealed that the theory was missing something fundamental about how neural networks learn.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{valiant_1984}
-L. G. Valiant, ``A Theory of the Learnable,'' \textit{Communications of the ACM}, vol. 27, no. 11, pp. 1134--1142, 1984.
-
-\bibitem{valiant_turing}
-L. Valiant, ``Probably Approximately Correct: A New Learning Theory,'' ACM Turing Award Lecture, 2010. Available at \url{https://amturing.acm.org/bydate/2010.cfm}.
-
-\bibitem{shalev_shwartz}
-S. Shalev-Shwartz and S. Ben-David, \textit{Understanding Machine Learning: From Theory to Algorithms}. Cambridge University Press, 2014.
-
-\bibitem{kearns_vazirani}
-M. J. Kearns and U. V. Vazirani, \textit{An Introduction to Computational Learning Theory}. MIT Press, 1994.
-
-\bibitem{mitchell_thirty}
-T. M. Mitchell, \textit{Machine Learning}, 3rd ed. McGraw-Hill, 1997.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Probably Approximately Correct: A New Learning Theory''}
 
@@ -158,3 +139,22 @@ Implement Valiant's randomized algorithm for graph connectivity. Given a graph, 
 \section{Open Questions}
 
 The central open question in computational learning theory is understanding \textbf{deep learning generalization}: why do overparameterized networks generalize well despite having enormous VC dimensions? The current research frontier includes \textit{in-context} learning, where models learn from examples at inference time without weight updates, and the theory of \textbf{foundation models} that acquire general-purpose representations from internet-scale data. An undergraduate researcher could contribute by studying the sample complexity of fine-tuning pretrained models---a question that bridges Valiant's PAC framework with modern practice.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2010_valiant:valiant_1984}
+L. G. Valiant, ``A Theory of the Learnable,'' \textit{Communications of the ACM}, vol. 27, no. 11, pp. 1134--1142, 1984.
+
+\bibitem{2010_valiant:valiant_turing}
+L. Valiant, ``Probably Approximately Correct: A New Learning Theory,'' ACM Turing Award Lecture, 2010. Available at \url{https://amturing.acm.org/bydate/2010.cfm}.
+
+\bibitem{2010_valiant:shalev_shwartz}
+S. Shalev-Shwartz and S. Ben-David, \textit{Understanding Machine Learning: From Theory to Algorithms}. Cambridge University Press, 2014.
+
+\bibitem{2010_valiant:kearns_vazirani}
+M. J. Kearns and U. V. Vazirani, \textit{An Introduction to Computational Learning Theory}. MIT Press, 1994.
+
+\bibitem{2010_valiant:mitchell_thirty}
+T. M. Mitchell, \textit{Machine Learning}, 3rd ed. McGraw-Hill, 1997.
+\end{thebibliography}
+

@@ -108,30 +108,11 @@ The Internet Engineering Task Force (IETF) uses "Request for Comments" (RFCs) to
 The Unicode standard, which defines the encoding of every character used in human languages, is another example of Naur's legacy. Its precise, comprehensive specification ensures that a document written on one computer can be read on any other.
 
 
-\paragraph{What Naur Got Wrong.}
+\section{What Naur Got Wrong}
 
 \textbf{``Programming as theory building'' was too philosophical.} Naur's insight that programming involves building a mental theory of the problem domain was significant but difficult to operationalize. Without concrete methods for capturing, transferring, or verifying these theories, the idea remained more philosophical than practical. Software engineering needed more actionable frameworks---like design patterns, test-driven development, and agile methodologies---to manage the theory-building process.
 
 \textbf{BNF captured syntax but not semantics.} Naur's work on formal language specifications focused heavily on syntax via BNF grammars, but the harder problem of specifying semantics---what programs actually \textit{do}---remained largely unaddressed. The ALGOL 60 report's semantic gaps led to divergent implementations across compilers, demonstrating that syntactic precision alone was insufficient for true language portability.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{naur_1960}
-P. Naur (Ed.), ``Revised Report on the Algorithmic Language ALGOL 60,'' \textit{Communications of the ACM}, vol. 6, no. 1, pp. 1--17, 1963.
-
-\bibitem{naur_turing}
-P. Naur, ``Programming: The Computer's Way of Thinking,'' ACM Turing Award Lecture, 2005. Available at \url{https://amturing.acm.org/bydate/2005.cfm}.
-
-\bibitem{naur_theory}
-P. Naur, \textit{Programming as Theory Building}. Springer, 2007.
-
-\bibitem{backus_1978}
-J. W. Backus, ``Can Programming Be Liberated from the von Neumann Style? A Functional Style and Its Algebra of Programs,'' \textit{Communications of the ACM}, vol. 21, no. 8, pp. 613--641, 1978.
-
-\bibitem{hopcroft_automata}
-J. E. Hopcroft, R. Motwani, and J. D. Ullman, \textit{Introduction to Automata Theory, Languages, and Computation}, 3rd ed. Pearson, 2006.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Programming: The Computer's Way of Thinking''}
 
@@ -165,3 +146,22 @@ Write a small program (e.g., a CSV parser). Then modify it extensively (change t
 \section{Open Questions}
 
 Formal syntax specification via BNF is a solved problem, but formal \textit{semantic} specification---precisely defining what a program \textit{means}, not just what it looks like---remains an open challenge for full-scale languages. The research frontier includes mechanized metatheory (using proof assistants like Coq, Lean, or Isabelle to certify that a language's type system is sound and its semantics consistent) and language workbenches that let designers prototype new syntax and semantics interactively. A pressing open question is how to specify and verify the behavior of concurrent and distributed programs, where the gap between a formal spec and a real implementation remains enormous. An undergraduate could contribute by taking a small, tricky language feature---say, Python's ``with'' statement or JavaScript's closures---writing a precise BNF grammar for it, then attempting to specify its semantics using a lightweight formal method like operational semantics in a tool like Ott or PLT Redex. This hands-on exercise reveals just how hard Naur's standard of ``complete and unambiguous'' really is.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2005_naur:naur_1960}
+P. Naur (Ed.), ``Revised Report on the Algorithmic Language ALGOL 60,'' \textit{Communications of the ACM}, vol. 6, no. 1, pp. 1--17, 1963.
+
+\bibitem{2005_naur:naur_turing}
+P. Naur, ``Programming: The Computer's Way of Thinking,'' ACM Turing Award Lecture, 2005. Available at \url{https://amturing.acm.org/bydate/2005.cfm}.
+
+\bibitem{2005_naur:naur_theory}
+P. Naur, \textit{Programming as Theory Building}. Springer, 2007.
+
+\bibitem{2005_naur:backus_1978}
+J. W. Backus, ``Can Programming Be Liberated from the von Neumann Style? A Functional Style and Its Algebra of Programs,'' \textit{Communications of the ACM}, vol. 21, no. 8, pp. 613--641, 1978.
+
+\bibitem{2005_naur:hopcroft_automata}
+J. E. Hopcroft, R. Motwani, and J. D. Ullman, \textit{Introduction to Automata Theory, Languages, and Computation}, 3rd ed. Pearson, 2006.
+\end{thebibliography}
+

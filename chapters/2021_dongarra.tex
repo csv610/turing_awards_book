@@ -102,30 +102,11 @@ Dongarra's libraries are used in every field that relies on simulation: climate 
 Dongarra made his libraries freely available. This was a deliberate choice, driven by the belief that scientific software should not be a barrier to scientific progress. His open-source approach became the model for subsequent scientific computing projects.
 
 
-\paragraph{What Dongarra Got Wrong.}
+\section{What Dongarra Got Wrong}
 
 \textbf{LAPACK/BLAS required expert tuning.} Dongarra's standardized libraries achieved notable performance, but extracting that performance required expert knowledge of the underlying hardware. Porting BLAS-optimized code to new architectures---especially GPUs and specialized accelerators---was a significant undertaking. The assumption that a single library could serve all platforms proved optimistic as hardware diversified.
 
 \textbf{The standardization approach was too rigid.} Dongarra's BLAS standardization created a stable interface but made it difficult to innovate on the API. New operations like batched linear algebra, mixed-precision computation, and sparse-dense hybrids did not fit neatly into the BLAS framework. The standard's rigidity forced researchers to work around it rather than through it, slowing adoption of new computational patterns.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{dongarra_1979}
-J. J. Dongarra et al., ``LINPACK Users' Guide.'' SIAM, 1979.
-
-\bibitem{dongarra_turing}
-J. Dongarra, ``Numerical Linear Algebra and High-Performance Computing,'' ACM Turing Award Lecture, 2021. Available at \url{https://amturing.acm.org/bydate/2021.cfm}.
-
-\bibitem{lapack}
-E. Anderson et al., \textit{LAPACK Users' Guide}, 3rd ed. SIAM, 1999.
-
-\bibitem{blas_ref}
-C. L. Lawson, R. J. Hanson, D. R. Kincaid, and F. T. Krogh, ``Basic Linear Algebra Subprograms for Fortran Usage,'' \textit{ACM Transactions on Mathematical Software}, vol. 5, no. 3, pp. 308--323, 1979.
-
-\bibitem{golub_vanloan}
-G. H. Golub and C. F. Van Loan, \textit{Matrix Computations}, 4th ed. Johns Hopkins University Press, 2013.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Numerical Linear Algebra and High-Performance Computing''}
 
@@ -160,3 +141,22 @@ Implement the three levels of BLAS operations in Python using numpy: Level 1 (ve
 \section{Open Questions}
 
 A critical open question is how to program \textbf{exascale and post-exascale systems} that combine CPUs, GPUs, and specialized accelerators while managing massive parallelism and deep memory hierarchies. The research frontier includes \textbf{automatic performance tuning} (auto-tuning) that adapts algorithms to the specific hardware without human intervention, and \textbf{fault-tolerant algorithms} that can survive hardware failures at scale. An undergraduate could contribute by implementing a blocked matrix multiply and measuring how different block sizes affect cache performance on their own machine.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2021_dongarra:dongarra_1979}
+J. J. Dongarra et al., ``LINPACK Users' Guide.'' SIAM, 1979.
+
+\bibitem{2021_dongarra:dongarra_turing}
+J. Dongarra, ``Numerical Linear Algebra and High-Performance Computing,'' ACM Turing Award Lecture, 2021. Available at \url{https://amturing.acm.org/bydate/2021.cfm}.
+
+\bibitem{2021_dongarra:lapack}
+E. Anderson et al., \textit{LAPACK Users' Guide}, 3rd ed. SIAM, 1999.
+
+\bibitem{2021_dongarra:blas_ref}
+C. L. Lawson, R. J. Hanson, D. R. Kincaid, and F. T. Krogh, ``Basic Linear Algebra Subprograms for Fortran Usage,'' \textit{ACM Transactions on Mathematical Software}, vol. 5, no. 3, pp. 308--323, 1979.
+
+\bibitem{2021_dongarra:golub_vanloan}
+G. H. Golub and C. F. Van Loan, \textit{Matrix Computations}, 4th ed. Johns Hopkins University Press, 2013.
+\end{thebibliography}
+

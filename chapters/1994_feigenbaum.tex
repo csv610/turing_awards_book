@@ -89,21 +89,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2011_pearl]{2011\_pearl}} --- Pearl's Bayesian networks complement expert systems' rule-based approach
 \end{itemize}
 
-\paragraph{What Feigenbaum Got Wrong.}
+\section{What Feigenbaum Got Wrong}
 
 \textbf{Expert systems were brittle.} Feigenbaum's expert systems captured human knowledge as rigid IF-THEN rules, but they could not handle uncertainty, exceptions, or novel situations gracefully. When a rule didn't match, the system either crashed or produced nonsensical outputs. The knowledge acquisition bottleneck---the difficulty of extracting and encoding expert knowledge---proved so severe that building and maintaining expert systems was prohibitively expensive.
 
 \textbf{The knowledge acquisition bottleneck was fatal.} Feigenbaum assumed that experts could articulate their knowledge explicitly enough to encode in rules. In practice, much expert knowledge is tacit, contextual, and resistant to formalization. The manual knowledge engineering process could not keep pace with changing domains, and the resulting systems were too narrow and too fragile to survive in commercial environments. The ``AI winter'' of the late 1980s was partly a consequence of this fundamental limitation.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{feigenbaum1977} Feigenbaum, E.A. (1977). ``The Art of Artificial Intelligence: Themes and Case Studies of Knowledge Engineering.'' \textit{Proceedings of the 5th IJCAI}, pp. 1014--1029.
-\bibitem{feigenbaum1996} Feigenbaum, E.A. (1996). ``How the 'What' Becomes the 'How'.'' \textit{Communications of the ACM}, 39(1), pp. 97--102.
-\bibitem{shortliffe1976} Shortliffe, E.H. (1976). \textit{Computer-Based Medical Consultations: MYCIN}. Elsevier.
-\bibitem{jackson1998} Jackson, P. (1998). \textit{Introduction to Expert Systems} (3rd ed.). Addison-Wesley.
-\bibitem{buchanan2005} Buchanan, B.G. (2005). ``A (Very) Brief History of Artificial Intelligence.'' \textit{AI Magazine}, 26(4), pp. 53--60.
-\bibitem{duda1976} Duda, R.O., Hart, P.E. \& Nilsson, N.J. (1976). ``Subjective Bayesian Methods for Rule-Based Inference Systems.'' \textit{Proceedings of the AFIPS National Computer Conference}, pp. 1073--1082.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``How the 'What' Becomes the 'How'''}
 
@@ -133,3 +123,13 @@ Build a simple expert system in Python. Define rules as IF-THEN pairs with confi
 \section{Open Questions}
 
 Modern AI's knowledge bottleneck is different but equally challenging: how do one builds systems that acquire knowledge reliably, update it when facts change, and combine statistical pattern matching with precise, interpretable reasoning? The research frontier is \textbf{neurosymbolic AI}: combining neural networks with symbolic knowledge representations. An undergraduate can explore this by building a small expert system in a domain like board-game strategy and comparing it to a neural network on the same task.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1994_feigenbaum:feigenbaum1977} Feigenbaum, E.A. (1977). ``The Art of Artificial Intelligence: Themes and Case Studies of Knowledge Engineering.'' \textit{Proceedings of the 5th IJCAI}, pp. 1014--1029.
+\bibitem{1994_feigenbaum:feigenbaum1996} Feigenbaum, E.A. (1996). ``How the 'What' Becomes the 'How'.'' \textit{Communications of the ACM}, 39(1), pp. 97--102.
+\bibitem{1994_feigenbaum:shortliffe1976} Shortliffe, E.H. (1976). \textit{Computer-Based Medical Consultations: MYCIN}. Elsevier.
+\bibitem{1994_feigenbaum:jackson1998} Jackson, P. (1998). \textit{Introduction to Expert Systems} (3rd ed.). Addison-Wesley.
+\bibitem{1994_feigenbaum:buchanan2005} Buchanan, B.G. (2005). ``A (Very) Brief History of Artificial Intelligence.'' \textit{AI Magazine}, 26(4), pp. 53--60.
+\bibitem{1994_feigenbaum:duda1976} Duda, R.O., Hart, P.E. \& Nilsson, N.J. (1976). ``Subjective Bayesian Methods for Rule-Based Inference Systems.'' \textit{Proceedings of the AFIPS National Computer Conference}, pp. 1073--1082.
+\end{thebibliography}
+

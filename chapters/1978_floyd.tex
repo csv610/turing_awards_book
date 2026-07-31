@@ -96,6 +96,12 @@ In the world of AWS or Azure, a "bug" in the core coordination logic can bring d
 The Rust programming language is perhaps the ultimate implementation of Floyd's intuition. The "Borrow Checker" is a mathematical proof that runs every time one compiles. It proves that one will never have a "Use-After-Free" bug. Rust doesn't "test" for memory safety; it \textit{verifies} it.
 
 
+\section{What Floyd Got Wrong}
+
+\textbf{Program verification was too labor-intensive.} Floyd's method of inductive assertions was theoretically sound but practically too labor-intensive for large programs. Writing and proving assertions for every loop in a 100,000-line program was infeasible. The method worked for small, critical algorithms but not for the kind of large-scale software development that dominates the industry.
+
+\textbf{The semantic gap remained.} Floyd's method could verify programs against specifications, but it could not help with the specification itself. If the specification was wrong---if it did not capture what the programmer actually intended---the proof was meaningless. The ``semantic gap'' between what the programmer meant and what the specification said was never closed.
+
 \section{Turing Award Lecture: ``The Paradigms of Programming''}
 
 Floyd introduced the concept of programming paradigms, drawing on Thomas Kuhn's notion of scientific paradigms. He argued that different paradigms (ways of thinking about programming problems) are more fundamental than knowledge of specific language syntax. He compared the structured programming paradigm with other approaches, demonstrating how the choice of paradigm profoundly affects programming success. He advocated teaching multiple paradigms and embedding them in programming languages to expand programmers' problem-solving capabilities.
@@ -120,38 +126,7 @@ Floyd's method of assertions for program verification was theoretically correct 
 \subsection{Try This: Invariants for a Loop}
 Write a loop that computes the maximum of an array: \texttt{max\_val = arr[0]; for x in arr[1:]: if x > max\_val: max\_val = x}. State the loop invariant. Prove that the invariant is maintained by the loop body. Prove that the invariant plus the loop exit condition implies the postcondition. This is Floyd's method in action.
 
-\paragraph{What Floyd Got Wrong.}
 
-\textbf{Program verification was too labor-intensive.} Floyd's method of inductive assertions was theoretically sound but practically too labor-intensive for large programs. Writing and proving assertions for every loop in a 100,000-line program was infeasible. The method worked for small, critical algorithms but not for the kind of large-scale software development that dominates the industry.
-
-\textbf{The semantic gap remained.} Floyd's method could verify programs against specifications, but it could not help with the specification itself. If the specification was wrong---if it did not capture what the programmer actually intended---the proof was meaningless. The ``semantic gap'' between what the programmer meant and what the specification said was never closed.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{floyd1967}
-Floyd, R.\ W.\ (1967). Assigning meanings to programs. In \textit{Proceedings of the Symposium on Applied Mathematics}, Vol.\ 19, 19--32.
-
-\bibitem{floyd1978}
-Floyd, R.\ W.\ (1978). The paradigms of programming. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{warshall1962}
-Warshall, S.\ (1962). A theorem on Boolean matrices. \textit{Journal of the ACM}, 9(1), 11--12.
-
-\bibitem{aho2006}
-Aho, A.\ V., Lam, M.\ S., Sethi, R., \& Ullman, J.\ D.\ (2006). \textit{Compilers: Principles, Techniques, and Tools} (2nd ed.). Pearson.
-
-\bibitem{gries1981}
-Gries, D.\ (1981). \textit{The Science of Programming}. Springer-Verlag.
-
-\bibitem{harel2000}
-Harel, D.\ (2000). \textit{Algorithmics: The Spirit of Computing} (2nd ed.). Addison-Wesley.
-
-\bibitem{clarke1999}
-Clarke, E.\ M., Grumberg, O., \& Peled, D.\ A.\ (1999). \textit{Model Checking}. MIT Press.
-
-\end{thebibliography}
 
 \index{Floyd-Warshall}
 \index{program verification}
@@ -160,3 +135,29 @@ Clarke, E.\ M., Grumberg, O., \& Peled, D.\ A.\ (1999). \textit{Model Checking}.
 \section{Open Questions}
 
 Floyd's assertion method is theoretically complete but practically expensive---the open problem is automating verification at scale. SMT solvers (Z3, CVC5) and separation logic (Infer, VeriFast) represent the current frontier, bringing Floyd's proof-based approach to industrially relevant code. An undergraduate could write Floyd's all-pairs shortest path algorithm, then attach loop invariants and use Z3 to verify partial correctness---learning why automated theorem proving remains both powerful and brittle.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1978_floyd:floyd1967}
+Floyd, R.\ W.\ (1967). Assigning meanings to programs. In \textit{Proceedings of the Symposium on Applied Mathematics}, Vol.\ 19, 19--32.
+
+\bibitem{1978_floyd:floyd1978}
+Floyd, R.\ W.\ (1978). The paradigms of programming. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1978_floyd:warshall1962}
+Warshall, S.\ (1962). A theorem on Boolean matrices. \textit{Journal of the ACM}, 9(1), 11--12.
+
+\bibitem{1978_floyd:aho2006}
+Aho, A.\ V., Lam, M.\ S., Sethi, R., \& Ullman, J.\ D.\ (2006). \textit{Compilers: Principles, Techniques, and Tools} (2nd ed.). Pearson.
+
+\bibitem{1978_floyd:gries1981}
+Gries, D.\ (1981). \textit{The Science of Programming}. Springer-Verlag.
+
+\bibitem{1978_floyd:harel2000}
+Harel, D.\ (2000). \textit{Algorithmics: The Spirit of Computing} (2nd ed.). Addison-Wesley.
+
+\bibitem{1978_floyd:clarke1999}
+Clarke, E.\ M., Grumberg, O., \& Peled, D.\ A.\ (1999). \textit{Model Checking}. MIT Press.
+
+\end{thebibliography}

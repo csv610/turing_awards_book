@@ -113,38 +113,11 @@ Flash memory (like in your USB drive or SSD) is physically unreliable; it "leaks
 In Quantum Computing, the "qubit" is incredibly fragile. Any noise from the environment causes a "bit-flip" or a "phase-flip." The entire field of \textbf{Quantum Error Correction} is an attempt to apply Hamming's intuition to quantum states, creating "logical qubits" out of many "physical qubits" to ensure the calculation remains stable.
 
 
-\paragraph{What Hamming Got Wrong.}
+\section{What Hamming Got Wrong}
 
 \textbf{Single-error correction is a limited guarantee.} Hamming codes can correct exactly one bit error per block or detect two errors, but they cannot handle multiple errors in the same block. In practice, burst errors (common in communication channels and storage media) often corrupt multiple adjacent bits, requiring more powerful codes like Reed-Solomon or LDPC that Hamming's framework alone cannot provide.
 
 \textbf{The ``quality'' obsession was vague.} Hamming's famous essay ``The Art of Doing Science and Engineering'' emphasized ``doing first-rate work'' as a life goal, but offered little concrete guidance on how to achieve it. His insistence on quality over mere correctness, while inspiring, remained more philosophical than methodological---it did not translate into reproducible practices for software engineering or research management.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{hamming1950}
-Hamming, R.\ W.\ (1950). Error detecting and error correcting codes. \textit{Bell System Technical Journal}, 29(2), 147--160.
-
-\bibitem{hamming1998}
-Hamming, R.\ W.\ (1998). One man's view of computer science. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{hamming1997}
-Hamming, R.\ W.\ (1997). \textit{The Art of Doing Science and Engineering: Learning to Learn}. CRC Press.
-
-\bibitem{gallager1968}
-Gallager, R.\ G.\ (1968). \textit{Information Theory and Reliable Communication}. Wiley.
-
-\bibitem{lin2004}
-Lin, S., \& Costello, D.\ J.\ (2004). \textit{Error Control Coding} (2nd ed.). Pearson Prentice Hall.
-
-\bibitem{mackay2003}
-MacKay, D.\ J.\ C.\ (2003). \textit{Information Theory, Inference, and Learning Algorithms}. Cambridge University Press.
-
-\bibitem{berlekamp1984}
-Berlekamp, E.\ R., Conway, J.\ H., \& Guy, R.\ K.\ (1984). \textit{Winning Ways for Your Mathematical Plays}, Vol.\ 2. Academic Press.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``One Man's View of Computer Science''}
 
@@ -179,3 +152,30 @@ Implement a simple parity check: write a function that adds a parity bit to a by
 \section{Open Questions}
 
 Error correction remains an active frontier, especially in the quantum domain where qubit decoherence demands entirely new families of codes. Quantum error correction---building a logical qubit from many noisy physical qubits using surface codes and LDPC variants---is arguably the hardest engineering problem standing between today's noisy intermediate-scale quantum devices and a practical quantum computer. An undergraduate could contribute by implementing a classical (7,4) Hamming encoder and decoder in Python, then extending it to simulate burst-error correction with interleaving---the same technique used in satellite communication.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1968_hamming:hamming1950}
+Hamming, R.\ W.\ (1950). Error detecting and error correcting codes. \textit{Bell System Technical Journal}, 29(2), 147--160.
+
+\bibitem{1968_hamming:hamming1998}
+Hamming, R.\ W.\ (1998). One man's view of computer science. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1968_hamming:hamming1997}
+Hamming, R.\ W.\ (1997). \textit{The Art of Doing Science and Engineering: Learning to Learn}. CRC Press.
+
+\bibitem{1968_hamming:gallager1968}
+Gallager, R.\ G.\ (1968). \textit{Information Theory and Reliable Communication}. Wiley.
+
+\bibitem{1968_hamming:lin2004}
+Lin, S., \& Costello, D.\ J.\ (2004). \textit{Error Control Coding} (2nd ed.). Pearson Prentice Hall.
+
+\bibitem{1968_hamming:mackay2003}
+MacKay, D.\ J.\ C.\ (2003). \textit{Information Theory, Inference, and Learning Algorithms}. Cambridge University Press.
+
+\bibitem{1968_hamming:berlekamp1984}
+Berlekamp, E.\ R., Conway, J.\ H., \& Guy, R.\ K.\ (1984). \textit{Winning Ways for Your Mathematical Plays}, Vol.\ 2. Academic Press.
+
+\end{thebibliography}
+

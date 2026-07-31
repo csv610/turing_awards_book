@@ -103,6 +103,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2019_catmull]{2019\_catmull}} --- Catmull's Pixar graphics descends from Sutherland's Sketchpad
     \item \textbf{\hyperref[chap:2019_hanrahan]{2019\_hanrahan}} --- Hanrahan's RenderMan extends Sutherland's graphics revolution
 \end{itemize}
+\section{What Sutherland Got Wrong}
+
+\textbf{VR did not become mainstream---yet.} Sutherland's 1968 ``Sword of Damocles'' was the first head-mounted display connected to a computer. He predicted that VR would transform education, design, and communication. Fifty years later, VR remains niche---expensive, uncomfortable, and limited by motion sickness and low resolution. Sutherland's vision was correct in direction but wrong in timeline by decades.
+
+\textbf{The hardware was not ready.} Sutherland's insight that ``the computer is fast enough for VR'' was premature. The displays, processors, and tracking systems of the 1970s and 1980s were orders of magnitude too slow. It took until the 2010s (Oculus Rift) for consumer VR to become feasible, and even then the experience was limited by the fundamental physics of display resolution, field of view, and latency.
+
+\textbf{Sketchpad's direct manipulation was ahead of its time.} Sutherland's Sketchpad (1963) introduced direct manipulation of graphical objects---clicking, dragging, resizing. But the mouse was not commercially available until 1981 (Apple Lisa), and graphical user interfaces did not become mainstream until the Macintosh (1984). The gap between Sketchpad's vision and the hardware to support it was twenty years.
+
 \section{Turing Award Lecture: ``Micropipelines''}
 
 Sutherland introduced the concept of micropipelines as a simple, general-purpose technology for building asynchronous digital systems. He argued that the clock signal in synchronous designs is unnecessary overhead and that asynchronous approaches can be more efficient and elegant. He described the handshaking protocols that enable micropipelines to operate without global timing. He demonstrated applications ranging from signal processing to general computation.
@@ -128,24 +136,7 @@ Sutherland's core insights---interactive visual computing, constraint-based desi
 \subsection{Try This: Sketchpad in Code}
 Build a minimal constraint-based drawing system in Python using \texttt{tkinter}. Implement: (1) a circle object with center and radius, (2) a constraint that fixes the radius, (3) a constraint that fixes the distance between two circles. Allow the user to drag a circle and watch the constrained circle follow. This is Sketchpad's core idea in miniature.
 
-\paragraph{What Sutherland Got Wrong.}
 
-\textbf{VR did not become mainstream---yet.} Sutherland's 1968 ``Sword of Damocles'' was the first head-mounted display connected to a computer. He predicted that VR would transform education, design, and communication. Fifty years later, VR remains niche---expensive, uncomfortable, and limited by motion sickness and low resolution. Sutherland's vision was correct in direction but wrong in timeline by decades.
-
-\textbf{The hardware was not ready.} Sutherland's insight that ``the computer is fast enough for VR'' was premature. The displays, processors, and tracking systems of the 1970s and 1980s were orders of magnitude too slow. It took until the 2010s (Oculus Rift) for consumer VR to become feasible, and even then the experience was limited by the fundamental physics of display resolution, field of view, and latency.
-
-\textbf{Sketchpad's direct manipulation was ahead of its time.} Sutherland's Sketchpad (1963) introduced direct manipulation of graphical objects---clicking, dragging, resizing. But the mouse was not commercially available until 1981 (Apple Lisa), and graphical user interfaces did not become mainstream until the Macintosh (1984). The gap between Sketchpad's vision and the hardware to support it was twenty years.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{sutherland1963} Sutherland, I.E. (1963). \textit{Sketchpad: A Man-Machine Graphical Communication System}. PhD Dissertation, MIT.
-\bibitem{sutherland1968} Sutherland, I.E. (1968). ``A Head-Mounted Three Dimensional Display.'' \textit{Proceedings of the Fall Joint Computer Conference}, AFIPS, pp. 757--764.
-\bibitem{sutherland1965} Sutherland, I.E. (1965). ``The Ultimate Display.'' \textit{Proceedings of the IFIP Congress}, pp. 506--508.
-\bibitem{sutherland1988} Sutherland, I.E. (1988). ``Micropipelines.'' \textit{Communications of the ACM}, 32(6), pp. 720--738.
-\bibitem{foley1990} Foley, J.D., van Dam, A., Feiner, S.K. \& Hughes, J.F. (1990). \textit{Computer Graphics: Principles and Practice} (2nd ed.). Addison-Wesley.
-\bibitem{catmull2000} Catmull, E. (2000). ``The RenderMan Standard.'' \textit{Journal of Graphics Tools}, 5(2), pp. 7--16.
-\bibitem{buxton2009} Buxton, B. (2009). ``The Long Nose of Innovation.'' \textit{BusinessWeek}, February 2009.
-\end{thebibliography}
 
 \index{Sketchpad}
 \index{head-mounted display}
@@ -154,3 +145,13 @@ Build a minimal constraint-based drawing system in Python using \texttt{tkinter}
 \section{Open Questions}
 
 Critical open questions remain in making VR comfortable for sustained use---solving the vergence-accommodation conflict, reducing motion-to-photon latency below 5 milliseconds, and delivering photo-realistic graphics at retina resolution in a lightweight form factor. The research frontier includes \textbf{neural rendering} (radiance fields, 3D Gaussian splatting), \textbf{eye-tracked foveated rendering}, and \textbf{haptic feedback} systems that simulate touch and texture. An undergraduate could contribute by implementing a simplified version of Sutherland's Sketchpad constraint solver in a browser using Canvas or WebGL, then extending it with a modern variational constraint solver to support parametric dimensions---giving today's students the hands-on experience of designing by constraint that Sutherland envisioned sixty years ago.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1988_sutherland:sutherland1963} Sutherland, I.E. (1963). \textit{Sketchpad: A Man-Machine Graphical Communication System}. PhD Dissertation, MIT.
+\bibitem{1988_sutherland:sutherland1968} Sutherland, I.E. (1968). ``A Head-Mounted Three Dimensional Display.'' \textit{Proceedings of the Fall Joint Computer Conference}, AFIPS, pp. 757--764.
+\bibitem{1988_sutherland:sutherland1965} Sutherland, I.E. (1965). ``The Ultimate Display.'' \textit{Proceedings of the IFIP Congress}, pp. 506--508.
+\bibitem{1988_sutherland:sutherland1988} Sutherland, I.E. (1988). ``Micropipelines.'' \textit{Communications of the ACM}, 32(6), pp. 720--738.
+\bibitem{1988_sutherland:foley1990} Foley, J.D., van Dam, A., Feiner, S.K. \& Hughes, J.F. (1990). \textit{Computer Graphics: Principles and Practice} (2nd ed.). Addison-Wesley.
+\bibitem{1988_sutherland:catmull2000} Catmull, E. (2000). ``The RenderMan Standard.'' \textit{Journal of Graphics Tools}, 5(2), pp. 7--16.
+\bibitem{1988_sutherland:buxton2009} Buxton, B. (2009). ``The Long Nose of Innovation.'' \textit{BusinessWeek}, February 2009.
+\end{thebibliography}

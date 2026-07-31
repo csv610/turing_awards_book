@@ -100,6 +100,12 @@ Modern security relies on the gap between \textit{finding} a solution (which is 
 For example, finding the prime factors of a huge number is an NP problem—a nondeterministic machine could "guess" the factors instantly. But checking if the factors are correct is a P problem (just multiply them). Our bank accounts are safe because one lives in a deterministic world where "guessing" takes a billion years.
 
 
+\section{What Rabin and Scott Got Wrong}
+
+\textbf{Finite automata were too limited for practical use.} Rabin and Scott's theory of finite automata was mathematically beautiful but practically limited. Real-world systems need memory, state, and context-free grammars that finite automata cannot express. The theory was a starting point, not an endpoint, and the gap between theory and practice was large.
+
+\textbf{Non-determinism was theoretically powerful but practically irrelevant.} Rabin and Scott showed that non-deterministic automata have the same expressive power as deterministic ones. But this equivalence is theoretical---in practice, the deterministic version is always faster. The theory of non-determinism was important for understanding computation but did not lead to practical algorithms.
+
 \section{Turing Award Lecture: ``Complexity of Computations'' / ``Logic and Programming Languages''}
 
 Rabin surveyed the emerging field of computational complexity, presenting a bird's-eye view of its central problems and methodologies. He discussed the classification of problems by their inherent difficulty, covering polynomial-time, NP-complete, and other complexity classes. Scott explored the connections between mathematical logic and the theory of programming languages, arguing that logic provides essential tools for understanding what machines compute and how well they simulate processes. He discussed the semantics of programming languages, emphasizing that understanding the precise meaning of programs requires explaining both the objects of computation and their transformations.
@@ -129,38 +135,7 @@ Rabin and Scott's work on nondeterministic finite automata is mathematically air
 \subsection{Try This: NFA to DFA Conversion}
 Implement the subset construction algorithm that converts an NFA to a DFA. Given an NFA defined as a dictionary of states and transitions (including $\epsilon$-moves), compute the DFA states (subsets of NFA states) and transitions. Test it on a simple NFA that accepts strings ending in ``ab''. Verify that your DFA accepts the same language.
 
-\paragraph{What Rabin and Scott Got Wrong.}
 
-\textbf{Finite automata were too limited for practical use.} Rabin and Scott's theory of finite automata was mathematically beautiful but practically limited. Real-world systems need memory, state, and context-free grammars that finite automata cannot express. The theory was a starting point, not an endpoint, and the gap between theory and practice was large.
-
-\textbf{Non-determinism was theoretically powerful but practically irrelevant.} Rabin and Scott showed that non-deterministic automata have the same expressive power as deterministic ones. But this equivalence is theoretical---in practice, the deterministic version is always faster. The theory of non-determinism was important for understanding computation but did not lead to practical algorithms.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{rabin1959}
-Rabin, M.\ O., \& Scott, D.\ (1959). Finite automata and their decision problems. \textit{IBM Journal of Research and Development}, 3(2), 114--125.
-
-\bibitem{rabin1976}
-Rabin, M.\ O.\ (1976). Complexity of computations. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{hopcroft2001}
-Hopcroft, J.\ E., Motwani, R., \& Ullman, J.\ D.\ (2001). \textit{Introduction to Automata Theory, Languages, and Computation} (2nd ed.). Addison-Wesley.
-
-\bibitem{sipser2012}
-Sipser, M.\ (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
-
-\bibitem{lewis1998}
-Lewis, H.\ R., \& Papadimitriou, C.\ H.\ (1998). \textit{Elements of the Theory of Computation} (2nd ed.). Prentice-Hall.
-
-\bibitem{kozen1997}
-Kozen, D.\ C.\ (1997). \textit{Automata and Computability}. Springer.
-
-\bibitem{scott1993}
-Scott, D.\ (1993). Logic and programming languages. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\end{thebibliography}
 
 \index{finite automaton}
 \index{non-determinism}
@@ -169,3 +144,29 @@ Scott, D.\ (1993). Logic and programming languages. In \textit{ACM Turing Award 
 \section{Open Questions}
 
 The P vs NP problem---whether nondeterminism truly adds computational power---remains the most famous open question in computer science, untouched despite decades of attack. The research frontier includes circuit complexity, interactive proofs (where nondeterminism is extended with interaction), and fine-grained complexity theory that sharpens the polynomial-time boundary. An undergraduate could implement the subset construction to convert an NFA to a DFA, then measure the exponential blowup for a family of regex patterns---seeing the P vs NP gap in miniature.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1976_rabin_scott:rabin1959}
+Rabin, M.\ O., \& Scott, D.\ (1959). Finite automata and their decision problems. \textit{IBM Journal of Research and Development}, 3(2), 114--125.
+
+\bibitem{1976_rabin_scott:rabin1976}
+Rabin, M.\ O.\ (1976). Complexity of computations. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1976_rabin_scott:hopcroft2001}
+Hopcroft, J.\ E., Motwani, R., \& Ullman, J.\ D.\ (2001). \textit{Introduction to Automata Theory, Languages, and Computation} (2nd ed.). Addison-Wesley.
+
+\bibitem{1976_rabin_scott:sipser2012}
+Sipser, M.\ (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
+
+\bibitem{1976_rabin_scott:lewis1998}
+Lewis, H.\ R., \& Papadimitriou, C.\ H.\ (1998). \textit{Elements of the Theory of Computation} (2nd ed.). Prentice-Hall.
+
+\bibitem{1976_rabin_scott:kozen1997}
+Kozen, D.\ C.\ (1997). \textit{Automata and Computability}. Springer.
+
+\bibitem{1976_rabin_scott:scott1993}
+Scott, D.\ (1993). Logic and programming languages. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\end{thebibliography}

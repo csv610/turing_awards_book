@@ -78,30 +78,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2018_bengio]{2018\_bengio}} --- Bengio's work on generative models complements LeCun's discriminative models
 \end{itemize}
 
-\paragraph{What LeCun Got Wrong.}
+\section{What LeCun Got Wrong}
 
 \textbf{CNNs required massive labeled datasets.} LeCun's convolutional networks achieved impressive results on MNIST and similar benchmarks, but their reliance on supervised learning with millions of labeled examples made them impractical for many real-world applications. The assumption that large labeled datasets would always be available proved wrong---in medical imaging, satellite imagery, and other domains, labeled data is scarce and expensive. Self-supervised and few-shot learning methods emerged partly to address this limitation.
 
 \textbf{Unsupervised learning remained unsolved.} LeCun advocated strongly for unsupervised learning as the path to truly intelligent systems, arguing that the brain learns primarily from unlabeled sensory data. Despite decades of effort, unsupervised learning has not achieved the sample efficiency or representation quality of supervised learning at scale. The recent success of large language models suggests that self-supervised learning on text may be more tractable than unsupervised learning on visual data.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{lecun_1998}
-Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-Based Learning Applied to Document Recognition,'' \textit{Proceedings of the IEEE}, vol. 86, no. 11, pp. 2278--2324, 1998.
-
-\bibitem{lecun_turing}
-Y. LeCun, ``A Path Towards Autonomous Machine Intelligence,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
-
-\bibitem{lecun_2015}
-Y. LeCun, Y. Bengio, and G. Hinton, ``Deep Learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015.
-
-\bibitem{krizhevsky_2012}
-A. Krizhevsky, I. Sutskever, and G. E. Hinton, ``ImageNet Classification with Deep Convolutional Neural Networks,'' \textit{Advances in Neural Information Processing Systems}, vol. 25, 2012.
-
-\bibitem{goodfellow_deep}
-I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``A Path Towards Autonomous Machine Intelligence''}
 
@@ -128,12 +109,25 @@ Implement 2D convolution in Python using numpy (no \texttt{scipy.signal.convolve
 \index{deep learning}
 \index{image recognition}
 
-\paragraph{What LeCun Got Wrong.}
-
-\textbf{CNNs required massive labeled datasets.} LeCun's convolutional networks achieved impressive results on MNIST and similar benchmarks, but their reliance on supervised learning with millions of labeled examples made them impractical for many real-world applications. The assumption that large labeled datasets would always be available proved wrong---in medical imaging, satellite imagery, and other domains, labeled data is scarce and expensive. Self-supervised and few-shot learning methods emerged partly to address this limitation.
-
-\textbf{Unsupervised learning remained unsolved.} LeCun advocated strongly for unsupervised learning as the path to truly intelligent systems, arguing that the brain learns primarily from unlabeled sensory data. Despite decades of effort, unsupervised learning has not achieved the sample efficiency or representation quality of supervised learning at scale. The recent success of large language models suggests that self-supervised learning on text may be more tractable than unsupervised learning on visual data.
-
 \section{Open Questions}
 
 CNNs are not the final word in vision. They lack the global context that transformers provide, and their fixed receptive field limits reasoning about long-range spatial relationships. LeCun has proposed \textbf{hierarchical joint embedding predictive architecture (H-JEPA)} as a path toward more general visual understanding. Open problems include achieving human-level sample efficiency (humans learn to recognize objects from a few examples, not millions), handling occlusion and novel viewpoints robustly, and integrating vision with reasoning for tasks like visual question answering.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2018_lecun:lecun_1998}
+Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner, ``Gradient-Based Learning Applied to Document Recognition,'' \textit{Proceedings of the IEEE}, vol. 86, no. 11, pp. 2278--2324, 1998.
+
+\bibitem{2018_lecun:lecun_turing}
+Y. LeCun, ``A Path Towards Autonomous Machine Intelligence,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
+
+\bibitem{2018_lecun:lecun_2015}
+Y. LeCun, Y. Bengio, and G. Hinton, ``Deep Learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015.
+
+\bibitem{2018_lecun:krizhevsky_2012}
+A. Krizhevsky, I. Sutskever, and G. E. Hinton, ``ImageNet Classification with Deep Convolutional Neural Networks,'' \textit{Advances in Neural Information Processing Systems}, vol. 25, 2012.
+
+\bibitem{2018_lecun:goodfellow_deep}
+I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+\end{thebibliography}
+

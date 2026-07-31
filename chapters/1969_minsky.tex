@@ -109,6 +109,14 @@ The newest frontier in AI is "Mixture of Experts" (MoE) models. Instead of one g
 Even outside deep learning, Minsky's insight appears in ensemble methods like Random Forests and Boosting, where many weak predictors combine to produce a strong one. Each individual tree is "mindless" (it knows only a small part of the data), but together they form a powerful predictive system.
 
 
+\section{What Minsky Got Wrong}
+
+\textbf{The PERCEPTRON book killed neural networks.} Minsky and Papert's 1969 book \textit{Perceptrons} proved that single-layer neural networks could not solve the XOR problem. The book was technically correct, but its tone was dismissive of neural network research---Minsky and Papert seemed to imply that no neural network could ever learn non-linear functions. This was wrong (multi-layer networks can learn XOR), but the damage was done. Funding for neural network research dried up for a decade. The ``AI winter'' of the 1970s was partly caused by Minsky's own book.
+
+\textbf{The frame problem.} Minsky proposed ``frames'' as a knowledge representation scheme---structured collections of default assumptions about typical situations. The frame problem (how to efficiently update a knowledge base when an action occurs) proved much harder than Minsky anticipated and remains a central challenge in AI. Minsky's original frame proposal was never implemented at scale; the problem he identified turned out to be deeper than his solution.
+
+\textbf{The Society of Mind was never built.} Minsky's 1986 book \textit{The Society of Mind} proposed that intelligence arises from the interaction of many simple ``agents.'' This was a compelling philosophical framework but was never translated into a working system. The idea influenced multi-agent systems research but remained more metaphor than mechanism.
+
 \section{Turing Award Lecture: ``Form and Content in Computer Science''}
 
 Minsky warned that excessive preoccupation with formalism was impeding computer science's development. He distinguished between the form (mathematical notation and theory) and the content (actual computational ideas and mechanisms) of the discipline. He illustrated this distinction across three areas: theory of computation, programming languages, and education. He argued that confusing form with substance leads to shallow understanding and that the real insights in computing come from understanding the underlying ideas rather than mastering formalisms.
@@ -132,40 +140,7 @@ He famously resisted the idea that there was a "secret formula" for intelligence
 Minsky's critique of single-layer perceptrons was mathematically correct, but his pessimistic conclusions about neural networks---which contributed to the first AI Winter---have been decisively superseded by multi-layer architectures. Ironically, the "Society of Mind" idea---intelligence emerging from many simple agents---is now the dominant paradigm: transformer models use multi-head attention with many specialized sub-networks, and Mixture-of-Experts architectures route queries to specialized modules exactly as Minsky envisioned. For an undergraduate, Minsky's story is a cautionary tale about mistaking a technical limitation (single-layer networks cannot solve XOR) for a fundamental impossibility---a reminder that "impossible" often means "we have not found the right architecture yet."
 
 
-\paragraph{What Minsky Got Wrong.}
 
-\textbf{The PERCEPTRON book killed neural networks.} Minsky and Papert's 1969 book \textit{Perceptrons} proved that single-layer neural networks could not solve the XOR problem. The book was technically correct, but its tone was dismissive of neural network research---Minsky and Papert seemed to imply that no neural network could ever learn non-linear functions. This was wrong (multi-layer networks can learn XOR), but the damage was done. Funding for neural network research dried up for a decade. The ``AI winter'' of the 1970s was partly caused by Minsky's own book.
-
-\textbf{The frame problem.} Minsky proposed ``frames'' as a knowledge representation scheme---structured collections of default assumptions about typical situations. The frame problem (how to efficiently update a knowledge base when an action occurs) proved much harder than Minsky anticipated and remains a central challenge in AI. Minsky's original frame proposal was never implemented at scale; the problem he identified turned out to be deeper than his solution.
-
-\textbf{The Society of Mind was never built.} Minsky's 1986 book \textit{The Society of Mind} proposed that intelligence arises from the interaction of many simple ``agents.'' This was a compelling philosophical framework but was never translated into a working system. The idea influenced multi-agent systems research but remained more metaphor than mechanism.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{minsky1969}
-Minsky, M., \& Papert, S.\ A.\ (1969). \textit{Perceptrons: An Introduction to Computational Geometry}. MIT Press.
-
-\bibitem{minsky1986}
-Minsky, M.\ (1986). \textit{The Society of Mind}. Simon \& Schuster.
-
-\bibitem{minsky1974}
-Minsky, M.\ (1974). A framework for representing knowledge. MIT AI Laboratory Technical Report 306.
-
-\bibitem{minsky1988}
-Minsky, M.\ (1988). \textit{The Society of Mind} (2nd ed.). Simon \& Schuster.
-
-\bibitem{goodfellow2016}
-Goodfellow, I., Bengio, Y., \& Courville, A.\ (2016). \textit{Deep Learning}. MIT Press.
-
-\bibitem{russell2021}
-Russell, S., \& Norvig, P.\ (2021). \textit{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
-
-\bibitem{hinton1986}
-Hinton, G.\ E.\ (1986). Learning distributed representations of concepts. In \textit{Proceedings of the Eighth Annual Conference of the Cognitive Science Society}, 1--12.
-
-\end{thebibliography}
 
 \subsection{Try This: Neural Network from Scratch}
 Implement a single-layer perceptron in Python (no libraries). Train it on a linearly separable dataset (e.g., AND gate: inputs (0,0), (0,1), (1,0), (1,1); outputs 0, 0, 0, 1). Now try XOR---it should fail, as Minsky proved. Then add a hidden layer (making it a multi-layer perceptron) and train with backpropagation. Why does the hidden layer solve what the perceptron cannot?
@@ -178,3 +153,29 @@ Implement a single-layer perceptron in Python (no libraries). Train it on a line
 \section{Open Questions}
 
 Minsky's society-of-mind vision is more relevant than ever, but the open question of how to compose specialized modules into general intelligence remains unsolved. Current research frontiers---Mixture-of-Experts scaling, mechanistic interpretability, and agentic AI---all grapple with Minsky's original concern: how mindless agents coordinate to produce coherent behavior. An undergraduate could explore this by building a simple multi-agent system where each agent is a tiny neural network specialized for one subtask, then designing a gating mechanism to route inputs---a miniature MoE model.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1969_minsky:minsky1969}
+Minsky, M., \& Papert, S.\ A.\ (1969). \textit{Perceptrons: An Introduction to Computational Geometry}. MIT Press.
+
+\bibitem{1969_minsky:minsky1986}
+Minsky, M.\ (1986). \textit{The Society of Mind}. Simon \& Schuster.
+
+\bibitem{1969_minsky:minsky1974}
+Minsky, M.\ (1974). A framework for representing knowledge. MIT AI Laboratory Technical Report 306.
+
+\bibitem{1969_minsky:minsky1988}
+Minsky, M.\ (1988). \textit{The Society of Mind} (2nd ed.). Simon \& Schuster.
+
+\bibitem{1969_minsky:goodfellow2016}
+Goodfellow, I., Bengio, Y., \& Courville, A.\ (2016). \textit{Deep Learning}. MIT Press.
+
+\bibitem{1969_minsky:russell2021}
+Russell, S., \& Norvig, P.\ (2021). \textit{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
+
+\bibitem{1969_minsky:hinton1986}
+Hinton, G.\ E.\ (1986). Learning distributed representations of concepts. In \textit{Proceedings of the Eighth Annual Conference of the Cognitive Science Society}, 1--12.
+
+\end{thebibliography}

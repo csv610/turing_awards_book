@@ -85,22 +85,11 @@ The layered approach is evident in modern systems:
 
 Beyond speech, the blackboard architecture inspired modern AI systems that combine multiple knowledge sources: vision-language models, multimodal AI, and retrieval-augmented generation (RAG) all use the idea of fusing information from different specialized models.
 
-\paragraph{What Reddy Got Wrong.}
+\section{What Reddy Got Wrong}
 
 \textbf{Hearsay's blackboard was too domain-specific.} The blackboard architecture worked well for speech recognition in controlled environments, but the explicit knowledge sources and hand-crafted acoustic models could not generalize to noisy, real-world conditions. End-to-end neural speech recognition eventually surpassed Hearsay by learning directly from raw audio, bypassing the careful decomposition into acoustic, lexical, and semantic levels that Reddy championed.
 
 \textbf{General intelligence remained elusive.} Reddy's work demonstrated impressive results in speech understanding within limited domains, but the gap between domain-specific speech recognition and general language understanding proved far wider than anticipated. The vision of computers understanding human language in all its complexity---idioms, metaphor, ambiguity---remained out of reach for decades, only beginning to be addressed by large language models.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{reddy1973} Reddy, D.R. et al. (1973). ``The Hearsay Speech Understanding System: Integrating Knowledge to Resolve Uncertainty.'' \textit{ACM Computing Surveys}, 5(2), pp. 61--105.
-\bibitem{reddy1994} Reddy, D.R. (1994). ``To Dream the Possible Dream.'' \textit{Communications of the ACM}, 37(5), pp. 117--124.
-\bibitem{lowerre1976} Lowerre, B. (1976). \textit{The Harpy Speech Recognition System}. PhD Dissertation, Carnegie Mellon University.
-\bibitem{jurafsky2023} Jurafsky, D. \& Martin, J.H. (2023). \textit{Speech and Language Processing} (3rd ed. draft). Prentice Hall.
-\bibitem{jelinek1998} Jelinek, F. (1998). \textit{Statistical Methods for Speech Recognition}. MIT Press.
-\bibitem{baker1975} Baker, J.K. (1975). ``The DRAGON System---An Overview.'' \textit{Proceedings of the IEEE ICASSP}, pp. 249--252.
-\bibitem{lee2021} Lee, A. et al. (2021). ``Whisper: A General-Purpose Speech Recognition Model.'' \textit{OpenAI Technical Report}.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``To Dream the Possible Dream''}
 
@@ -130,3 +119,14 @@ Implement a simple natural language understanding system. Parse sentences like `
 \section{Open Questions}
 
 Robust speech recognition in noisy environments, with diverse accents, and for languages with limited training data remains challenging. The blackboard model's explicit knowledge representation has been largely replaced by end-to-end neural models, but these lack the interpretability and modularity of Reddy's approach. Open problems include building speech systems that generalize to new domains without retraining, integrating speech recognition with deeper language understanding (not just transcription), and developing inclusive systems that work equally well for all speakers regardless of accent, dialect, or speech impairment.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1994_reddy:reddy1973} Reddy, D.R. et al. (1973). ``The Hearsay Speech Understanding System: Integrating Knowledge to Resolve Uncertainty.'' \textit{ACM Computing Surveys}, 5(2), pp. 61--105.
+\bibitem{1994_reddy:reddy1994} Reddy, D.R. (1994). ``To Dream the Possible Dream.'' \textit{Communications of the ACM}, 37(5), pp. 117--124.
+\bibitem{1994_reddy:lowerre1976} Lowerre, B. (1976). \textit{The Harpy Speech Recognition System}. PhD Dissertation, Carnegie Mellon University.
+\bibitem{1994_reddy:jurafsky2023} Jurafsky, D. \& Martin, J.H. (2023). \textit{Speech and Language Processing} (3rd ed. draft). Prentice Hall.
+\bibitem{1994_reddy:jelinek1998} Jelinek, F. (1998). \textit{Statistical Methods for Speech Recognition}. MIT Press.
+\bibitem{1994_reddy:baker1975} Baker, J.K. (1975). ``The DRAGON System---An Overview.'' \textit{Proceedings of the IEEE ICASSP}, pp. 249--252.
+\bibitem{1994_reddy:lee2021} Lee, A. et al. (2021). ``Whisper: A General-Purpose Speech Recognition Model.'' \textit{OpenAI Technical Report}.
+\end{thebibliography}
+

@@ -71,7 +71,7 @@ The intuition: The programmer should not be responsible for "cleaning up" memory
 
 \section{How It Works}
 
-\subsection{The $\lambda$-Calculus Connection}
+\subsection{\texorpdfstring{The $\lambda$-Calculus Connection}{The Lambda-Calculus Connection}}
 
 Lisp is essentially a practical implementation of the $\lambda$-calculus, a system developed by Alonzo Church. The core idea is the \textit{anonymous function} ($\lambda$-function).
 
@@ -122,6 +122,14 @@ If one has ever wondered why one does not have to manually delete objects in Jav
 The shift toward "declarative" UI frameworks (like React) is a return to the McCarthy intuition. In React, one does not tell the browser to "remove the button and add a text field"; one describes the \textit{state} of the UI, and the framework "evaluates" that state to update the screen.
 
 
+\section{What McCarthy Got Wrong}
+
+\textbf{Lisp was too slow for production use.} McCarthy's Lisp was elegant and powerful, but its dynamic typing and garbage collection made it orders of magnitude slower than Fortran for numerical computation. This limited Lisp's adoption to AI research and prevented it from becoming a general-purpose language for decades.
+
+\textbf{The ``frame problem'' was harder than McCarthy anticipated.} McCarthy's 1969 paper ``Programs with Common Sense'' proposed a solution to the frame problem (how to represent what does \textit{not} change when an action occurs). The problem turned out to be much harder than McCarthy's proposal addressed, and it remains a central challenge in AI.
+
+\textbf{Symbolic AI dominated too long.} McCarthy's vision of AI as symbolic reasoning---manipulating logical formulas and knowledge bases---dominated the field for thirty years and delayed the development of statistical and neural approaches. The ``AI winters'' of the 1970s and 1990s were partly caused by the limitations of the symbolic paradigm McCarthy championed.
+
 \section{Turing Award Lecture: ``Generality in Artificial Intelligence''}
 
 McCarthy explored why AI programs suffer from a lack of generality, noting that small program modifications often require complete rewrites starting with data structures. He discussed the challenge of representing common sense knowledge and reasoning about partial information. He proposed circumscription as a formal method for default reasoning. He admitted the problem of generality in AI was overambitious for a single lecture but argued it remained the central unsolved challenge for artificial intelligence.
@@ -148,40 +156,7 @@ McCarthy's insight that computation can be modeled as the evaluation of logical 
 \subsection{Try This: Implement a Lisp Interpreter}
 Write a minimal Lisp interpreter in Python that supports: atom, car, cdr, cons, eq, cond, and lambda expressions. Start with the 9 primitive functions McCarthy defined in his 1960 paper. Test it by evaluating \texttt{(car (cdr (quote (a b c))))} and \texttt{((lambda (x) (cons x (quote ()))) (quote a))}.
 
-\paragraph{What McCarthy Got Wrong.}
 
-\textbf{Lisp was too slow for production use.} McCarthy's Lisp was elegant and powerful, but its dynamic typing and garbage collection made it orders of magnitude slower than Fortran for numerical computation. This limited Lisp's adoption to AI research and prevented it from becoming a general-purpose language for decades.
-
-\textbf{The ``frame problem'' was harder than McCarthy anticipated.} McCarthy's 1969 paper ``Programs with Common Sense'' proposed a solution to the frame problem (how to represent what does \textit{not} change when an action occurs). The problem turned out to be much harder than McCarthy's proposal addressed, and it remains a central challenge in AI.
-
-\textbf{Symbolic AI dominated too long.} McCarthy's vision of AI as symbolic reasoning---manipulating logical formulas and knowledge bases---dominated the field for thirty years and delayed the development of statistical and neural approaches. The ``AI winters'' of the 1970s and 1990s were partly caused by the limitations of the symbolic paradigm McCarthy championed.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{mccarthy1960}
-McCarthy, J.\ (1960). Recursive functions of symbolic expressions and their computation by machine, Part I. \textit{Communications of the ACM}, 3(4), 184--195.
-
-\bibitem{mccarthy1987}
-McCarthy, J.\ (1987). Generality in artificial intelligence. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{mccarthy1969}
-McCarthy, J.\ (1969). Programs with common sense. In \textit{Proceedings of the Third International Joint Conference on Artificial Intelligence}, 409--418.
-
-\bibitem{abelson1985}
-Abelson, H., \& Sussman, G.\ J.\ (1985). \textit{Structure and Interpretation of Computer Programs}. MIT Press.
-
-\bibitem{steele1984}
-Steele, G.\ L.\ (1984). \textit{Common Lisp: The Language} (1st ed.). Digital Press.
-
-\bibitem{norvig2023}
-Norvig, P.\ (2023). \textit{Paradigms of Artificial Intelligence Programming}. Morgan Kaufmann.
-
-\bibitem{church1941}
-Church, A.\ (1941). \textit{The Calculi of Lambda-Conversion}. Princeton University Press.
-
-\end{thebibliography}
 
 \index{LISP}
 \index{time-sharing}
@@ -190,3 +165,29 @@ Church, A.\ (1941). \textit{The Calculi of Lambda-Conversion}. Princeton Univers
 \section{Open Questions}
 
 McCarthy's dream of a language for symbolic AI---manipulating logical expressions rather than numbers---remains tantalizingly incomplete. The integration of symbolic reasoning with neural networks (neurosymbolic AI) is an active frontier, aiming to combine the pattern-matching power of deep learning with the rigorous, interpretable logic of McCarthy's vision. An undergraduate could build a tiny Lisp interpreter in Python, implementing \texttt{eval}, garbage collection, and a simple macro system to see firsthand how code-as-data works.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1971_mccarthy:mccarthy1960}
+McCarthy, J.\ (1960). Recursive functions of symbolic expressions and their computation by machine, Part I. \textit{Communications of the ACM}, 3(4), 184--195.
+
+\bibitem{1971_mccarthy:mccarthy1987}
+McCarthy, J.\ (1987). Generality in artificial intelligence. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1971_mccarthy:mccarthy1969}
+McCarthy, J.\ (1969). Programs with common sense. In \textit{Proceedings of the Third International Joint Conference on Artificial Intelligence}, 409--418.
+
+\bibitem{1971_mccarthy:abelson1985}
+Abelson, H., \& Sussman, G.\ J.\ (1985). \textit{Structure and Interpretation of Computer Programs}. MIT Press.
+
+\bibitem{1971_mccarthy:steele1984}
+Steele, G.\ L.\ (1984). \textit{Common Lisp: The Language} (1st ed.). Digital Press.
+
+\bibitem{1971_mccarthy:norvig2023}
+Norvig, P.\ (2023). \textit{Paradigms of Artificial Intelligence Programming}. Morgan Kaufmann.
+
+\bibitem{1971_mccarthy:church1941}
+Church, A.\ (1941). \textit{The Calculi of Lambda-Conversion}. Princeton University Press.
+
+\end{thebibliography}

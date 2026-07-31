@@ -135,6 +135,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1997_engelbart]{1997\_engelbart}} --- Engelbart's hypertext pioneered the Web's linking model
     \item \textbf{\hyperref[chap:2004_cerf_kahn]{2004\_cerf\_kahn}} --- TCP/IP provides the transport layer for the Web
 \end{itemize}
+\section{What Berners-Lee Got Wrong}
+
+\textbf{The web was too open for its own good.} Berners-Lee's vision of an open, permissionless web was idealistic---and exploited. The web became a platform for misinformation, surveillance, and manipulation precisely because it lacked the access controls and identity verification that Berners-Lee deliberately excluded. The ``permissionless innovation'' that made the web powerful also made it dangerous.
+
+\textbf{URLs and links decayed.} Berners-Lee's web assumed that URLs would be stable---that a document at a given address would remain there indefinitely. In practice, links rot constantly. Studies show that 30-40\% of links become inactive within a few years. The ``permanent'' web turned out to be fragile.
+
+\textbf{HTML was too limited for applications.} Berners-Lee designed HTML for documents, not applications. The web's evolution into an application platform required JavaScript (created in 10 days), CSS, and countless workarounds (AJAX, WebGL, WebAssembly). The original design was not prepared for what it became.
+
 \section{Turing Award Lecture: ``The World Wide Web: A Personal View of the First 25 Years''}
 
 Berners-Lee described the invention of the World Wide Web at CERN, explaining how hypertext, URLs, and HTTP combined to create a universal information space. He reflected on the design principles—universality, decentralization, and openness—that made the Web successful. He discussed the unexpected social transformations the Web enabled and warned about threats to its openness from centralized platforms and government surveillance. He called for a renewed commitment to the Web's original democratic vision.
@@ -157,32 +165,7 @@ Berners-Lee described the invention of the World Wide Web at CERN, explaining ho
 \subsection{Try This: Build a Mini Web Server}
 Write a Python HTTP server using \texttt{http.server} that serves HTML pages with hyperlinks between them. Create 3 pages that link to each other. Use your browser to navigate between them. Now add a form that accepts user input and displays it on a results page. This is Berners-Lee's web in its most basic form.
 
-\paragraph{What Berners-Lee Got Wrong.}
 
-\textbf{The web was too open for its own good.} Berners-Lee's vision of an open, permissionless web was idealistic---and exploited. The web became a platform for misinformation, surveillance, and manipulation precisely because it lacked the access controls and identity verification that Berners-Lee deliberately excluded. The ``permissionless innovation'' that made the web powerful also made it dangerous.
-
-\textbf{URLs and links decayed.} Berners-Lee's web assumed that URLs would be stable---that a document at a given address would remain there indefinitely. In practice, links rot constantly. Studies show that 30-40\% of links become inactive within a few years. The ``permanent'' web turned out to be fragile.
-
-\textbf{HTML was too limited for applications.} Berners-Lee designed HTML for documents, not applications. The web's evolution into an application platform required JavaScript (created in 10 days), CSS, and countless workarounds (AJAX, WebGL, WebAssembly). The original design was not prepared for what it became.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{berners_lee_1989}
-T. Berners-Lee, ``Information Management: A Proposal,'' CERN, 1989. Available at \url{https://www.w3.org/History/1989/proposal.html}.
-
-\bibitem{berners_lee_turing}
-T. Berners-Lee, ``The World Wide Web: A Personal View of the First 25 Years,'' ACM Turing Award Lecture, 2016. Available at \url{https://amturing.acm.org/bydate/2016.cfm}.
-
-\bibitem{berners_lee_weaving}
-T. Berners-Lee with M. Fischetti, \textit{Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web}. Harper Business, 2000.
-
-\bibitem{fielding_arch}
-R. T. Fielding, ``Architectural Styles and the Design of Network-based Software Architectures,'' Doctoral dissertation, University of California, Irvine, 2000.
-
-\bibitem{webber_modern}
-J. Webber, S. Parastatidis, and R. Robinson, \textit{REST in Practice: Hypermedia and Systems Architecture}. O'Reilly, 2010.
-\end{thebibliography}
 
 \index{World Wide Web}
 \index{HTML}
@@ -201,3 +184,21 @@ The web's architecture, designed in 1989 for a few hundred physicists, now serve
 \textbf{The Semantic Web.} Berners-Lee's vision of a ``Semantic Web''---where data is structured and machine-readable---has progressed slowly. Technologies like JSON-LD and Schema.org provide structured data, but the dream of a web where computers can reason about the relationships between documents remains unrealized.
 
 \textbf{Web Accessibility.} The web is not equally accessible to all people. Assistive technologies, accessibility standards (WCAG), and inclusive design remain ongoing challenges. A web that works for everyone requires deliberate effort from creators and standard-setters.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2016_berners_lee:berners_lee_1989}
+T. Berners-Lee, ``Information Management: A Proposal,'' CERN, 1989. Available at \url{https://www.w3.org/History/1989/proposal.html}.
+
+\bibitem{2016_berners_lee:berners_lee_turing}
+T. Berners-Lee, ``The World Wide Web: A Personal View of the First 25 Years,'' ACM Turing Award Lecture, 2016. Available at \url{https://amturing.acm.org/bydate/2016.cfm}.
+
+\bibitem{2016_berners_lee:berners_lee_weaving}
+T. Berners-Lee with M. Fischetti, \textit{Weaving the Web: The Original Design and Ultimate Destiny of the World Wide Web}. Harper Business, 2000.
+
+\bibitem{2016_berners_lee:fielding_arch}
+R. T. Fielding, ``Architectural Styles and the Design of Network-based Software Architectures,'' Doctoral dissertation, University of California, Irvine, 2000.
+
+\bibitem{2016_berners_lee:webber_modern}
+J. Webber, S. Parastatidis, and R. Robinson, \textit{REST in Practice: Hypermedia and Systems Architecture}. O'Reilly, 2010.
+\end{thebibliography}

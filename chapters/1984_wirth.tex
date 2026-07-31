@@ -114,6 +114,14 @@ Many universities still use Python as a teaching language, not because it is the
 Wirth famously observed that "Software is getting slower more rapidly than hardware becomes faster." This---known as Wirth's Law---was his critique of bloat. He believed that languages and frameworks should be lean, and that adding layers of abstraction without thought inevitably degrades performance.
 
 
+\section{What Wirth Got Wrong}
+
+\textbf{Pascal's type system was too restrictive.} Pascal's strict typing (no type casts, no arbitrary pointer arithmetic) made it excellent for teaching but frustrating for systems programming. The language could not expressmany patterns that C could handle trivially---implementing an OS kernel, parsing binary data, interfacing with hardware. Wirth chose correctness over expressiveness, and the market chose expressiveness.
+
+\textbf{Modula-2 never achieved critical mass.} Wirth's successor to Pascal, Modula-2, introduced modules for separate compilation. But it arrived too late: C had already won the systems programming market, and C++ (1983) offered object-oriented features that Modula-2 lacked. Wirth's languages were technically superior but commercially invisible.
+
+\textbf{Oberon was too minimal.} Wirth's final language, Oberon (1987), stripped programming to its bare essentials. The entire language spec fit on a few pages. But ``essential'' is subjective---programmers wanted string libraries, GUI toolkits, and network protocols, not linguistic purity. Oberon was a beautiful experiment that demonstrated a principle (that less can be more) without changing practice.
+
 \section{Turing Award Lecture: ``From Programming Language Design to Computer Construction''}
 
 Wirth described his integrated approach to computer science, spanning language design (Euler, Algol-W, Pascal, Modula), compiler construction, and operating system development. He argued for simplicity and elegance in system design, emphasizing that one must distinguish early between what is essential and what is ephemeral. He demonstrated how small teams can build complete systems when they maintain control across all layers. He advocated for the integration of theory and practice through hands-on development.
@@ -139,40 +147,7 @@ Wirth's core thesis---that languages should guide programmers toward correctness
 \subsection{Try This: Compiler a Tiny Language}
 Define a grammar for arithmetic expressions (e.g., \texttt{Expr = Term (('+' | '-') Term)*; Term = Factor (('*' | '/') Factor)*; Factor = Number | '(' Expr ')'}. Write a recursive descent parser in Python that evaluates expressions. Test it on \texttt{2 + 3 * (4 - 1)}. This is Wirth's method in miniature.
 
-\paragraph{What Wirth Got Wrong.}
 
-\textbf{Pascal's type system was too restrictive.} Pascal's strict typing (no type casts, no arbitrary pointer arithmetic) made it excellent for teaching but frustrating for systems programming. The language could not expressmany patterns that C could handle trivially---implementing an OS kernel, parsing binary data, interfacing with hardware. Wirth chose correctness over expressiveness, and the market chose expressiveness.
-
-\textbf{Modula-2 never achieved critical mass.} Wirth's successor to Pascal, Modula-2, introduced modules for separate compilation. But it arrived too late: C had already won the systems programming market, and C++ (1983) offered object-oriented features that Modula-2 lacked. Wirth's languages were technically superior but commercially invisible.
-
-\textbf{Oberon was too minimal.} Wirth's final language, Oberon (1987), stripped programming to its bare essentials. The entire language spec fit on a few pages. But ``essential'' is subjective---programmers wanted string libraries, GUI toolkits, and network protocols, not linguistic purity. Oberon was a beautiful experiment that demonstrated a principle (that less can be more) without changing practice.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{wirth1984}
-Wirth, N.\ (1984). From programming language design to computer construction. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{wirth1971}
-Wirth, N.\ (1971). The programming language Pascal. \textit{Acta Informatica}, 1(1), 35--63.
-
-\bibitem{wirth1980}
-Wirth, N.\ (1980). \textit{Modula-2}. Stanford University Technical Report.
-
-\bibitem{wirth1992}
-Wirth, N.\ (1992). \textit{Project Oberon: The Design of an Operating System and Compiler}. Addison-Wesley.
-
-\bibitem{wirth1976}
-Wirth, N.\ (1976). \textit{Algorithms + Data Structures = Programs}. Prentice-Hall.
-
-\bibitem{sebesta2012}
-Sebesta, R.\ W.\ (2012). \textit{Concepts of Programming Languages} (10th ed.). Addison-Wesley.
-
-\bibitem{scott2009}
-Scott, M.\ L.\ (2009). \textit{Programming Language Pragmatics} (3rd ed.). Morgan Kaufmann.
-
-\end{thebibliography}
 
 \index{Pascal}
 \index{Modula}
@@ -182,3 +157,29 @@ Scott, M.\ L.\ (2009). \textit{Programming Language Pragmatics} (3rd ed.). Morga
 \section{Open Questions}
 
 A persistent question is whether a language can be simultaneously simple enough for teaching and powerful enough for production---as programming grows more complex, the gap between educational languages (like Scratch or early Python) and industrial languages (like Rust or Haskell) widens. The research frontier includes \textbf{gradual typing} (TypeScript, Pyre), \textbf{proof-carrying code}, and \textbf{domain-specific languages} that offer Wirth-like clarity for narrow domains like configuration (CUE, Dhall). An undergraduate could experiment with designing a small, Oberon-inspired language that targets WebAssembly, aiming to keep the feature count under 50 while still being expressive enough for real web applications---a direct test of Wirth's minimalism thesis in a modern context.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1984_wirth:wirth1984}
+Wirth, N.\ (1984). From programming language design to computer construction. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1984_wirth:wirth1971}
+Wirth, N.\ (1971). The programming language Pascal. \textit{Acta Informatica}, 1(1), 35--63.
+
+\bibitem{1984_wirth:wirth1980}
+Wirth, N.\ (1980). \textit{Modula-2}. Stanford University Technical Report.
+
+\bibitem{1984_wirth:wirth1992}
+Wirth, N.\ (1992). \textit{Project Oberon: The Design of an Operating System and Compiler}. Addison-Wesley.
+
+\bibitem{1984_wirth:wirth1976}
+Wirth, N.\ (1976). \textit{Algorithms + Data Structures = Programs}. Prentice-Hall.
+
+\bibitem{1984_wirth:sebesta2012}
+Sebesta, R.\ W.\ (2012). \textit{Concepts of Programming Languages} (10th ed.). Addison-Wesley.
+
+\bibitem{1984_wirth:scott2009}
+Scott, M.\ L.\ (2009). \textit{Programming Language Pragmatics} (3rd ed.). Morgan Kaufmann.
+
+\end{thebibliography}

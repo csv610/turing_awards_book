@@ -99,6 +99,14 @@ Brooks's work explains why the "10x developer" phenomenon exists but is often mi
 Brooks's framework is being tested by the shift to remote work. If communication overhead is already high in a co-located team, how does it change when everyone is on Zoom? The challenge of maintaining conceptual integrity across distributed teams is one of the central problems of modern software engineering.
 
 
+\section{What Brooks Got Wrong}
+
+\textbf{``No Silver Bullet'' was too pessimistic.} Brooks argued that no single technology would deliver an order-of-magnitude improvement in software productivity. He was right that no single technology did---but he underestimated the cumulative effect of many incremental improvements. Object-oriented programming, design patterns, test-driven development, continuous integration, open-source libraries, and cloud computing have collectively delivered more than an order-of-magnitude improvement in what a single developer can build. Brooks's pessimism was locally correct but globally wrong.
+
+\textbf{The ``essential'' vs.\ ``accidental'' distinction is fuzzy.} Brooks divided software complexity into ``essential'' (inherent in the problem) and ``accidental'' (inherent in the tools). But the boundary is not stable: what is essential today (managing memory) becomes accidental tomorrow (garbage collection). The distinction is useful for analysis but less useful for prediction.
+
+\textbf{The mythical man-month still applies.} Brooks's most famous insight---that adding people to a late software project makes it later---remains true, but the \textit{reason} has changed. In 1975, the problem was communication overhead. In 2025, the problem is the difficulty of decomposing modern systems into parallelizable tasks. The symptom is the same; the mechanism has shifted.
+
 \section{Turing Award Lecture: ``The Silver Bullet—Essence and Accident in Software Engineering''}
 
 Brooks revisited his famous 'No Silver Bullet' paper, arguing that software development remains fundamentally difficult due to the essential complexity of large systems. He distinguished between essential complexity inherent in the problem and accidental complexity imposed by tools and methods. He reviewed progress in software engineering while arguing that no single breakthrough will dramatically improve productivity. He called for continued incremental advances across multiple fronts.
@@ -121,24 +129,7 @@ His insights serve as a check on technological hubris. No matter how sophisticat
 Brooks's Law and the ``No Silver Bullet'' thesis have held up remarkably well over decades of industry practice. Agile methodologies, DevOps, and microservices represent sincere attempts to mitigate the communication overhead Brooks identified, but they have not repealed the fundamental economics --- adding people to a late project still makes it later, and no single technology has produced the order-of-magnitude productivity leap that Brooks famously doubted. \textbf{Conceptual integrity, his second major contribution, has become even more critical in the age of microservices}, where dozens of teams must maintain a coherent system design across service boundaries. For an undergraduate, Brooks is a humbling and essential corrective: software engineering is primarily a \textit{human} discipline, and the hardest problems are not about compilers or frameworks but about communication, cognition, and organizational design.
 
 
-\paragraph{What Brooks Got Wrong.}
 
-\textbf{``No Silver Bullet'' was too pessimistic.} Brooks argued that no single technology would deliver an order-of-magnitude improvement in software productivity. He was right that no single technology did---but he underestimated the cumulative effect of many incremental improvements. Object-oriented programming, design patterns, test-driven development, continuous integration, open-source libraries, and cloud computing have collectively delivered more than an order-of-magnitude improvement in what a single developer can build. Brooks's pessimism was locally correct but globally wrong.
-
-\textbf{The ``essential'' vs.\ ``accidental'' distinction is fuzzy.} Brooks divided software complexity into ``essential'' (inherent in the problem) and ``accidental'' (inherent in the tools). But the boundary is not stable: what is essential today (managing memory) becomes accidental tomorrow (garbage collection). The distinction is useful for analysis but less useful for prediction.
-
-\textbf{The mythical man-month still applies.} Brooks's most famous insight---that adding people to a late software project makes it later---remains true, but the \textit{reason} has changed. In 1975, the problem was communication overhead. In 2025, the problem is the difficulty of decomposing modern systems into parallelizable tasks. The symptom is the same; the mechanism has shifted.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{brooks1987} Brooks, F.P. (1987). ``No Silver Bullet: Essence and Accident in Software Engineering.'' \textit{Proceedings of the IFIP Congress}, pp. 1069--1086.
-\bibitem{brooks1996} Brooks, F.P. (1996). ``The Silver Bullet: Essence and Accident in Software Engineering.'' \textit{Communications of the ACM}, 39(4), pp. 21--24.
-\bibitem{brooks1975} Brooks, F.P. (1975). \textit{The Mythical Man-Month: Essays on Software Engineering}. Addison-Wesley.
-\bibitem{mcconnell2004} McConnell, S. (2004). \textit{Code Complete} (2nd ed.). Microsoft Press.
-\bibitem{demarco2001} DeMarco, T. \& Lister, T. (2001). \textit{Peopleware: Productive Projects and Teams} (2nd ed.). Dorset House.
-\bibitem{conway1968} Conway, M.E. (1968). ``How Do Committees Invent?'' \textit{Datamation}, 14(5), pp. 28--31.
-\bibitem{jones1995} Jones, C. (1995). ``The Chaos Report.'' \textit{The Standish Group International}.
-\end{thebibliography}
 
 \subsection{Try This: The Mythical Man-Month Simulation}
 Model Brooks's ``mythical man-month'' effect. Simulate a software project with $N$ developers. Each developer can complete 1 task/day, but communication overhead grows as $N(N-1)/2$ pairs. Plot total productivity vs.\ team size. At what team size does adding more people decrease total productivity? This is the quantitative version of Brooks's Law.
@@ -150,3 +141,13 @@ Model Brooks's ``mythical man-month'' effect. Simulate a software project with $
 \section{Open Questions}
 
 Brooks's ``No Silver Bullet'' thesis faces its strongest challenge yet from \textbf{AI-assisted programming}: can large language models produce the order-of-magnitude productivity leap that Brooks doubted was possible? Early evidence suggests that AI helps with accidental difficulties (boilerplate, documentation) but does not eliminate the essential difficulty of understanding what to build. The research frontier is \textbf{measuring and managing cognitive load} in large codebases --- how does Conway's law (systems mirror communication structures) interact with the rise of autonomous AI coding agents? An undergraduate can replicate the central thought experiment of \textit{The Mythical Man-Month} by forming a six-person team to build a small project, measuring communication paths and productivity per person, then comparing their observations to Brooks's predictions.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1999_brooks:brooks1987} Brooks, F.P. (1987). ``No Silver Bullet: Essence and Accident in Software Engineering.'' \textit{Proceedings of the IFIP Congress}, pp. 1069--1086.
+\bibitem{1999_brooks:brooks1996} Brooks, F.P. (1996). ``The Silver Bullet: Essence and Accident in Software Engineering.'' \textit{Communications of the ACM}, 39(4), pp. 21--24.
+\bibitem{1999_brooks:brooks1975} Brooks, F.P. (1975). \textit{The Mythical Man-Month: Essays on Software Engineering}. Addison-Wesley.
+\bibitem{1999_brooks:mcconnell2004} McConnell, S. (2004). \textit{Code Complete} (2nd ed.). Microsoft Press.
+\bibitem{1999_brooks:demarco2001} DeMarco, T. \& Lister, T. (2001). \textit{Peopleware: Productive Projects and Teams} (2nd ed.). Dorset House.
+\bibitem{1999_brooks:conway1968} Conway, M.E. (1968). ``How Do Committees Invent?'' \textit{Datamation}, 14(5), pp. 28--31.
+\bibitem{1999_brooks:jones1995} Jones, C. (1995). ``The Chaos Report.'' \textit{The Standish Group International}.
+\end{thebibliography}

@@ -140,6 +140,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2018_bengio]{2018\_bengio}} --- Bengio's work on deep learning, sequence-to-sequence models, and representation learning
     \item \textbf{\hyperref[chap:2010_valiant]{2010\_valiant}} --- PAC learning provides theoretical foundations for neural network learning
 \end{itemize}
+\section{What Hinton Got Wrong}
+
+\textbf{Backpropagation is biologically implausible.} Hinton's backpropagation algorithm, inspired by biological neural networks, is not how biological neurons actually learn. Real neurons use local learning rules (Hebbian learning), not global error propagation through reverse-mode differentiation. The biological metaphor that motivated the work is misleading.
+
+\textbf{Deep learning is not ``intelligent.''} Hinton has repeatedly claimed that deep learning systems are approaching human-level intelligence. In practice, these systems are brittle, lack common sense, and fail catastrophically on out-of-distribution inputs. The gap between narrow pattern recognition and general intelligence is far larger than Hinton has acknowledged.
+
+\textbf{The energy cost is unsustainable.} Training a large language model produces hundreds of tons of CO$_2$ emissions. Hinton's vision of AI as a universal problem solver may be technically achievable but environmentally unsustainable. The ``bigger is better'' paradigm that Hinton championed has costs that the field has not adequately addressed.
+
 \section{Turing Award Lecture: ``Deep Learning''}
 
 Hinton described the development of deep neural networks and backpropagation, tracing the field from its early enthusiasm through the 'AI winter' to its modern renaissance. He discussed how unsupervised learning and autoencoders can discover useful representations of data without labels. He argued that backpropagation through neural networks provides a powerful general mechanism for learning hierarchical representations. He reflected on the future of deep learning and its implications for intelligence.
@@ -162,32 +170,7 @@ Hinton described the development of deep neural networks and backpropagation, tr
 \subsection{Try This: Dropout and Batch Normalization}
 Train a neural network on MNIST (using any framework). First train without dropout or batch norm---record the training and test accuracy. Then add dropout (rate 0.5) and batch normalization. Compare the learning curves. How do these techniques address the overfitting problem Hinton identified?
 
-\paragraph{What Hinton Got Wrong.}
 
-\textbf{Backpropagation is biologically implausible.} Hinton's backpropagation algorithm, inspired by biological neural networks, is not how biological neurons actually learn. Real neurons use local learning rules (Hebbian learning), not global error propagation through reverse-mode differentiation. The biological metaphor that motivated the work is misleading.
-
-\textbf{Deep learning is not ``intelligent.''} Hinton has repeatedly claimed that deep learning systems are approaching human-level intelligence. In practice, these systems are brittle, lack common sense, and fail catastrophically on out-of-distribution inputs. The gap between narrow pattern recognition and general intelligence is far larger than Hinton has acknowledged.
-
-\textbf{The energy cost is unsustainable.} Training a large language model produces hundreds of tons of CO$_2$ emissions. Hinton's vision of AI as a universal problem solver may be technically achievable but environmentally unsustainable. The ``bigger is better'' paradigm that Hinton championed has costs that the field has not adequately addressed.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{rumelhart_1986}
-D. E. Rumelhart, G. E. Hinton, and R. J. Williams, ``Learning Representations by Back-Propagating Errors,'' \textit{Nature}, vol. 323, no. 6088, pp. 533--536, 1986.
-
-\bibitem{hinton_turing}
-G. Hinton, ``Deep Learning,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
-
-\bibitem{goodfellow_deep}
-I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
-
-\bibitem{hinton_dropout}
-N. Srivastava et al., ``Dropout: A Simple Way to Prevent Neural Networks from Overfitting,'' \textit{Journal of Machine Learning Research}, vol. 15, no. 1, pp. 1929--1958, 2014.
-
-\bibitem{lecun_2015}
-Y. LeCun, Y. Bengio, and G. Hinton, ``Deep Learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015.
-\end{thebibliography}
 
 \index{deep learning}
 \index{backpropagation}
@@ -206,3 +189,21 @@ Backpropagation remains the dominant training algorithm, but several fundamental
 \textbf{Sample efficiency.} Backpropagation requires thousands of labeled examples to learn a new concept. Humans learn from one or two. Closing this gap---achieving ``few-shot learning''---is a major open challenge.
 
 \textbf{Verifiability.} Can one proves properties of networks trained with backpropagation? Formal verification of neural networks is an emerging field, but scaling it to production-size models remains unsolved.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2018_hinton:rumelhart_1986}
+D. E. Rumelhart, G. E. Hinton, and R. J. Williams, ``Learning Representations by Back-Propagating Errors,'' \textit{Nature}, vol. 323, no. 6088, pp. 533--536, 1986.
+
+\bibitem{2018_hinton:hinton_turing}
+G. Hinton, ``Deep Learning,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
+
+\bibitem{2018_hinton:goodfellow_deep}
+I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+
+\bibitem{2018_hinton:hinton_dropout}
+N. Srivastava et al., ``Dropout: A Simple Way to Prevent Neural Networks from Overfitting,'' \textit{Journal of Machine Learning Research}, vol. 15, no. 1, pp. 1929--1958, 2014.
+
+\bibitem{2018_hinton:lecun_2015}
+Y. LeCun, Y. Bengio, and G. Hinton, ``Deep Learning,'' \textit{Nature}, vol. 521, no. 7553, pp. 436--444, 2015.
+\end{thebibliography}

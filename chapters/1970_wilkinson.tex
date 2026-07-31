@@ -106,38 +106,11 @@ In Deep Learning, one trains networks using "Gradients" (small changes to weight
 Every modern scientific computing library---LAPACK, BLAS, NumPy, MATLAB---is built on Wilkinson's principles. They use backward error analysis to guarantee the accuracy of their results, and they implement pivoting, scaling, and iterative refinement to ensure stability.
 
 
-\paragraph{What Wilkinson Got Wrong.}
+\section{What Wilkinson Got Wrong}
 
 \textbf{Backward error analysis was conservative.} Wilkinson's backward error analysis guaranteed that the computed solution was the exact solution to a nearby problem, but this guarantee was often loose. Modern interval arithmetic and affine arithmetic provide tighter, tighter bounds on the actual error, and in many practical applications the backward error bound overestimates the true error by orders of magnitude, leading to unnecessary conservatism in algorithm design.
 
 \textbf{Floating-point hardware assumptions didn't age well.} Wilkinson's analysis was designed for the specific floating-point formats of the 1960s (IBM 360 single-precision with 24-bit mantissas). Modern hardware uses IEEE 754 with 53-bit double precision, which changed the error dynamics. Some of Wilkinson's specific concerns about rounding behavior became less relevant as precision increased, though his general methodology remained sound.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{wilkinson1963}
-Wilkinson, J.\ H.\ (1963). \textit{Rounding Errors in Algebraic Processes}. HMSO.
-
-\bibitem{wilkinson1971}
-Wilkinson, J.\ H.\ (1971). Some comments from a numerical analyst. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{wilkinson1988}
-Wilkinson, J.\ H.\ (1988). \textit{The Algebraic Eigenvalue Problem}. Oxford University Press.
-
-\bibitem{golub2013}
-Golub, G.\ H., \& Van Loan, C.\ F.\ (2013). \textit{Matrix Computations} (4th ed.). Johns Hopkins University Press.
-
-\bibitem{higham2002}
-Higham, N.\ J.\ (2002). \textit{Accuracy and Stability of Numerical Algorithms} (2nd ed.). SIAM.
-
-\bibitem{trefethen1997}
-Trefethen, L.\ N., \& Bau, D.\ (1997). \textit{Numerical Linear Algebra}. SIAM.
-
-\bibitem{goldberg1991}
-Goldberg, D.\ (1991). What every computer scientist should know about floating-point arithmetic. \textit{ACM Computing Surveys}, 23(1), 5--48.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Some Comments from a Numerical Analyst''}
 
@@ -172,3 +145,30 @@ Write two Python functions to sum a list of numbers: (1) naive left-to-right sum
 \section{Open Questions}
 
 Numerical stability in deep learning is a pressing open area---training large models involves billions of floating-point operations, and the accumulation of rounding errors can silently degrade accuracy. Mixed-precision training (using 16-bit and even 8-bit arithmetic) is the current research frontier, requiring new analyses of which parts of a computation tolerate lower precision. An undergraduate could replicate Wilkinson's classic experiment: compute the condition number of a Hilbert matrix and watch catastrophic cancellation destroy the solution, then implement partial pivoting to restore accuracy.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1970_wilkinson:wilkinson1963}
+Wilkinson, J.\ H.\ (1963). \textit{Rounding Errors in Algebraic Processes}. HMSO.
+
+\bibitem{1970_wilkinson:wilkinson1971}
+Wilkinson, J.\ H.\ (1971). Some comments from a numerical analyst. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1970_wilkinson:wilkinson1988}
+Wilkinson, J.\ H.\ (1988). \textit{The Algebraic Eigenvalue Problem}. Oxford University Press.
+
+\bibitem{1970_wilkinson:golub2013}
+Golub, G.\ H., \& Van Loan, C.\ F.\ (2013). \textit{Matrix Computations} (4th ed.). Johns Hopkins University Press.
+
+\bibitem{1970_wilkinson:higham2002}
+Higham, N.\ J.\ (2002). \textit{Accuracy and Stability of Numerical Algorithms} (2nd ed.). SIAM.
+
+\bibitem{1970_wilkinson:trefethen1997}
+Trefethen, L.\ N., \& Bau, D.\ (1997). \textit{Numerical Linear Algebra}. SIAM.
+
+\bibitem{1970_wilkinson:goldberg1991}
+Goldberg, D.\ (1991). What every computer scientist should know about floating-point arithmetic. \textit{ACM Computing Surveys}, 23(1), 5--48.
+
+\end{thebibliography}
+

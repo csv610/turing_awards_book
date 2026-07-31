@@ -123,38 +123,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1995_blum]{1995\_blum}} --- Blum's abstract complexity extends Cook's framework
     \item \textbf{\hyperref[chap:2000_yao]{2000\_yao}} --- Yao's work on pseudorandomness connects to complexity lower bounds
 \end{itemize}
-\paragraph{What Cook Got Wrong.}
+\section{What Cook Got Wrong}
 
 \textbf{NP-completeness classified problems but didn't help solve them.} Cook's framework brilliantly identified which problems are hard, but it offered no guidance on what to do about them. Knowing that a problem is NP-complete tells practitioners nothing about how to find good approximate solutions, which heuristics work best for specific instances, or how to exploit problem structure. The practical impact required decades of additional work on approximation algorithms, parameterized complexity, and SAT solvers.
 
 \textbf{The P vs NP question may be unprovable.} Cook's work elevated P vs NP to the central open problem in computer science, but there is growing evidence that proving P $\neq$ NP may be beyond current mathematical techniques. The barrier results (relativization, natural proofs, algebrization) suggest that entirely new proof paradigms are needed. The question may be undecidable in certain formal systems, raising the possibility that Cook's most famous open problem has no conventional resolution.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{cook1971}
-Cook, S.\ A.\ (1971). The complexity of theorem-proving procedures. In \textit{Proceedings of the Third Annual ACM Symposium on Theory of Computing}, 151--158.
-
-\bibitem{cook1982}
-Cook, S.\ A.\ (1982). An overview of computational complexity. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{papadimitriou2003}
-Papadimitriou, C.\ H.\ (2003). \textit{Computational Complexity}. Addison-Wesley.
-
-\bibitem{garey1979}
-Garey, M.\ R., \& Johnson, D.\ S.\ (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.\ H.\ Freeman.
-
-\bibitem{aronson2016}
-Aaronson, S.\ (2016). \textit{Quantum Computing since Democritus}. Cambridge University Press.
-
-\bibitem{arora2009}
-Arora, S., \& Barak, B.\ (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
-
-\bibitem{sipser2012}
-Sipser, M.\ (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``An Overview of Computational Complexity''}
 
@@ -194,3 +167,30 @@ Cook's work opened doors that remain wide open:
 \textbf{Fine-grained Complexity.} The Strong Exponential Time Hypothesis (SETH) asserts that SAT cannot be solved in $O(2^{(1-\epsilon)n})$ time for any $\epsilon > 0$. If true, this implies tight lower bounds for many problems (edit distance, longest common subsequence). Proving or refuting SETH is a major open problem.
 
 \textbf{Automated Theorem Proving.} If $P = NP$, then every theorem with a short proof could be found automatically. Current automated theorem provers (Lean, Coq, Isabelle) use SAT and SMT solvers as backends. Understanding the connection between proof search and NP-completeness is an active area at the intersection of complexity theory and artificial intelligence.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1982_cook:cook1971}
+Cook, S.\ A.\ (1971). The complexity of theorem-proving procedures. In \textit{Proceedings of the Third Annual ACM Symposium on Theory of Computing}, 151--158.
+
+\bibitem{1982_cook:cook1982}
+Cook, S.\ A.\ (1982). An overview of computational complexity. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1982_cook:papadimitriou2003}
+Papadimitriou, C.\ H.\ (2003). \textit{Computational Complexity}. Addison-Wesley.
+
+\bibitem{1982_cook:garey1979}
+Garey, M.\ R., \& Johnson, D.\ S.\ (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.\ H.\ Freeman.
+
+\bibitem{1982_cook:aronson2016}
+Aaronson, S.\ (2016). \textit{Quantum Computing since Democritus}. Cambridge University Press.
+
+\bibitem{1982_cook:arora2009}
+Arora, S., \& Barak, B.\ (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
+
+\bibitem{1982_cook:sipser2012}
+Sipser, M.\ (2012). \textit{Introduction to the Theory of Computation} (3rd ed.). Cengage Learning.
+
+\end{thebibliography}
+

@@ -210,6 +210,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2012_goldwasser_micali]{2012\_goldwasser\_micali}} --- Zero-knowledge proofs extend RSA's cryptographic foundations
 \end{itemize}
 
+\section{What Rivest, Shamir, and Adleman Got Wrong}
+
+\textbf{The ``factorization is hard'' assumption may be fragile.} RSA's security rests entirely on the conjecture that factoring is computationally infeasible. This has not been proved---it is possible that someone will discover a classical factoring algorithm that runs in polynomial time. No such algorithm is known, but the absence of proof of hardness is a real vulnerability. The cryptographic community has been forced to plan for the possibility that factoring may be broken without warning.
+
+\textbf{RSA was slower than necessary for many applications.} RSA encryption and decryption involve modular exponentiation with large numbers, which is computationally expensive. For bulk data encryption, RSA is orders of magnitude slower than symmetric algorithms like AES. The hybrid approach (RSA for key exchange, AES for data) solved this, but early adopters sometimes made mistakes, using RSA for everything and crippling performance.
+
+\textbf{The padding problem.} RSA without proper padding is insecure: the textbook RSA function $C = M^e \bmod n$ is deterministic (the same message always produces the same ciphertext) and vulnerable to several attacks. OAEP padding (Optimal Asymmetric Encryption Padding) was developed later to address this, but the original paper did not fully address the practical requirements for secure padding. Many early implementations used insecure padding schemes.
+
 \section{Turing Award Lecture: ``The RSA Cryptosystem''}
 
 Rivest, Shamir, and Adleman described the development of the RSA public-key cryptosystem, explaining the mathematical foundations based on the difficulty of factoring large numbers. They discussed how the system enables secure communication without prior shared secrets. They reflected on the surprising journey from theoretical number theory to widespread practical deployment. They addressed the ongoing challenge of keeping RSA secure against advancing computational capabilities.
@@ -228,24 +236,7 @@ The lecture was partly a detective story. Rivest described how he had spent mont
     \item \textbf{The Timing Attack.} A naive implementation of modular exponentiation leaks information through timing: squaring is faster than multiplication, and the number of multiplications depends on the exponent bits. Implement a simple RSA encryption in Python, measure the time for different plaintexts, and explain how an attacker could use this to recover the private key.
 \end{enumerate}
 
-\paragraph{What Rivest, Shamir, and Adleman Got Wrong.}
 
-\textbf{The ``factorization is hard'' assumption may be fragile.} RSA's security rests entirely on the conjecture that factoring is computationally infeasible. This has not been proved---it is possible that someone will discover a classical factoring algorithm that runs in polynomial time. No such algorithm is known, but the absence of proof of hardness is a real vulnerability. The cryptographic community has been forced to plan for the possibility that factoring may be broken without warning.
-
-\textbf{RSA was slower than necessary for many applications.} RSA encryption and decryption involve modular exponentiation with large numbers, which is computationally expensive. For bulk data encryption, RSA is orders of magnitude slower than symmetric algorithms like AES. The hybrid approach (RSA for key exchange, AES for data) solved this, but early adopters sometimes made mistakes, using RSA for everything and crippling performance.
-
-\textbf{The padding problem.} RSA without proper padding is insecure: the textbook RSA function $C = M^e \bmod n$ is deterministic (the same message always produces the same ciphertext) and vulnerable to several attacks. OAEP padding (Optimal Asymmetric Encryption Padding) was developed later to address this, but the original paper did not fully address the practical requirements for secure padding. Many early implementations used insecure padding schemes.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{rivest1978} Rivest, R.L., Shamir, A. \& Adleman, L. (1978). ``A Method for Obtaining Digital Signatures and Public-Key Cryptosystems.'' \textit{Communications of the ACM}, 21(2), pp. 120--126.
-\bibitem{diffie1976} Diffie, W. \& Hellman, M.E. (1976). ``New Directions in Cryptography.'' \textit{IEEE Transactions on Information Theory}, 22(6), pp. 644--654.
-\bibitem{stinson2005} Stinson, D.R. (2005). \textit{Cryptography: Theory and Practice} (3rd ed.). CRC Press.
-\bibitem{menezes1996} Menezes, A.J., van Oorschot, P.C. \& Vanstone, S.A. (1996). \textit{Handbook of Applied Cryptography}. CRC Press.
-\bibitem{lenstra2001} Lenstra, A.K. \& Verheul, E.R. (2001). ``Selecting Cryptographic Key Sizes.'' \textit{Journal of Cryptology}, 14(4), pp. 255--293.
-\bibitem{shor1994} Shor, P.W. (1994). ``Algorithms for Quantum Computation: Discrete Logarithms and Factoring.'' \textit{Proceedings of the 35th IEEE FOCS}, pp. 124--134.
-\bibitem{nist2024} NIST (2024). ``Post-Quantum Cryptography Standards.'' \textit{NIST Special Publication 800-208}.
-\end{thebibliography}
 
 \paragraph{Philosophical Context.}
 
@@ -266,3 +257,13 @@ Implement RSA encryption in Python without any cryptography libraries. Use \text
 \section{Open Questions}
 
 The elephant in the room is quantum computing: Shor's algorithm factors integers in polynomial time, which would completely break RSA, so the community is racing to standardize and deploy post-quantum public-key cryptography based on lattices, codes, or isogenies. Beyond quantum threats, open questions remain about side-channel attacks---can one builds implementations that leak zero information through timing, power, or electromagnetic emissions? The research frontier also includes ``tight security reductions'': many real-world RSA-based protocols lack proofs that match their concrete parameters, meaning one may be using oversized keys out of an abundance of caution. An undergraduate could contribute by implementing a small RSA key-generation and encryption system in Python, then mounting a timing attack on a naive modular exponentiation---and finally implementing constant-time exponentiation to see how hard it is to plug the leak. This exercise connects the beautiful mathematics of RSA to the gritty reality that the ``hardness of factoring'' assumption is only as strong as its least careful implementation.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{2002_rsa:rivest1978} Rivest, R.L., Shamir, A. \& Adleman, L. (1978). ``A Method for Obtaining Digital Signatures and Public-Key Cryptosystems.'' \textit{Communications of the ACM}, 21(2), pp. 120--126.
+\bibitem{2002_rsa:diffie1976} Diffie, W. \& Hellman, M.E. (1976). ``New Directions in Cryptography.'' \textit{IEEE Transactions on Information Theory}, 22(6), pp. 644--654.
+\bibitem{2002_rsa:stinson2005} Stinson, D.R. (2005). \textit{Cryptography: Theory and Practice} (3rd ed.). CRC Press.
+\bibitem{2002_rsa:menezes1996} Menezes, A.J., van Oorschot, P.C. \& Vanstone, S.A. (1996). \textit{Handbook of Applied Cryptography}. CRC Press.
+\bibitem{2002_rsa:lenstra2001} Lenstra, A.K. \& Verheul, E.R. (2001). ``Selecting Cryptographic Key Sizes.'' \textit{Journal of Cryptology}, 14(4), pp. 255--293.
+\bibitem{2002_rsa:shor1994} Shor, P.W. (1994). ``Algorithms for Quantum Computation: Discrete Logarithms and Factoring.'' \textit{Proceedings of the 35th IEEE FOCS}, pp. 124--134.
+\bibitem{2002_rsa:nist2024} NIST (2024). ``Post-Quantum Cryptography Standards.'' \textit{NIST Special Publication 800-208}.
+\end{thebibliography}

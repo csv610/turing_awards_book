@@ -102,38 +102,11 @@ If one has ever used an ORM like Hibernate or Entity Framework, one has felt the
 Technologies like Redis use "links" and "hashes" to provide sub-millisecond access to data. The reason they are so fast is that they bypass the "query" phase and go straight to the "navigation" phase.
 
 
-\paragraph{What Bachman Got Wrong.}
+\section{What Bachman Got Wrong}
 
 \textbf{The network model was too rigid.} Bachman's IDS (Integrated Data Store) and network model forced application programs to navigate fixed pointer chains between records. When business requirements changed and new relationships needed to be expressed, the physical data structure had to be reorganized---a costly and error-prone process. Codd's relational model, with its logical queries independent of physical storage, proved far more adaptable to changing requirements.
 
 \textbf{Pointer-based navigation didn't scale.} The navigational approach required programmers to know the exact path through the data graph, coupling application logic tightly to schema design. As databases grew to millions of records and hundreds of entity types, maintaining these pointer chains became untenable. SQL's declarative approach---specifying \textit{what} one requires rather than \textit{how} to get it---proved the superior abstraction for general-purpose data management.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{bachman1973}
-Bachman, C.\ W.\ (1973). The programmer as navigator. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{bachman1962}
-Bachman, C.\ W.\ (1962). The integrated data store. In \textit{Proceedings of the AFIPS Fall Joint Computer Conference}, 196--210.
-
-\bibitem{tsichritzis1976}
-Tsichritzis, D.\ C., \& Lochovsky, F.\ H.\ (1976). \textit{Data Models}. Prentice-Hall.
-
-\bibitem{date2004}
-Date, C.\ J.\ (2004). \textit{An Introduction to Database Systems} (8th ed.). Addison-Wesley.
-
-\bibitem{robinson2014}
-Robinson, I., Webber, J., \& Eifrem, E.\ (2015). \textit{Graph Databases: New Opportunities for Connected Data} (2nd ed.). O'Reilly Media.
-
-\bibitem{codd1970}
-Codd, E.\ F.\ (1970). A relational model of data for large shared data banks. \textit{Communications of the ACM}, 13(6), 377--387.
-
-\bibitem{berry1971}
-Berry, D.\ C.\ (1971). \textit{CODASYL: Data Base Task Group Report}. ACM.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``The Programmer as Navigator''}
 
@@ -166,3 +139,30 @@ Implement a small navigational database in Python: represent employees and depar
 \section{Open Questions}
 
 The navigational versus relational tension Bachman highlighted is unresolved---modern applications often use both an ORM (object-relational mapping) and a separate graph database, each optimized for one access pattern. The research frontier includes hybrid models (e.g., property graphs, multi-model databases) that attempt to bridge the gap. An undergraduate could build a tiny navigational database using linked lists on disk, then compare its performance for friend-of-friend queries against a SQLite \texttt{JOIN}---rediscovering Bachman's trade-off empirically.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1973_bachman:bachman1973}
+Bachman, C.\ W.\ (1973). The programmer as navigator. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1973_bachman:bachman1962}
+Bachman, C.\ W.\ (1962). The integrated data store. In \textit{Proceedings of the AFIPS Fall Joint Computer Conference}, 196--210.
+
+\bibitem{1973_bachman:tsichritzis1976}
+Tsichritzis, D.\ C., \& Lochovsky, F.\ H.\ (1976). \textit{Data Models}. Prentice-Hall.
+
+\bibitem{1973_bachman:date2004}
+Date, C.\ J.\ (2004). \textit{An Introduction to Database Systems} (8th ed.). Addison-Wesley.
+
+\bibitem{1973_bachman:robinson2014}
+Robinson, I., Webber, J., \& Eifrem, E.\ (2015). \textit{Graph Databases: New Opportunities for Connected Data} (2nd ed.). O'Reilly Media.
+
+\bibitem{1973_bachman:codd1970}
+Codd, E.\ F.\ (1970). A relational model of data for large shared data banks. \textit{Communications of the ACM}, 13(6), 377--387.
+
+\bibitem{1973_bachman:berry1971}
+Berry, D.\ C.\ (1971). \textit{CODASYL: Data Base Task Group Report}. ACM.
+
+\end{thebibliography}
+

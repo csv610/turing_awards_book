@@ -104,22 +104,11 @@ Modern Just-In-Time compilers (like those in Java's HotSpot VM or JavaScript's V
 Cocke's RISC philosophy dominates the mobile world. ARM processors---used in virtually all smartphones---are RISC designs. Their efficiency comes from the combination of simple hardware and sophisticated compilers that Cocke pioneered.
 
 
-\paragraph{What Cocke Got Wrong.}
+\section{What Cocke Got Wrong}
 
 \textbf{RISC sacrificed code density for speed.} Cocke's RISC philosophy reduced instruction complexity and relied on compilers to generate efficient code, but this traded code density for execution speed. In the 1980s, when memory was expensive and cache was small, the larger code footprint of RISC programs could offset speed gains. CISC architectures like x86, with their compact variable-length instructions, sometimes outperformed RISC on memory-bound workloads.
 
 \textbf{The compiler-heavy bet was risky.} RISC shifted complexity from hardware to compilers, assuming that compiler technology would keep pace with hardware improvements. For decades it did, but the emergence of deeply pipelined, out-of-order execution cores in modern x86 processors suggests that the hardware--software partition Cocke envisioned was not permanent. Intel and AMD achieved RISC-like performance through micro-op translation while maintaining backward compatibility---something pure RISC designs never offered.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{cocke1979} Cocke, J. \& Smith, J. (1979). ``A Low-Level Language for Digital Signal Processing.'' \textit{Proceedings of the COMPCON}, IEEE.
-\bibitem{cocke1988} Cocke, J. (1988). ``The Search for Performance in Scientific Processors.'' \textit{Communications of the ACM}, 31(3), pp. 278--281.
-\bibitem{patterson1980} Patterson, D.A. \& Ditzel, D.R. (1980). ``The Case for the Reduced Instruction Set Computer.'' \textit{Computer Magazine}, 13(8), pp. 25--31.
-\bibitem{aho1986} Aho, A.V., Sethi, R. \& Ullman, J.D. (1986). \textit{Compilers: Principles, Techniques, and Tools}. Addison-Wesley.
-\bibitem{hennessy2017} Hennessy, J.L. \& Patterson, D.A. (2017). \textit{Computer Architecture: A Quantitative Approach} (6th ed.). Morgan Kaufmann.
-\bibitem{chaitin1982} Chaitin, G.J. et al. (1982). ``Register Allocation via Coloring.'' \textit{BIT Numerical Mathematics}, 22(1), pp. 121--128.
-\bibitem{riscsurvey2005} Dalfardi, B., Ghassemi, M. \& Mahzoon, M.H. (2005). ``Review of RISC Architecture.'' \textit{ACM SIGARCH Computer Architecture News}, 33(4), pp. 68--75.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``The Search for Performance in Scientific Processors''}
 
@@ -153,3 +142,14 @@ Implement a simple dataflow analysis: constant propagation. Given a basic-block 
 \section{Open Questions}
 
 A central open problem is how to build a compiler that can automatically exploit deep, heterogeneous memory hierarchies---including HBM, NUMA domains, and non-volatile memory---without the programmer writing architecture-specific code. The frontier includes \textbf{ML-driven compilation} (learned heuristics for inlining, unrolling, and vectorization), \textbf{automatic parallelization for irregular workloads}, and \textbf{verified compilation} (CompCert being the gold standard for correctness, but limited to a subset of C). An undergraduate could explore whether reinforcement learning can outperform LLVM's hand-tuned cost model for register allocation on a specific architecture such as ARMv8, using LLVM's MLGO framework to train a policy and measuring code-size improvements on the SPEC CPU benchmark suite.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1987_cocke:cocke1979} Cocke, J. \& Smith, J. (1979). ``A Low-Level Language for Digital Signal Processing.'' \textit{Proceedings of the COMPCON}, IEEE.
+\bibitem{1987_cocke:cocke1988} Cocke, J. (1988). ``The Search for Performance in Scientific Processors.'' \textit{Communications of the ACM}, 31(3), pp. 278--281.
+\bibitem{1987_cocke:patterson1980} Patterson, D.A. \& Ditzel, D.R. (1980). ``The Case for the Reduced Instruction Set Computer.'' \textit{Computer Magazine}, 13(8), pp. 25--31.
+\bibitem{1987_cocke:aho1986} Aho, A.V., Sethi, R. \& Ullman, J.D. (1986). \textit{Compilers: Principles, Techniques, and Tools}. Addison-Wesley.
+\bibitem{1987_cocke:hennessy2017} Hennessy, J.L. \& Patterson, D.A. (2017). \textit{Computer Architecture: A Quantitative Approach} (6th ed.). Morgan Kaufmann.
+\bibitem{1987_cocke:chaitin1982} Chaitin, G.J. et al. (1982). ``Register Allocation via Coloring.'' \textit{BIT Numerical Mathematics}, 22(1), pp. 121--128.
+\bibitem{1987_cocke:riscsurvey2005} Dalfardi, B., Ghassemi, M. \& Mahzoon, M.H. (2005). ``Review of RISC Architecture.'' \textit{ACM SIGARCH Computer Architecture News}, 33(4), pp. 68--75.
+\end{thebibliography}
+

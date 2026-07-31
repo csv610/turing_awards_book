@@ -308,6 +308,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's axiomatic semantics provides formal tools for specifying ADT contracts
 \end{itemize}
 
+\section{What Liskov Got Wrong}
+
+\textbf{LSP is necessary but not sufficient for good design.} The Liskov Substitution Principle tells one when an inheritance hierarchy is \textit{wrong}, but it does not tell you when it is \textit{right}. One can have a hierarchy that satisfies LSP but is still poorly designed---too deep, too abstract, or modeling the wrong decomposition. LSP is a negative constraint (don't do this) rather than a positive guide (do this instead).
+
+\textbf{The abstraction gap is real.} Liskov's ADT concept promises that one can change the implementation without affecting clients. In practice, the implementation leaks. Different data structures have different performance characteristics: a linked-list stack has $\mathcal{O}(1)$ push but poor cache locality; an array stack has $\mathcal{O}(1)$ amortized push but occasional expensive resizing. Clients that care about performance cannot be truly implementation-agnostic. The abstraction works for correctness but leaks for performance.
+
+\textbf{CLU never achieved widespread adoption.} Despite its conceptual importance, CLU was never widely used outside of MIT. Its ideas were absorbed into later languages (C++, Java, Python, Rust), but the language itself remained a research artifact. Liskov's influence was primarily through ideas, not implementations---which is both a testament to the power of her concepts and a reminder that good ideas need good timing and good communities.
+
 \section{Turing Award Lecture: ``The Power of Abstraction''}
 
 Liskov argued that abstraction is the most important idea in computing, enabling the management of complexity through hiding details behind clean interfaces. She traced her contributions to programming language design, including data abstraction, the Liskov Substitution Principle, and transactional memory. She showed how abstract data types and their implementations have evolved to support increasingly complex systems. She called for continued emphasis on principled abstraction in software design.
@@ -330,32 +338,7 @@ Liskov argued that abstraction is the most important idea in computing, enabling
     \item \textbf{The Contract Checker.} Implement a Stack in Python with explicit precondition checks: \texttt{pop()} raises an exception if the stack is empty. Write a property-based test (using \texttt{hypothesis}) that verifies the stack satisfies its contract for all possible sequences of push and pop operations.
 \end{enumerate}
 
-\paragraph{What Liskov Got Wrong.}
 
-\textbf{LSP is necessary but not sufficient for good design.} The Liskov Substitution Principle tells one when an inheritance hierarchy is \textit{wrong}, but it does not tell you when it is \textit{right}. One can have a hierarchy that satisfies LSP but is still poorly designed---too deep, too abstract, or modeling the wrong decomposition. LSP is a negative constraint (don't do this) rather than a positive guide (do this instead).
-
-\textbf{The abstraction gap is real.} Liskov's ADT concept promises that one can change the implementation without affecting clients. In practice, the implementation leaks. Different data structures have different performance characteristics: a linked-list stack has $\mathcal{O}(1)$ push but poor cache locality; an array stack has $\mathcal{O}(1)$ amortized push but occasional expensive resizing. Clients that care about performance cannot be truly implementation-agnostic. The abstraction works for correctness but leaks for performance.
-
-\textbf{CLU never achieved widespread adoption.} Despite its conceptual importance, CLU was never widely used outside of MIT. Its ideas were absorbed into later languages (C++, Java, Python, Rust), but the language itself remained a research artifact. Liskov's influence was primarily through ideas, not implementations---which is both a testament to the power of her concepts and a reminder that good ideas need good timing and good communities.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{liskov_1977}
-B. H. Liskov, A. Snyder, R. R. Atkinson, and J. C. Schaffert, ``Abstraction Mechanisms in CLU,'' \textit{Communications of the ACM}, vol. 20, no. 8, pp. 564--576, 1977.
-
-\bibitem{liskov_turing}
-B. Liskov, ``The Power of Abstraction,'' ACM Turing Award Lecture, 2008. Available at \url{https://amturing.acm.org/bydate/2008.cfm}.
-
-\bibitem{liskov_wing_1987}
-B. Liskov and J. M. Wing, ``A Behavioral Notion of Subtyping,'' \textit{ACM Transactions on Programming Languages and Systems}, vol. 16, no. 6, pp. 1811--1841, 1994.
-
-\bibitem{abadi_data}
-M. Abadi and L. Cardelli, \textit{A Theory of Objects}. Springer, 1996.
-
-\bibitem{martin_solid}
-R. C. Martin, \textit{Clean Architecture}. Prentice Hall, 2017.
-\end{thebibliography}
 
 \paragraph{Philosophical Context.}
 
@@ -378,3 +361,21 @@ Write a Python function that takes two classes (a parent and a subclass) and tes
 \section{Open Questions}
 
 The Liskov Substitution Principle provides clear guidelines for type hierarchies, but it does not address the challenge of specifying and enforcing behavioral contracts for side-effecting operations---for example, how do one expresses that a ``File'' interface guarantees that ``write'' will flush to disk, across all implementations including network file systems? The research frontier includes refinement types (subtyping based on logical predicates) and formal verification of interface contracts using tools like Dafny or Liquid Haskell, which come close to Liskov's ideal of ``programming with contracts.'' A major open question is whether one can design a type system that enforces both data abstraction and fine-grained access control---capabilities, not just types---in a way that scales to large codebases. An undergraduate researcher could explore this by taking a simple ADT (e.g., a bounded queue) and implementing it in a language with design-by-contract support (like Eiffel or a Python library such as ``icontract''), writing preconditions, postconditions, and invariants, then deliberately introducing a violation to see whether the contract catches it.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2008_liskov:liskov_1977}
+B. H. Liskov, A. Snyder, R. R. Atkinson, and J. C. Schaffert, ``Abstraction Mechanisms in CLU,'' \textit{Communications of the ACM}, vol. 20, no. 8, pp. 564--576, 1977.
+
+\bibitem{2008_liskov:liskov_turing}
+B. Liskov, ``The Power of Abstraction,'' ACM Turing Award Lecture, 2008. Available at \url{https://amturing.acm.org/bydate/2008.cfm}.
+
+\bibitem{2008_liskov:liskov_wing_1987}
+B. Liskov and J. M. Wing, ``A Behavioral Notion of Subtyping,'' \textit{ACM Transactions on Programming Languages and Systems}, vol. 16, no. 6, pp. 1811--1841, 1994.
+
+\bibitem{2008_liskov:abadi_data}
+M. Abadi and L. Cardelli, \textit{A Theory of Objects}. Springer, 1996.
+
+\bibitem{2008_liskov:martin_solid}
+R. C. Martin, \textit{Clean Architecture}. Prentice Hall, 2017.
+\end{thebibliography}

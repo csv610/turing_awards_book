@@ -202,6 +202,16 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2025_bennett_brassard]{2025\_bennett\_brassard}} --- Quantum cryptography threatens classical key exchange
 \end{itemize}
 
+\section{What Diffie and Hellman Got Wrong}
+
+\textbf{The authentication gap.} The original Diffie-Hellman protocol did not address authentication. The paper described key exchange but did not fully solve the MITM vulnerability. Authentication---which requires certificates, signature verification, and a public key infrastructure---was left as future work. This gap led to years of implementation vulnerabilities, including the infamous ``Logjam'' attack (2015) that exploited weak Diffie-Hellman parameters.
+
+\textbf{The assumption that discrete log is hard may be fragile.} Diffie and Hellman assumed that the discrete logarithm problem in finite fields is computationally infeasible. This assumption has held for classical computers but will be broken by quantum computers running Shor's algorithm. The community is now racing to deploy post-quantum alternatives, but the transition will take decades.
+
+\textbf{The parameter choices were not fully specified.} The original paper did not provide concrete guidance on how to choose $p$ and $g$. This led to weak implementations---many systems used 512-bit primes (which were factored in 2015) or used generators with small subgroups (which leak information about the secret). The ``Safe primes'' and ``RFC 3526'' standards came years later.
+
+\textbf{The paper underestimated the difficulty of deployment.} Diffie and Hellman argued that public-key cryptography would be widely adopted within a decade. It took closer to two decades (the first SSL deployment was in 1994, and HTTPS did not become widespread until the mid-2000s). The gap between theoretical elegance and practical deployment was larger than they anticipated.
+
 \section{Turing Award Lecture: ``New Directions in Cryptography''}
 
 Diffie and Hellman described their revolutionary discovery that public-key cryptography could enable secure communication without pre-shared secrets. They introduced the concept of one-way functions and their application to key exchange and digital signatures. They argued that this paradigm shift would transform the entire field of cryptography from a government monopoly to a public science. They reflected on how their theoretical insight enabled the secure e-commerce that now underpins the global economy.
@@ -220,34 +230,7 @@ The lecture was also a defense of academic freedom. Diffie described the NSA's a
     \item \textbf{The Public Key Thought Experiment.} Imagine one is living in 1975 and just read Diffie and Hellman's paper. You believe in their idea but have no practical implementation. How would you convince a bank to adopt this technology for their inter-bank transfers? What arguments would one makes? What objections would you face?
 \end{enumerate}
 
-\paragraph{What Diffie and Hellman Got Wrong.}
 
-\textbf{The authentication gap.} The original Diffie-Hellman protocol did not address authentication. The paper described key exchange but did not fully solve the MITM vulnerability. Authentication---which requires certificates, signature verification, and a public key infrastructure---was left as future work. This gap led to years of implementation vulnerabilities, including the infamous ``Logjam'' attack (2015) that exploited weak Diffie-Hellman parameters.
-
-\textbf{The assumption that discrete log is hard may be fragile.} Diffie and Hellman assumed that the discrete logarithm problem in finite fields is computationally infeasible. This assumption has held for classical computers but will be broken by quantum computers running Shor's algorithm. The community is now racing to deploy post-quantum alternatives, but the transition will take decades.
-
-\textbf{The parameter choices were not fully specified.} The original paper did not provide concrete guidance on how to choose $p$ and $g$. This led to weak implementations---many systems used 512-bit primes (which were factored in 2015) or used generators with small subgroups (which leak information about the secret). The ``Safe primes'' and ``RFC 3526'' standards came years later.
-
-\textbf{The paper underestimated the difficulty of deployment.} Diffie and Hellman argued that public-key cryptography would be widely adopted within a decade. It took closer to two decades (the first SSL deployment was in 1994, and HTTPS did not become widespread until the mid-2000s). The gap between theoretical elegance and practical deployment was larger than they anticipated.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{diffie_hellman_1976}
-W. Diffie and M. E. Hellman, ``New Directions in Cryptography,'' \textit{IEEE Transactions on Information Theory}, vol. 22, no. 6, pp. 644--654, 1976.
-
-\bibitem{diffie_turing}
-W. Diffie, ``New Directions in Cryptography,'' ACM Turing Award Lecture, 2015. Available at \url{https://amturing.acm.org/bydate/2015.cfm}.
-
-\bibitem{stallings_crypto}
-W. Stallings, \textit{Cryptography and Network Security: Principles and Practice}, 8th ed. Pearson, 2022.
-
-\bibitem{katz_cryptography}
-J. Katz and Y. Lindell, \textit{Introduction to Modern Cryptography}, 3rd ed. CRC Press, 2021.
-
-\bibitem{nist_postquantum}
-NIST, ``Post-Quantum Cryptography Standardization,'' 2024. Available at \url{https://csrc.nist.gov/projects/post-quantum-cryptography}.
-\end{thebibliography}
 
 \paragraph{Philosophical Context.}
 
@@ -270,3 +253,21 @@ Implement the Diffie-Hellman key exchange in Python. Use \texttt{sympy.ntheory.r
 \section{Open Questions}
 
 The most pressing open problem is the transition to post-quantum cryptography: the Diffie-Hellman key exchange will be broken by Shor's algorithm once large-scale quantum computers exist. The research frontier includes standardizing lattice-based, code-based, and isogeny-based key exchange mechanisms that resist quantum attacks. An undergraduate could implement and benchmark a post-quantum key encapsulation mechanism (like Kyber) to understand its performance characteristics compared to classical Diffie-Hellman.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2015_diffie_hellman:diffie_hellman_1976}
+W. Diffie and M. E. Hellman, ``New Directions in Cryptography,'' \textit{IEEE Transactions on Information Theory}, vol. 22, no. 6, pp. 644--654, 1976.
+
+\bibitem{2015_diffie_hellman:diffie_turing}
+W. Diffie, ``New Directions in Cryptography,'' ACM Turing Award Lecture, 2015. Available at \url{https://amturing.acm.org/bydate/2015.cfm}.
+
+\bibitem{2015_diffie_hellman:stallings_crypto}
+W. Stallings, \textit{Cryptography and Network Security: Principles and Practice}, 8th ed. Pearson, 2022.
+
+\bibitem{2015_diffie_hellman:katz_cryptography}
+J. Katz and Y. Lindell, \textit{Introduction to Modern Cryptography}, 3rd ed. CRC Press, 2021.
+
+\bibitem{2015_diffie_hellman:nist_postquantum}
+NIST, ``Post-Quantum Cryptography Standardization,'' 2024. Available at \url{https://csrc.nist.gov/projects/post-quantum-cryptography}.
+\end{thebibliography}

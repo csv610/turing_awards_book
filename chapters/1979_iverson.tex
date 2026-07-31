@@ -113,38 +113,11 @@ The statistical language R and the numerical computing environment MATLAB are di
 Modern "map," "filter," and "reduce" patterns in languages like Python, JavaScript, and Rust are also children of Iverson's vision. They allow the programmer to say \textit{what} to do to a collection without saying \textit{how} to iterate over it.
 
 
-\paragraph{What Iverson Got Wrong.}
+\section{What Iverson Got Wrong}
 
 \textbf{APL's custom character set was a dead end.} Iverson's insistence on mathematical notation as a programming language required special keyboards and fonts that mainstream computing never adopted. While the concept of array-oriented programming was notable, the implementation demanded hardware and software ecosystems that were too costly for widespread adoption. Modern successors like NumPy achieved array-oriented power within ASCII-friendly syntax.
 
 \textbf{Notation as tool-of-thought was ahead of its time.} Iverson's vision that notation should be executable and serve as a thinking tool was significant but impractical in the 1960s computing environment. The idea of interactive, exploratory computing---which APL pioneered---became transformative only decades later with Jupyter notebooks and REPL-driven development, far removed from Iverson's specific notational choices.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{iverson1962}
-Iverson, K.\ E.\ (1962). \textit{A Programming Language}. Wiley.
-
-\bibitem{iverson1979}
-Iverson, K.\ E.\ (1979). Notation as a tool of thought. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{iverson2007}
-Iverson, K.\ E.\ (2007). \textit{Notation as a Tool of Thought}. APL Quote Quad, 37(4).
-
-\bibitem{gilman1970}
-Gilman, L., \& Rose, A.\ J.\ (1970). \textit{APL---An Interactive Approach}. Wiley.
-
-\bibitem{stern1986}
-Stern, A.\ P.\ (1986). \textit{APL: A Practical Introduction to Scientific Programming and Parallel Computing}. Wiley.
-
-\bibitem{harrison1996}
-Harrison, P.\ G.\ (1996). \textit{Functional Programming with APL}. Addison-Wesley.
-
-\bibitem{conway2017}
-Conway, D., \& Kim, N.\ (2017). \textit{Deep Learning: A Practitioner's Approach}. O'Reilly Media.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Notation as a Tool of Thought''}
 
@@ -180,3 +153,30 @@ Install Python's \texttt{numpy} library and replicate five classic APL one-liner
 \section{Open Questions}
 
 Iverson's claim that notation shapes thought is widely accepted but has resisted formal measurement---there is no agreed-upon metric for comparing the cognitive efficiency of programming languages. The research frontier includes differentiable programming (JAX), automatic differentiation over array operations, and domain-specific languages for machine learning that push Iverson's vectorized paradigm to its limit. An undergraduate could recast a simple ML training loop---forward pass, loss, backpropagation---entirely in array operations without explicit iteration, experiencing the shift from scalar to array-level thinking that Iverson championed.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1979_iverson:iverson1962}
+Iverson, K.\ E.\ (1962). \textit{A Programming Language}. Wiley.
+
+\bibitem{1979_iverson:iverson1979}
+Iverson, K.\ E.\ (1979). Notation as a tool of thought. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1979_iverson:iverson2007}
+Iverson, K.\ E.\ (2007). \textit{Notation as a Tool of Thought}. APL Quote Quad, 37(4).
+
+\bibitem{1979_iverson:gilman1970}
+Gilman, L., \& Rose, A.\ J.\ (1970). \textit{APL---An Interactive Approach}. Wiley.
+
+\bibitem{1979_iverson:stern1986}
+Stern, A.\ P.\ (1986). \textit{APL: A Practical Introduction to Scientific Programming and Parallel Computing}. Wiley.
+
+\bibitem{1979_iverson:harrison1996}
+Harrison, P.\ G.\ (1996). \textit{Functional Programming with APL}. Addison-Wesley.
+
+\bibitem{1979_iverson:conway2017}
+Conway, D., \& Kim, N.\ (2017). \textit{Deep Learning: A Practitioner's Approach}. O'Reilly Media.
+
+\end{thebibliography}
+

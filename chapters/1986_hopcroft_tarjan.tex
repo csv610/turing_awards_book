@@ -100,6 +100,12 @@ The web is a directed graph. Search engines use strongly connected component ana
 In compilers, the "control flow graph" of a program is analyzed using Tarjan's algorithms. Dominator trees, loop detection, and data flow analysis all rely on the DFS-based structural insights that Hopcroft and Tarjan pioneered.
 
 
+\section{What Hopcroft and Tarjan Got Wrong}
+
+\textbf{Planarity testing was a theoretical achievement with limited practical impact.} Hopcroft and Tarjan's linear-time planarity testing algorithm was a tour de force of algorithm design, but planarity testing is rarely needed in practice. Most real-world graphs are not planar, and the applications where planarity matters (circuit design, map rendering) are niche.
+
+\textbf{The emphasis on worst-case complexity was misleading.} Hopcroft and Tarjan's analysis focused on worst-case performance, but real-world graphs often have much better structure. Random graphs, social networks, and web graphs have properties that allow algorithms to run much faster than the worst case. The worst-case emphasis may have led the field to over-engineer algorithms for pathological inputs.
+
 \section{Turing Award Lecture: ``Computer Science: The Emergence of a Discipline'' / ``Algorithmic Design''}
 
 Hopcroft discussed how computer science evolved from a collection of techniques into a unified discipline with its own intellectual foundations. He argued that continued rapid development requires expanding the science base and attracting talented researchers. Tarjan argued that the quest for efficiency yields not only fast algorithms but also insights leading to elegant, simple, and general problem-solving methods. He surveyed key algorithmic paradigms including divide-and-conquer, greedy algorithms, and graph algorithms, showing how data structure design and algorithm design are intimately connected.
@@ -125,21 +131,7 @@ Hopcroft and Tarjan's algorithms remain correct and optimal---Tarjan's strongly-
 \subsection{Try This: Graph Algorithms}
 Implement BFS, DFS, and Tarjan's strongly connected components algorithm in Python. Generate random directed graphs of increasing size (10, 100, 1000 nodes). Measure the runtime of each algorithm. Verify that Tarjan's algorithm correctly identifies SCCs by comparing to a brute-force approach on small graphs.
 
-\paragraph{What Hopcroft and Tarjan Got Wrong.}
 
-\textbf{Planarity testing was a theoretical achievement with limited practical impact.} Hopcroft and Tarjan's linear-time planarity testing algorithm was a tour de force of algorithm design, but planarity testing is rarely needed in practice. Most real-world graphs are not planar, and the applications where planarity matters (circuit design, map rendering) are niche.
-
-\textbf{The emphasis on worst-case complexity was misleading.} Hopcroft and Tarjan's analysis focused on worst-case performance, but real-world graphs often have much better structure. Random graphs, social networks, and web graphs have properties that allow algorithms to run much faster than the worst case. The worst-case emphasis may have led the field to over-engineer algorithms for pathological inputs.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{hopcroft1973} Hopcroft, J. \& Tarjan, R.M. (1973). ``Efficient Planarity Testing.'' \textit{Journal of the ACM}, 20(4), pp. 541--556.
-\bibitem{tarjan1983} Tarjan, R.M. (1983). \textit{Data Structures and Network Algorithms}. SIAM.
-\bibitem{tarjan1972} Tarjan, R.M. (1972). ``Depth-First Search and Linear Graph Algorithms.'' \textit{SIAM Journal on Computing}, 1(2), pp. 146--160.
-\bibitem{cormen2009} Cormen, T.H., Leiserson, C.E., Rivest, R.L. \& Stein, C. (2009). \textit{Introduction to Algorithms} (3rd ed.). MIT Press.
-\bibitem{even1979} Even, S. (1979). \textit{Graph Algorithms}. Computer Science Press.
-\bibitem{ahojaseminar1985} Aho, A.V., Hopcroft, J.E. \& Ullman, J.D. (1974). \textit{The Design and Analysis of Computer Algorithms}. Addison-Wesley.
-\end{thebibliography}
 
 \index{graph algorithm}
 \index{planarity testing}
@@ -148,3 +140,12 @@ Implement BFS, DFS, and Tarjan's strongly connected components algorithm in Pyth
 \section{Open Questions}
 
 A key open challenge is how to extend Tarjan's linear-time structural algorithms to the streaming and dynamic graph setting, where edges arrive continuously and the graph is too large to store in memory. The research frontier includes \textbf{dynamic graph connectivity} (maintaining SCCs under edge insertions and deletions), \textbf{parallel graph algorithms} for GPUs and distributed memory, and \textbf{sublinear-time algorithms} that approximate graph properties without reading the entire graph. An undergraduate could contribute by implementing Tarjan's algorithm in a graph database query engine such as Neo4j's Cypher and benchmarking its performance on the LDBC Social Network Benchmark, identifying where the single-pass DFS assumption breaks for billion-edge graphs.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1986_hopcroft_tarjan:hopcroft1973} Hopcroft, J. \& Tarjan, R.M. (1973). ``Efficient Planarity Testing.'' \textit{Journal of the ACM}, 20(4), pp. 541--556.
+\bibitem{1986_hopcroft_tarjan:tarjan1983} Tarjan, R.M. (1983). \textit{Data Structures and Network Algorithms}. SIAM.
+\bibitem{1986_hopcroft_tarjan:tarjan1972} Tarjan, R.M. (1972). ``Depth-First Search and Linear Graph Algorithms.'' \textit{SIAM Journal on Computing}, 1(2), pp. 146--160.
+\bibitem{1986_hopcroft_tarjan:cormen2009} Cormen, T.H., Leiserson, C.E., Rivest, R.L. \& Stein, C. (2009). \textit{Introduction to Algorithms} (3rd ed.). MIT Press.
+\bibitem{1986_hopcroft_tarjan:even1979} Even, S. (1979). \textit{Graph Algorithms}. Computer Science Press.
+\bibitem{1986_hopcroft_tarjan:ahojaseminar1985} Aho, A.V., Hopcroft, J.E. \& Ullman, J.D. (1974). \textit{The Design and Analysis of Computer Algorithms}. Addison-Wesley.
+\end{thebibliography}

@@ -106,21 +106,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2007_clarke_emerson_sifakis]{2007\_clarke\_emerson\_sifakis}} --- Model checking automates temporal logic verification
     \item \textbf{\hyperref[chap:2013_lamport]{2013\_lamport}} --- Lamport's TLA+ is a practical temporal specification language
 \end{itemize}
-\paragraph{What Pnueli Got Wrong.}
+\section{What Pnueli Got Wrong}
 
 \textbf{Temporal logic verification was too labor-intensive.} Pnueli's temporal logic framework required writing formal specifications by hand for every property to be verified. For large systems with hundreds of concurrent components, this specification burden was prohibitive. Model checking, which automated the verification process, proved more scalable than Pnueli's theorem-proving approach, and the field moved away from manual temporal logic reasoning toward automated tools.
 
 \textbf{Verification engineering never became a profession.} Pnueli predicted that verification engineering would become as important as software engineering, but this prediction has not been fully realized. Most software is still tested rather than formally verified, and the formal methods community remains a small niche within the broader software industry. The practical barriers to formal verification---cost, expertise, tool maturity---proved higher than Pnueli anticipated.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{pnueli1977} Pnueli, A. (1977). ``The Temporal Logic of Programs.'' \textit{Proceedings of the 18th IEEE FOCS}, pp. 46--57.
-\bibitem{pnueli1996} Pnueli, A. (1996). ``Verification Engineering: A Future Profession.'' \textit{Communications of the ACM}, 39(1), pp. 63--68.
-\bibitem{clarke2009} Clarke, E.M., Emerson, E.A. \& Sifakis, J. (2009). ``Model Checking: Algorithmic Verification and Debugging.'' \textit{Communications of the ACM}, 52(11), pp. 74--84.
-\bibitem{baier2008} Baier, C. \& Katoen, J.-P. (2008). \textit{Principles of Model Checking}. MIT Press.
-\bibitem{holzmann2003} Holzmann, G.J. (2003). \textit{The SPIN Model Checker: Primer and Reference Manual}. Addison-Wesley.
-\bibitem{lamport1994} Lamport, L. (1994). ``The Temporal Logic of Actions.'' \textit{ACM TOPLAS}, 16(3), pp. 872--923.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Verification Engineering: A Future Profession''}
 
@@ -154,3 +144,13 @@ Write a simple model checker in Python. Define a system as a state machine (stat
 \section{Open Questions}
 
 The state-explosion problem remains the central obstacle --- verifying a concurrent system with hundreds of interacting components is still exponentially hard in the worst case. The frontier has moved to \textbf{symbolic and statistical verification}: using SAT solvers, binary decision diagrams, or Monte Carlo sampling to scale to industrial-size systems. A second frontier is \textbf{verification of learning-enabled systems}: how do one proves that a neural-network controller for a drone satisfies temporal safety properties? An undergraduate can get started by implementing a simple explicit-state model checker for a tiny concurrent language (e.g., two processes with locks), generating counterexample traces, and observing state explosion firsthand as the number of processes grows.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1996_pnueli:pnueli1977} Pnueli, A. (1977). ``The Temporal Logic of Programs.'' \textit{Proceedings of the 18th IEEE FOCS}, pp. 46--57.
+\bibitem{1996_pnueli:pnueli1996} Pnueli, A. (1996). ``Verification Engineering: A Future Profession.'' \textit{Communications of the ACM}, 39(1), pp. 63--68.
+\bibitem{1996_pnueli:clarke2009} Clarke, E.M., Emerson, E.A. \& Sifakis, J. (2009). ``Model Checking: Algorithmic Verification and Debugging.'' \textit{Communications of the ACM}, 52(11), pp. 74--84.
+\bibitem{1996_pnueli:baier2008} Baier, C. \& Katoen, J.-P. (2008). \textit{Principles of Model Checking}. MIT Press.
+\bibitem{1996_pnueli:holzmann2003} Holzmann, G.J. (2003). \textit{The SPIN Model Checker: Primer and Reference Manual}. Addison-Wesley.
+\bibitem{1996_pnueli:lamport1994} Lamport, L. (1994). ``The Temporal Logic of Actions.'' \textit{ACM TOPLAS}, 16(3), pp. 872--923.
+\end{thebibliography}
+

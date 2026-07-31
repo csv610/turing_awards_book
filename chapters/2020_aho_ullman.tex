@@ -107,30 +107,11 @@ The tools \texttt{lex} (a lexical analyzer generator) and \texttt{yacc} (a parse
 LLVM and GCC, the dominant compiler frameworks, follow the phase structure the Dragon Book established. When one compile a C++ program, it passes through lexical analysis, syntax analysis, optimization, and code generation---exactly as Aho and Ullman described.
 
 
-\paragraph{What Aho and Ullman Got Wrong.}
+\section{What Aho and Ullman Got Wrong}
 
 \textbf{The Dragon Book was too theory-heavy.} Aho and Ullman's ``Dragon Book'' systematized compiler theory with formal grammars, automata, and parsing algorithms, but its heavy theoretical orientation meant that many practical compiler techniques---peephole optimization, instruction scheduling, register allocation---were underemphasized. Students who learned the Dragon Book often struggled to build real compilers that performed well on actual hardware.
 
 \textbf{Practical compiler construction needed more engineering.} The Dragon Book's focus on correctness (parsing the right language) overshadowed the harder engineering challenges of performance (generating fast code), portability (targeting diverse architectures), and usability (providing good error messages). Real-world compilers like GCC and LLVM succeeded by prioritizing these practical concerns over theoretical elegance.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{aho_dragon}
-A. V. Aho, M. S. Lam, R. Sethi, and J. D. Ullman, \textit{Compilers: Principles, Techniques, and Tools}, 2nd ed. Pearson, 2006.
-
-\bibitem{aho_turing}
-A. Aho and J. Ullman, ``The Theory of Parsing, Translation, and Compiling,'' ACM Turing Award Lecture, 2020. Available at \url{https://amturing.acm.org/bydate/2020.cfm}.
-
-\bibitem{aho_automata}
-A. V. Aho and J. D. Ullman, \textit{The Theory of Parsing, Translation, and Compiling}, Vols. 1--2. Prentice-Hall, 1972.
-
-\bibitem{aho_corasick}
-A. V. Aho and M. J. Corasick, ``Efficient String Matching: An Aid to Bibliographic Search,'' \textit{Communications of the ACM}, vol. 18, no. 6, pp. 333--340, 1975.
-
-\bibitem{llvm_ref}
-C. Lattner and V. Adve, ``LLVM: A Compilation Framework for Lifelong Program Analysis \& Transformation,'' \textit{Proceedings of the 2004 International Symposium on Code Generation and Optimization}, 2004.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``The Theory of Parsing, Translation, and Compiling''}
 
@@ -165,3 +146,22 @@ Implement Hindley-Milner type inference in Python for a simple expression langua
 \section{Open Questions}
 
 A longstanding open challenge is \textbf{fully automatic parallelization}: can compilers automatically transform sequential programs into efficient parallel code, or must programmers explicitly express parallelism? The research frontier includes \textbf{just-in-time compilation} for dynamic languages like JavaScript and Python, and \textbf{machine learning for compiler optimization}---learning heuristics for register allocation and instruction scheduling from data. An undergraduate could explore by modifying the LLVM compiler infrastructure to add a simple optimization pass and measuring its impact on benchmark programs.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2020_aho_ullman:aho_dragon}
+A. V. Aho, M. S. Lam, R. Sethi, and J. D. Ullman, \textit{Compilers: Principles, Techniques, and Tools}, 2nd ed. Pearson, 2006.
+
+\bibitem{2020_aho_ullman:aho_turing}
+A. Aho and J. Ullman, ``The Theory of Parsing, Translation, and Compiling,'' ACM Turing Award Lecture, 2020. Available at \url{https://amturing.acm.org/bydate/2020.cfm}.
+
+\bibitem{2020_aho_ullman:aho_automata}
+A. V. Aho and J. D. Ullman, \textit{The Theory of Parsing, Translation, and Compiling}, Vols. 1--2. Prentice-Hall, 1972.
+
+\bibitem{2020_aho_ullman:aho_corasick}
+A. V. Aho and M. J. Corasick, ``Efficient String Matching: An Aid to Bibliographic Search,'' \textit{Communications of the ACM}, vol. 18, no. 6, pp. 333--340, 1975.
+
+\bibitem{2020_aho_ullman:llvm_ref}
+C. Lattner and V. Adve, ``LLVM: A Compilation Framework for Lifelong Program Analysis \& Transformation,'' \textit{Proceedings of the 2004 International Symposium on Code Generation and Optimization}, 2004.
+\end{thebibliography}
+

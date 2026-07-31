@@ -80,30 +80,11 @@ Catmull's technical vision at Pixar extended beyond individual algorithms to the
 
 Catmull also championed the ``brain trust''---a feedback process where technical and creative staff critique each other's work without authority to mandate changes. This organizational innovation was as important as his technical contributions: it created a culture where bad ideas could be killed early and good ideas could emerge from any level of the organization.
 
-\paragraph{What Catmull Got Wrong.}
+\section{What Catmull Got Wrong}
 
 \textbf{Catmull-Clark subdivision was computationally expensive.} Catmull's subdivision surface algorithm, while producing beautiful smooth surfaces, required significant computational resources for real-time rendering. In the 1970s and 1980s, the computational cost limited subdivision surfaces to offline rendering. Real-time applications had to use simpler polygon meshes and approximate the smooth appearance through other means like normal mapping.
 
 \textbf{The rendering pipeline was too monolithic.} Catmull's vision of a unified rendering pipeline---where geometry, texturing, and shading were integrated into a single coherent system---was elegant but rigid. Modern rendering has moved toward more flexible, programmable pipelines (shader programs, compute shaders) that allow developers to customize every stage. The fixed-function pipeline Catmull championed proved too inflexible for the diverse needs of modern graphics.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{catmull_1974}
-E. Catmull, ``A Subdivision Algorithm for Computer Display of Curved Surfaces,'' Doctoral dissertation, University of Utah, 1974.
-
-\bibitem{catmull_turing}
-E. Catmull, ``The Pixar Story: How Creativity Leads to Innovation,'' ACM Turing Award Lecture, 2019. Available at \url{https://amturing.acm.org/bydate/2019.cfm}.
-
-\bibitem{catmull_clark}
-E. Catmull and J. Clark, ``Recursively Generated B-Spline Surfaces on Arbitrary Topological Meshes,'' \textit{Computer-Aided Design}, vol. 10, no. 6, pp. 350--355, 1978.
-
-\bibitem{pharr_gpu}
-M. Pharr and W. Jakob, \textit{Physically Based Rendering: From Theory to Implementation}, 3rd ed. Morgan Kaufmann, 2016.
-
-\bibitem{apo_silva}
-A. S. Glassner, \textit{Principles of Digital Image Synthesis}. Morgan Kaufmann, 1995.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``The Pixar Story: How Creativity Leads to Innovation''}
 
@@ -135,3 +116,22 @@ Implement Bézier curve evaluation in Python using de Casteljau's algorithm. Giv
 \section{Open Questions}
 
 Real-time rendering continues to push toward photorealism. Open problems include efficient rendering of massive scenes (millions of unique objects, not just repeated instances), real-time global illumination at high frame rates, and representation of complex materials (skin, hair, fabric) without artist intervention. Neural rendering---using deep learning to generate or enhance frames---is an emerging alternative to traditional rasterization and ray tracing pipelines.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2019_catmull:catmull_1974}
+E. Catmull, ``A Subdivision Algorithm for Computer Display of Curved Surfaces,'' Doctoral dissertation, University of Utah, 1974.
+
+\bibitem{2019_catmull:catmull_turing}
+E. Catmull, ``The Pixar Story: How Creativity Leads to Innovation,'' ACM Turing Award Lecture, 2019. Available at \url{https://amturing.acm.org/bydate/2019.cfm}.
+
+\bibitem{2019_catmull:catmull_clark}
+E. Catmull and J. Clark, ``Recursively Generated B-Spline Surfaces on Arbitrary Topological Meshes,'' \textit{Computer-Aided Design}, vol. 10, no. 6, pp. 350--355, 1978.
+
+\bibitem{2019_catmull:pharr_gpu}
+M. Pharr and W. Jakob, \textit{Physically Based Rendering: From Theory to Implementation}, 3rd ed. Morgan Kaufmann, 2016.
+
+\bibitem{2019_catmull:apo_silva}
+A. S. Glassner, \textit{Principles of Digital Image Synthesis}. Morgan Kaufmann, 1995.
+\end{thebibliography}
+

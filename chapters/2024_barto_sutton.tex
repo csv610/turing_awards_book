@@ -116,30 +116,11 @@ The following chapters explore related ideas:
 \begin{itemize}
     \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Deep reinforcement learning combines RL with neural networks
 \end{itemize}
-\paragraph{What Barto and Sutton Got Wrong.}
+\section{What Barto and Sutton Got Wrong}
 
 \textbf{RL requires careful reward shaping.} Barto and Sutton's framework assumed that a reward signal could guide learning, but designing reward functions that produce desired behavior proved fiendishly difficult. Sparse rewards in real-world problems---where the agent only gets feedback rarely---make training prohibitively slow. The reward engineering problem is not solved by the RL framework; it is an additional challenge that practitioners must handle manually.
 
 \textbf{Sample efficiency remained poor.} The model-free algorithms Barto and Sutton championed (Q-learning, SARSA) required millions of interactions with the environment to learn effective policies. This made them impractical for real-world applications where each interaction is expensive (robotics, clinical trials, autonomous driving). The promise of learning from experience without a model remained theoretical for most practical applications.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{sutton_barto}
-R. S. Sutton and A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed. MIT Press, 2018.
-
-\bibitem{barto_turing}
-A. Barto and R. Sutton, ``Reinforcement Learning: An Introduction,'' ACM Turing Award Lecture, 2024. Available at \url{https://amturing.acm.org/bydate/2024.cfm}.
-
-\bibitem{sutton_td}
-R. S. Sutton, ``Learning to Predict by the Methods of Temporal Differences,'' \textit{Machine Learning}, vol. 3, no. 1, pp. 9--44, 1988.
-
-\bibitem{watkins_qlearning}
-C. J. C. H. Watkins and P. Dayan, ``Q-Learning,'' \textit{Machine Learning}, vol. 8, nos. 3--4, pp. 279--292, 1992.
-
-\bibitem{mnih_dqn}
-V. Mnih et al., ``Human-Level Control through Deep Reinforcement Learning,'' \textit{Nature}, vol. 518, no. 7540, pp. 529--533, 2015.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Reinforcement Learning: An Introduction''}
 
@@ -176,3 +157,22 @@ Implement the $\epsilon$-greedy algorithm for the multi-armed bandit problem. Cr
 \section{Open Questions}
 
 A major open challenge is \textbf{sample efficiency}: how can RL agents learn from far fewer interactions, matching the efficiency of animal learning? The research frontier includes \textbf{model-based RL}, where the agent learns a world model and plans inside it, and \textbf{hierarchical RL}, where skills are composed at multiple time scales. An undergraduate could implement a simple Q-learning agent for a grid-world environment and experiment with different exploration strategies to understand the exploration-exploitation tradeoff firsthand.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2024_barto_sutton:sutton_barto}
+R. S. Sutton and A. G. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed. MIT Press, 2018.
+
+\bibitem{2024_barto_sutton:barto_turing}
+A. Barto and R. Sutton, ``Reinforcement Learning: An Introduction,'' ACM Turing Award Lecture, 2024. Available at \url{https://amturing.acm.org/bydate/2024.cfm}.
+
+\bibitem{2024_barto_sutton:sutton_td}
+R. S. Sutton, ``Learning to Predict by the Methods of Temporal Differences,'' \textit{Machine Learning}, vol. 3, no. 1, pp. 9--44, 1988.
+
+\bibitem{2024_barto_sutton:watkins_qlearning}
+C. J. C. H. Watkins and P. Dayan, ``Q-Learning,'' \textit{Machine Learning}, vol. 8, nos. 3--4, pp. 279--292, 1992.
+
+\bibitem{2024_barto_sutton:mnih_dqn}
+V. Mnih et al., ``Human-Level Control through Deep Reinforcement Learning,'' \textit{Nature}, vol. 518, no. 7540, pp. 529--533, 2015.
+\end{thebibliography}
+

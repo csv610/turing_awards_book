@@ -108,6 +108,12 @@ TypeScript's type system is heavily influenced by Milner's work. While TypeScrip
 The $\pi$-calculus (Milner's extension of CCS) is used to model and verify communication protocols for concurrent and distributed systems. It has been applied to everything from web service choreography to biological cell signaling pathways.
 
 
+\section{What Milner Got Wrong}
+
+\textbf{ML was too academic for production use.} Milner's ML was a beautiful language with strong type inference and formal semantics, but it was too academic for production use. OCaml and Standard ML found niches in compiler construction and formal verification but never achieved mainstream adoption. The gap between ML's theoretical elegance and its practical usability was never closed.
+
+\textbf{The $\pi$-calculus was too complex for most programmers.} Milner's $\pi$-calculus was a powerful formalism for concurrent computation, but it was too abstract for most programmers to use directly. Practical concurrent programming uses threads, channels, and locks---not process calculi. The theory influenced language design (Go's channels, Erlang's actors) but was never used directly by practitioners.
+
 \section{Turing Award Lecture: ``Elements of Interaction''}
 
 Milner presented his work on communicating systems, arguing that interaction is a fundamental concept in computing alongside computation and information. He introduced the CCS (Calculus of Communicating Systems) framework for reasoning about concurrent processes. He argued that a science of interaction requires mathematical foundations as rigorous as those for sequential computation. He showed how his theoretical framework provides tools for designing and verifying communication protocols.
@@ -133,21 +139,7 @@ Hindley-Milner type inference was correct and has held up remarkably well --- it
 \subsection{Try This: Process Algebra}
 Implement the \texttt{CCS} process algebra in Python. Define processes as classes with \texttt{send}, \texttt{receive}, and \texttt{parallel} operators. Implement the bisimulation checker: two processes are bisimilar if they can match each other's moves. Test it on the classic example: are \texttt{a.b.0} and \texttt{a.0 | b.0} bisimilar?
 
-\paragraph{What Milner Got Wrong.}
 
-\textbf{ML was too academic for production use.} Milner's ML was a beautiful language with strong type inference and formal semantics, but it was too academic for production use. OCaml and Standard ML found niches in compiler construction and formal verification but never achieved mainstream adoption. The gap between ML's theoretical elegance and its practical usability was never closed.
-
-\textbf{The $\pi$-calculus was too complex for most programmers.} Milner's $\pi$-calculus was a powerful formalism for concurrent computation, but it was too abstract for most programmers to use directly. Practical concurrent programming uses threads, channels, and locks---not process calculi. The theory influenced language design (Go's channels, Erlang's actors) but was never used directly by practitioners.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{milner1978} Milner, R. (1978). ``A Theory of Type Polymorphism in Programming.'' \textit{Journal of Computer and System Sciences}, 17(3), pp. 348--375.
-\bibitem{milner1980} Milner, R. (1980). \textit{A Calculus of Communicating Systems}. Springer-Verlag.
-\bibitem{milner1991} Milner, R. (1991). ``Elements of Interaction.'' \textit{Communications of the ACM}, 34(12), pp. 78--89.
-\bibitem{gordon1993} Gordon, M.J.C. \& Melham, T.F. (Eds.) (1993). \textit{Introduction to HOL}. Cambridge University Press.
-\bibitem{pierce2002} Pierce, B.C. (2002). \textit{Types and Programming Languages}. MIT Press.
-\bibitem{peter1987} Peters, J. \& Pitt, D.H. (1987). ``The Edinburgh-Consortium Standard ML.'' \textit{ACM SIGPLAN Notices}, 22(11), pp. 91--102.
-\end{thebibliography}
 
 \index{ML}
 \index{type inference}
@@ -158,3 +150,12 @@ Implement the \texttt{CCS} process algebra in Python. Define processes as classe
 \section{Open Questions}
 
 The great unfinished project of type inference is \textbf{dependent types and gradual typing}: can one infers specifications (not just plain types) while retaining the flexibility of dynamic languages? The research frontier extends Milner's $\pi$-calculus into \textbf{session types}, which prescribe communication protocols as types --- a program that violates the protocol simply fails to type-check. An undergraduate can contribute by implementing a Hindley-Milner inference engine for a tiny functional language (a weekend project with enormous pedagogical payoff) or by modeling a real-world protocol in the $\pi$-calculus and checking its liveness properties.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1991_milner:milner1978} Milner, R. (1978). ``A Theory of Type Polymorphism in Programming.'' \textit{Journal of Computer and System Sciences}, 17(3), pp. 348--375.
+\bibitem{1991_milner:milner1980} Milner, R. (1980). \textit{A Calculus of Communicating Systems}. Springer-Verlag.
+\bibitem{1991_milner:milner1991} Milner, R. (1991). ``Elements of Interaction.'' \textit{Communications of the ACM}, 34(12), pp. 78--89.
+\bibitem{1991_milner:gordon1993} Gordon, M.J.C. \& Melham, T.F. (Eds.) (1993). \textit{Introduction to HOL}. Cambridge University Press.
+\bibitem{1991_milner:pierce2002} Pierce, B.C. (2002). \textit{Types and Programming Languages}. MIT Press.
+\bibitem{1991_milner:peter1987} Peters, J. \& Pitt, D.H. (1987). ``The Edinburgh-Consortium Standard ML.'' \textit{ACM SIGPLAN Notices}, 22(11), pp. 91--102.
+\end{thebibliography}

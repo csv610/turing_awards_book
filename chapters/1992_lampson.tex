@@ -109,22 +109,11 @@ Lampson's work on authentication and access control is the foundation of modern 
 Lampson's "end-to-end argument" is being rediscovered in the age of microservices. The debate about whether reliability should be handled by the infrastructure (service meshes, retry logic) or by the application itself is a direct echo of his argument.
 
 
-\paragraph{What Lampson Got Wrong.}
+\section{What Lampson Got Wrong}
 
 \textbf{The Xerox Alto was too expensive for personal computing.} Lampson's architectural vision for the Alto---bitmapped display, mouse, Ethernet, laser printer---was technically significant, but the system cost roughly \$32,000 in 1973 (equivalent to over \$200,000 today). This made it a research workstation, not a personal computer. The PC revolution required the dramatic cost reduction that Commodore, Apple, and IBM achieved, which the Alto's expensive components could not support.
 
 \textbf{End-to-end argument was misapplied.} Lampson's end-to-end argument---that functions should be implemented at the endpoints, not in the network---was designed for reliability and simplicity. However, it was sometimes used to justify placing too much complexity in applications and too little in infrastructure, leading to fragile systems. The modern move toward smart networks (CDNs, service meshes, load balancers) suggests that the pure end-to-end position is too extreme for many real-world requirements.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{lampson1981} Lampson, B.W. (1981). ``Designing a Global Name Service.'' \textit{Proceedings of the 3rd ACM PODS}, pp. 1--10.
-\bibitem{needham1978} Needham, R.M. \& Schroeder, M.D. (1978). ``Using Encryption for Authentication in Large Networks of Computers.'' \textit{Communications of the ACM}, 21(12), pp. 993--999.
-\bibitem{saltzer1984} Saltzer, J.H., Reed, D.P. \& Clark, D.D. (1984). ``End-to-End Arguments in System Design.'' \textit{ACM Transactions on Computer Systems}, 2(4), pp. 277--288.
-\bibitem{tanenbaum2017} Tanenbaum, A.S. \& Van Steen, M. (2017). \textit{Distributed Systems: Principles and Paradigms} (3rd ed.). Pearson.
-\bibitem{metcalfe1976} Metcalfe, R.M. \& Boggs, D.R. (1976). ``Ethernet: Distributed Packet Switching for Local Computer Networks.'' \textit{Communications of the ACM}, 19(7), pp. 395--404.
-\bibitem{lampson1983} Lampson, B.W. (1983). ``Operating System Structure.'' \textit{Proceedings of the 8th ACM SOSP}, pp. 1--18.
-\bibitem{lampson1993} Lampson, B.W. (1993). ``Designing a Global Name Service.'' \textit{Communications of the ACM}, 36(5), pp. 34--42.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Designing a Global Name Service''}
 
@@ -159,3 +148,14 @@ Implement a simple write-ahead log (WAL) for a key-value store. Before modifying
 \section{Open Questions}
 
 The end-to-end argument is being stress-tested by \textbf{confidential computing} --- if the infrastructure (hypervisor, OS) cannot be trusted, where should security guarantees live? Lampson's access-matrix model also faces a scalability challenge in zero-trust architectures where subjects and objects number in the millions. The research frontier is \textbf{policy engineering}: how do you specify, verify, and enforce authorization policies across heterogeneous cloud services? An undergraduate can engage by implementing a small distributed key-value store, then adding Needham-Schroeder-style authentication --- experiencing first-hand the gap between textbook protocol and production reality.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1992_lampson:lampson1981} Lampson, B.W. (1981). ``Designing a Global Name Service.'' \textit{Proceedings of the 3rd ACM PODS}, pp. 1--10.
+\bibitem{1992_lampson:needham1978} Needham, R.M. \& Schroeder, M.D. (1978). ``Using Encryption for Authentication in Large Networks of Computers.'' \textit{Communications of the ACM}, 21(12), pp. 993--999.
+\bibitem{1992_lampson:saltzer1984} Saltzer, J.H., Reed, D.P. \& Clark, D.D. (1984). ``End-to-End Arguments in System Design.'' \textit{ACM Transactions on Computer Systems}, 2(4), pp. 277--288.
+\bibitem{1992_lampson:tanenbaum2017} Tanenbaum, A.S. \& Van Steen, M. (2017). \textit{Distributed Systems: Principles and Paradigms} (3rd ed.). Pearson.
+\bibitem{1992_lampson:metcalfe1976} Metcalfe, R.M. \& Boggs, D.R. (1976). ``Ethernet: Distributed Packet Switching for Local Computer Networks.'' \textit{Communications of the ACM}, 19(7), pp. 395--404.
+\bibitem{1992_lampson:lampson1983} Lampson, B.W. (1983). ``Operating System Structure.'' \textit{Proceedings of the 8th ACM SOSP}, pp. 1--18.
+\bibitem{1992_lampson:lampson1993} Lampson, B.W. (1993). ``Designing a Global Name Service.'' \textit{Communications of the ACM}, 36(5), pp. 34--42.
+\end{thebibliography}
+

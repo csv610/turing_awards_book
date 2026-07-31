@@ -127,6 +127,12 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1982_cook]{1982\_cook}} --- Karp's 21 NP-complete problems build on Cook's theorem
     \item \textbf{\hyperref[chap:1986_hopcroft_tarjan]{1986\_hopcroft\_tarjan}} --- Graph algorithms complement Karp's combinatorial optimization
 \end{itemize}
+\section{What Karp Got Wrong}
+
+\textbf{NP-completeness was a dead end for practitioners.} Karp's reductions proved that many problems are NP-complete, but this theoretical result did not help practitioners solve them. Knowing that a problem is NP-complete tells one that no efficient exact algorithm exists (unless P=NP), but it does not tell you what to do instead. Approximation algorithms, heuristics, and parameterized complexity were developed later, but Karp's framework did not provide them.
+
+\textbf{The P vs NP question remained open.} Karp's work made the P vs NP question central to computer science, but it also made it seem more intractable. The problem has resisted all attempts at solution for fifty years, and some researchers believe it may be independent of standard mathematical axioms. Karp's emphasis on the problem may have been counterproductive if the problem is truly unsolvable.
+
 \section{Turing Award Lecture: ``Combinatorics, Complexity, and Randomness''}
 
 Karp presented his perspective on the development of theoretical computer science over 25 years. He traced his journey from accidental entry into the field through pioneering work on NP-completeness and combinatorial optimization. He discussed the interplay between algorithm design and complexity theory, covering topics from the traveling salesman problem to probabilistic computation. He celebrated the beauty and elegance found in algorithm structure while acknowledging the deep challenges that remain.
@@ -155,21 +161,7 @@ Karp's reductions are mathematically rigorous and have never been refuted---his 
 \subsection{Try This: Reduction Workshop}
 Implement the reduction from 3-SAT to Vertex Cover. Given a 3-SAT formula (e.g., \texttt{(x1 OR NOT x2 OR x3) AND (NOT x1 OR x2 OR x3)}), construct the corresponding Vertex Cover graph. Verify that the formula is satisfiable if and only if the graph has a vertex cover of size $k$. Test on small instances.
 
-\paragraph{What Karp Got Wrong.}
 
-\textbf{NP-completeness was a dead end for practitioners.} Karp's reductions proved that many problems are NP-complete, but this theoretical result did not help practitioners solve them. Knowing that a problem is NP-complete tells one that no efficient exact algorithm exists (unless P=NP), but it does not tell you what to do instead. Approximation algorithms, heuristics, and parameterized complexity were developed later, but Karp's framework did not provide them.
-
-\textbf{The P vs NP question remained open.} Karp's work made the P vs NP question central to computer science, but it also made it seem more intractable. The problem has resisted all attempts at solution for fifty years, and some researchers believe it may be independent of standard mathematical axioms. Karp's emphasis on the problem may have been counterproductive if the problem is truly unsolvable.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{karp1972} Karp, R.M. (1972). ``Reducibility Among Combinatorial Problems.'' In \textit{Complexity of Computer Computations}, Plenum Press, pp. 85--103.
-\bibitem{karp1986} Karp, R.M. (1986). ``Combinatorics, Complexity, and Randomness.'' \textit{Proceedings of the 14th ACM Turing Award Lecture}, pp. 697--728.
-\bibitem{cook1971} Cook, S.A. (1971). ``The Complexity of Theorem-Proving Procedures.'' \textit{Proceedings of the 3rd ACM STOC}, pp. 151--158.
-\bibitem{garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
-\bibitem{arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
-\bibitem{impgaliazzo1990} Impagliazzo, R. \& Zuckerman, D. (1990). ``How to Recycle Random Bits.'' \textit{Proceedings of the 30th IEEE FOCS}, pp. 248--255.
-\end{thebibliography}
 
 \index{NP-completeness}
 \index{reduction}
@@ -178,3 +170,12 @@ Implement the reduction from 3-SAT to Vertex Cover. Given a 3-SAT formula (e.g.,
 \section{Open Questions}
 
 A deep open question is whether there exist NP-complete problems that are also solvable in quasi-polynomial time ($2^{\text{poly}(\log n)}$), which would sit between P and NP-complete and reshape our understanding of computational hardness. The frontier includes \textbf{unique games conjecture} and its connections to approximability, \textbf{fine-grained complexity} (tight lower bounds for specific problems like edit distance and APSP), and \textbf{learning-augmented algorithms} that combine online algorithms with machine-learned predictions. An undergraduate could explore whether a modern graph neural network can learn heuristics for Karp's 21 canonical problems---for instance, training a GNN to predict a good vertex cover or traveling-salesperson tour---and compare the learned heuristics against classic greedy and local-search approaches on a standard benchmark like the TSPLIB dataset.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1985_karp:karp1972} Karp, R.M. (1972). ``Reducibility Among Combinatorial Problems.'' In \textit{Complexity of Computer Computations}, Plenum Press, pp. 85--103.
+\bibitem{1985_karp:karp1986} Karp, R.M. (1986). ``Combinatorics, Complexity, and Randomness.'' \textit{Proceedings of the 14th ACM Turing Award Lecture}, pp. 697--728.
+\bibitem{1985_karp:cook1971} Cook, S.A. (1971). ``The Complexity of Theorem-Proving Procedures.'' \textit{Proceedings of the 3rd ACM STOC}, pp. 151--158.
+\bibitem{1985_karp:garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
+\bibitem{1985_karp:arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.
+\bibitem{1985_karp:impgaliazzo1990} Impagliazzo, R. \& Zuckerman, D. (1990). ``How to Recycle Random Bits.'' \textit{Proceedings of the 30th IEEE FOCS}, pp. 248--255.
+\end{thebibliography}

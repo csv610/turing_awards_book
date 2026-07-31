@@ -90,30 +90,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2018_lecun]{2018\_lecun}} --- LeCun's CNNs are used in Bengio's attention architectures
 \end{itemize}
 
-\paragraph{What Bengio Got Wrong.}
+\section{What Bengio Got Wrong}
 
 \textbf{Pretraining methods were computationally expensive.} Bengio's hierarchical pretraining techniques---training deep networks layer by layer---required significant computational resources that were unavailable to most researchers. The computational cost of pretraining meant that only well-funded labs could reproduce results, creating a barrier to entry that contradicted the open, democratic ideals of academic research.
 
 \textbf{The curse of dimensionality was not overcome.} Bengio's work on how deep networks overcome the curse of dimensionality was theoretically compelling, but practical deep learning still suffers from scalability limitations. Training large models requires enormous datasets and compute, and the generalization guarantees from his theoretical framework did not always hold in practice. The gap between theory and practice remained wider than his work suggested.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{bengio_representation}
-Y. Bengio, A. Courville, and P. Vincent, ``Representation Learning: A Review and New Perspectives,'' \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol. 35, no. 8, pp. 1798--1828, 2013.
-
-\bibitem{bengio_turing}
-Y. Bengio, ``System 2 Deep Learning,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
-
-\bibitem{goodfellow_deep}
-I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
-
-\bibitem{bengio_2007}
-Y. Bengio, P. Lamblin, D. Popovici, and H. Larochelle, ``Greedy Layer-Wise Training of Deep Networks,'' \textit{Advances in Neural Information Processing Systems}, vol. 19, 2007.
-
-\bibitem{vaswani_attention}
-A. Vaswani et al., ``Attention Is All You Need,'' \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``System 2 Deep Learning''}
 
@@ -147,3 +128,22 @@ Implement a simple attention mechanism in Python using numpy. Given a sequence o
 \section{Open Questions}
 
 Disentangled representation learning remains an open problem: current methods do not reliably separate factors of variation without strong supervision. Bengio has argued that \textbf{causal representation learning}---where the model learns not just correlations but causal relationships---is the next frontier. Other open problems include learning representations that generalize to out-of-distribution data, integrating discrete reasoning with continuous representations, and developing unsupervised methods that match the sample efficiency of human learning.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2018_bengio:bengio_representation}
+Y. Bengio, A. Courville, and P. Vincent, ``Representation Learning: A Review and New Perspectives,'' \textit{IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol. 35, no. 8, pp. 1798--1828, 2013.
+
+\bibitem{2018_bengio:bengio_turing}
+Y. Bengio, ``System 2 Deep Learning,'' ACM Turing Award Lecture, 2018. Available at \url{https://amturing.acm.org/bydate/2018.cfm}.
+
+\bibitem{2018_bengio:goodfellow_deep}
+I. Goodfellow, Y. Bengio, and A. Courville, \textit{Deep Learning}. MIT Press, 2016.
+
+\bibitem{2018_bengio:bengio_2007}
+Y. Bengio, P. Lamblin, D. Popovici, and H. Larochelle, ``Greedy Layer-Wise Training of Deep Networks,'' \textit{Advances in Neural Information Processing Systems}, vol. 19, 2007.
+
+\bibitem{2018_bengio:vaswani_attention}
+A. Vaswani et al., ``Attention Is All You Need,'' \textit{Advances in Neural Information Processing Systems}, vol. 30, 2017.
+\end{thebibliography}
+

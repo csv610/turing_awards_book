@@ -113,6 +113,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1991_milner]{1991\_milner}} --- CSP influenced Hoare's later work on communicating processes
     \item \textbf{\hyperref[chap:1996_pnueli]{1996\_pnueli}} --- Temporal logic complements Hoare-style axiomatic verification
 \end{itemize}
+\section{What Hoare Got Wrong}
+
+\textbf{Null pointer references were a mistake.} Hoare has publicly apologized for inventing the null reference in 1965, calling it his ``billion-dollar mistake.'' The null reference allows programs to attempt to dereference a pointer that points to nothing, causing crashes and security vulnerabilities. The damage has been enormous: null pointer dereferences are one of the most common sources of software crashes.
+
+\textbf{CSP was too academic for decades.} Hoare's Communicating Sequential Processes (1978) was a beautiful theory for concurrent programming, but it was not implemented in any mainstream language until Go's channels in 2009. Thirty years elapsed between the theory and the practice.
+
+\textbf{Axiomatic semantics did not scale.} Hoare's formal verification methods worked beautifully for small algorithms but did not scale to real-world software. The annotation burden was too high, the tools were too primitive, and the benefits were not obvious for non-critical code. Formal verification remains a niche technique.
+
 \section{Turing Award Lecture: ``The Emperor's Old Clothes''}
 
 Hoare recounted his experiences in programming language design and standardization, offering candid reflections on failures and successes. He warned against language complexity and the temptation to add features without understanding their consequences. He described the dangers of committee-designed languages and urged vigilance in keeping designs simple. He ended with a parable about an emperor with no clothes, cautioning that sophisticated-looking software may be fundamentally empty.
@@ -138,40 +146,7 @@ Hoare's logical framework for program correctness is mathematically sound and ha
 \subsection{Try This: Hoare Logic Proof}
 Prove the correctness of a binary search implementation using Hoare logic. Write down the precondition, postcondition, and loop invariant. For each iteration of the loop, compute the weakest precondition of the loop body and show that it implies the invariant. If your proof breaks, one has found a bug in the algorithm---this is how formal verification catches errors.
 
-\paragraph{What Hoare Got Wrong.}
 
-\textbf{Null pointer references were a mistake.} Hoare has publicly apologized for inventing the null reference in 1965, calling it his ``billion-dollar mistake.'' The null reference allows programs to attempt to dereference a pointer that points to nothing, causing crashes and security vulnerabilities. The damage has been enormous: null pointer dereferences are one of the most common sources of software crashes.
-
-\textbf{CSP was too academic for decades.} Hoare's Communicating Sequential Processes (1978) was a beautiful theory for concurrent programming, but it was not implemented in any mainstream language until Go's channels in 2009. Thirty years elapsed between the theory and the practice.
-
-\textbf{Axiomatic semantics did not scale.} Hoare's formal verification methods worked beautifully for small algorithms but did not scale to real-world software. The annotation burden was too high, the tools were too primitive, and the benefits were not obvious for non-critical code. Formal verification remains a niche technique.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{hoare1969}
-Hoare, C.\ A.\ R.\ (1969). An axiomatic basis for computer programming. \textit{Communications of the ACM}, 12(10), 576--580.
-
-\bibitem{hoare1978}
-Hoare, C.\ A.\ R.\ (1978). Communicating sequential processes. \textit{Communications of the ACM}, 21(8), 666--677.
-
-\bibitem{hoare1985}
-Hoare, C.\ A.\ R.\ (1985). \textit{Communicating Sequential Processes}. Prentice-Hall.
-
-\bibitem{hoare1980}
-Hoare, C.\ A.\ R.\ (1980). The emperor's old clothes. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{hoare1961}
-Hoare, C.\ A.\ R.\ (1961). Algorithm 64: Quicksort. \textit{Communications of the ACM}, 4(7), 321.
-
-\bibitem{reynolds2002}
-Reynolds, J.\ C.\ (2002). Separation logic: A logic for shared mutable data structures. In \textit{Proceedings of the 17th Annual IEEE Symposium on Logic in Computer Science}, 55--74.
-
-\bibitem{leino2010}
-Leino, K.\ R.\ M.\ (2010). Dafny: An automatic program verifier for functional correctness. In \textit{Proceedings of the 16th International Conference on Logic for Programming, Artificial Intelligence, and Reasoning}, 348--370.
-
-\end{thebibliography}
 
 \index{Hoare logic}
 \index{CSP}
@@ -182,3 +157,29 @@ Leino, K.\ R.\ M.\ (2010). Dafny: An automatic program verifier for functional c
 \section{Open Questions}
 
 A major open question is how to scale formal verification to full-scale production systems without demanding heroic effort---current tools like Dafny and Coq require far more expertise than most developers possess. The research frontier lies in \textbf{neural theorem proving}, where large language models generate candidate proofs or loop invariants, and in \textbf{verification-aware type systems} such as Rust's refinement types (e.g., Liquid Rust) that blend lightweight proofs into the compiler. An undergraduate could contribute by building a tool that translates Hoare-style specifications into test oracles for Python or JavaScript, bridging the gap between the ideal of total correctness and the reality of dynamically typed code.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1980_hoare:hoare1969}
+Hoare, C.\ A.\ R.\ (1969). An axiomatic basis for computer programming. \textit{Communications of the ACM}, 12(10), 576--580.
+
+\bibitem{1980_hoare:hoare1978}
+Hoare, C.\ A.\ R.\ (1978). Communicating sequential processes. \textit{Communications of the ACM}, 21(8), 666--677.
+
+\bibitem{1980_hoare:hoare1985}
+Hoare, C.\ A.\ R.\ (1985). \textit{Communicating Sequential Processes}. Prentice-Hall.
+
+\bibitem{1980_hoare:hoare1980}
+Hoare, C.\ A.\ R.\ (1980). The emperor's old clothes. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1980_hoare:hoare1961}
+Hoare, C.\ A.\ R.\ (1961). Algorithm 64: Quicksort. \textit{Communications of the ACM}, 4(7), 321.
+
+\bibitem{1980_hoare:reynolds2002}
+Reynolds, J.\ C.\ (2002). Separation logic: A logic for shared mutable data structures. In \textit{Proceedings of the 17th Annual IEEE Symposium on Logic in Computer Science}, 55--74.
+
+\bibitem{1980_hoare:leino2010}
+Leino, K.\ R.\ M.\ (2010). Dafny: An automatic program verifier for functional correctness. In \textit{Proceedings of the 16th International Conference on Logic for Programming, Artificial Intelligence, and Reasoning}, 348--370.
+
+\end{thebibliography}

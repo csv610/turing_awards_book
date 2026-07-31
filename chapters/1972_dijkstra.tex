@@ -132,6 +132,14 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's axiomatic semantics builds directly on Dijkstra's assertions
     \item \textbf{\hyperref[chap:1980_hoare]{1980\_hoare}} --- Hoare's CSP extends structured concurrency beyond semaphores
 \end{itemize}
+\section{What Dijkstra Got Wrong}
+
+\textbf{Structured programming was insufficient for large systems.} Dijkstra's advocacy of structured programming---sequence, selection, iteration---was correct for sequential code but inadequate for concurrent and distributed systems. The real complexity of modern systems comes from parallelism, not from GOTO statements. Dijkstra's tools (semaphores, Hoare logic) addressed concurrency but were too difficult for most programmers to use in practice.
+
+\textbf{The ``GOTO wars'' were counterproductive.} Dijkstra's letter ``Go To Statement Considered Harmful'' was deliberately provocative, and the resulting decade-long debate consumed enormous energy that could have been spent on more productive topics. The letter became a cultural meme rather than a technical argument, and it distracted the field from more important questions about program correctness.
+
+\textbf{Formal verification remained impractical.} Despite decades of research inspired by Dijkstra's vision, formal verification is still not standard practice for most software. The annotation burden is too high, the tools are too difficult to use, and the benefits are not obvious for small programs. Dijkstra's dream of ``programming as a mathematical discipline'' remains largely unrealized for everyday software development.
+
 \section{Turing Award Lecture: ``The Humble Programmer''}
 
 Dijkstra argued that the competent programmer approaches tasks with full humility, aware of the strictly limited size of their own skull. He traced how the complexity of software systems grew enormously and insisted that programming must become a rigorous discipline. He advocated for structured programming and argued against clever tricks that sacrifice clarity. He emphasized that the tools and languages the field uses profoundly shape our thinking, and that mathematical elegance is not a luxury but essential for managing complexity.
@@ -156,40 +164,7 @@ Dijkstra argued that the competent programmer approaches tasks with full humilit
 \subsection{Try This: The Dining Philosophers}
 Implement the Dining Philosophers problem in Python using \texttt{threading.Semaphore}. Introduce a deliberate deadlock (every philosopher picks up the left fork first, then waits for the right). Now fix it by imposing an ordering: even-numbered philosophers pick up the right fork first. Why does the ordering prevent deadlock? Log the events to verify correct behavior.
 
-\paragraph{What Dijkstra Got Wrong.}
 
-\textbf{Structured programming was insufficient for large systems.} Dijkstra's advocacy of structured programming---sequence, selection, iteration---was correct for sequential code but inadequate for concurrent and distributed systems. The real complexity of modern systems comes from parallelism, not from GOTO statements. Dijkstra's tools (semaphores, Hoare logic) addressed concurrency but were too difficult for most programmers to use in practice.
-
-\textbf{The ``GOTO wars'' were counterproductive.} Dijkstra's letter ``Go To Statement Considered Harmful'' was deliberately provocative, and the resulting decade-long debate consumed enormous energy that could have been spent on more productive topics. The letter became a cultural meme rather than a technical argument, and it distracted the field from more important questions about program correctness.
-
-\textbf{Formal verification remained impractical.} Despite decades of research inspired by Dijkstra's vision, formal verification is still not standard practice for most software. The annotation burden is too high, the tools are too difficult to use, and the benefits are not obvious for small programs. Dijkstra's dream of ``programming as a mathematical discipline'' remains largely unrealized for everyday software development.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{dijkstra1968}
-Dijkstra, E.\ W.\ (1968). Go to statement considered harmful. \textit{Communications of the ACM}, 11(3), 147--148.
-
-\bibitem{dijkstra1972}
-Dijkstra, E.\ W.\ (1972). The humble programmer. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{dijkstra1965}
-Dijkstra, E.\ W.\ (1965). Cooperating sequential processes. Technical Report EWD-123, Technological University, Eindhoven.
-
-\bibitem{dijkstra1976}
-Dijkstra, E.\ W.\ (1976). \textit{A Discipline of Programming}. Prentice-Hall.
-
-\bibitem{hoare1969}
-Hoare, C.\ A.\ R.\ (1969). An axiomatic basis for computer programming. \textit{Communications of the ACM}, 12(10), 576--580.
-
-\bibitem{lamport1994}
-Lamport, L.\ (1994). \textit{Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers}. Addison-Wesley.
-
-\bibitem{benari1983}
-Ben-Ari, M.\ (1983). \textit{Principles of Concurrent Programming}. Prentice-Hall.
-
-\end{thebibliography}
 
 \index{structured programming}
 \index{semaphore}
@@ -207,3 +182,29 @@ Dijkstra's program verification dream remains only partially realized. Complete 
 \textbf{Verifying machine learning systems.} Neural networks are fundamentally different from the discrete, deterministic programs Dijkstra's methods were designed for. How does one verify that a neural network will not make a catastrophic error? This is an active research area combining formal methods with probabilistic reasoning.
 
 \textbf{Concurrent and distributed verification.} The rise of cloud computing means that the most critical systems are distributed across thousands of machines. TLA+ and model checking provide tools for reasoning about these systems, but the state spaces are enormous. Abstraction and compositional verification---reasoning about parts independently---remain open challenges.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1972_dijkstra:dijkstra1968}
+Dijkstra, E.\ W.\ (1968). Go to statement considered harmful. \textit{Communications of the ACM}, 11(3), 147--148.
+
+\bibitem{1972_dijkstra:dijkstra1972}
+Dijkstra, E.\ W.\ (1972). The humble programmer. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1972_dijkstra:dijkstra1965}
+Dijkstra, E.\ W.\ (1965). Cooperating sequential processes. Technical Report EWD-123, Technological University, Eindhoven.
+
+\bibitem{1972_dijkstra:dijkstra1976}
+Dijkstra, E.\ W.\ (1976). \textit{A Discipline of Programming}. Prentice-Hall.
+
+\bibitem{1972_dijkstra:hoare1969}
+Hoare, C.\ A.\ R.\ (1969). An axiomatic basis for computer programming. \textit{Communications of the ACM}, 12(10), 576--580.
+
+\bibitem{1972_dijkstra:lamport1994}
+Lamport, L.\ (1994). \textit{Specifying Systems: The TLA+ Language and Tools for Hardware and Software Engineers}. Addison-Wesley.
+
+\bibitem{1972_dijkstra:benari1983}
+Ben-Ari, M.\ (1983). \textit{Principles of Concurrent Programming}. Prentice-Hall.
+
+\end{thebibliography}

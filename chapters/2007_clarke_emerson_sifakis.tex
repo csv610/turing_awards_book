@@ -105,30 +105,11 @@ Model checking is used to verify the software in avionics (Boeing, Airbus), medi
 Gerard Holzberger's SPIN model checker, inspired by the work of Clarke, Emerson, and Sifakis, is widely used for verifying communication protocols. NASA used SPIN to verify the software for the Mars rovers.
 
 
-\paragraph{What Clarke, Emerson, and Sifakis Got Wrong.}
+\section{What Clarke, Emerson, and Sifakis Got Wrong}
 
 \textbf{State explosion remained unsolved.} Model checking's fundamental limitation is that the state space grows exponentially with the number of concurrent components. Despite symbolic methods (BDDs) and bounded model checking, large real-world systems with millions of possible states remain intractable. The technique works well for hardware protocols and small software modules but cannot verify complete systems without aggressive abstraction.
 
 \textbf{Abstraction introduced unsound approximations.} To combat state explosion, practitioners must abstract the system---removing details to make verification feasible. But abstraction can introduce spurious behaviors (false positives) or hide real bugs (false negatives). The tradeoff between tractability and accuracy means that model checking results often come with caveats that undermine the very guarantees the technique promises.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{clarke_1981}
-E. M. Clarke and E. A. Emerson, ``Design and Synthesis of Synchronization Skeletons Using Branching-Time Temporal Logic,'' \textit{Logics of Programs}, LNCS 131, pp. 52--71, 1981.
-
-\bibitem{clarke_turing}
-E. M. Clarke, ``Model Checking: Algorithmic Verification and Debugging,'' ACM Turing Award Lecture, 2007. Available at \url{https://amturing.acm.org/bydate/2007.cfm}.
-
-\bibitem{clarke_modelchecking}
-E. M. Clarke, O. Grumberg, and D. A. Peled, \textit{Model Checking}. MIT Press, 1999.
-
-\bibitem{baier_principles}
-C. Baier and J.-P. Katoen, \textit{Principles of Model Checking}. MIT Press, 2008.
-
-\bibitem{holzmann_spin}
-G. J. Holzmann, \textit{The SPIN Model Checker: Primer and Reference Manual}. Addison-Wesley, 2004.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Model Checking: Algorithmic Verification and Debugging''}
 
@@ -164,3 +145,22 @@ Install the SPIN model checker and write a Promela model of the Dining Philosoph
 \section{Open Questions}
 
 State explosion remains the fundamental barrier: even with symbolic BDD techniques and modern SAT/SMT solvers, many realistic systems (e.g., a full Linux kernel driver or a multicore cache coherence protocol) have state spaces too large to explore exhaustively. The research frontier includes bounded model checking (which checks all paths up to a fixed depth and can find bugs even when full verification is impossible), concolic testing (which combines symbolic execution with concrete runs to guide exploration), and compositional verification (proving properties of subsystems independently and then composing the proofs). A critical open question is how to make model checking accessible and useful for the average developer without a PhD in formal methods---tools like TLA+ and CBMC are pushing in this direction. An undergraduate could contribute by modeling a small concurrent data structure (e.g., a lock-free stack) in NuSMV or SPIN, verifying a safety property, and then introducing a subtle bug to see whether the model checker catches it and produces a useful counterexample. This is the same workflow that Intel uses to validate its processors.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2007_clarke_emerson_sifakis:clarke_1981}
+E. M. Clarke and E. A. Emerson, ``Design and Synthesis of Synchronization Skeletons Using Branching-Time Temporal Logic,'' \textit{Logics of Programs}, LNCS 131, pp. 52--71, 1981.
+
+\bibitem{2007_clarke_emerson_sifakis:clarke_turing}
+E. M. Clarke, ``Model Checking: Algorithmic Verification and Debugging,'' ACM Turing Award Lecture, 2007. Available at \url{https://amturing.acm.org/bydate/2007.cfm}.
+
+\bibitem{2007_clarke_emerson_sifakis:clarke_modelchecking}
+E. M. Clarke, O. Grumberg, and D. A. Peled, \textit{Model Checking}. MIT Press, 1999.
+
+\bibitem{2007_clarke_emerson_sifakis:baier_principles}
+C. Baier and J.-P. Katoen, \textit{Principles of Model Checking}. MIT Press, 2008.
+
+\bibitem{2007_clarke_emerson_sifakis:holzmann_spin}
+G. J. Holzmann, \textit{The SPIN Model Checker: Primer and Reference Manual}. Addison-Wesley, 2004.
+\end{thebibliography}
+

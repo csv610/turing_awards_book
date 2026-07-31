@@ -113,38 +113,11 @@ The leap from a "subroutine in memory" to a "REST API in the cloud" is a straigh
 The entire field of software engineering---version control, package management, continuous integration---is built on Wilkes's insight that code is an asset to be managed, reused, and shared. When one uses \texttt{git clone} to pull a library from GitHub, one is using a mechanism whose conceptual ancestor is the EDSAC subroutine library.
 
 
-\paragraph{What Wilkes Got Wrong.}
+\section{What Wilkes Got Wrong}
 
 \textbf{Microprogramming tied software to hardware.} Wilkes's microprogramming concept---storing control signals in writable control memory---was elegant but created a deep coupling between software and specific hardware implementations. As processors evolved, microcoded CISC architectures became a performance bottleneck compared to hardwired RISC designs that moved complexity into compilers. The VAX, a quintessential microprogrammed architecture, was ultimately overtaken by simpler RISC processors.
 
 \textbf{Underestimating the software crisis.} Wilkes's Turing Award Lecture described computing progress as slower than expected, yet he did not anticipate the scale of the software engineering crisis that would emerge in the 1970s and 1980s. His focus on hardware and low-level control left insufficient room for the abstraction, modularity, and formal methods that would prove essential to managing software complexity.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-
-\bibitem{wilkes1998}
-Wilkes, M.\ V.\ (1998). Computers then and now. In \textit{ACM Turing Award Lectures}. ACM Press.
-
-\bibitem{wilkes1951}
-Wilkes, M.\ V., Wheeler, D.\ J., \& Gill, S.\ (1951). \textit{The Preparation of Programs for an Electronic Digital Computer}. Addison-Wesley.
-
-\bibitem{wilkes1969}
-Wilkes, M.\ V.\ (1969). \textit{Time-Sharing Computer Systems} (2nd ed.). Elsevier.
-
-\bibitem{tanenbaum2006}
-Tanenbaum, A.\ S.\ (2006). \textit{Structured Computer Organization} (5th ed.). Pearson Prentice Hall.
-
-\bibitem{stern1981}
-Stern, N.\ (1981). \textit{The Sourcebook on Minicomputers}. Digital Press.
-
-\bibitem{campbell1987}
-Campbell, J.\ (Ed.). (1987). \textit{The origins of the microcomputer}. Springer-Verlag.
-
-\bibitem{vonneumann1945}
-von Neumann, J.\ (1945). First draft of a report on the EDVAC. \textit{IEEE Annals of the History of Computing}, 22(1), 27--39.
-
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Computers Then and Now''}
 
@@ -179,3 +152,30 @@ Replicate Wilkes' EDSAC accumulator concept in software. Write a Python class \t
 \section{Open Questions}
 
 The von Neumann bottleneck that Wilkes' architecture created is now the dominant constraint on performance, and no complete solution has been found. Near-memory computing, processing-in-memory (PIM), and non-von Neumann architectures (neuromorphic chips, dataflow engines) are active research frontiers attempting to break the CPU-memory speed mismatch. An undergraduate could explore this by writing a simple simulator that measures how much time a program spends waiting for memory versus computing, then designing a cache hierarchy to mitigate it.
+\section{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{1967_wilkes:wilkes1998}
+Wilkes, M.\ V.\ (1998). Computers then and now. In \textit{ACM Turing Award Lectures}. ACM Press.
+
+\bibitem{1967_wilkes:wilkes1951}
+Wilkes, M.\ V., Wheeler, D.\ J., \& Gill, S.\ (1951). \textit{The Preparation of Programs for an Electronic Digital Computer}. Addison-Wesley.
+
+\bibitem{1967_wilkes:wilkes1969}
+Wilkes, M.\ V.\ (1969). \textit{Time-Sharing Computer Systems} (2nd ed.). Elsevier.
+
+\bibitem{1967_wilkes:tanenbaum2006}
+Tanenbaum, A.\ S.\ (2006). \textit{Structured Computer Organization} (5th ed.). Pearson Prentice Hall.
+
+\bibitem{1967_wilkes:stern1981}
+Stern, N.\ (1981). \textit{The Sourcebook on Minicomputers}. Digital Press.
+
+\bibitem{1967_wilkes:campbell1987}
+Campbell, J.\ (Ed.). (1987). \textit{The origins of the microcomputer}. Springer-Verlag.
+
+\bibitem{1967_wilkes:vonneumann1945}
+von Neumann, J.\ (1945). First draft of a report on the EDVAC. \textit{IEEE Annals of the History of Computing}, 22(1), 27--39.
+
+\end{thebibliography}
+

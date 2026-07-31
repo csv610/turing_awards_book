@@ -114,6 +114,14 @@ Causal reasoning is essential for fairness in machine learning. If an algorithm 
 Pharmaceutical companies use Pearl's causal models to understand the mechanisms of disease and predict the effects of potential drug targets. Causal reasoning is more robust than pure correlation-based machine learning when data is scarce or biased.
 
 
+\section{What Pearl Got Wrong}
+
+\textbf{Causal inference did not replace statistical correlation.} Pearl's causal inference framework is theoretically superior to correlation-based statistics, but it requires strong assumptions about the causal graph that are often unwarranted. In practice, most data scientists continue to use correlation-based methods because they are simpler, faster, and require fewer assumptions.
+
+\textbf{The do-calculus did not become standard.} Pearl's do-calculus---a formal system for causal reasoning---is mathematically elegant but practically inaccessible to most data scientists. The tools for applying do-calculus (causal graphs, instrumental variables, regression discontinuity) are specialized and not part of the standard data science curriculum.
+
+\textbf{AI did not adopt causal reasoning.} Pearl argued that AI must move beyond pattern recognition to causal reasoning. In practice, the deep learning revolution (which Pearl critiques) has been far more successful commercially than the causal inference approach he advocates. The field chose scale over understanding.
+
 \section{Turing Award Lecture: ``The Heuristics of Causation and Explanation''}
 
 Pearl argued that causation—understanding why things happen—is fundamentally different from association—knowing what happens—and requires a distinct mathematical framework. He described his work on causal Bayesian networks and do-calculus as providing the first formal tools for causal inference. He argued that this framework enables machines to reason about interventions and counterfactuals. He predicted that causal reasoning would transform AI, medicine, and social science.
@@ -139,32 +147,7 @@ Pearl's Bayesian networks and causal inference framework have been thoroughly va
 \subsection{Try This: Bayesian Network}
 Implement a simple Bayesian network in Python. Define a network with 3-4 variables (e.g., Rain, Sprinkler, Grass Wet) and their conditional probability tables. Implement exact inference by enumeration and approximate inference by sampling (Monte Carlo). Compare the results. This is the machinery behind Pearl's causal reasoning.
 
-\paragraph{What Pearl Got Wrong.}
 
-\textbf{Causal inference did not replace statistical correlation.} Pearl's causal inference framework is theoretically superior to correlation-based statistics, but it requires strong assumptions about the causal graph that are often unwarranted. In practice, most data scientists continue to use correlation-based methods because they are simpler, faster, and require fewer assumptions.
-
-\textbf{The do-calculus did not become standard.} Pearl's do-calculus---a formal system for causal reasoning---is mathematically elegant but practically inaccessible to most data scientists. The tools for applying do-calculus (causal graphs, instrumental variables, regression discontinuity) are specialized and not part of the standard data science curriculum.
-
-\textbf{AI did not adopt causal reasoning.} Pearl argued that AI must move beyond pattern recognition to causal reasoning. In practice, the deep learning revolution (which Pearl critiques) has been far more successful commercially than the causal inference approach he advocates. The field chose scale over understanding.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{pearl_1988}
-J. Pearl, \textit{Probabilistic Reasoning in Intelligent Systems}. Morgan Kaufmann, 1988.
-
-\bibitem{pearl_turing}
-J. Pearl, ``The Heuristics of Causation and Explanation,'' ACM Turing Award Lecture, 2011. Available at \url{https://amturing.acm.org/bydate/2011.cfm}.
-
-\bibitem{pearl_causality}
-J. Pearl, \textit{Causality: Models, Reasoning, and Inference}, 2nd ed. Cambridge University Press, 2009.
-
-\bibitem{spirtes_causal}
-P. Spirtes, C. Glymour, and R. Scheines, \textit{Causation, Prediction, and Search}, 2nd ed. MIT Press, 2000.
-
-\bibitem{bengio_review}
-Y. Bengio et al., ``A Meta-Optimization Approach to Causal Representation Learning,'' \textit{ICML Workshop on Causal Representation Learning}, 2021.
-\end{thebibliography}
 
 \index{Bayesian network}
 \index{causal inference}
@@ -174,3 +157,21 @@ Y. Bengio et al., ``A Meta-Optimization Approach to Causal Representation Learni
 \section{Open Questions}
 
 A major open question is whether \textbf{causal discovery} can be reliably automated from observational data alone, or whether interventional experiments remain essential. The current research frontier includes \textbf{causal representation learning}---discovering latent causal variables from high-dimensional observations like images or text---and integrating causal reasoning into deep learning architectures. An undergraduate researcher could explore how Pearl's do-calculus applies to fairness in machine learning, particularly whether causal models can detect and mitigate algorithmic bias.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2011_pearl:pearl_1988}
+J. Pearl, \textit{Probabilistic Reasoning in Intelligent Systems}. Morgan Kaufmann, 1988.
+
+\bibitem{2011_pearl:pearl_turing}
+J. Pearl, ``The Heuristics of Causation and Explanation,'' ACM Turing Award Lecture, 2011. Available at \url{https://amturing.acm.org/bydate/2011.cfm}.
+
+\bibitem{2011_pearl:pearl_causality}
+J. Pearl, \textit{Causality: Models, Reasoning, and Inference}, 2nd ed. Cambridge University Press, 2009.
+
+\bibitem{2011_pearl:spirtes_causal}
+P. Spirtes, C. Glymour, and R. Scheines, \textit{Causation, Prediction, and Search}, 2nd ed. MIT Press, 2000.
+
+\bibitem{2011_pearl:bengio_review}
+Y. Bengio et al., ``A Meta-Optimization Approach to Causal Representation Learning,'' \textit{ICML Workshop on Causal Representation Learning}, 2021.
+\end{thebibliography}

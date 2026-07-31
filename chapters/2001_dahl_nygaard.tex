@@ -124,6 +124,14 @@ The "Gang of Four" design patterns (Factory, Observer, Strategy, etc.) are all b
 Not every problem fits the object-oriented mold. Functional programming, which organizes code around transformations of data rather than interactions of objects, has seen a resurgence. But even functional languages like Scala and OCaml incorporate Simula's class system. The paradigm Dahl and Nygaard created has proven to be not the only way, but an indispensable tool in the programmer's toolkit.
 
 
+\section{What Dahl and Nygaard Got Wrong}
+
+\textbf{Simula was too slow for general use.} Simula's object-oriented model was elegant but its runtime was slow---simulating discrete events required significant overhead. The language was designed for simulation, not for general-purpose programming, and it never achieved widespread adoption outside of Scandinavia.
+
+\textbf{Single inheritance was too restrictive.} Simula's single inheritance model (each class can inherit from only one parent) was insufficient for many design patterns. Multiple inheritance---which Simula did not support---became common in C++ and other languages, introducing new problems (the diamond problem) that Dahl and Nygaard had avoided by omission.
+
+\textbf{OOP was over-hyped.} The success of Simula's ideas in C++ and Java led to decades of ``object-oriented design'' orthodoxy that often produced over-engineered, hard-to-maintain code. The pendulum has swung back toward functional programming and simpler designs, suggesting that OOP was oversold as a universal paradigm.
+
 \section{Turing Award Lecture: ``The Development of the Object-Oriented Programming Language Simula''}
 
 Dahl and Nygaard described the origins of object-oriented programming through the creation of Simula at the Norwegian Computing Center. They traced how simulation needs led to the concepts of classes, objects, inheritance, and dynamic binding. They argued that the object-oriented paradigm emerged naturally from the need to model real-world systems. They reflected on how these ideas influenced subsequent languages from Smalltalk to C++.
@@ -149,24 +157,7 @@ The core ideas of Dahl and Nygaard---classes, inheritance, encapsulation---have 
 \subsection{Try This: Simula Objects in Python}
 Reimplement Simula's class/object model in Python. Create a \texttt{SimObject} base class with \texttt{activate()}, \texttt{passivate()}, and \texttt{schedule(delay)} methods. Implement a simulation clock and event queue. Simulate a simple queueing system (customers arriving, being served, leaving). Compare the object-oriented design to an equivalent imperative implementation.
 
-\paragraph{What Dahl and Nygaard Got Wrong.}
 
-\textbf{Simula was too slow for general use.} Simula's object-oriented model was elegant but its runtime was slow---simulating discrete events required significant overhead. The language was designed for simulation, not for general-purpose programming, and it never achieved widespread adoption outside of Scandinavia.
-
-\textbf{Single inheritance was too restrictive.} Simula's single inheritance model (each class can inherit from only one parent) was insufficient for many design patterns. Multiple inheritance---which Simula did not support---became common in C++ and other languages, introducing new problems (the diamond problem) that Dahl and Nygaard had avoided by omission.
-
-\textbf{OOP was over-hyped.} The success of Simula's ideas in C++ and Java led to decades of ``object-oriented design'' orthodoxy that often produced over-engineered, hard-to-maintain code. The pendulum has swung back toward functional programming and simpler designs, suggesting that OOP was oversold as a universal paradigm.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{dahl1966} Dahl, O.-J. \& Nygaard, K. (1966). ``SIMULA---An Algol-Based Simulation Language.'' \textit{Communications of the ACM}, 9(9), pp. 671--678.
-\bibitem{dahl2001} Dahl, O.-J. \& Nygaard, K. (2001). ``The Development of the Object-Oriented Programming Language Simula.'' \textit{Communications of the ACM}, 37(4), pp. 109--115.
-\bibitem{meyer1997} Meyer, B. (1997). \textit{Object-Oriented Software Construction} (2nd ed.). Prentice Hall.
-\bibitem{gamma1994} Gamma, E., Helm, R., Johnson, R. \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
-\bibitem{cox1986} Cox, B.J. (1986). \textit{Object-Oriented Programming: An Evolutionary Approach}. Addison-Wesley.
-\bibitem{nygaard2009} Nygaard, K. \& Dahl, O.-J. (2009). ``The Development of the Simula Languages.'' In \textit{History of Programming Languages}, Vol. 2, pp. 325--387.
-\bibitem{stroustrup1985} Stroustrup, B. (1985). \textit{The C++ Programming Language}. Addison-Wesley.
-\end{thebibliography}
 
 \index{object-oriented programming}
 \index{Simula}
@@ -176,3 +167,13 @@ Reimplement Simula's class/object model in Python. Create a \texttt{SimObject} b
 \section{Open Questions}
 
 Despite the universal adoption of object-oriented ideas, fundamental questions remain about how to combine OOP with immutable data and effect systems---witness the tension between Rust's ownership model and classical inheritance. The research frontier is exploring ``algebraic effects,'' which generalize message passing while decoupling what a program does from how that behavior is implemented, and gradual typing systems that bridge dynamic and static OOP. A long-standing open problem is whether one can design a type system that supports both deep composition hierarchies \textit{and} safe, predictable parallel execution. An undergraduate researcher could explore this by building a small interpreter in Python or OCaml that adds one novel feature---say, first-class classes or a simple effect handler---to a minimal OOP language, and analyzing how it changes the programming model. Such a project directly traces back to the questions Dahl and Nygaard first posed with Simula: what is the \textit{right} unit of modularity?
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{2001_dahl_nygaard:dahl1966} Dahl, O.-J. \& Nygaard, K. (1966). ``SIMULA---An Algol-Based Simulation Language.'' \textit{Communications of the ACM}, 9(9), pp. 671--678.
+\bibitem{2001_dahl_nygaard:dahl2001} Dahl, O.-J. \& Nygaard, K. (2001). ``The Development of the Object-Oriented Programming Language Simula.'' \textit{Communications of the ACM}, 37(4), pp. 109--115.
+\bibitem{2001_dahl_nygaard:meyer1997} Meyer, B. (1997). \textit{Object-Oriented Software Construction} (2nd ed.). Prentice Hall.
+\bibitem{2001_dahl_nygaard:gamma1994} Gamma, E., Helm, R., Johnson, R. \& Vlissides, J. (1994). \textit{Design Patterns: Elements of Reusable Object-Oriented Software}. Addison-Wesley.
+\bibitem{2001_dahl_nygaard:cox1986} Cox, B.J. (1986). \textit{Object-Oriented Programming: An Evolutionary Approach}. Addison-Wesley.
+\bibitem{2001_dahl_nygaard:nygaard2009} Nygaard, K. \& Dahl, O.-J. (2009). ``The Development of the Simula Languages.'' In \textit{History of Programming Languages}, Vol. 2, pp. 325--387.
+\bibitem{2001_dahl_nygaard:stroustrup1985} Stroustrup, B. (1985). \textit{The C++ Programming Language}. Addison-Wesley.
+\end{thebibliography}

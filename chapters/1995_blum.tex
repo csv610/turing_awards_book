@@ -105,22 +105,11 @@ Bitcoin's "proof of work" is a deliberate use of computational hardness. Miners 
 As quantum computers threaten to break factoring-based cryptography, Blum's approach is being applied to new "hard" problems: lattice-based cryptography, code-based cryptography, and multivariate cryptography. These systems are designed to be hard for both classical and quantum computers.
 
 
-\paragraph{What Blum Got Wrong.}
+\section{What Blum Got Wrong}
 
 \textbf{Abstract complexity theory was too theoretical for practitioners.} Blum's abstract complexity theory, including the speedup theorem, showed that for every algorithm there exists a measure under which it can be arbitrarily improved. While mathematically significant, this result was largely irrelevant to practitioners who needed to solve real problems with real hardware. The gap between abstract complexity and practical algorithm design remained wide.
 
 \textbf{Provable security was an ideal, not a reality.} Blum championed provable security reductions---showing that breaking a cryptosystem is as hard as solving a known hard problem. But in practice, most deployed cryptography relies on heuristic security assumptions (e.g., ``nobody has broken RSA yet'') rather than rigorous reductions. The gap between theoretical provability and practical trustworthiness in cryptography has never been fully closed.
-
-\subsection{References}
-\begin{thebibliography}{9}
-\bibitem{blum1967} Blum, M. (1967). ``A Machine-Independent Theory of the Complexity of Recursive Functions.'' \textit{Journal of the ACM}, 14(2), pp. 322--336.
-\bibitem{blum1996} Blum, M. (1996). ``Turing's Vision and Computational Complexity.'' \textit{Communications of the ACM}, 39(1), pp. 99--104.
-\bibitem{goldwasser1984} Goldwasser, S. \& Micali, S. (1984). ``Probabilistic Encryption.'' \textit{Journal of Computer and System Sciences}, 28(2), pp. 270--299.
-\bibitem{goldreich2001} Goldreich, O. (2001). \textit{Foundations of Cryptography: Volume 1}. Cambridge University Press.
-\bibitem{vadhan2006} Vadhan, S.P. (2006). ``Pseudorandomness and Average-Case Complexity.'' \textit{Journal of the ACM}, 53(4), pp. 637--668.
-\bibitem{blum1988} Blum, M., Feldman, P. \& Micali, S. (1988). ``Non-Interactive Zero-Knowledge and Its Applications.'' \textit{Proceedings of the 20th ACM STOC}, pp. 103--112.
-\bibitem{blum2000} Blum, M. \& Goldwasser, S. (2000). ``CAPTCHA: A Practical Solution to the Internet Security Problem.'' \textit{IEEE Security \& Privacy}.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Turing's Vision and Computational Complexity''}
 
@@ -154,3 +143,14 @@ Implement Blum's ``card shuffling'' protocol in Python. Alice has a permutation 
 \section{Open Questions}
 
 The arrival of quantum computing threatens to collapse the hardness assumptions underlying RSA and elliptic-curve cryptography --- \textbf{post-quantum cryptography} is the urgent open problem of the decade. Beyond that, the holy grail is \textbf{program obfuscation}: can one makes a program that is ``provably hard to understand'' while remaining executable? The research frontier is building cryptographic primitives from lattice problems (Learning With Errors) and code-based problems (McEliece). An undergraduate can implement the Blum Blum Shub generator in Python, empirically verify that its output passes standard randomness tests, and then study the reduction proof that connects prediction to factoring --- learning what ``provable security'' actually feels like.
+\section{References}
+\begin{thebibliography}{9}
+\bibitem{1995_blum:blum1967} Blum, M. (1967). ``A Machine-Independent Theory of the Complexity of Recursive Functions.'' \textit{Journal of the ACM}, 14(2), pp. 322--336.
+\bibitem{1995_blum:blum1996} Blum, M. (1996). ``Turing's Vision and Computational Complexity.'' \textit{Communications of the ACM}, 39(1), pp. 99--104.
+\bibitem{1995_blum:goldwasser1984} Goldwasser, S. \& Micali, S. (1984). ``Probabilistic Encryption.'' \textit{Journal of Computer and System Sciences}, 28(2), pp. 270--299.
+\bibitem{1995_blum:goldreich2001} Goldreich, O. (2001). \textit{Foundations of Cryptography: Volume 1}. Cambridge University Press.
+\bibitem{1995_blum:vadhan2006} Vadhan, S.P. (2006). ``Pseudorandomness and Average-Case Complexity.'' \textit{Journal of the ACM}, 53(4), pp. 637--668.
+\bibitem{1995_blum:blum1988} Blum, M., Feldman, P. \& Micali, S. (1988). ``Non-Interactive Zero-Knowledge and Its Applications.'' \textit{Proceedings of the 20th ACM STOC}, pp. 103--112.
+\bibitem{1995_blum:blum2000} Blum, M. \& Goldwasser, S. (2000). ``CAPTCHA: A Practical Solution to the Internet Security Problem.'' \textit{IEEE Security \& Privacy}.
+\end{thebibliography}
+

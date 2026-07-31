@@ -97,30 +97,11 @@ Every modern laptop, tablet, and smartphone is a descendant of the Alto. They co
 Later in his career, Thacker made foundational contributions to cache coherence protocols for multiprocessor systems. The techniques he developed ensure that when multiple CPUs share memory, all processors see a consistent view of the data. This is essential for the performance of modern multi-core processors.
 
 
-\paragraph{What Thacker Got Wrong.}
+\section{What Thacker Got Wrong}
 
 \textbf{The Alto didn't achieve mass adoption.} Thacker's Xerox Alto was a research prototype that demonstrated the personal computing vision, but only about 2,000 units were ever built. At roughly \$32,000 each (1973 dollars), it was far too expensive for personal use. The personal computer revolution required the dramatic cost reduction that companies like Apple and Commodore achieved---a business and manufacturing challenge that Thacker's hardware expertise did not address.
 
 \textbf{The Alto's influence was indirect, not direct.} Thacker's design decisions were correct in principle, but the Alto itself was not the machine that changed the world. Apple's Lisa and Macintosh, which borrowed heavily from PARC, succeeded partly because they solved the manufacturing and marketing problems the Alto ignored. Thacker's lesson is that architectural brilliance without cost engineering and market awareness produces prototypes, not revolutions.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{thacker_1979}
-C. P. Thacker et al., ``Alto: A Personal Computer,'' in \textit{Computer Structures: Principles and Examples}. McGraw-Hill, 1981, pp. 549--572.
-
-\bibitem{thacker_turing}
-C. Thacker, ``A Retrospective on the Development of the Alto and Ethernet,'' ACM Turing Award Lecture, 2009. Available at \url{https://amturing.acm.org/bydate/2009.cfm}.
-
-\bibitem{metcalfe_1976}
-R. M. Metcalfe and D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, vol. 19, no. 7, pp. 395--404, 1976.
-
-\bibitem{smith_1988}
-I. E. Sutherland, ``The Xerox Alto: One Perspective on the Development of the Personal Computer,'' \textit{Annals of the History of Computing}, vol. 30, no. 4, pp. 3--11, 2008.
-
-\bibitem{lampson_local}
-B. W. Lampson, ``Local Computing,'' in \textit{Advances in Computers}, vol. 37, Academic Press, 1993, pp. 1--52.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``A Retrospective on the Development of the Alto and Ethernet''}
 
@@ -154,3 +135,22 @@ Simulate a multiprocessor scheduler in Python. Create a pool of 4 ``CPUs'' and a
 \section{Open Questions}
 
 The fundamental challenge Thacker addressed---designing hardware around the human user---is more open than ever as computing moves beyond the desktop: how do one builds AR/VR systems that feel as responsive and natural as the Alto's GUI felt in 1973? The research frontier includes neuromorphic hardware (chips designed to mimic neural computation for low-power interaction), approximate computing (trading perfect numerical accuracy for dramatic energy savings in perceptually tolerant applications), and energy-efficient architectures for always-on wearable devices. A deep open question is whether the bitmapped display + mouse paradigm that Thacker pioneered has reached its limits---or whether entirely new interaction metaphors (gaze tracking, gesture, brain-computer interfaces) can achieve the same revolutionary leap that the Alto represented over the teletype. An undergraduate could contribute by building a minimal graphics system on a microcontroller or FPGA that implements a hardware bit-blit operation (a few dozen lines of Verilog), then writing a simple game or drawing program on top of it. This directly recapitulates the hardware--software co-design that Thacker mastered.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2009_thacker:thacker_1979}
+C. P. Thacker et al., ``Alto: A Personal Computer,'' in \textit{Computer Structures: Principles and Examples}. McGraw-Hill, 1981, pp. 549--572.
+
+\bibitem{2009_thacker:thacker_turing}
+C. Thacker, ``A Retrospective on the Development of the Alto and Ethernet,'' ACM Turing Award Lecture, 2009. Available at \url{https://amturing.acm.org/bydate/2009.cfm}.
+
+\bibitem{2009_thacker:metcalfe_1976}
+R. M. Metcalfe and D. R. Boggs, ``Ethernet: Distributed Packet Switching for Local Computer Networks,'' \textit{Communications of the ACM}, vol. 19, no. 7, pp. 395--404, 1976.
+
+\bibitem{2009_thacker:smith_1988}
+I. E. Sutherland, ``The Xerox Alto: One Perspective on the Development of the Personal Computer,'' \textit{Annals of the History of Computing}, vol. 30, no. 4, pp. 3--11, 2008.
+
+\bibitem{2009_thacker:lampson_local}
+B. W. Lampson, ``Local Computing,'' in \textit{Advances in Computers}, vol. 37, Academic Press, 1993, pp. 1--52.
+\end{thebibliography}
+

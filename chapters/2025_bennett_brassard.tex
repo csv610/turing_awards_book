@@ -96,30 +96,11 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2012_goldwasser_micali]{2012\_goldwasser\_micali}} --- Quantum cryptography threatens classical cryptographic assumptions
     \item \textbf{\hyperref[chap:2015_diffie_hellman]{2015\_diffie\_hellman}} --- Quantum key distribution replaces Diffie-Hellman in quantum era
 \end{itemize}
-\paragraph{What Bennett and Brassard Got Wrong.}
+\section{What Bennett and Brassard Got Wrong}
 
 \textbf{BB84 requires a direct quantum channel.} The BB84 protocol assumes Alice and Bob can exchange quantum states (photons) through a direct physical channel. In practice, fiber-optic cables absorb photons over distance, limiting QKD to a few hundred kilometers without quantum repeaters. The requirement for a direct quantum channel makes QKD impractical for global communication---classical channels remain necessary for most real-world key exchange.
 
 \textbf{QKD is limited by distance and fiber loss.} Bennett and Brassard's protocol was designed for a world where quantum channels could span long distances, but photon loss in optical fiber limits practical QKD to roughly 100-200 km. Satellite-based QKD (demonstrated by China's Micius satellite) partially addresses this, but the infrastructure required is prohibitively expensive. The ``quantum internet'' that BB84 envisions remains decades away from practical deployment.
-
-\subsection{References}
-
-\begin{thebibliography}{9}
-\bibitem{bb84}
-C. H. Bennett and G. Brassard, ``Quantum Cryptography: Public Key Distribution and Coin Tossing,'' \textit{Proceedings of IEEE International Conference on Computers, Systems, and Signal Processing}, pp. 175--179, 1984.
-
-\bibitem{bennett_turing}
-C. Bennett and G. Brassard, ``Quantum Cryptography and the Future of Secure Communication,'' ACM Turing Award Lecture, 2025. Available at \url{https://amturing.acm.org/bydate/2025.cfm}.
-
-\bibitem{nielsen_quantum}
-M. A. Nielsen and I. L. Chuang, \textit{Quantum Computation and Quantum Information}, 10th Anniversary ed. Cambridge University Press, 2010.
-
-\bibitem{ekert_1991}
-A. K. Ekert, ``Quantum Cryptography Based on Bell's Theorem,'' \textit{Physical Review Letters}, vol. 67, no. 6, pp. 661--663, 1991.
-
-\bibitem{gisin_quantum}
-N. Gisin et al., \textit{Quantum Chance: Quantum Physics, Cryptography, and More}. Springer, 2014.
-\end{thebibliography}
 
 \section{Turing Award Lecture: ``Quantum Cryptography and the Future of Secure Communication''}
 
@@ -156,3 +137,22 @@ Implement the BB84 quantum key distribution protocol in Python. Alice sends rand
 \section{Open Questions}
 
 The most pressing open question is whether a \textbf{fault-tolerant quantum computer} with enough logical qubits to break RSA and Diffie-Hellman can be built at scale. The research frontier includes \textbf{quantum error correction}, which protects fragile quantum states from decoherence, and \textbf{quantum repeaters}, which enable long-distance quantum communication. An undergraduate could implement a simulation of the BB84 protocol in Python to observe how eavesdropping introduces detectable errors, building intuition for why quantum key distribution is provably secure.
+\section{References}
+
+\begin{thebibliography}{9}
+\bibitem{2025_bennett_brassard:bb84}
+C. H. Bennett and G. Brassard, ``Quantum Cryptography: Public Key Distribution and Coin Tossing,'' \textit{Proceedings of IEEE International Conference on Computers, Systems, and Signal Processing}, pp. 175--179, 1984.
+
+\bibitem{2025_bennett_brassard:bennett_turing}
+C. Bennett and G. Brassard, ``Quantum Cryptography and the Future of Secure Communication,'' ACM Turing Award Lecture, 2025. Available at \url{https://amturing.acm.org/bydate/2025.cfm}.
+
+\bibitem{2025_bennett_brassard:nielsen_quantum}
+M. A. Nielsen and I. L. Chuang, \textit{Quantum Computation and Quantum Information}, 10th Anniversary ed. Cambridge University Press, 2010.
+
+\bibitem{2025_bennett_brassard:ekert_1991}
+A. K. Ekert, ``Quantum Cryptography Based on Bell's Theorem,'' \textit{Physical Review Letters}, vol. 67, no. 6, pp. 661--663, 1991.
+
+\bibitem{2025_bennett_brassard:gisin_quantum}
+N. Gisin et al., \textit{Quantum Chance: Quantum Physics, Cryptography, and More}. Springer, 2014.
+\end{thebibliography}
+
