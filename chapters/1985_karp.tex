@@ -113,7 +113,7 @@ Every educated software engineer today has the "NP-completeness reflex": when fa
 
 \subsection{Approximation Algorithms}
 
-Karp's work drove the development of approximation algorithms. For many NP-complete problems, one can find solutions that are guaranteed to be within a certain percentage of optimal. For example, the "nearest neighbor" heuristic for the Traveling Salesperson Problem gives a route that is at most twice the optimal length. The study of approximation ratios---how close one can get to optimality in polynomial time---is a direct descendant of Karp's taxonomy.
+Karp's work helped motivate the development of approximation algorithms. For many NP-complete problems, polynomial-time algorithms can provide solutions with proven bounds relative to optimal. The nearest-neighbor heuristic for the Traveling Salesperson Problem is useful in practice, but it has no constant-factor guarantee and can be arbitrarily worse than optimal. The metric TSP does have a 2-approximation based on a minimum spanning tree, and Christofides' algorithm improves that bound to $3/2$. The study of approximation ratios---how close one can get to optimality in polynomial time---is a direct descendant of the effort to classify combinatorial problems by hardness.
 
 \subsection{Parameterized Complexity}
 
@@ -173,7 +173,7 @@ A deep open question is whether there exist NP-complete problems that are also s
 \section{References}
 \begin{thebibliography}{9}
 \bibitem{1985_karp:karp1972} Karp, R.M. (1972). ``Reducibility Among Combinatorial Problems.'' In \textit{Complexity of Computer Computations}, Plenum Press, pp. 85--103.
-\bibitem{1985_karp:karp1986} Karp, R.M. (1986). ``Combinatorics, Complexity, and Randomness.'' \textit{Proceedings of the 14th ACM Turing Award Lecture}, pp. 697--728.
+\bibitem{1985_karp:karp1986} Karp, R. M. (1986). ``Combinatorics, Complexity, and Randomness.'' \textit{Communications of the ACM}, 29(2), pp. 97--109.
 \bibitem{1985_karp:cook1971} Cook, S.A. (1971). ``The Complexity of Theorem-Proving Procedures.'' \textit{Proceedings of the 3rd ACM STOC}, pp. 151--158.
 \bibitem{1985_karp:garey1979} Garey, M.R. \& Johnson, D.S. (1979). \textit{Computers and Intractability: A Guide to the Theory of NP-Completeness}. W.H. Freeman.
 \bibitem{1985_karp:arora2009} Arora, S. \& Barak, B. (2009). \textit{Computational Complexity: A Modern Approach}. Cambridge University Press.

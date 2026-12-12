@@ -2,11 +2,11 @@
 
 ![Front Cover](frontpage.png)
 
-A comprehensive history of the ACM A.M. Turing Award — computing's highest honor — covering 66 chapters of breakthroughs from 1966 to 2025.
+A comprehensive history of the ACM A.M. Turing Award — computing's highest honor — covering 64 award-profile chapters from 1966 to 2025, plus an Alan Turing prologue.
 
 ## About
 
-This book profiles Turing Award laureates through a pedagogical template designed to take readers from first encounter to genuine understanding. Each chapter follows the same structure:
+This book profiles Turing Award laureates through a pedagogical template designed to take readers from first encounter to genuine understanding. The 64 award-profile chapters follow the same structure; the Alan Turing prologue is a standalone historical introduction:
 
 1. **The Problem** — The specific challenge the laureate confronted
 2. **Before** — The state of the field before their contribution
@@ -42,7 +42,7 @@ pdflatex turing_book.tex  # Second pass for cross-references
 
 ## Highlights
 
-- **66 chapters** spanning 60 years of computing history
+- **65 chapters**: 64 award profiles plus an Alan Turing prologue
 - **Per-chapter bibliographies** with foundational papers and modern references
 - **Connections appendix** tracing intellectual threads across decades (Theory, Programming Languages, AI, Systems, Graphics)
 - **Relevancy table** showing how each laureate's work shapes 2026
@@ -52,13 +52,13 @@ pdflatex turing_book.tex  # Second pass for cross-references
 
 | Decade | Topics | Chapters |
 |--------|--------|----------|
-| 1960s | Foundational theory, early AI, error-correcting codes | 5 |
+| 1960s | Foundational theory, early AI, error-correcting codes | 4 |
 | 1970s | Programming languages, algorithms, databases | 10 |
 | 1980s | Operating systems, complexity theory, computer architecture | 10 |
-| 1990s | The web, parallel computing, formal verification | 12 |
+| 1990s | The web, parallel computing, formal verification | 11 |
 | 2000s | Cryptography, object-oriented programming, networking | 10 |
-| 2010s | Deep learning, distributed systems, quantum computing | 14 |
-| 2020s | Reinforcement learning, high-performance computing | 5 |
+| 2010s | Deep learning, distributed systems, quantum computing | 13 |
+| 2020s | Reinforcement learning, high-performance computing | 6 |
 
 ## License
 

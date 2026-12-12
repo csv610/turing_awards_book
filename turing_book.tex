@@ -41,7 +41,7 @@ You are an undergraduate student of computer science, mathematics, or engineerin
 This book is for you.
 
 \paragraph{What This Book Is.}
-Each chapter profiles one Turing Award laureate (or a team of laureates who shared the prize). The chapters are organized by decade, from 1966 to 2025, tracing sixty years of intellectual history. Every chapter follows the same structure---a pedagogical template designed to take you from first encounter to genuine understanding:
+The award-profile chapters each cover one Turing Award laureate (or a team of laureates who shared the prize). They are organized by decade, from 1966 to 2025, tracing sixty years of intellectual history. These 64 profiles follow the same structure---a pedagogical template designed to take you from first encounter to genuine understanding---while the Alan Turing prologue is a standalone historical introduction:
 
 \begin{description}
 \item[The Problem] The specific challenge the laureate confronted. Why it mattered for computer science as a whole. What was at stake if it remained unsolved.
@@ -67,7 +67,7 @@ This book is not a textbook. It does not contain problem sets, exam questions, o
 The book is also not a comprehensive history. The Turing Award has been given to more than seventy individuals. Each chapter is a snapshot, not a biography. I have focused on the technical ideas that are most accessible to an undergraduate reader and most relevant to contemporary computer science. Many deserving figures appear only in passing. Every omitted name is an invitation to explore further.
 
 \paragraph{A Note on Difficulty.}
-Computer science spans a vast range of abstraction---from the physics of silicon to the semantics of programming languages. The chapters vary in difficulty accordingly. Some are purely conceptual (why is good documentation important?), while others walk through the reduction of 3-SAT to Clique or the details of a garbled circuit protocol. Do not be discouraged if a chapter feels hard. The Intuition Challenges and Technical Deep Dive sections are designed to reward rereading. If you get stuck, skip to the Modern Resonance section and come back. Understanding is not binary; it grows in layers.
+Computer science spans a vast range of abstraction---from the physics of silicon to the semantics of programming languages. The chapters vary in difficulty accordingly. Some are purely conceptual (why is good documentation important?), while others walk through the reduction of 3-SAT to Clique or the details of a garbled circuit protocol. Do not be discouraged if a chapter feels hard. The How It Works sections reward rereading, and the Exercises provide opportunities to test understanding. If you get stuck, begin with the chapter's Impact Today section and come back. Understanding is not binary; it grows in layers.
 
 \paragraph{About the Template.}
 The chapter template was designed with a specific pedagogical hypothesis: that deep understanding comes from focusing relentlessly on the core contribution. First you understand the problem deeply. Then you see why previous approaches failed. Then you reconstruct the breakthrough for yourself. Then you see exactly how it works. Then you examine the tools it produced. Then you see how it shapes the world you live in. Then you test your understanding. Then you look forward to what remains unsolved.
@@ -108,7 +108,7 @@ Consider the evidence:
 
 \paragraph{The Simplicity Thesis.} The most enduring contributions in this book are often the simplest. Dijkstra's structured programming was not a complex theory---it was the observation that three control-flow primitives (sequence, selection, iteration) are sufficient. UNIX was not a complex operating system---it was a collection of small tools connected by pipes. TCP/IP was not a complex protocol---it was a simple end-to-end design that pushed complexity to the edges. The Turing Award has repeatedly recognized the courage to make things simpler, not the ambition to make things more powerful.
 
-These four theses---abstraction, dormancy, timing, and simplicity---are the intellectual threads that connect the sixty-seven chapters of this book. They are not the only possible interpretation of computing history, but they are the one I find most useful for understanding where the field has been and where it is going.
+These four theses---abstraction, dormancy, timing, and simplicity---are the intellectual threads that connect the sixty-five chapters of this book. They are not the only possible interpretation of computing history, but they are the one I find most useful for understanding where the field has been and where it is going.
 
 \section{A Note on the Turing Award's Legacy}
 
@@ -306,6 +306,8 @@ The Turing Award does not merely honor technical achievement; it traces the arc 
 
 This appendix traces the intellectual threads connecting Turing Award contributions across decades. Understanding these connections reveals that breakthroughs rarely happen in isolation---they build on, react against, or extend earlier work.
 
+The dates in this appendix are contribution milestones, not necessarily the years in which the contributors received the Turing Award.
+
 \section{The Theory Thread: From Computability to Complexity to Cryptography}
 
 \begin{enumerate}
@@ -319,25 +321,25 @@ This appendix traces the intellectual threads connecting Turing Award contributi
 
 \item \textbf{1972: Richard Karp} proves 21 classic problems are NP-complete, showing the universality of Cook's framework.
 
-\item \textbf{1976: Rabin \& Scott} formalize nondeterminism, extending automata theory.
+\item \textbf{1959: Rabin \& Scott} formalize nondeterminism in finite automata, extending automata theory.
 
-\item \textbf{1980: Manuel Blum} develops abstract complexity theory, connecting complexity to cryptography.
+\item \textbf{1967: Manuel Blum} develops an abstract, machine-independent theory of complexity.
 
 \item \textbf{1982: Goldwasser \& Micali} use complexity theory to create provably secure encryption.
 
-\item \textbf{1985: Diffie \& Hellman} invent public-key cryptography, transforming security.
+\item \textbf{1976: Diffie \& Hellman} publish a practical public-key key-exchange method, transforming security.
 
-\item \textbf{2002: Rivest, Shamir, \& Adleman} build RSA, the first practical public-key cryptosystem.
+\item \textbf{1977--1978: Rivest, Shamir, \& Adleman} develop and publish RSA, an early practical public-key cryptosystem.
 
 \item \textbf{2023: Avi Wigderson} reshapes understanding of randomness in computation.
 
-\item \textbf{2025: Bennett \& Brassard} use quantum mechanics to break classical cryptographic assumptions.
+\item \textbf{1984: Bennett \& Brassard} introduce BB84, establishing quantum key distribution and helping launch quantum information science.
 \end{enumerate}
 
 \section{The Programming Language Thread: From FORTRAN to Functional Programming}
 
 \begin{enumerate}
-\item \textbf{1957: John Backus} creates FORTRAN, the first high-level language with an optimizing compiler.
+\item \textbf{1957: John Backus} leads the development of FORTRAN, an early widely used high-level language with an optimizing compiler.
 
 \item \textbf{1958: John McCarthy} invents LISP, introducing recursion, garbage collection, and functional programming.
 
@@ -357,7 +359,7 @@ This appendix traces the intellectual threads connecting Turing Award contributi
 
 \item \textbf{1980: Tony Hoare} develops CSP for concurrent programming.
 
-\item \textbf{1991: Barbara Liskov} establishes data abstraction with CLU, influencing all modern OOP languages.
+\item \textbf{1974: Barbara Liskov and colleagues} establish data abstraction with CLU, influencing later object-oriented languages.
 \end{enumerate}
 
 \section{The AI Thread: From Symbols to Neural Networks to Deep Learning}
@@ -367,7 +369,7 @@ This appendix traces the intellectual threads connecting Turing Award contributi
 
 \item \textbf{1956: Newell \& Simon} build the Logic Theorist, launching symbolic AI.
 
-\item \textbf{1958: Marvin Minsky} builds the SNARC neural network simulator.
+\item \textbf{1951: Marvin Minsky and Dean Edmonds} build the SNARC neural network simulator.
 
 \item \textbf{1969: Minsky \& Papert} publish \textit{Perceptrons}, arguing neural networks cannot learn nonlinear functions.
 
@@ -379,7 +381,7 @@ This appendix traces the intellectual threads connecting Turing Award contributi
 
 \item \textbf{2012: Hinton's team} wins ImageNet, triggering the deep learning revolution.
 
-\item \textbf{2014: Bengio's lab} introduces generative adversarial networks (GANs).
+\item \textbf{2014: Ian Goodfellow and colleagues, including Yoshua Bengio} introduce generative adversarial networks (GANs).
 
 \item \textbf{2018: Hinton, LeCun, \& Bengio} receive the Turing Award for deep learning.
 
@@ -524,13 +526,13 @@ The following table summarizes the lasting impact of each Turing Award laureate'
 \hline
 2005 & Peter Naur & ALGOL 60, BNF, compiler design & BNF remains the standard for describing programming language syntax. Parser generators (YACC, ANTLR, tree-sitter) use BNF-based grammars. \\
 \hline
-2006 & Frances Allen & Compiler optimization, parallel compilation & Allen's optimization techniques are in every modern compiler. Her work on parallel compilation anticipated multicore and GPU computing. \\
+2006 & Frances Allen & Compiler optimization, parallel compilation & Allen's optimization techniques remain influential in compiler design. Her work on automatic parallelization anticipated challenges that later became central to multicore and accelerator computing. \\
 \hline
 2007 & Edmund Clarke, Ernest Emerson, Joseph Sifakis & Model checking & Model checking tools (SPIN, NuSMV, CBMC) are used by Intel, AMD, Microsoft, and NASA to verify hardware and software correctness. \\
 \hline
 2008 & Barbara Liskov & Data abstraction, Liskov Substitution Principle, CLU & The Liskov Substitution Principle is one of the SOLID principles of object-oriented design, taught in every software engineering course. \\
 \hline
-2009 & Charles Thacker & Xerox Alto, Ethernet, personal computing & The Alto's design influenced every modern PC. Ethernet remains the dominant LAN technology, and Thacker's tablet concepts anticipated the iPad. \\
+2009 & Charles Thacker & Xerox Alto, Ethernet, personal computing & The Alto strongly influenced later personal-computer interfaces. Ethernet remains a dominant wired LAN technology, and Thacker's tablet concepts anticipated later tablet computers. \\
 \hline
 2010 & Leslie Valiant & PAC learning, computational learning theory & PAC learning is the theoretical foundation of machine learning. It defines what is ``learnable'' and guides design of learning algorithms. \\
 \hline
@@ -548,9 +550,9 @@ The following table summarizes the lasting impact of each Turing Award laureate'
 \hline
 2017 & John Hennessy \& David Patterson & RISC architecture, computer architecture methodology & ARM processors (in every smartphone) and RISC-V (open-source ISA) are direct descendants. Hennessy and Patterson's textbook is the standard for architecture education. \\
 \hline
-2018 & Geoffrey Hinton, Yann LeCun, Yoshua Bengio & Deep learning, neural networks, backpropagation & Deep learning powers ChatGPT, autonomous vehicles, medical imaging, protein folding (AlphaFold), and virtually every modern AI system. \\
+2018 & Geoffrey Hinton, Yann LeCun, Yoshua Bengio & Deep learning, neural networks, backpropagation & Deep learning powers systems in language, vision, medical imaging, protein-structure prediction, and many other applications, although not every AI system uses the same methods. \\
 \hline
-2019 & Ed Catmull \& Pat Hanrahan & 3D graphics, rendering, Pixar RenderMan & RenderMan renders every Pixar film. Z-buffering is in every GPU. Path tracing powers modern game engines and architectural visualization. \\
+2019 & Ed Catmull \& Pat Hanrahan & 3D graphics, rendering, Pixar RenderMan & RenderMan was influential in Pixar's production history and film rendering. Z-buffering is widely used in graphics hardware, while path tracing increasingly supports games, film, and architectural visualization. \\
 \hline
 2020 & Alfred Aho \& Jeffrey Ullman & Compiler theory, Dragon Book, formal languages & The Dragon Book is still the standard compiler textbook. Lex/YACC concepts live in ANTLR, tree-sitter, and LLVM. \\
 \hline
