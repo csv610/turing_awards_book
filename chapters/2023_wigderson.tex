@@ -107,15 +107,15 @@ To internalize this: BPP is the class of problems one can solve if one has a coi
 Expander graphs are used in the design of peer-to-peer networks, distributed hash tables (like Chord), and blockchain consensus protocols. Their properties ensure that the network remains connected and that information spreads quickly even when nodes fail.
 
 
-\section{What Wigderson Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Derandomization was too theoretical for practitioners.} Wigderson's framework showed that randomness could theoretically be eliminated from algorithms, but the derandomization techniques required knowledge of the problem's structure that was rarely available in practice. Most deployed algorithms still use random number generators because practical random number generation is fast, simple, and ``good enough'' for real-world applications.
 
 \textbf{The P = BPP conjecture may be unprovable.} Wigderson's work suggested that P = BPP---that randomness does not expand computational power. While most complexity theorists believe this, no proof exists. The conjecture has proven resistant to all known proof techniques, raising the possibility that the question of whether randomness helps is itself undecidable in certain formal frameworks. The practical impact of this open question on algorithm design remains unclear.
 
-\section{Turing Award Lecture: ``On the Power of Randomness in Computation''}
+\section{Turing Award Lecture: ``Alan Turing: A TCS Role Model''}
 
-Wigderson explored the surprising role of randomness in efficient computation, arguing that random choices can sometimes solve problems faster than any deterministic algorithm. He discussed the P versus BPP question—whether randomization truly adds computational power. He surveyed connections between randomness, expanders, pseudorandom generators, and derandomization. He argued that understanding randomness is central to understanding computation itself.
+Wigderson's Turing lecture examined ideas in Turing's papers and how they continued to develop in theoretical computer science. Randomness and derandomization remain central themes in Wigderson's research, but the previous heading was not the lecture title.
 \section{Exercises}
 
 To develop the "Wigderson Intuition," try these exercises:
@@ -156,7 +156,7 @@ The central open question is whether $\mathbf{P} = \mathbf{BPP}$ can be formally
 N. Nisan and A. Wigderson, ``Pseudorandom Generators for Space-Bounded Computation,'' \textit{Combinatorica}, vol. 12, no. 4, pp. 449--461, 1992.
 
 \bibitem{2023_widgerson:wigderson_turing}
-A. Wigderson, ``On the Power of Randomness in Computation,'' ACM Turing Award Lecture, 2023. Available at \url{https://amturing.acm.org/bydate/2023.cfm}.
+A. Wigderson, ``Alan Turing: A TCS Role Model,'' ACM Turing Award Lecture, 2024. \url{https://www.acm.org/binaries/content/assets/press-releases/2024/june/media-advisory_wigderson-turing-lecture.pdf}.
 
 \bibitem{2023_widgerson:hoover_wigderson}
 R. Hoza, ``A Simpler Proof of the Nisan-Wigderson Pseudorandom Generator,'' \textit{Proceedings of the 58th Annual IEEE Symposium on Foundations of Computer Science}, 2017.

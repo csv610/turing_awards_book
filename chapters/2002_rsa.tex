@@ -30,7 +30,7 @@ The standard solutions all had fatal limitations:
 
 \textbf{The key distribution bottleneck.} Even within a single organization, managing keys was a difficult process. A company with 1,000 employees needed $\binom{1000}{2} = 499{,}500$ unique pairwise keys. Every new employee required 999 new keys. Every departure required 999 key revocations. The administrative overhead grew quadratically.
 
-The state of the art in 1976 was best illustrated by the experience of MIT's Project Athena, which was trying to build a secure network for 10,000 users. The team estimated that key distribution alone---the logistics of generating, distributing, storing, and revoking keys---would consume more resources than the actual computing. The key distribution problem was not a minor inconvenience; it was the central bottleneck that prevented secure communication from scaling.
+The key-distribution problem became more pressing as computer networks grew: symmetric cryptography required communicating parties to share a secret key in advance. MIT's Project Athena later addressed large-scale campus computing and authentication, but it began in 1983, so it cannot illustrate the state of cryptography in 1976.
 
 \section{The Breakthrough: The RSA Algorithm}
 
@@ -210,7 +210,7 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2012_goldwasser_micali]{2012\_goldwasser\_micali}} --- Zero-knowledge proofs extend RSA's cryptographic foundations
 \end{itemize}
 
-\section{What Rivest, Shamir, and Adleman Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{The ``factorization is hard'' assumption may be fragile.} RSA's security rests entirely on the conjecture that factoring is computationally infeasible. This has not been proved---it is possible that someone will discover a classical factoring algorithm that runs in polynomial time. No such algorithm is known, but the absence of proof of hardness is a real vulnerability. The cryptographic community has been forced to plan for the possibility that factoring may be broken without warning.
 
@@ -218,11 +218,9 @@ The following chapters explore related ideas:
 
 \textbf{The padding problem.} RSA without proper padding is insecure: the textbook RSA function $C = M^e \bmod n$ is deterministic (the same message always produces the same ciphertext) and vulnerable to several attacks. OAEP padding (Optimal Asymmetric Encryption Padding) was developed later to address this, but the original paper did not fully address the practical requirements for secure padding. Many early implementations used insecure padding schemes.
 
-\section{Turing Award Lecture: ``The RSA Cryptosystem''}
+\section{Turing Award Lectures}
 
-Rivest, Shamir, and Adleman described the development of the RSA public-key cryptosystem, explaining the mathematical foundations based on the difficulty of factoring large numbers. They discussed how the system enables secure communication without prior shared secrets. They reflected on the surprising journey from theoretical number theory to widespread practical deployment. They addressed the ongoing challenge of keeping RSA secure against advancing computational capabilities.
-
-The lecture was partly a detective story. Rivest described how he had spent months trying various mathematical constructions before discovering that modular exponentiation with a product of large primes had the right one-way property. Shamir, the theoretician of the group, had been skeptical that any practical construction existed. Adleman, the mathematician, had verified the number-theoretic foundations. The paper was rejected by several journals before being published as a technical memo at MIT.
+The three laureates gave separate lectures. ACM lists the titles as Adleman's ``Pre-RSA Days: History and Lessons,'' Rivest's ``The Early Days of RSA: History and Lessons,'' and Shamir's ``Cryptography: State of the Science.''
 
 \section{Exercises}
 

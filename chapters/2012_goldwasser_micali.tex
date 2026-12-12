@@ -120,15 +120,15 @@ Zero-knowledge proofs allow users to authenticate to a service without revealing
 A client can delegate a complex computation to an untrusted server and receive a zero-knowledge proof that the computation was performed correctly. This is the foundation of "verifiable cloud computing": one can rent compute time from a cloud provider and verify the result without re-executing the computation.
 
 
-\section{What Goldwasser and Micali Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Zero-knowledge proofs were too slow for practice.} Goldwasser and Micali's zero-knowledge proofs were theoretically revolutionary but computationally prohibitive. The original protocols required hundreds of rounds of interaction and enormous computational overhead. Practical ZK proofs (zk-SNARKs, zk-STARKs) took decades to develop and are still slow compared to non-cryptographic computation.
 
 \textbf{The ``probabilistic'' model was confusing.} Goldwasser and Micali introduced probabilistic encryption---the idea that encrypting the same message twice should produce different ciphertexts. This was conceptually radical but confusing to practitioners who expected deterministic encryption. The probabilistic model is now standard, but the transition was painful.
 
-\section{Turing Award Lecture: ``Probabilistic Encryption''}
+\section{Turing Award Lectures}
 
-Goldwasser and Micali described their work on provably secure encryption, showing how probabilistic techniques can achieve security that is mathematically guaranteed rather than merely assumed. They introduced the concept of semantic security and demonstrated how it could be achieved through number-theoretic constructions. They argued that cryptographic security should be based on computational complexity assumptions rather than obscurity. They traced the development of modern cryptographic theory.
+The laureates delivered separate lectures. ACM lists Goldwasser's as ``The Cryptographic Lens'' and Micali's as ``Proof According to Silvio.''
 \section{Exercises}
 
 To develop the "Goldwasser-Micali Intuition," try these exercises:
@@ -168,7 +168,7 @@ A central open question is whether \textbf{succinct non-interactive zero-knowled
 S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' \textit{Journal of Computer and System Sciences}, vol. 28, no. 2, pp. 270--299, 1984.
 
 \bibitem{2012_goldwasser_micali:goldwasser_turing}
-S. Goldwasser and S. Micali, ``Probabilistic Encryption,'' ACM Turing Award Lecture, 2012. Available at \url{https://amturing.acm.org/bydate/2012.cfm}.
+ACM, ``The ACM A.M. Turing Lectures,'' listing the 2012 lectures by Shafi Goldwasser and Silvio Micali. \url{https://prod-amturing.acm.bloomreach.cloud/lectures}.
 
 \bibitem{2012_goldwasser_micali:goldwasser_zk}
 S. Goldwasser, S. Micali, and C. Rackoff, ``The Knowledge Complexity of Interactive Proof Systems,'' \textit{SIAM Journal on Computing}, vol. 18, no. 1, pp. 186--208, 1989.

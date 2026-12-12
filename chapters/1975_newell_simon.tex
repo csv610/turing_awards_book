@@ -8,7 +8,7 @@
 \end{quote}
 
 \section{The Problem}
-When one thinks of "solving a problem," one often imagine a linear path: Step 1 $\to$ Step 2 $\to$ Step 3 $\to$ Solution. One thinks of intelligence as the ability to launder the "correct" steps in the correct order.
+Problem solving can look like a linear path: Step 1 $\to$ Step 2 $\to$ Step 3 $\to$ solution. Newell and Simon instead studied how people search through alternatives and create subgoals.
 
 Allen Newell and Herbert A. Simon proposed a fundamentally different intuition. They realized that solving a problem is not about following a path, but about \textbf{searching through a "Problem Space"}.
 
@@ -21,7 +21,7 @@ Before Newell and Simon, "problem solving" in computers was largely a matter of 
 
 The naive approach looked like this:
 \begin{itemize}
-    \item \textbf{The Case-Study Method:} If one wanted a computer to solve a puzzle, one wrote a laudanum of "If-Then" rules for every specific board position. "If the piece is at A and the goal is at B, move to C."
+    \item \textbf{The Case-Study Method:} A puzzle program might encode "If the piece is at A and the goal is at B, move to C" for each particular case.
     \item \textbf{The Brute-Force Exhaustion:} To find a solution, the computer would try every possible combination of moves until it happened upon the correct one. This worked for tiny problems (like a $3 \times 3$ puzzle) but failed instantly for anything larger.
     \item \textbf{The Lack of Generalization:} A program that solved one puzzle could not solve another puzzle of the same type unless it was explicitly reprogrammed.
 \end{itemize}
@@ -57,14 +57,14 @@ This was a massive conceptual leap because it replaced "brute force" with "guide
 Newell and Simon's most famous technical achievement was the \textbf{General Problem Solver (GPS)}, the first program designed to be "problem-agnostic."
 
 \subsection{The Structure of GPS}
-GPS did not have a laudanum of rules for a specific game. Instead, it had a laudanum of "operators" (actions that could change a state) and a laudanum of "goals."
+GPS was designed to work across several symbolic problem domains. It used operators (actions that could change a state) and goals, together with domain-specific descriptions of the problems.
 
 Technically, GPS implemented a \textit{Recursive Search}. It would try to satisfy the main goal; if it hit a wall, it would push that goal onto a stack, create a sub-goal to resolve the wall, and then pop back to the main goal once the sub-goal was complete. This is the direct ancestor of the "Recursive Function" as a problem-solving tool.
 
 \subsection{The Role of List Processing}
 To implement this dynamic search, Newell and Simon needed a way to store and manipulate lists of goals and states that could change in size. This drove their collaboration with John McCarthy and the development of \textit{List Processing} techniques.
 
-They realized that a "State" is essentially a list of symbols. Moving through the problem space means modifying these lists. This technical realization linked the laudanum of "Cognitive Psychology" (how humans think) with the laudanum of "Data Structures" (how computers store info).
+Their work linked cognitive psychology (how people think) with symbolic data structures (how programs represent information).
 
 \subsection{The Complexity of Search}
 Newell and Simon were among the first to analyze the "branching factor" of a search tree. If every state has 10 possible moves, a search 10 levels deep has $10^{10}$ possibilities. Their work on heuristics was a direct response to this "combinatorial explosion." They proved that a good heuristic doesn't just make a program "faster"—it makes a problem \textit{computable}.
@@ -79,13 +79,13 @@ Newell and Simon's tools launched AI and cognitive science:
 
 \textbf{The Physical Symbol System Hypothesis (1976).} The theoretical claim defining the research agenda for symbolic AI.
 \section{Impact Today}
-Every time one uses Google Maps or play a video game with "smart" NPCs, one is using the descendants of Newell and la Simon's search intuition.
+Route planning and game-playing systems use search methods related to ideas explored by Newell and Simon, though modern systems combine many later techniques.
 
 \subsection{The A* Algorithm}
 The industry standard for pathfinding is the \textbf{A* Algorithm}. A* is a direct evolution of the "Heuristic Search." It uses a cost function: $f(n) = g(n) + h(n)$, where $g$ is the cost to get to the current node and $h$ is a "heuristic estimate" of the distance to the goal. This is exactly the "Means-Ends" intuition: "I know where I am, and I have a good guess of how far the goal is."
 
 \subsection{Monte Carlo Tree Search (MCTS)}
-Modern AI, like AlphaGo, uses MCTS. Instead of a laudanum of rules, MCTS "simulates" thousands of random games to see which paths lead to victory. This is the ultimate "Problem Space Search"—the AI is literally mapping the graph of a game and using the results of these simulations as a "heuristic" to guide its moves.
+AlphaGo used Monte Carlo tree search together with learned policy and value networks. Search remains important, but this combination is not simply the General Problem Solver applied to Go.
 
 \subsection{Hierarchical Task Networks (HTN)}
 In complex game AI (like in \textit{The Sims} or \textit{Horizon Zero Dawn}), NPCs use "Hierarchical Task Networks." They don't just "walk to the door"; they have a high-level goal ("Get out of the building"), which they break into sub-goals ("Find door," "Open door," "Walk through"). This is a direct implementation of the "Means-Ends Analysis" pioneered by Newell and Simon.
@@ -99,7 +99,7 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Hinton's connectionism challenges the symbol-based view of intelligence
 \end{itemize}
 
-\section{What Newell and Simon Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{The Physical Symbol System Hypothesis was too narrow.} Newell and Simon's central claim---that physical symbol systems have the necessary and sufficient means for general intelligent action---implicitly excluded non-symbolic approaches to intelligence. Modern deep learning demonstrates that neural networks can exhibit notable intelligent behavior (pattern recognition, language understanding, game playing) without any explicit symbol manipulation, directly challenging the hypothesis's sufficiency claim.
 

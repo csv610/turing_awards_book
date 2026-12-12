@@ -118,7 +118,7 @@ The modern "lakehouse" architecture (Databricks, Apache Iceberg) combines the fl
 Stonebraker was an early champion of open-source database software. PostgreSQL's open-source license and community-driven development model proved that open-source databases could match---and exceed---commercial offerings. This paved the way for the open-source database ecosystem that powers most of the internet.
 
 
-\section{What Stonebraker Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Ingres and Postgres did not win the market.} Stonebraker co-created Ingres (which became PostgreSQL) and later founded several database companies (Illustra, StreamBase, VoltDB). But the commercial database market is dominated by Oracle, MySQL, and SQL Server---none of which are Stonebraker's products. PostgreSQL is beloved by developers but has a small market share compared to Oracle. Technical excellence does not guarantee commercial success.
 
@@ -126,9 +126,9 @@ Stonebraker was an early champion of open-source database software. PostgreSQL's
 
 \textbf{``One Size Does Not Fit All'' was used to justify everything.} Stonebraker's 2005 paper argued that specialized databases outperform general-purpose ones for specific workloads. This was correct but was misinterpreted as an argument against general-purpose databases. The result has been a proliferation of niche databases (Neo4j for graphs, InfluxDB for time-series, DynamoDB for key-value) that each solve one problem well but create an ecosystem of incompatible data stores.
 
-\section{Turing Award Lecture: ``Fifty Years of Data Management and Beyond''}
+\section{Turing Award Lecture: ``Postgres''}
 
-Stonebraker surveyed the evolution of database management from early file systems through relational databases to modern distributed data systems. He argued that the relational model's success came from its principled foundation, but that new workloads require fundamentally different approaches. He described innovations in parallel databases, stream processing, and key-value stores. He predicted that specialized data systems would increasingly replace one-size-fits-all databases.
+ACM lists Stonebraker's Turing Award lecture as ``Postgres.'' The previous heading was not the lecture's title.
 \section{Exercises}
 
 To develop the "Stonebraker Intuition," try these exercises:
@@ -168,7 +168,7 @@ A major open problem is designing database systems that seamlessly handle both \
 M. Stonebraker et al., ``One Size Fits All: An Idea Whose Time Has Come and Gone,'' \textit{Proceedings of the 21st International Conference on Data Engineering}, pp. 2--11, 2005.
 
 \bibitem{2014_stonebraker:stonebraker_turing}
-M. Stonebraker, ``Fifty Years of Data Management and Beyond,'' ACM Turing Award Lecture, 2014. Available at \url{https://amturing.acm.org/bydate/2014.cfm}.
+M. Stonebraker, ``Postgres,'' ACM Turing Award Lecture, 2014. Available through the \url{https://prod-amturing.acm.bloomreach.cloud/lectures} ACM lecture archive.
 
 \bibitem{2014_stonebraker:codd_1970}
 E. F. Codd, ``A Relational Model of Data for Large Shared Data Banks,'' \textit{Communications of the ACM}, vol. 13, no. 6, pp. 377--387, 1970.

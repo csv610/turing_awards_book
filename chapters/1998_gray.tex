@@ -109,15 +109,15 @@ Modern distributed databases like Google Spanner and Amazon Aurora use extension
 In the 2000s, the "NoSQL" movement challenged ACID's dominance, arguing that the overhead of distributed transactions limits scalability. Systems like DynamoDB and Cassandra offer "eventual consistency" instead of strong consistency. However, Gray's insight remains: if one needs data integrity, one needs some form of transactional guarantee. The debate is not about whether to use transactions, but about which subset of ACID properties your application actually needs.
 
 
-\section{What Gray Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{ACID transactions were too heavy for distributed systems.} Gray's ACID transactions assumed a single database server with centralized control. In distributed systems---which dominate modern computing---strict ACID transactions are prohibitively expensive. Eventual consistency, sagas, and compensating transactions are pragmatic alternatives that sacrifice ACID guarantees for availability and partition tolerance.
 
 \textbf{The CAP theorem was discovered after ACID.} Gray's transaction model assumed that consistency, availability, and partition tolerance could all be achieved simultaneously. Gilbert and Lynch proved in 2002 that they cannot---the CAP theorem shows that a distributed system can guarantee at most two of the three. Gray's model was correct for centralized systems but incomplete for distributed ones.
 
-\section{Turing Award Lecture: ``What Next? A Few Remaining Problems in Information Technology''}
+\section{Turing Award Lecture: ``What Next?: A Dozen Information-Technology Research Goals''}
 
-Gray outlined a set of grand challenges in information technology, including scalable systems, digital preservation, and understanding the web. He argued that computing still faces fundamental unsolved problems in reliability, scalability, and usability. He described the need for systems that can manage petabytes of data and serve billions of users. He challenged the research community to tackle problems of societal importance.
+ACM lists Gray's award lecture under the title ``What Next?: A Dozen Information-Technology Research Goals.''
 \section{Exercises}
 
 To develop the "Gray Intuition," try these exercises:

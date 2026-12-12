@@ -106,7 +106,7 @@ In Deep Learning, one trains networks using "Gradients" (small changes to weight
 Every modern scientific computing library---LAPACK, BLAS, NumPy, MATLAB---is built on Wilkinson's principles. They use backward error analysis to guarantee the accuracy of their results, and they implement pivoting, scaling, and iterative refinement to ensure stability.
 
 
-\section{What Wilkinson Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Backward error analysis was conservative.} Wilkinson's backward error analysis guaranteed that the computed solution was the exact solution to a nearby problem, but this guarantee was often loose. Modern interval arithmetic and affine arithmetic provide tighter, tighter bounds on the actual error, and in many practical applications the backward error bound overestimates the true error by orders of magnitude, leading to unnecessary conservatism in algorithm design.
 

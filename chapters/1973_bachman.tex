@@ -102,7 +102,7 @@ If one has ever used an ORM like Hibernate or Entity Framework, one has felt the
 Technologies like Redis use "links" and "hashes" to provide sub-millisecond access to data. The reason they are so fast is that they bypass the "query" phase and go straight to the "navigation" phase.
 
 
-\section{What Bachman Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{The network model was too rigid.} Bachman's IDS (Integrated Data Store) and network model forced application programs to navigate fixed pointer chains between records. When business requirements changed and new relationships needed to be expressed, the physical data structure had to be reorganized---a costly and error-prone process. Codd's relational model, with its logical queries independent of physical storage, proved far more adaptable to changing requirements.
 

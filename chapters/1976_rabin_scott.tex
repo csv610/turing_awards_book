@@ -23,7 +23,7 @@ The naive intuition was: "To recognize a language, the machine must be in exactl
 
 The limitations were significant:
 \begin{itemize}
-    \item \textbf{The "State Explosion" Problem:} Some simple patterns require a laudanum of states to recognize deterministically. To track "is there a '1' in the third-to-last position of this string?", a DFA needs to remember the last three symbols seen, requiring many states.
+    \item \textbf{The "State Explosion" Problem:} Some patterns require many states to recognize deterministically. To track whether a string has a '1' in the third-to-last position, a DFA must remember enough of the recent input to determine that position.
     \item \textbf{The "Rigid Path" Constraint:} In a DFA, there is only one way to get from state A to state B. There is no room for "guessing" or "exploring multiple options."
 \end{itemize}
 
@@ -49,7 +49,7 @@ This was a massive conceptual leap because:
 
 \section{How It Works}
 
-Rabin and Scott's work on nondeterminism is the direct ancestor of the most famous open problem in computer science: \textbf{P vs NP}.
+Rabin and Scott's study of nondeterministic automata helped establish nondeterminism as a useful mathematical model. The later complexity class NP uses nondeterministic Turing machines; the finite-automaton results in their paper are not themselves the P-versus-NP problem.
 
 \subsection{The Formal Definition of an NFA}
 An NFA is defined as a 5-tuple $(Q, \Sigma, \delta, q_0, F)$. The key difference is the transition function $\delta$:
@@ -100,7 +100,7 @@ Modern security relies on the gap between \textit{finding} a solution (which is 
 For example, finding the prime factors of a huge number is an NP problem—a nondeterministic machine could "guess" the factors instantly. But checking if the factors are correct is a P problem (just multiply them). Our bank accounts are safe because one lives in a deterministic world where "guessing" takes a billion years.
 
 
-\section{What Rabin and Scott Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Finite automata were too limited for practical use.} Rabin and Scott's theory of finite automata was mathematically beautiful but practically limited. Real-world systems need memory, state, and context-free grammars that finite automata cannot express. The theory was a starting point, not an endpoint, and the gap between theory and practice was large.
 

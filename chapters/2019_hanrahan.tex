@@ -85,15 +85,15 @@ Beyond film, physically based rendering is used in architectural visualization (
 
 Hanrahan was one of the architects of Pixar's RenderMan, the rendering software used in nearly every major animated film from Toy Story (1995) through the 2020s. RenderMan implemented the Reyes algorithm---a method for efficiently rendering scenes with millions of micropolygons---and later added support for physically based path tracing. The RenderMan interface standard became a de facto industry standard, with competing renderers (Arnold, V-Ray, Mental Ray) adopting similar scene description conventions. Hanrahan's influence on the visual effects industry is incalculable: his algorithms are used in every film that involves computer-generated imagery.
 
-\section{What Hanrahan Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{RenderMan was too slow for interactive use.} Hanrahan's Reyes rendering architecture, which powered Pixar's RenderMan, was designed for film-quality rendering---producing a single frame could take hours or days. This made it unsuitable for interactive applications like games or real-time visualization. The rendering community had to develop entirely different approaches (rasterization, simplified shading models) for real-time use, abandoning the physically based path-tracing ideals Hanrahan championed.
 
 \textbf{Physically based rendering was overkill for most applications.} Hanrahan's insistence on physically accurate light transport was correct in principle but impractical for the vast majority of graphics applications. Games, mobile graphics, and web rendering all required approximations that sacrificed physical accuracy for speed. The ``good enough'' graphics paradigm proved more commercially viable than Hanrahan's ``physically correct'' approach for decades.
 
-\section{Turing Award Lecture: ``Physically Based Rendering: From Theory to Implementation''}
+\section{Turing Award Lecture: ``The Wild, Unexpected, Exponential Ride Through Computer Graphics''}
 
-Hanrahan described the development of physically based rendering techniques that revolutionized computer graphics. He traced the journey from early shading models to path tracing and global illumination algorithms. He argued that grounding rendering in physics produces both more realistic images and more principled algorithms. He discussed how thePBRT book and open-source implementation democratized advanced rendering techniques.
+ACM lists Hanrahan's Turing lecture as ``The Wild, Unexpected, Exponential Ride Through Computer Graphics.''
 \section{Exercises}
 
 \begin{enumerate}
@@ -126,7 +126,7 @@ Real-time global illumination at interactive frame rates for complex scenes is n
 J. T. Kajiya, ``The Rendering Equation,'' \textit{ACM SIGGRAPH Computer Graphics}, vol. 20, no. 4, pp. 143--150, 1986.
 
 \bibitem{2019_hanrahan:hanrahan_turing}
-P. Hanrahan, ``Physically Based Rendering: From Theory to Implementation,'' ACM Turing Award Lecture, 2019. Available at \url{https://amturing.acm.org/bydate/2019.cfm}.
+ACM, ``The ACM A.M. Turing Lectures,'' listing Pat Hanrahan's 2019 lecture. \url{https://prod-amturing.acm.bloomreach.cloud/lectures}.
 
 \bibitem{2019_hanrahan:pharr_pbrt}
 M. Pharr and W. Jakob, \textit{Physically Based Rendering: From Theory to Implementation}, 3rd ed. Morgan Kaufmann, 2016.

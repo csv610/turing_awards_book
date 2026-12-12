@@ -105,15 +105,15 @@ Model checking is used to verify the software in avionics (Boeing, Airbus), medi
 Gerard Holzberger's SPIN model checker, inspired by the work of Clarke, Emerson, and Sifakis, is widely used for verifying communication protocols. NASA used SPIN to verify the software for the Mars rovers.
 
 
-\section{What Clarke, Emerson, and Sifakis Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{State explosion remained unsolved.} Model checking's fundamental limitation is that the state space grows exponentially with the number of concurrent components. Despite symbolic methods (BDDs) and bounded model checking, large real-world systems with millions of possible states remain intractable. The technique works well for hardware protocols and small software modules but cannot verify complete systems without aggressive abstraction.
 
 \textbf{Abstraction introduced unsound approximations.} To combat state explosion, practitioners must abstract the system---removing details to make verification feasible. But abstraction can introduce spurious behaviors (false positives) or hide real bugs (false negatives). The tradeoff between tractability and accuracy means that model checking results often come with caveats that undermine the very guarantees the technique promises.
 
-\section{Turing Award Lecture: ``Model Checking: Algorithmic Verification and Debugging''}
+\section{Turing Award Lectures}
 
-Clarke, Emerson, and Sifakis described the development of model checking as a method for automatically verifying that hardware and software systems meet their specifications. They traced the technique from its theoretical foundations through practical tools like SMV and SPIN. They argued that model checking provides a powerful complement to testing, finding subtle bugs that manual verification misses. They discussed applications ranging from chip design to concurrent software verification.
+The laureates delivered separate lectures. ACM lists Clarke's as ``Model Checking: My 27-Year Quest to Overcome the State Explosion Problem,'' Emerson's as ``Model Checking: A Personal Perspective,'' and Sifakis's as ``The Quest for Correctness Beyond Verification.''
 \section{Exercises}
 
 To develop the "Model Checking Intuition," try these exercises:
@@ -152,7 +152,7 @@ State explosion remains the fundamental barrier: even with symbolic BDD techniqu
 E. M. Clarke and E. A. Emerson, ``Design and Synthesis of Synchronization Skeletons Using Branching-Time Temporal Logic,'' \textit{Logics of Programs}, LNCS 131, pp. 52--71, 1981.
 
 \bibitem{2007_clarke_emerson_sifakis:clarke_turing}
-E. M. Clarke, ``Model Checking: Algorithmic Verification and Debugging,'' ACM Turing Award Lecture, 2007. Available at \url{https://amturing.acm.org/bydate/2007.cfm}.
+ACM, ``The ACM A.M. Turing Lectures,'' listing the 2007 lectures by Edmund Clarke, E. Allen Emerson, and Joseph Sifakis. \url{https://prod-amturing.acm.bloomreach.cloud/lectures}.
 
 \bibitem{2007_clarke_emerson_sifakis:clarke_modelchecking}
 E. M. Clarke, O. Grumberg, and D. A. Peled, \textit{Model Checking}. MIT Press, 1999.

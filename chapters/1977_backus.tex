@@ -32,9 +32,9 @@ The "naive" intuition was that the programmer must be an expert in the \textit{p
 \section{The Breakthrough}
 
 \paragraph{The Observation.}
-In the 1950s, every programmer accepted assembly language as the inevitable interface to the machine — to program was to think in registers, memory addresses, and instruction codes. Backus noticed that this entire mindset was a self-imposed bottleneck: the computer itself could do the tedious work of register allocation and instruction selection if someone built the right translator. Others had dismissed automatic programming as hopelessly inefficient, assuming that human-written assembly would always outperform a compiler. Backus observed that a compiler with a global view of the program could find optimizations — like eliminating redundant subexpressions and keeping frequently used values in registers — that a human writing one instruction at a time would never see. This insight transformed the compiler from a mere convenience into an intelligence amplifier, making FORTRAN the first language that liberated programmers from the machine.
+In the 1950s, programming often required close attention to machine instructions and memory. Backus led the IBM team that developed FORTRAN and its compiler, helping establish that a high-level language could be translated efficiently enough for scientific work. The compiler project involved a substantial team; its optimizations were developed by that team and later compiler researchers, rather than by Backus alone.
 
-The key insight for Backus was the creation of \textbf{FORTRAN} (Formula Translation). He didn't just create a language; he created the first \textit{optimizing compiler}.
+Backus led the creation of \textbf{FORTRAN} (Formula Translation) and its compiler, a landmark early optimizing compiler developed by a team at IBM.
 
 The conceptual leap was that the compiler could be "smarter" than the programmer. Backus realized that if the compiler had a global view of the program's structure, it could find optimizations (like removing redundant calculations) that a human doing manual assembly would never see.
 
@@ -49,7 +49,7 @@ This transformed the act of programming in three ways:
 
 \subsection{Backus-Naur Form (BNF)}
 
-Backus, along with Peter Naur, developed \textbf{BNF}, a formal notation for describing the "syntax" of a language.
+Backus and Peter Naur presented \textbf{BNF} (Backus--Naur Form), a formal notation for describing language syntax, in the ALGOL 60 report. It is a separate contribution from Backus's FORTRAN work.
 
 The intuition behind BNF is that a language is a set of \textit{recursive definitions}. Instead of writing a 500-page manual explaining "how to write an if-statement," one writes a set of rules:
 \begin{verbatim}
@@ -88,7 +88,7 @@ Backus's work made possible the standard three-phase compiler architecture:
 
 \subsection{The Optimization Challenge}
 
-Backus's early compilers had to be "efficient" because memory was incredibly expensive. He pioneered "Common Subexpression Elimination." If a program calculates \texttt{(a+b)} ten times, the compiler calculates it once, stores it in a temporary register, and reuses it. This proved that "high-level" code could actually be \textit{faster} than hand-written assembly, because the compiler could apply optimizations systematically across the entire program.
+FORTRAN compilers demonstrated that compiled high-level code could be efficient enough for scientific computing. Optimizations such as common-subexpression elimination emerged through the work of compiler teams and the field as a whole; this chapter should not attribute the technique solely to Backus.
 
 
 \section{Tools and Systems}
@@ -123,7 +123,7 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:1979_iverson]{1979\_iverson}} --- Iverson's APL shares Backus' vision of notation as thought tool
     \item \textbf{\hyperref[chap:1991_milner]{1991\_milner}} --- ML's type system realizes Backus' vision of formal program properties
 \end{itemize}
-\section{What Backus Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{FP never replaced imperative languages.} Backus's functional programming language FP (and its successor FL) demonstrated the power of functional programming, but they were never widely adopted. The imperative paradigm---FORTRAN, C, COBOL---was too entrenched, and functional languages (later Haskell, ML, Lisp) followed different design paths. FP influenced the \textit{idea} of functional programming but not the \textit{practice}.
 

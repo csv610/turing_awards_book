@@ -34,7 +34,7 @@ Every programmer in the 1960s treated a running program as the ultimate oracle â
 
 Floyd's critical observation was the introduction of \textbf{Floyd's Method} (also known as the method of assertions).
 
-Instead of looking at the laudanum of code as a sequence of commands, he viewed it as a laudanum of \textit{logical transitions}. He introduced the concept of the \textbf{Precondition} and the \textbf{Postcondition}.
+Instead of viewing code only as a sequence of commands, Floyd described program execution using logical assertions, including preconditions and postconditions.
 
 The intuition is this:
 \begin{enumerate}
@@ -65,7 +65,7 @@ Floyd also made foundational contributions to how compilers read code. He helped
 His intuition was that "syntax" is not just a set of rules, but a \textit{formal language} that can be analyzed using the same tools as mathematical proofs. This linked the "Art" of programming (writing the code) with the "Science" of parsing (how the machine understands the code).
 
 \subsection{The "Semanitcs" of Programming}
-Floyd pushed for the laudanum of "Formal Semantics." He argued that a language is not defined by its manual, but by its \textit{mathematical meaning}. By creating a formal laudanum for what a "variable" or a "loop" actually \textit{means} in terms of set theory and logic, he made it possible for other researchers to prove theorems about the language itself.
+Floyd helped develop formal semantics: a language can be described by its mathematical meaning, making it possible to prove properties of programs and programming languages.
 
 
 \section{Tools and Systems}
@@ -90,13 +90,13 @@ Every modern "Safe" language and "Cloud" system is a tribute to Robert Floyd's v
 When one uses a "Linter" or a "Static Analyzer" (like SonarQube or the built-in checks in IntelliJ), the tool is doing exactly what Floyd proposed. It isn't running your code; it is analyzing the "assertions" and "types" to see if there is any possible path that leads to a null pointer or a buffer overflow.
 
 \subsection{TLA+ and Mission-Critical Systems}
-In the world of AWS or Azure, a "bug" in the core coordination logic can bring down the entire internet. To prevent this, engineers use a language called \textbf{TLA+} (created by Leslie Lamport, a successor to Floyd's school of thought). TLA+ is not used to "write" the system; it is used to "prove" the system's design using the laudanum of preconditions and post-conditions.
+Engineers use specification languages such as Leslie Lamport's \textbf{TLA+} to model and check system designs. This work belongs to a later line of formal methods related to, but not simply an extension of, Floyd's program assertions.
 
 \subsection{The "Rust" Borrow Checker}
 The Rust programming language is perhaps the ultimate implementation of Floyd's intuition. The "Borrow Checker" is a mathematical proof that runs every time one compiles. It proves that one will never have a "Use-After-Free" bug. Rust doesn't "test" for memory safety; it \textit{verifies} it.
 
 
-\section{What Floyd Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Program verification was too labor-intensive.} Floyd's method of inductive assertions was theoretically sound but practically too labor-intensive for large programs. Writing and proving assertions for every loop in a 100,000-line program was infeasible. The method worked for small, critical algorithms but not for the kind of large-scale software development that dominates the industry.
 
@@ -110,8 +110,8 @@ Floyd introduced the concept of programming paradigms, drawing on Thomas Kuhn's 
 To develop the "Floyd Intuition," try these exercises:
 
 \begin{enumerate}
-    \item \textbf{The "Assertion" Game:} Take a simple function that divides two numbers. Instead of writing a test case, write a "Precondition" (e.g., "The divisor must not be zero"). Now, imagine one is the compiler. If one can prove that the laudanum of code calling this function \textit{always} satisfies that precondition, do you still need to run a test for division-by-zero?
-    \item \textbf{The a laudanum-Pairs Shortest Path:} Draw a graph with 4 nodes. Manually run the Floyd-Warshall algorithm. Start with the direct distances. Then, "allow" node 1 to be an intermediate. Then node 2. Watch how the "shortcuts" are discovered one by one. Notice how the algorithm never "searches"â€”it only "updates" its laudanum of known truths.
+    \item \textbf{The "Assertion" Game:} Take a simple function that divides two numbers. Instead of writing a test case, write a "Precondition" (e.g., "The divisor must not be zero"). Now, imagine one is the compiler. If one can prove that every part of the code calling this function \textit{always} satisfies that precondition, do you still need to run a test for division-by-zero?
+    \item \textbf{All-Pairs Shortest Path:} Draw a graph with 4 nodes. Manually run the Floyd-Warshall algorithm. Start with the direct distances, then successively allow each node to be an intermediate. Track how the distance estimates are updated.
     \item \textbf{The "Proof vs Test" Debate:} Imagine one has a "sorting" function. One runs it on 1,000 random lists and it always works. Now, imagine someone gives one a mathematical proof that the algorithm is correct for all lists. Which one gives one more "certainty"? Why? What is the "cost" of the proof versus the "cost" of the tests?
 \end{enumerate}
 

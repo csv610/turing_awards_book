@@ -41,13 +41,13 @@ Dongarra led the development of a series of standardized numerical libraries tha
 LINPACK (1979) provided routines for solving linear systems and least-squares problems. It was written in Fortran and designed to be portable across different machines. For the first time, a scientist could write code using LINPACK and expect it to work---and be fast---on any computer.
 
 \subsection{LAPACK}
-LAPACK (1992) succeeded LINPACK. Its key innovation was "blocked algorithms" that operate on blocks of data (rather than individual elements) to maximize cache utilization. LAPACK automatically tunes itself to the cache sizes of the target machine, achieving near-peak performance on a wide range of architectures.
+LAPACK (1992) succeeded LINPACK. It uses blocked algorithms that operate on blocks of data to improve cache reuse. Implementations are tuned for target architectures through their BLAS backends and chosen block sizes; LAPACK does not automatically tune itself to each machine.
 
 \subsection{BLAS (Basic Linear Algebra Subprograms)}
 The BLAS library provides low-level operations: vector addition, dot products, matrix-vector multiplication, matrix-matrix multiplication. While simple, these operations are the building blocks of almost all scientific computing. By optimizing BLAS for each specific machine (using assembly, cache tiling, and SIMD instructions), the entire ecosystem benefits.
 
 \subsection{The TOP500 List}
-Dongarra established the TOP500 list of the world's fastest supercomputers, based on the LINPACK benchmark. This list provides a standard, objective measure of supercomputer performance, driving competition and accountability in the HPC industry. Every version of the list, published twice a year since 1993, has been maintained by Dongarra.
+Dongarra helped establish the TOP500 list with Hans Meuer, Erich Strohmaier, and Horst Simon. Published twice a year since 1993, it ranks supercomputers using the LINPACK benchmark and has become a prominent measure of HPC performance.
 
 \section{How It Works}
 
@@ -102,15 +102,15 @@ Dongarra's libraries are used in every field that relies on simulation: climate 
 Dongarra made his libraries freely available. This was a deliberate choice, driven by the belief that scientific software should not be a barrier to scientific progress. His open-source approach became the model for subsequent scientific computing projects.
 
 
-\section{What Dongarra Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{LAPACK/BLAS required expert tuning.} Dongarra's standardized libraries achieved notable performance, but extracting that performance required expert knowledge of the underlying hardware. Porting BLAS-optimized code to new architectures---especially GPUs and specialized accelerators---was a significant undertaking. The assumption that a single library could serve all platforms proved optimistic as hardware diversified.
 
 \textbf{The standardization approach was too rigid.} Dongarra's BLAS standardization created a stable interface but made it difficult to innovate on the API. New operations like batched linear algebra, mixed-precision computation, and sparse-dense hybrids did not fit neatly into the BLAS framework. The standard's rigidity forced researchers to work around it rather than through it, slowing adoption of new computational patterns.
 
-\section{Turing Award Lecture: ``Numerical Linear Algebra and High-Performance Computing''}
+\section{Turing Award Lecture: ``A Not So Simple Matter of Software''}
 
-Dongarra described his decades of work on making numerical linear algebra algorithms efficient on modern parallel and distributed computing systems. He discussed the development of the BLAS standards and libraries like LAPACK and ScaLAPACK that enabled portable high-performance computing. He argued that algorithm design must co-evolve with hardware technology to extract maximum performance. He discussed the future of computing in the era of exascale and quantum systems.
+Dongarra's Turing lecture examined how high-performance computing and its software changed over four decades, and why new libraries and algorithms are needed for dynamic, distributed, and parallel systems. His related ACM lecture article is titled ``The Evolution of Mathematical Software.''
 \section{Exercises}
 
 To develop the "Dongarra Intuition," try these exercises:
@@ -148,7 +148,7 @@ A critical open question is how to program \textbf{exascale and post-exascale sy
 J. J. Dongarra et al., ``LINPACK Users' Guide.'' SIAM, 1979.
 
 \bibitem{2021_dongarra:dongarra_turing}
-J. Dongarra, ``Numerical Linear Algebra and High-Performance Computing,'' ACM Turing Award Lecture, 2021. Available at \url{https://amturing.acm.org/bydate/2021.cfm}.
+J. Dongarra, ``The Evolution of Mathematical Software,'' \textit{Communications of the ACM}, 65(12), 66--75, 2022. ACM Turing lecture delivered as ``A Not So Simple Matter of Software.''
 
 \bibitem{2021_dongarra:lapack}
 E. Anderson et al., \textit{LAPACK Users' Guide}, 3rd ed. SIAM, 1999.

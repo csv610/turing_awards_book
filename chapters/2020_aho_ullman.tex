@@ -107,15 +107,15 @@ The tools \texttt{lex} (a lexical analyzer generator) and \texttt{yacc} (a parse
 LLVM and GCC, the dominant compiler frameworks, follow the phase structure the Dragon Book established. When one compile a C++ program, it passes through lexical analysis, syntax analysis, optimization, and code generation---exactly as Aho and Ullman described.
 
 
-\section{What Aho and Ullman Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{The Dragon Book was too theory-heavy.} Aho and Ullman's ``Dragon Book'' systematized compiler theory with formal grammars, automata, and parsing algorithms, but its heavy theoretical orientation meant that many practical compiler techniques---peephole optimization, instruction scheduling, register allocation---were underemphasized. Students who learned the Dragon Book often struggled to build real compilers that performed well on actual hardware.
 
 \textbf{Practical compiler construction needed more engineering.} The Dragon Book's focus on correctness (parsing the right language) overshadowed the harder engineering challenges of performance (generating fast code), portability (targeting diverse architectures), and usability (providing good error messages). Real-world compilers like GCC and LLVM succeeded by prioritizing these practical concerns over theoretical elegance.
 
-\section{Turing Award Lecture: ``The Theory of Parsing, Translation, and Compiling''}
+\section{Turing Award Lecture: ``Abstractions, Their Algorithms, and Their Compilers''}
 
-Aho and Ullman reflected on their foundational contributions to parsing theory, formal languages, and compiler construction. They described how they systematized the theory of syntactic analysis and made it accessible to practitioners. They argued that the theory of computation provides essential foundations for understanding compilers and programming languages. They traced the influence of their work through decades of compiler technology development.
+ACM's Turing lecture by Aho and Ullman is titled ``Abstractions, Their Algorithms, and Their Compilers.'' The previous heading was the title of their compiler textbook, not this lecture.
 \section{Exercises}
 
 To develop the "Aho-Ullman Intuition," try these exercises:
@@ -153,7 +153,7 @@ A longstanding open challenge is \textbf{fully automatic parallelization}: can c
 A. V. Aho, M. S. Lam, R. Sethi, and J. D. Ullman, \textit{Compilers: Principles, Techniques, and Tools}, 2nd ed. Pearson, 2006.
 
 \bibitem{2020_aho_ullman:aho_turing}
-A. Aho and J. Ullman, ``The Theory of Parsing, Translation, and Compiling,'' ACM Turing Award Lecture, 2020. Available at \url{https://amturing.acm.org/bydate/2020.cfm}.
+A. Aho and J. Ullman, ``Abstractions, Their Algorithms, and Their Compilers,'' \textit{Communications of the ACM}, 65(2), 76--84, 2022. DOI: 10.1145/3490685.
 
 \bibitem{2020_aho_ullman:aho_automata}
 A. V. Aho and J. D. Ullman, \textit{The Theory of Parsing, Translation, and Compiling}, Vols. 1--2. Prentice-Hall, 1972.

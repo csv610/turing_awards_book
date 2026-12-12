@@ -105,15 +105,12 @@ Bitcoin's "proof of work" is a deliberate use of computational hardness. Miners 
 As quantum computers threaten to break factoring-based cryptography, Blum's approach is being applied to new "hard" problems: lattice-based cryptography, code-based cryptography, and multivariate cryptography. These systems are designed to be hard for both classical and quantum computers.
 
 
-\section{What Blum Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Abstract complexity theory was too theoretical for practitioners.} Blum's abstract complexity theory, including the speedup theorem, showed that for every algorithm there exists a measure under which it can be arbitrarily improved. While mathematically significant, this result was largely irrelevant to practitioners who needed to solve real problems with real hardware. The gap between abstract complexity and practical algorithm design remained wide.
 
 \textbf{Provable security was an ideal, not a reality.} Blum championed provable security reductions---showing that breaking a cryptosystem is as hard as solving a known hard problem. But in practice, most deployed cryptography relies on heuristic security assumptions (e.g., ``nobody has broken RSA yet'') rather than rigorous reductions. The gap between theoretical provability and practical trustworthiness in cryptography has never been fully closed.
 
-\section{Turing Award Lecture: ``Turing's Vision and Computational Complexity''}
-
-Blum reflected on Alan Turing's foundational contributions and their continuing influence on computational complexity theory. He discussed abstract complexity theory and the Blum speedup theorem, which shows that for some measures, every algorithm can be improved upon. He explored the philosophical implications of complexity theory for understanding computation. He argued that complexity theory provides the right framework for understanding what computers can and cannot do efficiently.
 \section{Exercises}
 
 To develop the "Blum Intuition," try these exercises:

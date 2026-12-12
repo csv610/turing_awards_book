@@ -12,7 +12,7 @@ This chapter tells his story: the problems he solved, the machines he envisioned
 
 \section{The Entscheidungsproblem: Can Machines Think?}
 
-In 1936, the mathematics world faced a question posed by David Hilbert in 1928: \textbf{Is there a general procedure that can decide, for any given mathematical statement, whether it is provable?} This question---the \textit{Entscheidungsproblem} (``decision problem'')---was one of Hilbert's three famous problems that he believed would establish the foundations of mathematics.
+In 1928, David Hilbert and Wilhelm Ackermann posed the \textit{Entscheidungsproblem}: \textbf{Is there a general procedure that can decide, for any given first-order logical statement, whether it is logically valid?} Turing addressed this decision problem in his 1936 paper. It is distinct from Hilbert's list of 23 problems announced in 1900.
 
 The question was deceptively simple. Mathematicians had been proving theorems for centuries. Surely there must be a recipe---an algorithm---that could take any statement and determine, mechanically, whether it was true or false. Hilbert believed such a recipe existed. He believed mathematics was \textit{complete} (every true statement could be proved) and \textit{consistent} (no contradiction could be derived).
 
@@ -37,7 +37,7 @@ The power of the Turing machine lies in its generality. A Turing machine can add
 
 \subsection{Computable Numbers and the Halting Problem}
 
-Turing used his machine to answer Hilbert's question with a significant result. He defined the class of \textbf{computable numbers}---real numbers whose digits can be generated one by one by a Turing machine. He then showed that the set of all Turing machines is \textit{countable} (there are only as many of them as there are natural numbers), while the set of all real numbers is \textit{uncountable}. Therefore, most real numbers are not computable. Mathematics contains truths that no algorithm can ever reach.
+Turing defined the class of \textbf{computable numbers}---real numbers whose digits can be generated one by one by a Turing machine. There are countably many Turing machines but uncountably many real numbers, so most real numbers are not computable. This counting argument is separate from his proof that the Entscheidungsproblem is undecidable; noncomputable real numbers do not, by themselves, establish that mathematical truths are algorithmically unreachable.
 
 But Turing went further. He proved that the \textbf{Halting Problem} is undecidable: there is no general algorithm that can determine, for an arbitrary program and input, whether that program will eventually halt or run forever. The proof is an exemplary work of diagonal reasoning. If such an algorithm existed, it could be used to construct a program that does the opposite of what it is predicted to do---a contradiction.
 
@@ -134,9 +134,9 @@ Understanding Turing is not just a historical exercise. It is the foundation on 
 
 \item \textbf{Turing Machines vs.\ Real Computers.} A real computer has finite memory. A Turing machine has an infinite tape. Does this difference matter in practice? Why or why not?
 
-\item \textbf{The Turing Test.} Do one thinks a machine could pass the Turing Test today? What would that mean for the question ``Can machines think?''
+\item \textbf{The Turing Test.} Do you think a machine could pass the Turing Test today? What would that mean for the question ``Can machines think?''
 
-\item \textbf{Morphogenesis.} Turing's reaction-diffusion model was ignored for decades before being confirmed by biologists. Why do one thinks it took so long for the biology community to recognize its significance?
+\item \textbf{Morphogenesis.} Turing's reaction-diffusion model was not widely tested in biology for decades. What might have delayed experimental investigation of the model?
 
 \item \textbf{Ethics.} How does Turing's personal story---his prosecution, his punishment, his death---affect how one thinks about the relationship between science and society?
 \end{enumerate}

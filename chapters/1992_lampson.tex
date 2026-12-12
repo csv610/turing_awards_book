@@ -109,15 +109,15 @@ Lampson's work on authentication and access control is the foundation of modern 
 Lampson's "end-to-end argument" is being rediscovered in the age of microservices. The debate about whether reliability should be handled by the infrastructure (service meshes, retry logic) or by the application itself is a direct echo of his argument.
 
 
-\section{What Lampson Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{The Xerox Alto was too expensive for personal computing.} Lampson's architectural vision for the Alto---bitmapped display, mouse, Ethernet, laser printer---was technically significant, but the system cost roughly \$32,000 in 1973 (equivalent to over \$200,000 today). This made it a research workstation, not a personal computer. The PC revolution required the dramatic cost reduction that Commodore, Apple, and IBM achieved, which the Alto's expensive components could not support.
 
 \textbf{End-to-end argument was misapplied.} Lampson's end-to-end argument---that functions should be implemented at the endpoints, not in the network---was designed for reliability and simplicity. However, it was sometimes used to justify placing too much complexity in applications and too little in infrastructure, leading to fragile systems. The modern move toward smart networks (CDNs, service meshes, load balancers) suggests that the pure end-to-end position is too extreme for many real-world requirements.
 
-\section{Turing Award Lecture: ``Designing a Global Name Service''}
+\section{Turing Award Lecture: ``Principles for Computer System Design''}
 
-Lampson discussed the practical challenges of building reliable, scalable distributed systems, drawing on his experience with the Xerox Alto, Ethernet, and the Microsoft Tablet PC project. He emphasized that system design requires balancing theoretical ideals with practical constraints. He argued for simplicity and robustness over theoretical elegance in real systems. He offered lessons learned from decades of building and debugging complex systems.
+ACM lists Lampson's Turing Award lecture as ``Principles for Computer System Design.'' The previous title, ``Designing a Global Name Service,'' was not the title of his award lecture.
 \section{Exercises}
 
 To develop the "Lampson Intuition," try these exercises:

@@ -112,15 +112,15 @@ NVIDIA's CUDA platform requires programmers to explicitly express parallelism. B
 Modern JIT compilers (like those in Java and JavaScript engines) use interprocedural analysis at runtime. They profile the running program, identify hot functions, and compile them with aggressive optimizations that cross function boundaries. This is Allen's vision---global analysis applied dynamically.
 
 
-\section{What Allen Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Automatic parallelization was too architecture-specific.} Allen's PTRAN project and automatic parallelization techniques were designed for specific high-performance architectures of the 1980s and 1990s. As hardware diversified into GPUs, TPUs, and heterogeneous processors, the assumption that a single compiler could automatically extract parallelism for any architecture proved overly optimistic. Portable code suffered when optimization decisions were tied to specific machine characteristics.
 
 \textbf{Fully automatic parallelization remained elusive.} Despite decades of work, compilers cannot reliably parallelize arbitrary sequential code without programmer guidance. The complexity of alias analysis, loop dependencies, and interprocedural side effects made fully automatic parallelization impractical for most real-world programs. Modern practice relies on programmer-directed parallelism (OpenMP, CUDA, MPI) rather than the fully automatic approach Allen envisioned.
 
-\section{Turing Award Lecture: ``The History and Future of Compilers and Compiler Optimization''}
+\section{Turing Award Lecture: ``Compiling for Performance: A Personal Tour''}
 
-Allen traced the development of optimizing compilers from their origins through modern techniques. She described how her work on the PTRAN project pioneered interprocedural optimization and automatic parallelization. She argued that compiler technology is essential for harnessing the power of complex hardware architectures. She envisioned the future of compilation as a key enabler of high-performance computing.
+ACM lists Allen's lecture as ``Compiling for Performance: A Personal Tour.'' The previous heading was not the lecture's title.
 \section{Exercises}
 
 To develop the "Allen Intuition," try these exercises:
@@ -157,7 +157,7 @@ The holy grail of compiler optimization---fully automatic parallelization of arb
 F. E. Allen, ``Control Flow Analysis,'' \textit{ACM SIGPLAN Notices}, vol. 5, no. 7, pp. 1--19, 1970.
 
 \bibitem{2006_allen:allen_turing}
-F. E. Allen, ``The History and Future of Compilers and Compiler Optimization,'' ACM Turing Award Lecture, 2006. Available at \url{https://amturing.acm.org/bydate/2006.cfm}.
+F. E. Allen, ``Compiling for Performance: A Personal Tour,'' ACM Turing Award Lecture, 2006. Available through the \url{https://prod-amturing.acm.bloomreach.cloud/lectures} ACM lecture archive.
 
 \bibitem{2006_allen:allen_1981}
 F. E. Allen, \textit{The Technology of Computer Science}, in \textit{Compiler Optimizations}, Academic Press, 1981.

@@ -57,16 +57,16 @@ Bengio's tools shaped deep learning practice:
 
 \textbf{Generative Adversarial Networks (2014).} Two networks producing realistic synthetic data.
 
-\textbf{The Theano Framework.} The first automatic differentiation library for Python.
+\textbf{The Theano Framework.} An early Python framework for symbolic computation, GPU execution, and differentiable programs.
 \section{Impact Today}
 
-Bengio's work on representation learning is foundational to modern AI. Every large language model learns representations (embeddings) of tokens. Every vision foundation model learns hierarchical visual features. The concept of ``pretraining then fine-tuning''---now standard practice---was pioneered by Bengio's layer-wise approach.
+Bengio's work on representation learning helped shape modern machine learning. Large language and vision models learn representations from data, and pretraining followed by task-specific adaptation is now common. Bengio's layer-wise pretraining was an important early contribution to this broader history, rather than the sole origin of current foundation-model training.
 
-His later work includes attention mechanisms (the ``Bengio attention'' used in neural machine translation), generative adversarial networks (with Ian Goodfellow, his student), and curriculum learning (training on easy examples before hard ones). His emphasis on disentangled representations has influenced modern approaches to interpretability and fairness in AI.
+His later work includes neural machine translation with attention, research on generative adversarial networks, and curriculum learning. The original GAN paper was led by Ian Goodfellow and coauthored by a larger team that included Bengio; it should not be presented as Bengio's work alone. His emphasis on disentangled representations has influenced research on representation learning.
 
 \subsection{Generative Adversarial Networks}
 
-One of Bengio's most influential collaborations was the development of Generative Adversarial Networks (GANs) with his student Ian Goodfellow in 2014. The intuition behind GANs is elegant: train two networks in opposition. The \textbf{generator} creates synthetic data (e.g., images) from random noise. The \textbf{discriminator} tries to distinguish real data from synthetic data. As training progresses, the generator becomes better at fooling the discriminator, and the discriminator becomes better at catching fakes. The result is a generator that produces remarkably realistic synthetic data.
+Ian Goodfellow and coauthors, including Yoshua Bengio, introduced Generative Adversarial Networks (GANs) in 2014. A GAN trains two models in opposition: the \textbf{generator} creates synthetic examples, while the \textbf{discriminator} tries to distinguish generated examples from real data. Their competing objectives can train a generator to produce realistic samples.
 
 GANs have been used for image synthesis, style transfer, data augmentation, and even drug discovery. They represent a paradigm shift from supervised learning (which requires labeled data) to adversarial learning (which learns from the structure of data itself).
 
@@ -90,15 +90,15 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2018_lecun]{2018\_lecun}} --- LeCun's CNNs are used in Bengio's attention architectures
 \end{itemize}
 
-\section{What Bengio Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Pretraining methods were computationally expensive.} Bengio's hierarchical pretraining techniques---training deep networks layer by layer---required significant computational resources that were unavailable to most researchers. The computational cost of pretraining meant that only well-funded labs could reproduce results, creating a barrier to entry that contradicted the open, democratic ideals of academic research.
 
 \textbf{The curse of dimensionality was not overcome.} Bengio's work on how deep networks overcome the curse of dimensionality was theoretically compelling, but practical deep learning still suffers from scalability limitations. Training large models requires enormous datasets and compute, and the generalization guarantees from his theoretical framework did not always hold in practice. The gap between theory and practice remained wider than his work suggested.
 
-\section{Turing Award Lecture: ``System 2 Deep Learning''}
+\section{Turing Award Lecture: ``Deep Learning for AI and System-2 Reasoning''}
 
-Bengio argued that the next breakthrough in deep learning requires moving beyond pattern recognition toward systematic reasoning. He drew on Kahneman's distinction between System 1 (intuitive) and System 2 (deliberative) cognition. He proposed architectural modifications to neural networks that would enable them to perform compositional and relational reasoning. He discussed how attention mechanisms and memory can help bridge the gap between perception and reasoning.
+ACM identifies Bengio's Turing lecture as ``Deep Learning for AI and System-2 Reasoning.'' His separate NeurIPS 2019 talk was titled ``From System 1 Deep Learning to System 2 Deep Learning.''
 
 \section{Exercises}
 

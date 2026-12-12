@@ -116,15 +116,12 @@ The following chapters explore related ideas:
 \begin{itemize}
     \item \textbf{\hyperref[chap:2018_hinton]{2018\_hinton}} --- Deep reinforcement learning combines RL with neural networks
 \end{itemize}
-\section{What Barto and Sutton Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{RL requires careful reward shaping.} Barto and Sutton's framework assumed that a reward signal could guide learning, but designing reward functions that produce desired behavior proved fiendishly difficult. Sparse rewards in real-world problems---where the agent only gets feedback rarely---make training prohibitively slow. The reward engineering problem is not solved by the RL framework; it is an additional challenge that practitioners must handle manually.
 
 \textbf{Sample efficiency remained poor.} The model-free algorithms Barto and Sutton championed (Q-learning, SARSA) required millions of interactions with the environment to learn effective policies. This made them impractical for real-world applications where each interaction is expensive (robotics, clinical trials, autonomous driving). The promise of learning from experience without a model remained theoretical for most practical applications.
 
-\section{Turing Award Lecture: ``Reinforcement Learning: An Introduction''}
-
-Barto and Sutton described the development of reinforcement learning as a formal framework for learning from interaction with an environment. They traced the field from its roots in animal learning psychology and dynamic programming through temporal-difference learning and policy gradient methods. They argued that the agent-environment interaction framework provides a unifying perspective on learning, planning, and control. They discussed how deep reinforcement learning combines neural networks with RL principles to achieve notable results.
 \section{Exercises}
 
 To develop the "Barto-Sutton Intuition," try these exercises:

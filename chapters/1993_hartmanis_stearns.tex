@@ -107,15 +107,15 @@ Modern cryptography relies on the existence of one-way functions---functions tha
 The hierarchy theorems give algorithm designers a target: if one knows a problem is in TIME($n^2$), one knows there exists an algorithm that solves it in quadratic time. Your job is to find it. If the best known algorithm is $\mathcal{O}(n^5)$, the hierarchy theorem does not guarantee a better one exists---but it tells one that in principle, the problem \textit{could} be easier.
 
 
-\section{What Hartmanis and Stearns Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{Complexity theory classified problems but didn't solve them.} The hierarchy theorems proved that some problems are strictly harder than others, but this classification did not help practitioners solve the hard problems it identified. Knowing that a problem is in TIME($n^3$) tells one nothing about the best algorithm for it. The gap between knowing a problem is hard and knowing how to handle it remained wide.
 
 \textbf{Diagonalization hit a wall.} The diagonalization technique that Hartmanis and Stearns used to prove the hierarchy theorems has proven insufficient for resolving P vs NP. The barrier results show that no known technique based on diagonalization can separate complexity classes, meaning the most celebrated result in complexity theory cannot be extended to the field's most important question. This limitation was not anticipated when the hierarchy theorems were proved.
 
-\section{Turing Award Lecture: ``On Computational Complexity and the Nature of Computer Science''}
+\section{Turing Award Lectures}
 
-Hartmanis argued that computational complexity theory has fundamentally changed our understanding of computer science, revealing that not all problems are equally hard to solve. He traced the development of complexity theory from its origins in the 1960s. He discussed how complexity classifications provide deep structural insights into the nature of computation. He argued that complexity theory deserves recognition as one of the great intellectual achievements of the field.
+The laureates delivered separate lectures. ACM lists Hartmanis's title as ``On Computational Complexity and the Nature of Computer Science'' and Stearns's as ``It's Time to Reconsider Time.''
 \section{Exercises}
 
 To develop the "Hartmanis-Stearns Intuition," try these exercises:

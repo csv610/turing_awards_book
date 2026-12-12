@@ -121,15 +121,12 @@ Modern deep learning relies on floating-point arithmetic at scale. Training a mo
 Kahan's work was famously influential at NASA. The 1996 Ariane 5 rocket explosion was caused by a floating-point overflow (a 64-bit number converted to a 16-bit integer and overflowed). Better understanding of floating-point behavior---exactly what Kahan championed---might have prevented the disaster.
 
 
-\section{What Kahan Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{IEEE 754 added hardware complexity.} Kahan's standard introduced exceptional values (NaN, infinity), denormalized numbers, rounding modes, and exception handling that significantly increased floating-point hardware complexity. Some engineers argue that simpler formats---without denormals or with default NaN handling---would have been sufficient for the vast majority of applications, and that the added complexity has been a source of subtle bugs and implementation inconsistencies across vendors.
 
 \textbf{The standard's universality masked important tradeoffs.} By enshrining a single format as universal, IEEE 754 discouraged exploration of application-specific alternatives. Machine learning's recent shift to bfloat16, FP8, and other non-IEEE formats reveals that one-size-fits-all precision is suboptimal for many workloads. Kahan's insistence on maximum generality came at the cost of simplicity and adaptability.
 
-\section{Turing Award Lecture: ``IEEE Standard 754 for Binary Floating-Point Arithmetic''}
-
-Kahan described the development of the IEEE 754 floating-point standard and its importance for numerical computation. He explained how careful design of arithmetic formats and rounding rules prevents subtle errors that had plagued earlier systems. He demonstrated that a well-designed standard can serve both efficiency and portability. He warned against implementations that deviate from the standard and argued for its universal adoption.
 \section{Exercises}
 
 To develop the "Kahan Intuition," try these exercises:

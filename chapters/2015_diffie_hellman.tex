@@ -31,7 +31,7 @@ The standard solutions all had fatal limitations:
 
 \textbf{The NSA's position.} The NSA classified all advanced cryptographic research and actively discouraged academic work in the field. In 1976, the NSA attempted to classify Diffie and Hellman's paper before publication. The Office of Naval Research intervened, arguing that the paper did not contain classified information. The NSA then pressured IEEE to reduce the paper's circulation. The government's position was clear: cryptography was too dangerous to be left to academics.
 
-The state of the art in 1975 was best illustrated by the experience of MIT's Project Athena, which was trying to build a secure network for 10,000 users. The team estimated that key distribution alone would consume more resources than the actual computing. The problem was not that no one had thought of it; it was that everyone assumed it was unsolvable.
+The key-distribution problem was already recognized in the 1970s: symmetric cryptography required communicating parties to obtain a shared secret key through a secure channel. Later network projects, including MIT's Project Athena, faced related key-management challenges, but Athena began in 1983 and is not evidence about the state of the field in 1975.
 
 \section{The Breakthrough: The Diffie-Hellman Protocol}
 
@@ -202,7 +202,7 @@ The following chapters explore related ideas:
     \item \textbf{\hyperref[chap:2025_bennett_brassard]{2025\_bennett\_brassard}} --- Quantum cryptography threatens classical key exchange
 \end{itemize}
 
-\section{What Diffie and Hellman Got Wrong}
+\section{Limitations and Open Challenges}
 
 \textbf{The authentication gap.} The original Diffie-Hellman protocol did not address authentication. The paper described key exchange but did not fully solve the MITM vulnerability. Authentication---which requires certificates, signature verification, and a public key infrastructure---was left as future work. This gap led to years of implementation vulnerabilities, including the infamous ``Logjam'' attack (2015) that exploited weak Diffie-Hellman parameters.
 
@@ -212,11 +212,9 @@ The following chapters explore related ideas:
 
 \textbf{The paper underestimated the difficulty of deployment.} Diffie and Hellman argued that public-key cryptography would be widely adopted within a decade. It took closer to two decades (the first SSL deployment was in 1994, and HTTPS did not become widespread until the mid-2000s). The gap between theoretical elegance and practical deployment was larger than they anticipated.
 
-\section{Turing Award Lecture: ``New Directions in Cryptography''}
+\section{Turing Award Lectures}
 
-Diffie and Hellman described their revolutionary discovery that public-key cryptography could enable secure communication without pre-shared secrets. They introduced the concept of one-way functions and their application to key exchange and digital signatures. They argued that this paradigm shift would transform the entire field of cryptography from a government monopoly to a public science. They reflected on how their theoretical insight enabled the secure e-commerce that now underpins the global economy.
-
-The lecture was also a defense of academic freedom. Diffie described the NSA's attempts to suppress his work and the broader campaign to keep cryptography classified. He argued that ``the freedom to communicate privately is a civil right'' and that the government's attempt to control cryptography was a threat to democratic society. This argument was controversial in 1976 but has been vindicated by history: the open publication of cryptographic research enabled the secure internet that billions of people rely on daily.
+The laureates delivered separate lectures. ACM lists Diffie's as ``The Evolving Meaning of Information Security'' and Hellman's as ``Cybersecurity, Nuclear Security, Alan Turing, and Illogical Logic.'' ``New Directions in Cryptography'' is the title of their 1976 paper, not their 2015 Turing lectures.
 
 \section{Exercises}
 
@@ -260,7 +258,7 @@ The most pressing open problem is the transition to post-quantum cryptography: t
 W. Diffie and M. E. Hellman, ``New Directions in Cryptography,'' \textit{IEEE Transactions on Information Theory}, vol. 22, no. 6, pp. 644--654, 1976.
 
 \bibitem{2015_diffie_hellman:diffie_turing}
-W. Diffie, ``New Directions in Cryptography,'' ACM Turing Award Lecture, 2015. Available at \url{https://amturing.acm.org/bydate/2015.cfm}.
+ACM, ``The ACM A.M. Turing Lectures,'' listing the 2015 lectures by Whitfield Diffie and Martin Hellman. \url{https://prod-amturing.acm.bloomreach.cloud/lectures}.
 
 \bibitem{2015_diffie_hellman:stallings_crypto}
 W. Stallings, \textit{Cryptography and Network Security: Principles and Practice}, 8th ed. Pearson, 2022.
